@@ -390,8 +390,8 @@ section#stitchInspection, details.technical, #previewNote,
  #productionPrintSheet .pws-sequence-grid{display:grid;grid-template-columns:1fr 1fr;gap:2mm;align-items:start}
  #productionPrintSheet .pws-sequence-table{font-size:6pt}
  #productionPrintSheet .pws-sequence-table th{height:6.2mm;font-size:6.1pt;padding:1mm .8mm}
- #productionPrintSheet .pws-sequence-table td{height:5.15mm;padding:.85mm .8mm;line-height:1.12}
- #productionPrintSheet .pws-sequence-table .pws-swatch{width:2.8mm;height:2.8mm;margin-right:.8mm}
+ #productionPrintSheet .pws-sequence-table td{height:var(--pws-seq-row-height,5.15mm);padding:.65mm .8mm;line-height:1.08}
+ #productionPrintSheet .pws-sequence-table .pws-swatch{width:var(--pws-seq-swatch-size,2.8mm);height:var(--pws-seq-swatch-size,2.8mm);margin-right:.8mm}
  #productionPrintSheet .pws-repeat-first td{background:#edf2ff!important;font-weight:700!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  #productionPrintSheet .pws-repeat-divider td{border-top:1.2mm solid #e53935!important;background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  #productionPrintSheet .pws-repeat-divider td:first-child{font-weight:800!important}
@@ -2030,6 +2030,15 @@ function exportProductionPDF(){
  '<table class="pws-colour-table"><colgroup><col style="width:8%"><col style="width:48%"><col style="width:22%"><col style="width:22%"></colgroup><thead><tr><th>#</th><th>Thread / colour</th><th>Stitches</th><th>Thread length</th></tr></thead><tbody>'+(colorRows||'<tr><td colspan="4">Thread colour information not available.</td></tr>')+'</tbody></table>'+
  '<div class="pws-section-title pws-sequence-title"><b>Stop / sequence list</b><span>SEQUENCE 1–'+rows.length+'</span></div>'+
  '<div class="pws-sequence-grid"><table class="pws-sequence-table"><colgroup><col style="width:9%"><col style="width:51%"><col style="width:20%"><col style="width:20%"></colgroup><thead><tr><th>#</th><th>Thread / colour</th><th>Stitches</th><th>Length</th></tr></thead><tbody>'+leftRows+'</tbody></table><table class="pws-sequence-table"><colgroup><col style="width:9%"><col style="width:51%"><col style="width:20%"><col style="width:20%"></colgroup><thead><tr><th>#</th><th>Thread / colour</th><th>Stitches</th><th>Length</th></tr></thead><tbody>'+rightRows+'</tbody></table></div>';
+ // Fit the sequence rows to the remaining A4 portrait height. Both columns share the same row height.
+ const mmToPx=96/25.4;
+ const pageContentMm=289;
+ const fixedMm=15+2+53+2+8+1+6+(Object.keys(totals).length*4.2)+2+8+1+5.5+3;
+ const rowSlots=Math.max(1,midpoint);
+ const rowHeightMm=Math.max(3,Math.min(8.5,(pageContentMm-fixedMm)/rowSlots));
+ const swatchMm=Math.max(2.1,Math.min(2.8,rowHeightMm*.52));
+ productionPrintSheet.style.setProperty("--pws-seq-row-height",rowHeightMm.toFixed(2)+"mm");
+ productionPrintSheet.style.setProperty("--pws-seq-swatch-size",swatchMm.toFixed(2)+"mm");
  window.print();
 }
 productionPdfButton?.addEventListener("click",exportProductionPDF);
