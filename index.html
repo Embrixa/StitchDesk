@@ -2041,6 +2041,13 @@ function exportProductionPDF(){
  productionPrintSheet.style.setProperty("--pws-scale",pageScale.toFixed(3));
  productionPrintSheet.style.setProperty("--pws-seq-row-height",rowHeightMm.toFixed(2)+"mm");
  productionPrintSheet.style.setProperty("--pws-seq-swatch-size",swatchMm.toFixed(2)+"mm");
+ // Use the embroidery design name as the suggested PDF filename in the browser print dialog.
+ const previousTitle=document.title;
+ const rawPdfName=String(data.designName||currentFileName||"Production Worksheet").replace(/\\.[^.]+$/,"");
+ const pdfName=rawPdfName.replace(/[\\/:*?"<>|]+/g,"_").replace(/[. ]+$/,"").trim()||"Production Worksheet";
+ const restoreDocumentTitle=()=>{document.title=previousTitle;window.removeEventListener("afterprint",restoreDocumentTitle)};
+ document.title=pdfName;
+ window.addEventListener("afterprint",restoreDocumentTitle,{once:true});
  window.print();
 }
 productionPdfButton?.addEventListener("click",exportProductionPDF);
