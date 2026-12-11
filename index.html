@@ -434,7 +434,17 @@ section#stitchInspection, details.technical, #previewNote,
   print-color-adjust:exact!important;
  }
  #productionPrintSheet .pws-repeat-first .pws-repeat-tag{font-size:5.5pt;color:#334155;font-weight:bold;margin-left:2mm}
- #productionPrintSheet .pws-repeat-divider td{border-top:1.5px dashed #475569;background:#f8fafc!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #productionPrintSheet .pws-repeat-divider td{
+  border-top:4px solid #e53935!important;
+  background:#fff!important;
+  -webkit-print-color-adjust:exact!important;
+  print-color-adjust:exact!important;
+ }
+ #productionPrintSheet .pws-repeat-divider td:first-child{
+  border-top:4px solid #e53935!important;
+  color:#202124!important;
+  font-weight:800!important;
+ }
  #productionPrintSheet .pws-repeat-divider td:first-child{font-weight:bold;color:#334155}
  #productionPrintSheet .pws-note{display:none}
  #productionPrintSheet tr{break-inside:avoid;page-break-inside:avoid}
