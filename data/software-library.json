@@ -77,35 +77,36 @@
         "platform": "Windows",
         "architecture": "",
         "releaseDate": "",
-        "files": [
-          {
-            "name": "e4.2 Default shortcut file",
-            "type": "Shortcut file",
-            "format": "Download",
-            "size": "",
-            "downloadUrl": "https://drive.google.com/uc?export=download&id=1xqIIrgXHiKMaUJ_0R1waeBExukHQLHDX",
-            "mirrorUrl": "",
-            "notes": ""
-          },
-          {
-            "name": "e4.2 New v1 shortcut file",
-            "type": "Shortcut file",
-            "format": "Download",
-            "size": "",
-            "downloadUrl": "https://drive.google.com/uc?export=download&id=1ldLYeCShlEyFnHLWr5yIO8VXeqCi-Fqx",
-            "mirrorUrl": "",
-            "notes": ""
-          },
-          {
-            "name": "e4.2 New v2 shortcut file",
-            "type": "Shortcut file",
-            "format": "Download",
-            "size": "",
-            "downloadUrl": "https://drive.google.com/uc?export=download&id=1MsXHKvHM9c-SBhGiYSumuMMFGNZOILvZ",
-            "mirrorUrl": "",
-            "notes": ""
-          }
-        ]
+        "files": []
+      }
+    ],
+    "shortcutFiles": [
+      {
+        "name": "e4.2 Default shortcut file",
+        "type": "Shortcut file",
+        "format": "Download",
+        "size": "",
+        "downloadUrl": "https://drive.google.com/uc?export=download&id=1xqIIrgXHiKMaUJ_0R1waeBExukHQLHDX",
+        "mirrorUrl": "",
+        "notes": ""
+      },
+      {
+        "name": "e4.2 New v1 shortcut file",
+        "type": "Shortcut file",
+        "format": "Download",
+        "size": "",
+        "downloadUrl": "https://drive.google.com/uc?export=download&id=1ldLYeCShlEyFnHLWr5yIO8VXeqCi-Fqx",
+        "mirrorUrl": "",
+        "notes": ""
+      },
+      {
+        "name": "e4.2 New v2 shortcut file",
+        "type": "Shortcut file",
+        "format": "Download",
+        "size": "",
+        "downloadUrl": "https://drive.google.com/uc?export=download&id=1MsXHKvHM9c-SBhGiYSumuMMFGNZOILvZ",
+        "mirrorUrl": "",
+        "notes": ""
       }
     ]
   },
@@ -175,24 +176,6 @@
         "releaseDate": "",
         "files": [
           {
-            "name": "WingsXP Default shortcut file",
-            "type": "Shortcut file",
-            "format": "Download",
-            "size": "",
-            "downloadUrl": "https://drive.google.com/uc?export=download&id=1NCSZnMhzHDKLXAQLYLeq0VcmcGEKOadM",
-            "mirrorUrl": "",
-            "notes": ""
-          },
-          {
-            "name": "WingsXP New v1 shortcut file",
-            "type": "Shortcut file",
-            "format": "Download",
-            "size": "",
-            "downloadUrl": "https://drive.google.com/uc?export=download&id=1xzJheqJ7mnsxyEqMcsu3jnwa-3KexZj7",
-            "mirrorUrl": "",
-            "notes": ""
-          },
-          {
             "name": "WingsXP 64-bit file",
             "type": "Compatibility file",
             "format": "Download",
@@ -202,6 +185,26 @@
             "notes": ""
           }
         ]
+      }
+    ],
+    "shortcutFiles": [
+      {
+        "name": "WingsXP Default shortcut file",
+        "type": "Shortcut file",
+        "format": "Download",
+        "size": "",
+        "downloadUrl": "https://drive.google.com/uc?export=download&id=1NCSZnMhzHDKLXAQLYLeq0VcmcGEKOadM",
+        "mirrorUrl": "",
+        "notes": ""
+      },
+      {
+        "name": "WingsXP New v1 shortcut file",
+        "type": "Shortcut file",
+        "format": "Download",
+        "size": "",
+        "downloadUrl": "https://drive.google.com/uc?export=download&id=1xzJheqJ7mnsxyEqMcsu3jnwa-3KexZj7",
+        "mirrorUrl": "",
+        "notes": ""
       }
     ]
   },
@@ -313,24 +316,6 @@
         "releaseDate": "",
         "files": [
           {
-            "name": "EMCAD Default shortcut file",
-            "type": "Shortcut file",
-            "format": "Download",
-            "size": "",
-            "downloadUrl": "https://drive.google.com/uc?export=download&id=1YYVbS38KylaKbLLCnS_GLrqC8vzHfhID",
-            "mirrorUrl": "",
-            "notes": ""
-          },
-          {
-            "name": "EMCAD New v1 shortcut file",
-            "type": "Shortcut file",
-            "format": "Download",
-            "size": "",
-            "downloadUrl": "https://drive.google.com/uc?export=download&id=1l5MzsXrNcDBoiAstVe92mncbf2GGfH2N",
-            "mirrorUrl": "",
-            "notes": ""
-          },
-          {
             "name": "OutputDHE",
             "type": "Utility",
             "format": "Download",
@@ -349,6 +334,26 @@
             "notes": "Verify this file before running it."
           }
         ]
+      }
+    ],
+    "shortcutFiles": [
+      {
+        "name": "EMCAD Default shortcut file",
+        "type": "Shortcut file",
+        "format": "Download",
+        "size": "",
+        "downloadUrl": "https://drive.google.com/uc?export=download&id=1YYVbS38KylaKbLLCnS_GLrqC8vzHfhID",
+        "mirrorUrl": "",
+        "notes": ""
+      },
+      {
+        "name": "EMCAD New v1 shortcut file",
+        "type": "Shortcut file",
+        "format": "Download",
+        "size": "",
+        "downloadUrl": "https://drive.google.com/uc?export=download&id=1l5MzsXrNcDBoiAstVe92mncbf2GGfH2N",
+        "mirrorUrl": "",
+        "notes": ""
       }
     ]
   }
