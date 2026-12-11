@@ -381,6 +381,29 @@ section#stitchInspection, details.technical, #previewNote,
   font-weight:800!important;
  }
  #productionPrintSheet thead th{background:#e8edf2!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+ /* Force readable dark text in every production table body cell */
+ #productionPrintSheet table tbody td,
+ #productionPrintSheet table tbody td *,
+ #productionPrintSheet table tbody td span,
+ #productionPrintSheet table tbody td b,
+ #productionPrintSheet table tbody td i{
+  color:#202124!important;
+  -webkit-text-fill-color:#202124!important;
+  opacity:1!important;
+  visibility:visible!important;
+  filter:none!important;
+  text-shadow:none!important;
+  font-weight:500!important;
+ }
+ #productionPrintSheet table tbody td .pws-swatch{
+  -webkit-text-fill-color:initial!important;
+  background-color:var(--pws-swatch-color)!important;
+ }
+ #productionPrintSheet table tbody td .pws-repeat-tag{
+  color:#111827!important;
+  -webkit-text-fill-color:#111827!important;
+  font-weight:800!important;
+ }
  #productionPrintSheet .pws-swatch{display:inline-block;width:3mm;height:3mm;border:1px solid #555;margin-right:1.3mm;vertical-align:middle;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  #productionPrintSheet .pws-color-cell{white-space:nowrap}
  #productionPrintSheet .pws-total{font-size:7pt;font-weight:bold}
