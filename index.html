@@ -326,12 +326,12 @@ section#stitchInspection, details.technical, #previewNote,
 .library-shortcuts-heading{font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:var(--md-primary);padding:2px 11px 0}
 .library-file-group{border:0;padding:0}
 .library-file-group{display:flex;flex-direction:column;gap:8px}
-.library-shortcut-options{display:flex;flex-direction:column;gap:8px;padding:10px 11px 12px}
-.library-shortcut-option{display:flex;align-items:center;gap:10px;min-width:0}
-.library-shortcut-chip{display:inline-flex;align-items:center;min-height:32px;padding:6px 12px;border:1px solid var(--md-outline);border-radius:999px;background:var(--md-surface2);color:var(--md-text);font-size:11px;font-weight:800;white-space:nowrap}
-.library-shortcut-download{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:32px;padding:7px 13px;border-radius:8px;background:var(--md-primary);color:var(--md-on-primary);font-size:10px;font-weight:850;text-decoration:none;white-space:nowrap}
-.library-shortcut-download.disabled{background:var(--md-surface2);color:var(--md-muted);border:1px solid var(--md-outline);pointer-events:none;cursor:not-allowed;opacity:.7}
-@media(max-width:600px){.library-shortcut-option{gap:8px}.library-shortcut-chip{font-size:10px;padding:5px 10px}.library-shortcut-download{font-size:9px;padding:6px 10px}}
+.library-shortcut-tabs{padding:10px 11px 8px}
+.library-shortcut-tab{border-radius:999px}
+.library-shortcut-selection{padding:2px 11px 12px}
+.library-shortcut-selected{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--md-outline);border-radius:10px;background:var(--md-surface)}
+.library-shortcut-selected-name{font-size:11px;font-weight:800;color:var(--md-text)}
+@media(max-width:600px){.library-shortcut-selected{gap:8px;padding:9px}.library-shortcut-selected-name{font-size:10px}}
 .library-file-group-title{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--md-primary);font-weight:850;margin:2px 2px 6px}
 .library-file{padding:9px;gap:9px;border-radius:10px}
 .library-file-icon{width:31px;height:31px;flex-basis:31px;font-size:15px}
@@ -1868,16 +1868,19 @@ const $ = id => document.getElementById(id);
       }).join("")+'</div>'
     ).join("");
   };
-  const renderShortcutFiles=files=>{
+  const renderShortcutFiles=(files,selectedIndex=0)=>{
     if(!files||!files.length)return "";
-    return '<div class="library-shortcuts"><div class="library-shortcuts-heading">Shortcut Files</div><div class="library-shortcut-options">'+
-      files.map(f=>{
-        const url=f.downloadUrl||f.mirrorUrl;
-        return '<div class="library-shortcut-option"><span class="library-shortcut-chip">'+esc(f.name)+'</span>'+
-          '<a class="library-shortcut-download '+(url?"":"disabled")+'" '+
-          (url?'href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"':'aria-disabled="true" tabindex="-1"')+
-          '>'+ (url?'Download <span aria-hidden="true">↗</span>':'Unavailable')+'</a></div>';
-      }).join("")+'</div></div>';
+    const selected=files[selectedIndex]||files[0],url=selected.downloadUrl||selected.mirrorUrl;
+    const tabs=files.map((f,i)=>
+      '<button type="button" class="library-version-tab library-shortcut-tab '+(i===selectedIndex?"active":"")+
+      '" data-shortcut-index="'+i+'" aria-pressed="'+(i===selectedIndex?"true":"false")+'">'+esc(f.name)+'</button>'
+    ).join("");
+    const download='<div class="library-shortcut-selected"><div class="library-shortcut-selected-name">'+esc(selected.name)+'</div>'+
+      '<a class="library-download '+(url?"":"disabled")+'" '+(url?'href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"':'aria-disabled="true" tabindex="-1"')+
+      '>'+(url?'Download <span aria-hidden="true">↗</span>':'Unavailable')+'</a></div>';
+    return '<div class="library-shortcuts"><div class="library-shortcuts-heading">Shortcut Files</div>'+
+      '<div class="library-version-tabs library-shortcut-tabs" role="group" aria-label="Shortcut file versions">'+tabs+'</div>'+
+      '<div class="library-shortcut-selection">'+download+'</div></div>';
   };
   const renderVersionContent=v=>{
     return '<div class="library-version-summary"><b>'+esc(v.version)+'</b><span>'+
@@ -1915,6 +1918,21 @@ const $ = id => document.getElementById(id);
       tabs.forEach((item,i)=>{const active=i===index;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));});
       content.innerHTML=renderVersionContent(v);
     }));
+    card.addEventListener("click",event=>{
+      const shortcutTab=event.target.closest(".library-shortcut-tab");
+      if(!shortcutTab||!content.contains(shortcutTab))return;
+      const currentVersion=versions[Number(card.querySelector(".library-version-tab.active")?.dataset.versionIndex||0)];
+      const shortcutFiles=currentVersion?.shortcutFiles||[];
+      const selectedIndex=Number(shortcutTab.dataset.shortcutIndex);
+      if(!shortcutFiles[selectedIndex])return;
+      const tabs=content.querySelectorAll(".library-shortcut-tab");
+      tabs.forEach((item,i)=>{const active=i===selectedIndex;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));});
+      const selected=shortcutFiles[selectedIndex],url=selected.downloadUrl||selected.mirrorUrl;
+      const panel=content.querySelector(".library-shortcut-selection");
+      if(panel)panel.innerHTML='<div class="library-shortcut-selected"><div class="library-shortcut-selected-name">'+esc(selected.name)+'</div>'+
+        '<a class="library-download '+(url?"":"disabled")+'" '+(url?'href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"':'aria-disabled="true" tabindex="-1"')+
+        '>'+(url?'Download <span aria-hidden="true">↗</span>':'Unavailable')+'</a></div>';
+    });
   });
   empty.classList.add("hidden");
 }
