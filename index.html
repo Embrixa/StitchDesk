@@ -2417,13 +2417,11 @@ function findRepeatedThreadPatterns(rows,keyOf){
   // Keep a trailing partial cycle only when it matches the beginning
   // of the detected motif. It is reported separately as "+1 Single".
   let singleLength=0;
-  const remainingTail=n-at;
-  if(remainingTail>0&&remainingTail<motifLength){
-   let matches=true;
-   for(let j=0;j<remainingTail;j++){
-    if(keys[cursor+j]!==keys[at+j]){matches=false;break;}
-   }
-   if(matches)singleLength=remainingTail;
+  // The incomplete final occurrence can be followed by another pattern,
+  // so inspect only the matching motif prefix instead of the entire tail.
+  while(singleLength<motifLength-1&&at+singleLength<n&&
+        keys[cursor+singleLength]===keys[at+singleLength]){
+   singleLength++;
   }
 
   patternId++;
