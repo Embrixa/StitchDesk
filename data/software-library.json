@@ -24,7 +24,7 @@
           {
             "name": "e4.2 Installation video",
             "type": "Installation video",
-            "format": "Video",
+            "format": "Download",
             "size": "",
             "downloadUrl": "https://drive.google.com/file/d/1gnEzpQfgb9ilG3gjlHJ5TLmuLlVgbiKs/view?usp=drive_link",
             "mirrorUrl": "",
@@ -50,7 +50,7 @@
           {
             "name": "e2.0 Installation video",
             "type": "Installation video",
-            "format": "Video",
+            "format": "Download",
             "size": "",
             "downloadUrl": "https://drive.google.com/file/d/1oML5njq5Ownjr1Vsa1_bLwHM-yEs4iQH/view?usp=drive_link",
             "mirrorUrl": "",
@@ -79,11 +79,29 @@
         "releaseDate": "",
         "files": [
           {
-            "name": "Shortcut file",
-            "type": "Utility",
+            "name": "e4.2 Default shortcut file",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1xqIIrgXHiKMaUJ_0R1waeBExukHQLHDX",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "e4.2 New v1 shortcut file",
+            "type": "Shortcut file",
             "format": "Download",
             "size": "",
             "downloadUrl": "https://drive.google.com/uc?export=download&id=1ldLYeCShlEyFnHLWr5yIO8VXeqCi-Fqx",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "e4.2 New v2 shortcut file",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1MsXHKvHM9c-SBhGiYSumuMMFGNZOILvZ",
             "mirrorUrl": "",
             "notes": ""
           }
@@ -116,7 +134,7 @@
           {
             "name": "WingsXP 5 Installation video",
             "type": "Installation video",
-            "format": "Video",
+            "format": "Download",
             "size": "",
             "downloadUrl": "https://drive.google.com/file/d/12EtDK7ZK8nzLlnuMn6s_E0kEdcEfwnW1/view?usp=drive_link",
             "mirrorUrl": "",
@@ -142,7 +160,7 @@
           {
             "name": "WingsXP 2.5 Installation video",
             "type": "Installation video",
-            "format": "Video",
+            "format": "Download",
             "size": "",
             "downloadUrl": "https://drive.google.com/file/d/1A_4r0gLMHjRgAvw2Osth3UjZ2QAR7gIR/view?usp=drive_link",
             "mirrorUrl": "",
@@ -157,7 +175,25 @@
         "releaseDate": "",
         "files": [
           {
-            "name": "64-bit file",
+            "name": "WingsXP Default shortcut file",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1NCSZnMhzHDKLXAQLYLeq0VcmcGEKOadM",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "WingsXP New v1 shortcut file",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1xzJheqJ7mnsxyEqMcsu3jnwa-3KexZj7",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "WingsXP 64-bit file",
             "type": "Compatibility file",
             "format": "Download",
             "size": "",
@@ -194,7 +230,7 @@
           {
             "name": "EMCAD 2.10 Pro Installation video",
             "type": "Installation video",
-            "format": "Video",
+            "format": "Download",
             "size": "",
             "downloadUrl": "https://drive.google.com/file/d/1tO3xMLuUYzypuDTmtOkxVyMguWIrKq3b/view?usp=drive_link",
             "mirrorUrl": "",
@@ -276,6 +312,24 @@
         "architecture": "",
         "releaseDate": "",
         "files": [
+          {
+            "name": "EMCAD Default shortcut file",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1YYVbS38KylaKbLLCnS_GLrqC8vzHfhID",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "EMCAD New v1 shortcut file",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1l5MzsXrNcDBoiAstVe92mncbf2GGfH2N",
+            "mirrorUrl": "",
+            "notes": ""
+          },
           {
             "name": "OutputDHE",
             "type": "Utility",
