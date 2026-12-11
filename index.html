@@ -1978,9 +1978,29 @@ $("downloadReport").addEventListener("click",()=>{
 });
 
 const productionPdfButton=$("productionPdfButton");
+const productionPdfDefaults={header:true,preview:true,measurements:true,designName:true,totalStitches:true,designSize:true,colors:true,colorChanges:true,stops:true,trims:true,threadTable:true,threadName:true,threadStitches:true,threadLength:true,sequence:true,seqThread:true,seqStitches:true,seqLength:true,repeatPattern:true};
+const productionPdfOptions={...productionPdfDefaults};
+const productionPdfFields=[
+ {group:"Page & design",items:[["header","StitchDesk header"],["preview","Embroidery preview"],["measurements","Width / Height arrows and measurements"],["designName","Design name"],["totalStitches","Total stitches"],["designSize","Design dimensions"],["colors","Number of colours"],["colorChanges","Colour changes"],["stops","Stops"],["trims","Trims"]]},
+ {group:"Thread consumption by colour",items:[["threadTable","Show thread consumption section"],["threadName","Thread name and colour swatch"],["threadStitches","Stitch count"],["threadLength","Thread length"]]},
+ {group:"Stop / sequence list",items:[["sequence","Show stop / sequence list"],["seqThread","Thread name and colour swatch"],["seqStitches","Stitch count"],["seqLength","Thread length"],["repeatPattern","First-pattern label and cycle dividers"]]}
+];
+const ppcStyle=document.createElement("style");
+ppcStyle.textContent='#productionPdfCustomizer{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(3,8,20,.72);font:14px Arial,sans-serif}#productionPdfCustomizer.open{display:flex}#productionPdfCustomizer .ppc-dialog{width:min(620px,96vw);max-height:88vh;overflow:auto;background:#111827;color:#f8fafc;border:1px solid #475569;border-radius:16px;padding:20px;box-shadow:0 20px 70px #0009}#productionPdfCustomizer h2{margin:0 0 6px;font-size:20px}#productionPdfCustomizer p{margin:0 0 16px;color:#cbd5e1;line-height:1.45}#productionPdfCustomizer .ppc-group{border:1px solid #374151;border-radius:10px;padding:12px;margin:12px 0}#productionPdfCustomizer h3{font-size:13px;color:#93c5fd;margin:0 0 9px}#productionPdfCustomizer .ppc-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px}#productionPdfCustomizer label{display:flex;gap:8px;align-items:flex-start;color:#f1f5f9;line-height:1.35;cursor:pointer}#productionPdfCustomizer input{accent-color:#3b82f6;width:16px;height:16px;margin:0;flex:none}#productionPdfCustomizer .ppc-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}#productionPdfCustomizer button{border:1px solid #64748b;border-radius:8px;padding:10px 14px;background:#1f2937;color:white;font-weight:700;cursor:pointer}#productionPdfCustomizer .ppc-primary{background:#2563eb;border-color:#2563eb}@media(max-width:520px){#productionPdfCustomizer .ppc-items{grid-template-columns:1fr}}';
+document.head.appendChild(ppcStyle);
+const ppcModal=document.createElement("div");
+ppcModal.id="productionPdfCustomizer";
+ppcModal.innerHTML='<div class="ppc-dialog" role="dialog" aria-modal="true" aria-labelledby="ppcTitle"><h2 id="ppcTitle">Customize Production PDF</h2><p>Select what you want to include. The PDF layout and text sizes will readjust to the selected content.</p><div id="ppcOptions"></div><div class="ppc-actions"><button type="button" id="ppcAll">Select all</button><div><button type="button" id="ppcCancel">Cancel</button> <button type="button" class="ppc-primary" id="ppcGenerate">Generate PDF</button></div></div></div>';
+document.body.appendChild(ppcModal);
+function renderProductionPdfOptions(){ $("ppcOptions").innerHTML=productionPdfFields.map(g=>'<section class="ppc-group"><h3>'+g.group+'</h3><div class="ppc-items">'+g.items.map(([k,l])=>'<label><input type="checkbox" data-pdf-option="'+k+'" '+(productionPdfOptions[k]?"checked":"")+'><span>'+l+'</span></label>').join("")+'</div></section>').join("");$("ppcOptions").querySelectorAll("[data-pdf-option]").forEach(x=>x.addEventListener("change",()=>productionPdfOptions[x.dataset.pdfOption]=x.checked));}
+function openProductionPdfCustomizer(){if(!currentInspection?.embMetadata){alert("Open a readable EMB file first.");return}renderProductionPdfOptions();ppcModal.classList.add("open");}
+$("ppcCancel").addEventListener("click",()=>ppcModal.classList.remove("open"));
+$("ppcAll").addEventListener("click",()=>{Object.assign(productionPdfOptions,productionPdfDefaults);renderProductionPdfOptions()});
+$("ppcGenerate").addEventListener("click",()=>{const o=productionPdfOptions;if(!o.header&&!o.preview&&!o.designName&&!o.totalStitches&&!o.designSize&&!o.colors&&!o.colorChanges&&!o.stops&&!o.trims&&!o.threadTable&&!o.sequence){alert("Select at least one item for the PDF.");return}ppcModal.classList.remove("open");exportProductionPDF({...o})});
+ppcModal.addEventListener("click",e=>{if(e.target===ppcModal)ppcModal.classList.remove("open")});
 const productionPrintSheet=document.createElement("section");
 productionPrintSheet.id="productionPrintSheet";productionPrintSheet.style.display="none";document.body.appendChild(productionPrintSheet);
-function exportProductionPDF(){
+function exportProductionPDF(options={...productionPdfDefaults}){
  const data=currentInspection?.embMetadata;
  if(!data){alert("Open a readable EMB file first.");return}
  const rows=Array.isArray(data.sequenceRows)?data.sequenceRows:[];
