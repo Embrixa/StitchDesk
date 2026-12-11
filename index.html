@@ -296,6 +296,59 @@ section#stitchInspection, details.technical, #previewNote,
 #sequenceTable tr.repeated-color-row td{border-top-color:color-mix(in srgb,var(--repeat-color,#8b7bff) 35%,var(--line))}
 #sequenceTable tr.mobile-details.repeated-color-row>td{background:color-mix(in srgb,var(--repeat-color,#8b7bff) 8%,transparent);box-shadow:inset 3px 0 0 var(--repeat-color,#8b7bff)}
 #sequenceTable .repeat-color-badge{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:999px;background:color-mix(in srgb,var(--repeat-color,#8b7bff) 20%,#17171c);border:1px solid color-mix(in srgb,var(--repeat-color,#8b7bff) 55%,transparent);font-size:9px;font-weight:700;white-space:nowrap;color:var(--text)}
+
+/* StitchDesk compact Software Library redesign */
+.software-section{padding:48px 0 24px}
+.software-section .section-heading{margin-bottom:18px}
+.software-section .section-heading h2{font-size:clamp(25px,2.6vw,32px)}
+.software-section .section-heading p{font-size:12px}
+.software-toolbar{margin-bottom:14px}
+.software-library-list{display:grid;gap:10px}
+.library-software{border-radius:16px;box-shadow:none;transition:border-color .18s,background .18s}
+.library-software:hover{border-color:color-mix(in srgb,var(--md-primary) 45%,var(--md-outline))}
+.library-software-head{padding:13px 15px;gap:11px}
+.library-software-icon{width:42px;height:42px;flex-basis:42px;border-radius:12px;position:relative}
+.library-software-icon img{position:absolute;inset:0;background:var(--md-surface3)}
+.library-software-title h3{font-size:14px;letter-spacing:-.02em}
+.library-software-title p{font-size:10px;margin-top:2px}
+.library-software-count{font-size:9px;letter-spacing:.04em}
+.library-versions{padding:0 14px 14px;gap:10px}
+.library-version-tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 1px 7px;scrollbar-width:thin}
+.library-version-tab{flex:0 0 auto;border:1px solid var(--md-outline);border-radius:9px;background:var(--md-surface2);color:var(--md-muted);padding:8px 12px;font:700 11px system-ui,sans-serif;cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+.library-version-tab:hover{border-color:var(--md-primary);color:var(--md-text)}
+.library-version-tab.active{background:var(--md-primary);border-color:var(--md-primary);color:var(--md-on-primary)}
+.library-version-content{border:1px solid var(--md-outline);border-radius:12px;background:var(--md-surface2);overflow:hidden}
+.library-version-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid var(--md-outline)}
+.library-version-summary b{font-size:12px;color:var(--md-text)}
+.library-version-summary span{font-size:10px;color:var(--md-muted);text-align:right}
+.library-files{padding:9px;gap:8px}
+.library-file-group{border:0;padding:0}
+.library-file-group-title{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--md-primary);font-weight:850;margin:2px 2px 6px}
+.library-file{padding:9px;gap:9px;border-radius:10px}
+.library-file-icon{width:31px;height:31px;flex-basis:31px;font-size:15px}
+.library-file-info b{font-size:11px}
+.library-file-info span,.library-file-info small{display:block;font-size:9px;color:var(--md-muted);margin-top:2px;overflow-wrap:anywhere}
+.library-download{padding:8px 10px;border-radius:8px;font-size:10px}
+.library-no-files{padding:12px;color:var(--md-muted);font-size:11px}
+@media(max-width:600px){
+ .software-section{padding-top:34px}
+ .software-section .section-heading{gap:8px}
+ .software-section .section-heading h2{font-size:24px}
+ .software-toolbar{gap:9px}
+ .library-software-head{padding:11px;gap:9px}
+ .library-software-icon{width:38px;height:38px;flex-basis:38px}
+ .library-software-title h3{font-size:12px}
+ .library-software-title p{font-size:9px}
+ .library-software-count{font-size:8px;max-width:84px;white-space:normal;text-align:right;line-height:1.35}
+ .library-versions{padding:0 10px 11px}
+ .library-version-tab{padding:8px 10px;font-size:10px}
+ .library-version-summary{align-items:flex-start;flex-direction:column;gap:3px}
+ .library-version-summary span{text-align:left}
+ .library-file{align-items:center;flex-wrap:wrap}
+ .library-file-info{flex-basis:calc(100% - 45px);min-width:0}
+ .library-download{margin-left:40px}
+}
+
 </style>
 
 <style id="stitchdesk-cleanup-v13">
@@ -1717,31 +1770,78 @@ const $ = id => document.getElementById(id);
    }));
  }
  function renderLibrary(){
-   const q=(search.value||"").trim().toLowerCase();
-   const filtered=softwareData.filter(s=>{
-     const hay=[s.name,s.description,s.category,...s.versions.flatMap(v=>[v.version,v.platform,v.architecture,...v.files.flatMap(f=>[f.name,f.type,f.format,f.size,f.notes])])].join(" ").toLowerCase();
-     return (filter==="all"||s.category===filter)&&hay.includes(q);
-   });
-   count.textContent=String(filtered.length).padStart(2,"0")+" SOFTWARE";
-   if(!softwareData.length){
-     grid.innerHTML='<div class="library-empty"><div class="library-empty-icon">↓</div><h3>Software downloads are being prepared</h3><p>Published software, versions and related files will appear here.</p></div>';
-     empty.classList.add("hidden");return;
-   }
-   grid.innerHTML=filtered.map((s,si)=>{
-     const versionCount=s.versions.length,fileCount=s.versions.reduce((n,v)=>n+v.files.length,0);
-     const versions=s.versions.map((v,vi)=>{
-       const filesByType={};v.files.forEach(f=>(filesByType[f.type||"Other"]??=[]).push(f));
-       const groups=Object.entries(filesByType).map(([type,files])=>`<div class="library-file-group"><h4>${esc(type)}</h4>${files.map(f=>{
-         const meta=[f.format,f.size,f.platform].filter(Boolean).join(" · ");
-         const url=f.downloadUrl||f.mirrorUrl;
-         return `<div class="library-file"><span class="library-file-icon">${esc((f.format||f.name.split(".").pop()||"FILE").slice(0,5).toUpperCase())}</span><div class="library-file-info"><b>${esc(f.name)}</b><span>${esc(meta||f.notes||"Download file")}${f.notes&&meta?" · "+esc(f.notes):""}</span></div><a class="library-download ${url?"":"disabled"}" ${url?`href="${esc(url)}" target="_blank" rel="noopener noreferrer" download`:'aria-disabled="true" tabindex="-1"'}>${url?"Download":"Link pending"} ↗</a></div>`;
-       }).join("")}</div>`).join("");
-       return `<details class="library-version"><summary class="library-version-head"><span class="library-version-name">${esc(v.version)}</span><span class="library-version-meta">${esc([v.platform,v.architecture,v.releaseDate].filter(Boolean).join(" · "))}</span></summary><div class="library-files">${groups||'<div class="small-muted">No related files added for this version yet.</div>'}</div></details>`;
-     }).join("");
-     return `<details class="library-software" ${si===0?"open":""}><summary class="library-software-head"><span class="library-software-icon">${s.icon?`<img src="${esc(s.icon)}" alt="" loading="lazy" onerror="this.remove();this.parentElement.textContent='${esc(s.name.trim().charAt(0).toUpperCase()||"S")}'">`:esc(s.name.trim().charAt(0).toUpperCase()||"S")}</span><span class="library-software-title"><h3>${esc(s.name)}</h3><p>${esc(s.description||categoryLabel(s.category))}</p></span><span class="library-software-count">${versionCount} VERSIONS · ${fileCount} FILES</span></summary><div class="library-versions">${versions||'<div class="small-muted">No versions added yet.</div>'}</div></details>`;
-   }).join("");
-   empty.classList.toggle("hidden",filtered.length>0);
- }
+  const q=(search.value||"").trim().toLowerCase();
+  const filtered=softwareData.filter(s=>{
+    const hay=[s.name,s.description,s.category,...s.versions.flatMap(v=>[
+      v.version,v.platform,v.architecture,
+      ...v.files.flatMap(f=>[f.name,f.type,f.format,f.size,f.notes])
+    ])].join(" ").toLowerCase();
+    return (filter==="all"||s.category===filter)&&hay.includes(q);
+  });
+  count.textContent=String(filtered.length).padStart(2,"0")+" SOFTWARE";
+  if(!softwareData.length){
+    grid.innerHTML='<div class="library-empty"><div class="library-empty-icon">↓</div><h3>Software downloads are being prepared</h3><p>Published software, versions and related files will appear here.</p></div>';
+    empty.classList.add("hidden");
+    return;
+  }
+  if(!filtered.length){grid.innerHTML="";empty.classList.remove("hidden");return;}
+  const renderFiles=v=>{
+    if(!v||!v.files.length)return '<div class="library-no-files">No files have been added to this section yet.</div>';
+    const groups={};
+    v.files.forEach(f=>(groups[f.type||"Other"]??=[]).push(f));
+    return Object.entries(groups).map(([type,files])=>
+      '<div class="library-file-group"><div class="library-file-group-title">'+esc(type)+'</div>'+
+      files.map(f=>{
+        const meta=[f.format,f.size,f.platform].filter(Boolean).join(" · ");
+        const url=f.downloadUrl||f.mirrorUrl;
+        const isVideo=/video|tutorial|guide/i.test((f.type||"")+" "+(f.format||"")+" "+f.name);
+        const action=isVideo?"Watch":"Download";
+        return '<div class="library-file"><span class="library-file-icon">'+(isVideo?"▶":"↓")+
+          '</span><div class="library-file-info"><b>'+esc(f.name)+'</b><span>'+esc(meta||"")+
+          '</span>'+(f.notes?'<small>'+esc(f.notes)+'</small>':"")+
+          '</div><a class="library-download '+(url?"":"disabled")+'" '+
+          (url?'href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"':'aria-disabled="true" tabindex="-1"')+
+          '>'+action+' <span aria-hidden="true">↗</span></a></div>';
+      }).join("")+'</div>'
+    ).join("");
+  };
+  grid.innerHTML=filtered.map(s=>{
+    const originalIndex=softwareData.indexOf(s),versionCount=s.versions.length;
+    const fileCount=s.versions.reduce((n,v)=>n+v.files.length,0),first=s.versions[0];
+    const tabs=s.versions.map((v,i)=>
+      '<button type="button" class="library-version-tab '+(i===0?"active":"")+
+      '" data-version-index="'+i+'" aria-pressed="'+(i===0?"true":"false")+'">'+esc(v.version)+'</button>'
+    ).join("");
+    return '<details class="library-software" data-software-index="'+originalIndex+'">'+
+      '<summary class="library-software-head"><span class="library-software-icon"><span>'+
+      esc((s.name.trim().charAt(0)||"S").toUpperCase())+'</span>'+
+      (s.icon?'<img src="'+esc(s.icon)+'" alt="" loading="lazy" onerror="this.remove()">':"")+
+      '</span><span class="library-software-title"><h3>'+esc(s.name)+'</h3><p>'+
+      esc(s.description||categoryLabel(s.category))+'</p></span><span class="library-software-count">'+
+      versionCount+' '+(versionCount===1?"SECTION":"VERSIONS")+' · '+fileCount+' FILES</span></summary>'+
+      '<div class="library-versions">'+(versionCount?
+        '<div class="library-version-tabs" role="group" aria-label="'+esc(s.name)+' versions">'+tabs+'</div>'+
+        '<div class="library-version-content"><div class="library-version-summary"><b>'+
+        esc(first.version)+'</b><span>'+
+        esc([first.platform,first.architecture,first.releaseDate].filter(Boolean).join(" · ")||"Related resources")+
+        '</span></div><div class="library-files">'+renderFiles(first)+'</div></div>':
+        '<div class="library-no-files">No versions have been added yet.</div>')+
+      '</div></details>';
+  }).join("");
+  grid.querySelectorAll(".library-software").forEach(card=>{
+    const versions=softwareData[Number(card.dataset.softwareIndex)]?.versions||[];
+    const tabs=card.querySelectorAll(".library-version-tab"),content=card.querySelector(".library-version-content");
+    tabs.forEach(tab=>tab.addEventListener("click",()=>{
+      const index=Number(tab.dataset.versionIndex),v=versions[index];
+      if(!v||!content)return;
+      tabs.forEach((item,i)=>{const active=i===index;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));});
+      content.querySelector(".library-version-summary").innerHTML='<b>'+esc(v.version)+'</b><span>'+
+        esc([v.platform,v.architecture,v.releaseDate].filter(Boolean).join(" · ")||"Related resources")+'</span>';
+      content.querySelector(".library-files").innerHTML=renderFiles(v);
+    }));
+  });
+  empty.classList.add("hidden");
+}
  search.addEventListener("input",renderLibrary);
  document.querySelectorAll(".filter-chip").forEach(btn=>btn.addEventListener("click",()=>{filter=btn.dataset.filter;document.querySelectorAll(".filter-chip").forEach(x=>x.classList.toggle("active",x===btn));renderLibrary()}));
  // Public read-only library: fetch the published JSON from GitHub Pages.
