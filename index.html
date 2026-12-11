@@ -2067,7 +2067,7 @@ function exportProductionPDF(options={...productionPdfDefaults}){
  ).join("");
  const renderSequenceTable=(slice,offset)=>slice.map((r,j)=>{
   const i=offset+j,pattern=repeatedPatterns.get(i),first=pattern?.type==="first",divider=pattern?.type==="divider";
-  const label=options.repeatPattern&&first&&i===pattern.start?'<span class="pws-repeat-tag">FIRST PATTERN · '+pattern.repeats+' CYCLES</span>':"";
+  const label=options.repeatPattern&&first&&i===pattern.start?'<span class="pws-repeat-tag">PATTERN '+pattern.patternId+' · '+pattern.repeats+' OCCURRENCES</span>':"";
   return '<tr class="'+(options.repeatPattern&&first?"pws-repeat-first ":"")+(options.repeatPattern&&divider?"pws-repeat-divider":"")+'"><td class="pws-num">'+(divider&&options.repeatPattern?"↻ ":"")+(i+1)+'</td>'+(options.seqThread?'<td class="pws-color-cell"><i class="pws-swatch" style="background:'+swatch(r)+'"></i>'+escapeHTML(r.color||"Unknown")+label+'</td>':'')+(options.seqStitches?'<td class="pws-center">'+fmt(r.stitches)+'</td>':'')+(options.seqLength?'<td class="pws-center">'+(Number.isFinite(r.threadLengthM)?r.threadLengthM.toFixed(2)+" m":"N/A")+'</td>':'')+'</tr>';
  }).join("");
  const preview=$("preview").querySelector("img");
