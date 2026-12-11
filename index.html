@@ -369,6 +369,7 @@ section#stitchInspection, details.technical, #previewNote,
  #productionPrintSheet .pws-width-label{left:47%;bottom:1%;transform:translateX(-50%)}
  #productionPrintSheet .pws-height-label{left:94%;top:49%;transform:translate(-50%,-50%) rotate(-90deg);transform-origin:center}
  #productionPrintSheet .pws-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,1fr);gap:calc(1mm * var(--pws-scale,1));min-width:0}
+ #productionPrintSheet .pws-no-preview{grid-template-columns:1fr!important}
  #productionPrintSheet .pws-metric{border:1px solid #9aa5b5;border-radius:1.2mm;background:#f0f4ff!important;padding:1.4mm;display:flex;align-items:center;gap:2mm;min-width:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  #productionPrintSheet .pws-icon{width:calc(6mm * var(--pws-scale,1));height:calc(6mm * var(--pws-scale,1));flex:none;fill:none;stroke:#1f2937;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
  #productionPrintSheet .pws-metric span{display:block;color:#4b5563!important;font-size:calc(5.5pt * var(--pws-scale,1));margin-bottom:.5mm}
@@ -1548,7 +1549,7 @@ body details[class~="technical"] { display:none !important; visibility:hidden !i
 </div>
 <section class="card wide-section view-emb">
 <section class="production" id="productionAnalysis">
-<div class="production-head"><h2>PRODUCTION ANALYSIS</h2><button type="button" class="tool" id="productionPdfButton" disabled>↓ Export Production PDF</button></div>
+<div class="production-head"><h2>PRODUCTION ANALYSIS</h2><button type="button" class="tool" id="productionPdfButton" disabled>⚙ Customize &amp; Export PDF</button></div>
 <div class="production-kpis" id="productionKpis">
  <div class="production-kpi"><span>Sequence blocks</span><b>--</b></div><div class="production-kpi"><span>Block stitch sum</span><b>--</b></div><div class="production-kpi"><span>Thread colours</span><b>--</b></div><div class="production-kpi"><span>Stitch difference</span><b>--</b></div>
 </div>
@@ -2021,13 +2022,13 @@ function exportProductionPDF(options={...productionPdfDefaults}){
  ).join("");
  const renderSequenceTable=(slice,offset)=>slice.map((r,j)=>{
   const i=offset+j,pattern=repeatedPatterns.get(i),first=pattern?.type==="first",divider=pattern?.type==="divider";
-  const label=first&&i===pattern.start?'<span class="pws-repeat-tag">FIRST PATTERN · '+pattern.repeats+' CYCLES</span>':"";
-  return '<tr class="'+(first?"pws-repeat-first ":"")+(divider?"pws-repeat-divider":"")+'"><td class="pws-num">'+(divider?"↻ ":"")+(i+1)+'</td><td class="pws-color-cell"><i class="pws-swatch" style="background:'+swatch(r)+'"></i>'+escapeHTML(r.color||"Unknown")+label+'</td><td class="pws-center">'+fmt(r.stitches)+'</td><td class="pws-center">'+(Number.isFinite(r.threadLengthM)?r.threadLengthM.toFixed(2)+" m":"N/A")+'</td></tr>';
+  const label=options.repeatPattern&&first&&i===pattern.start?'<span class="pws-repeat-tag">FIRST PATTERN · '+pattern.repeats+' CYCLES</span>':"";
+  return '<tr class="'+(options.repeatPattern&&first?"pws-repeat-first ":"")+(options.repeatPattern&&divider?"pws-repeat-divider":"")+'"><td class="pws-num">'+(divider&&options.repeatPattern?"↻ ":"")+(i+1)+'</td>'+(options.seqThread?'<td class="pws-color-cell"><i class="pws-swatch" style="background:'+swatch(r)+'"></i>'+escapeHTML(r.color||"Unknown")+label+'</td>':'')+(options.seqStitches?'<td class="pws-center">'+fmt(r.stitches)+'</td>':'')+(options.seqLength?'<td class="pws-center">'+(Number.isFinite(r.threadLengthM)?r.threadLengthM.toFixed(2)+" m":"N/A")+'</td>':'')+'</tr>';
  }).join("");
  const preview=$("preview").querySelector("img");
  const widthMm=Number(data.dimensionsMm?.width),heightMm=Number(data.dimensionsMm?.height);
  const hasDims=Number.isFinite(widthMm)&&widthMm>0&&Number.isFinite(heightMm)&&heightMm>0;
- const previewHTML=preview?'<div class="pws-measure-wrap"><img src="'+escapeHTML(preview.src)+'" alt="Embroidery design preview">'+(hasDims?'<svg class="pws-measure-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="Design width and height measurements"><defs><marker id="pwsArrow" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto-start-reverse"><path d="M0,0 L5,2.5 L0,5" fill="#dc2626"/></marker></defs><line x1="12" y1="88" x2="82" y2="88" marker-start="url(#pwsArrow)" marker-end="url(#pwsArrow)"/><line x1="87" y1="12" x2="87" y2="84" marker-start="url(#pwsArrow)" marker-end="url(#pwsArrow)"/></svg><span class="pws-measure-label pws-width-label">W: '+widthMm.toFixed(2)+' mm</span><span class="pws-measure-label pws-height-label">H: '+heightMm.toFixed(2)+' mm</span>':'')+'</div>':'<span class="pws-muted">Preview unavailable</span>';
+ const previewHTML=preview?'<div class="pws-measure-wrap"><img src="'+escapeHTML(preview.src)+'" alt="Embroidery design preview">'+(options.measurements&&hasDims?'<svg class="pws-measure-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="Design width and height measurements"><defs><marker id="pwsArrow" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto-start-reverse"><path d="M0,0 L5,2.5 L0,5" fill="#dc2626"/></marker></defs><line x1="12" y1="88" x2="82" y2="88" marker-start="url(#pwsArrow)" marker-end="url(#pwsArrow)"/><line x1="87" y1="12" x2="87" y2="84" marker-start="url(#pwsArrow)" marker-end="url(#pwsArrow)"/></svg><span class="pws-measure-label pws-width-label">W: '+widthMm.toFixed(2)+' mm</span><span class="pws-measure-label pws-height-label">H: '+heightMm.toFixed(2)+' mm</span>':'')+'</div>':'<span class="pws-muted">Preview unavailable</span>';
  const dims=hasDims?widthMm.toFixed(2)+" × "+heightMm.toFixed(2)+" mm":"Not available";
  const icon=path=>'<svg class="pws-icon" viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>';
  const metrics=[
