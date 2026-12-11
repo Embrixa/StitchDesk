@@ -1812,7 +1812,7 @@ const $ = id => document.getElementById(id);
    if(!Array.isArray(data))throw new Error("JSON file ka root array hona chahiye.");
    return data.map((s,i)=>({
      id:String(s.id||("software-"+i)),name:String(s.name||"Unnamed software"),category:String(s.category||"other").toLowerCase(),
-     icon:String(s.icon||""),description:String(s.description||""),versions:Array.isArray(s.versions)?s.versions.map((v,j)=>({
+     icon:String(s.icon||""),description:String(s.description||""),shortcutFiles:Array.isArray(s.shortcutFiles)?s.shortcutFiles.map(f=>({name:String(f.name||"Unnamed file"),type:String(f.type||"Other"),format:String(f.format||""),size:String(f.size||""),downloadUrl:String(f.downloadUrl||""),mirrorUrl:String(f.mirrorUrl||""),notes:String(f.notes||"")})):[],versions:Array.isArray(s.versions)?s.versions.map((v,j)=>({
        version:String(v.version||("Version "+(j+1))),platform:String(v.platform||""),architecture:String(v.architecture||""),releaseDate:String(v.releaseDate||""),
        files:Array.isArray(v.files)?v.files.map(f=>({name:String(f.name||"Unnamed file"),type:String(f.type||"Other"),format:String(f.format||""),size:String(f.size||""),downloadUrl:String(f.downloadUrl||""),mirrorUrl:String(f.mirrorUrl||""),notes:String(f.notes||"")})):[]
      })):[]
