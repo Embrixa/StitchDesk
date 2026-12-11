@@ -1865,7 +1865,7 @@ const $ = id => document.getElementById(id);
   };
   const renderVersionContent=v=>{
     const shortcuts=(v.shortcutFiles||[]).length?
-      '<div class="library-shortcuts"><div class="library-shortcuts-heading">Shortcut Files</div><div class="library-files">'+renderFiles(v.shortcutFiles)+'</div></div>':"";
+      '<div class="library-shortcuts"><div class="library-shortcuts-heading">Shortcut Files</div><div class="library-files">'+renderFiles(v.shortcutFiles,false)+'</div></div>':"";
     return '<div class="library-version-summary"><b>'+esc(v.version)+'</b><span>'+
       esc([v.platform,v.architecture,v.releaseDate].filter(Boolean).join(" · ")||"Related resources")+
       '</span></div><div class="library-files">'+renderFiles(v.files)+'</div>'+shortcuts;
