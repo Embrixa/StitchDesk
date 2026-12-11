@@ -2023,21 +2023,31 @@ function exportProductionPDF(){
  const midpoint=Math.ceil(rows.length/2);
  const leftRows=renderSequenceTable(rows.slice(0,midpoint),0);
  const rightRows=renderSequenceTable(rows.slice(midpoint),midpoint);
+ const metricHtml=metrics.length?'<div class="pws-metrics">'+metrics.map(([k,v,ic])=>'<div class="pws-metric">'+ic+'<div><span>'+escapeHTML(k)+'</span><b>'+escapeHTML(val(v))+'</b></div></div>').join("")+'</div>':'';
+ const topHtml=(options.preview||metrics.length)?'<div class="pws-top '+(!options.preview?'pws-no-preview':'')+'">'+(options.preview?'<div class="pws-preview">'+previewHTML+'</div>':'')+metricHtml+'</div>':'';
+ const threadHeaders=['<th>#</th>',options.threadName?'<th>Thread / colour</th>':'',options.threadStitches?'<th>Stitches</th>':'',options.threadLength?'<th>Thread length</th>':''].join("");
+ const threadCols=['<col style="width:8%">',options.threadName?'<col style="width:48%">':'',options.threadStitches?'<col style="width:22%">':'',options.threadLength?'<col style="width:22%">':''].join("");
+ const seqHeaders=['<th>#</th>',options.seqThread?'<th>Thread / colour</th>':'',options.seqStitches?'<th>Stitches</th>':'',options.seqLength?'<th>Length</th>':''].join("");
+ const seqCols=['<col style="width:9%">',options.seqThread?'<col style="width:51%">':'',options.seqStitches?'<col style="width:20%">':'',options.seqLength?'<col style="width:20%">':''].join("");
+ const threadHtml=options.threadTable?'<div class="pws-section-title"><b>Thread consumption by colour</b><strong>Total: '+(totalThread?totalThread.toFixed(2)+" m":"Not available")+'</strong></div><table class="pws-colour-table"><colgroup>'+threadCols+'</colgroup><thead><tr>'+threadHeaders+'</tr></thead><tbody>'+Object.entries(totals).map(([name,v],i)=>'<tr><td class="pws-num">'+(i+1)+'</td>'+(options.threadName?'<td class="pws-color-cell"><i class="pws-swatch" style="background:'+v.hex+'"></i>'+escapeHTML(name)+'</td>':'')+(options.threadStitches?'<td class="pws-center">'+fmt(v.stitches)+'</td>':'')+(options.threadLength?'<td class="pws-center">'+(v.thread?v.thread.toFixed(2)+" m":"Not available")+'</td>':'')+'</tr>').join("")+'</tbody></table>':'';
+ const sequenceHtml=options.sequence?'<div class="pws-section-title pws-sequence-title"><b>Stop / sequence list</b><span>SEQUENCE 1–'+rows.length+'</span></div><div class="pws-sequence-grid"><table class="pws-sequence-table"><colgroup>'+seqCols+'</colgroup><thead><tr>'+seqHeaders+'</tr></thead><tbody>'+leftRows+'</tbody></table><table class="pws-sequence-table"><colgroup>'+seqCols+'</colgroup><thead><tr>'+seqHeaders+'</tr></thead><tbody>'+rightRows+'</tbody></table></div>':'';
  productionPrintSheet.innerHTML=
- '<div class="pws-header"><div><h1>Production Worksheet</h1><div class="pws-brand">STITCHDESK · EMBROIDERY PRODUCTION</div></div><b class="pws-file">'+escapeHTML(data.designName||currentFileName)+'</b></div>'+
- '<div class="pws-top"><div class="pws-preview">'+previewHTML+'</div><div class="pws-metrics">'+metrics.map(([k,v,ic])=>'<div class="pws-metric">'+ic+'<div><span>'+escapeHTML(k)+'</span><b>'+escapeHTML(val(v))+'</b></div></div>').join("")+'</div></div>'+
- '<div class="pws-section-title"><b>Thread consumption by colour</b><strong>Total: '+(totalThread?totalThread.toFixed(2)+" m":"Not available")+'</strong></div>'+
- '<table class="pws-colour-table"><colgroup><col style="width:8%"><col style="width:48%"><col style="width:22%"><col style="width:22%"></colgroup><thead><tr><th>#</th><th>Thread / colour</th><th>Stitches</th><th>Thread length</th></tr></thead><tbody>'+(colorRows||'<tr><td colspan="4">Thread colour information not available.</td></tr>')+'</tbody></table>'+
- '<div class="pws-section-title pws-sequence-title"><b>Stop / sequence list</b><span>SEQUENCE 1–'+rows.length+'</span></div>'+
- '<div class="pws-sequence-grid"><table class="pws-sequence-table"><colgroup><col style="width:9%"><col style="width:51%"><col style="width:20%"><col style="width:20%"></colgroup><thead><tr><th>#</th><th>Thread / colour</th><th>Stitches</th><th>Length</th></tr></thead><tbody>'+leftRows+'</tbody></table><table class="pws-sequence-table"><colgroup><col style="width:9%"><col style="width:51%"><col style="width:20%"><col style="width:20%"></colgroup><thead><tr><th>#</th><th>Thread / colour</th><th>Stitches</th><th>Length</th></tr></thead><tbody>'+rightRows+'</tbody></table></div>';
- // Fit the sequence rows to the remaining A4 portrait height. Both columns share the same row height.
- const mmToPx=96/25.4;
+ (options.header?'<div class="pws-header"><div><h1>Production Worksheet</h1><div class="pws-brand">STITCHDESK · EMBROIDERY PRODUCTION</div></div><b class="pws-file">'+escapeHTML(data.designName||currentFileName)+'</b></div>':'')+
+ topHtml+threadHtml+sequenceHtml;
+ // Estimate visible content and distribute remaining A4 height across sequence rows.
  const pageContentMm=289;
- const fixedMm=15+2+53+2+8+1+6+(Object.keys(totals).length*4.2)+2+8+1+5.5+3;
- const rowSlots=Math.max(1,midpoint);
- const rowHeightMm=Math.max(3,Math.min(8.5,(pageContentMm-fixedMm)/rowSlots));
+ const headerMm=options.header?17:0;
+ const previewMm=(options.preview||metrics.length)?(options.preview?55:Math.min(42,metrics.length*8)):0;
+ const threadMm=options.threadTable?10+Object.keys(totals).length*4.2:0;
+ const sequenceHeadMm=options.sequence?17:0;
+ const fixedMm=headerMm+previewMm+threadMm+sequenceHeadMm+8;
+ const rowSlots=options.sequence?Math.max(1,midpoint):1;
+ const rowHeightMm=options.sequence?Math.max(3,Math.min(8.5,(pageContentMm-fixedMm)/rowSlots)):5.15;
  const swatchMm=Math.max(2.1,Math.min(2.8,rowHeightMm*.52));
  const pageScale=Math.max(.78,Math.min(1.2,rowHeightMm/5.15));
+ productionPrintSheet.style.setProperty("--pws-scale",pageScale.toFixed(3));
+ productionPrintSheet.style.setProperty("--pws-seq-row-height",rowHeightMm.toFixed(2)+"mm");
+ productionPrintSheet.style.setProperty("--pws-seq-swatch-size",swatchMm.toFixed(2)+"mm");
  productionPrintSheet.style.setProperty("--pws-scale",pageScale.toFixed(3));
  productionPrintSheet.style.setProperty("--pws-seq-row-height",rowHeightMm.toFixed(2)+"mm");
  productionPrintSheet.style.setProperty("--pws-seq-swatch-size",swatchMm.toFixed(2)+"mm");
@@ -2050,7 +2060,7 @@ function exportProductionPDF(){
  window.addEventListener("afterprint",restoreDocumentTitle,{once:true});
  window.print();
 }
-productionPdfButton?.addEventListener("click",exportProductionPDF);
+productionPdfButton?.addEventListener("click",openProductionPdfCustomizer);
 
 
 function parseCFB(buf){
