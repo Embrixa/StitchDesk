@@ -2038,7 +2038,17 @@ function renderProductionPdfOptions(){ $("ppcOptions").innerHTML=productionPdfFi
 function openProductionPdfCustomizer(){if(!currentInspection?.embMetadata){alert("Open a readable EMB file first.");return}renderProductionPdfOptions();ppcModal.classList.add("open");}
 $("ppcCancel").addEventListener("click",()=>ppcModal.classList.remove("open"));
 $("ppcAll").addEventListener("click",()=>{Object.assign(productionPdfOptions,productionPdfDefaults);renderProductionPdfOptions()});
-$("ppcGenerate").addEventListener("click",()=>{const o=productionPdfOptions;if(!o.header&&!o.preview&&!o.designName&&!o.totalStitches&&!o.designSize&&!o.colors&&!o.colorChanges&&!o.stops&&!o.trims&&!o.threadTable&&!o.sequence){alert("Select at least one item for the PDF.");return}ppcModal.classList.remove("open");exportProductionPDF({...o})});
+$("ppcGenerate").addEventListener("click",()=>{
+ const o={...productionPdfOptions};
+ if(!Object.values(o).some(Boolean)){alert("Select at least one item for the PDF.");return}
+ try{
+  ppcModal.classList.remove("open");
+  exportProductionPDF(o);
+ }catch(error){
+  console.error("StitchDesk PDF generation failed:",error);
+  alert("PDF generate nahi ho paya: "+(error?.message||String(error)));
+ }
+});
 ppcModal.addEventListener("click",e=>{if(e.target===ppcModal)ppcModal.classList.remove("open")});
 const productionPrintSheet=document.createElement("section");
 productionPrintSheet.id="productionPrintSheet";productionPrintSheet.style.display="none";document.body.appendChild(productionPrintSheet);
@@ -2106,7 +2116,18 @@ function exportProductionPDF(options={...productionPdfDefaults}){
  const restoreDocumentTitle=()=>{document.title=previousTitle;window.removeEventListener("afterprint",restoreDocumentTitle)};
  document.title=pdfName;
  window.addEventListener("afterprint",restoreDocumentTitle,{once:true});
- window.print();
+ // Let the browser finish updating the print sheet and close the customizer
+ // before opening the native print dialog.
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  try{
+   window.focus();
+   window.print();
+  }catch(error){
+   restoreDocumentTitle();
+   console.error("StitchDesk PDF generation failed:",error);
+   alert("PDF generate nahi ho paya: "+(error?.message||String(error)));
+  }
+ }));
 }
 productionPdfButton?.addEventListener("click",openProductionPdfCustomizer);
 
