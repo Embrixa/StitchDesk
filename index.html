@@ -2116,18 +2116,18 @@ function exportProductionPDF(options={...productionPdfDefaults}){
  const restoreDocumentTitle=()=>{document.title=previousTitle;window.removeEventListener("afterprint",restoreDocumentTitle)};
  document.title=pdfName;
  window.addEventListener("afterprint",restoreDocumentTitle,{once:true});
- // Let the browser finish updating the print sheet and close the customizer
- // before opening the native print dialog.
- requestAnimationFrame(()=>requestAnimationFrame(()=>{
-  try{
-   window.focus();
-   window.print();
-  }catch(error){
-   restoreDocumentTitle();
-   console.error("StitchDesk PDF generation failed:",error);
-   alert("PDF generate nahi ho paya: "+(error?.message||String(error)));
-  }
- }));
+ // Keep print() inside the original Generate PDF click call stack.
+ // Deferring it with requestAnimationFrame can lose Chrome's user activation
+ // and prevent the native print dialog from opening.
+ try{
+  productionPrintSheet.getBoundingClientRect();
+  window.focus();
+  window.print();
+ }catch(error){
+  restoreDocumentTitle();
+  console.error("StitchDesk PDF generation failed:",error);
+  alert("PDF generate nahi ho paya: "+(error?.message||String(error)));
+ }
 }
 productionPdfButton?.addEventListener("click",openProductionPdfCustomizer);
 
