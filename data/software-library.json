@@ -1,0 +1,37 @@
+[
+  {
+    "id": "wilcom",
+    "name": "Wilcom EmbroideryStudio",
+    "category": "digitizing",
+    "icon": "img/software/wilcom.png",
+    "description": "Embroidery digitizing software",
+    "versions": [
+      {
+        "version": "Add version name",
+        "platform": "Windows",
+        "architecture": "64-bit",
+        "releaseDate": "",
+        "files": [
+          {
+            "name": "Installer filename",
+            "type": "Installer",
+            "format": "EXE",
+            "size": "",
+            "downloadUrl": "PASTE_DOWNLOAD_LINK_HERE",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "Update or patch filename",
+            "type": "Update",
+            "format": "ZIP",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          }
+        ]
+      }
+    ]
+  }
+]
