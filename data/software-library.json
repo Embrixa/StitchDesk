@@ -1,34 +1,298 @@
 [
   {
-    "id": "wilcom",
+    "id": "wilcom-embroiderystudio",
     "name": "Wilcom EmbroideryStudio",
     "category": "digitizing",
     "icon": "img/software/wilcom.png",
     "description": "Embroidery digitizing software",
     "versions": [
       {
-        "version": "Add version name",
+        "version": "e4.2",
         "platform": "Windows",
-        "architecture": "64-bit",
+        "architecture": "",
         "releaseDate": "",
         "files": [
           {
-            "name": "Installer filename",
+            "name": "Wilcom EmbroideryStudio e4.2",
             "type": "Installer",
-            "format": "EXE",
+            "format": "Download",
             "size": "",
-            "downloadUrl": "PASTE_DOWNLOAD_LINK_HERE",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1O-WYgVvRq87fxUqzypLEI_iE5fwzgc_L",
+            "mirrorUrl": "",
+            "notes": "Archive password: 12345"
+          },
+          {
+            "name": "e4.2 Installation video",
+            "type": "Installation video",
+            "format": "Video",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/file/d/1gnEzpQfgb9ilG3gjlHJ5TLmuLlVgbiKs/view?usp=drive_link",
+            "mirrorUrl": "",
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "version": "e2.0",
+        "platform": "Windows",
+        "architecture": "",
+        "releaseDate": "",
+        "files": [
+          {
+            "name": "Wilcom EmbroideryStudio e2.0",
+            "type": "Installer",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1vdXECqmnaDaR3UTg62srCiTGCjnHwZa5",
+            "mirrorUrl": "",
+            "notes": "Archive password: 12345"
+          },
+          {
+            "name": "e2.0 Installation video",
+            "type": "Installation video",
+            "format": "Video",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/file/d/1oML5njq5Ownjr1Vsa1_bLwHM-yEs4iQH/view?usp=drive_link",
+            "mirrorUrl": "",
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "version": "2009",
+        "platform": "Windows",
+        "architecture": "",
+        "releaseDate": "",
+        "files": []
+      },
+      {
+        "version": "2006",
+        "platform": "Windows",
+        "architecture": "",
+        "releaseDate": "",
+        "files": []
+      },
+      {
+        "version": "Related files",
+        "platform": "Windows",
+        "architecture": "",
+        "releaseDate": "",
+        "files": [
+          {
+            "name": "Shortcut file",
+            "type": "Utility",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1ldLYeCShlEyFnHLWr5yIO8VXeqCi-Fqx",
+            "mirrorUrl": "",
+            "notes": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wingsxp",
+    "name": "WingsXP",
+    "category": "digitizing",
+    "icon": "img/software/wingsxp.png",
+    "description": "Embroidery digitizing software",
+    "versions": [
+      {
+        "version": "5",
+        "platform": "Windows",
+        "architecture": "",
+        "releaseDate": "",
+        "files": [
+          {
+            "name": "WingsXP 5",
+            "type": "Installer",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=14CCkiz9NBjUaLGLg9c_c4EeCT7XRf2sZ",
+            "mirrorUrl": "",
+            "notes": "Archive password: 123"
+          },
+          {
+            "name": "WingsXP 5 Installation video",
+            "type": "Installation video",
+            "format": "Video",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/file/d/12EtDK7ZK8nzLlnuMn6s_E0kEdcEfwnW1/view?usp=drive_link",
+            "mirrorUrl": "",
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "version": "2.5",
+        "platform": "Windows",
+        "architecture": "",
+        "releaseDate": "",
+        "files": [
+          {
+            "name": "WingsXP 2.5",
+            "type": "Installer",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1XcPXczOQSiBwhmplU2P0MIiQTpo6kENc",
+            "mirrorUrl": "",
+            "notes": "Archive password: 123"
+          },
+          {
+            "name": "WingsXP 2.5 Installation video",
+            "type": "Installation video",
+            "format": "Video",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/file/d/1A_4r0gLMHjRgAvw2Osth3UjZ2QAR7gIR/view?usp=drive_link",
+            "mirrorUrl": "",
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "version": "Related files",
+        "platform": "Windows",
+        "architecture": "",
+        "releaseDate": "",
+        "files": [
+          {
+            "name": "64-bit file",
+            "type": "Compatibility file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1Y-802MB-eFmfayiJOcYMfTZu3Q0wRTKK",
+            "mirrorUrl": "",
+            "notes": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "emcad",
+    "name": "EMCAD",
+    "category": "digitizing",
+    "icon": "img/software/emcad.png",
+    "description": "Embroidery digitizing software",
+    "versions": [
+      {
+        "version": "2.10 Pro",
+        "platform": "Windows",
+        "architecture": "",
+        "releaseDate": "",
+        "files": [
+          {
+            "name": "EMCAD 2.10 Pro",
+            "type": "Installer",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1PXTvvqp3yLzXNAjct0Ldsy1Vs0bph-My",
+            "mirrorUrl": "",
+            "notes": "Archive password: 123"
+          },
+          {
+            "name": "EMCAD 2.10 Pro Installation video",
+            "type": "Installation video",
+            "format": "Video",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/file/d/1tO3xMLuUYzypuDTmtOkxVyMguWIrKq3b/view?usp=drive_link",
+            "mirrorUrl": "",
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "version": "2.8.6944",
+        "platform": "Windows",
+        "architecture": "",
+        "releaseDate": "",
+        "files": [
+          {
+            "name": "EMCAD 2.8.6944",
+            "type": "Installer",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1qEGblzCo_ZyHgSPFKSYTYEMVQ5NrRESi",
+            "mirrorUrl": "",
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "version": "2.7.0.8578",
+        "platform": "Windows",
+        "architecture": "",
+        "releaseDate": "",
+        "files": [
+          {
+            "name": "EMCAD 2.7.0.8578",
+            "type": "Installer",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1C9JJNxPk6tNodVrLLXx_hjuph2_KU05o",
+            "mirrorUrl": "",
+            "notes": ""
+          }
+        ]
+      },
+      {
+        "version": "2.6",
+        "platform": "Windows",
+        "architecture": "",
+        "releaseDate": "",
+        "files": [
+          {
+            "name": "EMCAD 2.6",
+            "type": "Installer",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1nNc_s0gr-MS2HyGltqCudM_qtqK3EQOl",
+            "mirrorUrl": "",
+            "notes": "Archive password: 123"
+          }
+        ]
+      },
+      {
+        "version": "2.4",
+        "platform": "Windows",
+        "architecture": "",
+        "releaseDate": "",
+        "files": [
+          {
+            "name": "EMCAD 2.4",
+            "type": "Installer",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=15fZRxEV8KY6XESAq1X9mJ_92TcxM0odd",
+            "mirrorUrl": "",
+            "notes": "Archive password: 123"
+          }
+        ]
+      },
+      {
+        "version": "Related files",
+        "platform": "Windows",
+        "architecture": "",
+        "releaseDate": "",
+        "files": [
+          {
+            "name": "OutputDHE",
+            "type": "Utility",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1Nn--C6Y031I8IYypV6SsOSUju1_JKji9",
             "mirrorUrl": "",
             "notes": ""
           },
           {
-            "name": "Update or patch filename",
-            "type": "Update",
-            "format": "ZIP",
+            "name": "Sentinel error 00033 file",
+            "type": "Troubleshooting file",
+            "format": "Download",
             "size": "",
-            "downloadUrl": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1UjSEXCsD5xYlCEnlNMvaYglOnzoAn_Gq",
             "mirrorUrl": "",
-            "notes": ""
+            "notes": "Verify this file before running it."
           }
         ]
       }
