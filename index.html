@@ -1810,11 +1810,16 @@ const $ = id => document.getElementById(id);
  const categoryLabel=c=>({digitizing:"Digitizing",graphics:"Graphics",viewer:"Viewer",utility:"Utilities"}[c]||"Other");
  function normalizeLibrary(data){
    if(!Array.isArray(data))throw new Error("JSON file ka root array hona chahiye.");
+   const normalizeFiles=files=>Array.isArray(files)?files.map(f=>({
+     name:String(f.name||"Unnamed file"),type:String(f.type||"Other"),format:String(f.format||""),size:String(f.size||""),
+     downloadUrl:String(f.downloadUrl||""),mirrorUrl:String(f.mirrorUrl||""),notes:String(f.notes||"")
+   })):[];
    return data.map((s,i)=>({
      id:String(s.id||("software-"+i)),name:String(s.name||"Unnamed software"),category:String(s.category||"other").toLowerCase(),
-     icon:String(s.icon||""),description:String(s.description||""),shortcutFiles:Array.isArray(s.shortcutFiles)?s.shortcutFiles.map(f=>({name:String(f.name||"Unnamed file"),type:String(f.type||"Other"),format:String(f.format||""),size:String(f.size||""),downloadUrl:String(f.downloadUrl||""),mirrorUrl:String(f.mirrorUrl||""),notes:String(f.notes||"")})):[],versions:Array.isArray(s.versions)?s.versions.map((v,j)=>({
+     icon:String(s.icon||""),description:String(s.description||""),
+     versions:Array.isArray(s.versions)?s.versions.map((v,j)=>({
        version:String(v.version||("Version "+(j+1))),platform:String(v.platform||""),architecture:String(v.architecture||""),releaseDate:String(v.releaseDate||""),
-       files:Array.isArray(v.files)?v.files.map(f=>({name:String(f.name||"Unnamed file"),type:String(f.type||"Other"),format:String(f.format||""),size:String(f.size||""),downloadUrl:String(f.downloadUrl||""),mirrorUrl:String(f.mirrorUrl||""),notes:String(f.notes||"")})):[]
+       files:normalizeFiles(v.files),shortcutFiles:normalizeFiles(v.shortcutFiles)
      })):[]
    }));
  }
@@ -1823,8 +1828,9 @@ const $ = id => document.getElementById(id);
   const filtered=softwareData.filter(s=>{
     const hay=[s.name,s.description,s.category,...s.versions.flatMap(v=>[
       v.version,v.platform,v.architecture,
-      ...v.files.flatMap(f=>[f.name,f.type,f.format,f.size,f.notes])
-    ]),...(s.shortcutFiles||[]).flatMap(f=>[f.name,f.type,f.format,f.size,f.notes])].join(" ").toLowerCase();
+      ...v.files.flatMap(f=>[f.name,f.type,f.format,f.size,f.notes]),
+      ...(v.shortcutFiles||[]).flatMap(f=>[f.name,f.type,f.format,f.size,f.notes])
+    ])].join(" ").toLowerCase();
     return (filter==="all"||s.category===filter)&&hay.includes(q);
   });
   count.textContent=String(filtered.length).padStart(2,"0")+" SOFTWARE";
@@ -1853,22 +1859,22 @@ const $ = id => document.getElementById(id);
       }).join("")+'</div>'
     ).join("");
   };
+  const renderVersionContent=v=>{
+    const shortcuts=(v.shortcutFiles||[]).length?
+      '<div class="library-shortcuts"><div class="library-shortcuts-heading">Shortcut Files</div><div class="library-files">'+renderFiles(v.shortcutFiles)+'</div></div>':"";
+    return '<div class="library-version-summary"><b>'+esc(v.version)+'</b><span>'+
+      esc([v.platform,v.architecture,v.releaseDate].filter(Boolean).join(" · ")||"Related resources")+
+      '</span></div><div class="library-files">'+renderFiles(v.files)+'</div>'+shortcuts;
+  };
   grid.innerHTML=filtered.map(s=>{
-    const originalIndex=softwareData.indexOf(s),versions=s.versions||[],shortcuts=s.shortcutFiles||[];
-    const versionCount=versions.length,fileCount=versions.reduce((n,v)=>n+v.files.length,0)+shortcuts.length;
+    const originalIndex=softwareData.indexOf(s),versions=s.versions||[];
+    const versionCount=versions.length;
+    const fileCount=versions.reduce((n,v)=>n+v.files.length+(v.shortcutFiles||[]).length,0);
+    const first=versions[0];
     const tabs=versions.map((v,i)=>
       '<button type="button" class="library-version-tab '+(i===0?"active":"")+
-      '" data-section-type="version" data-version-index="'+i+'" aria-pressed="'+(i===0?"true":"false")+'">'+esc(v.version)+'</button>'
+      '" data-version-index="'+i+'" aria-pressed="'+(i===0?"true":"false")+'">'+esc(v.version)+'</button>'
     ).join("");
-    const shortcutTab=shortcuts.length?
-      '<button type="button" class="library-version-tab library-shortcut-tab '+(!versionCount?"active":"")+
-      '" data-section-type="shortcuts" aria-pressed="'+(!versionCount?"true":"false")+'">Shortcut files</button>':"";
-    const first=versions[0];
-    const initialContent=versionCount?
-      '<div class="library-version-summary"><b>'+esc(first.version)+'</b><span>'+
-      esc([first.platform,first.architecture,first.releaseDate].filter(Boolean).join(" · ")||"Related resources")+
-      '</span></div><div class="library-files">'+renderFiles(first.files)+'</div>':
-      '<div class="library-files">'+renderFiles(shortcuts)+'</div>';
     return '<details class="library-software" data-software-index="'+originalIndex+'">'+
       '<summary class="library-software-head"><span class="library-software-icon"><span>'+
       esc((s.name.trim().charAt(0)||"S").toUpperCase())+'</span>'+
@@ -1876,31 +1882,20 @@ const $ = id => document.getElementById(id);
       '</span><span class="library-software-title"><h3>'+esc(s.name)+'</h3><p>'+
       esc(s.description||categoryLabel(s.category))+'</p></span><span class="library-software-count">'+
       versionCount+' '+(versionCount===1?"VERSION":"VERSIONS")+' · '+fileCount+' FILES</span></summary>'+
-      '<div class="library-versions">'+(versionCount||shortcuts.length?
-        '<div class="library-version-tabs" role="group" aria-label="'+esc(s.name)+' downloads">'+tabs+shortcutTab+'</div>'+
-        '<div class="library-version-content">'+initialContent+'</div>':
+      '<div class="library-versions">'+(versionCount?
+        '<div class="library-version-tabs" role="group" aria-label="'+esc(s.name)+' versions">'+tabs+'</div>'+
+        '<div class="library-version-content">'+renderVersionContent(first)+'</div>':
         '<div class="library-no-files">No versions have been added yet.</div>')+
       '</div></details>';
   }).join("");
   grid.querySelectorAll(".library-software").forEach(card=>{
-    const software=softwareData[Number(card.dataset.softwareIndex)];
-    const versions=software?.versions||[],shortcuts=software?.shortcutFiles||[];
+    const versions=softwareData[Number(card.dataset.softwareIndex)]?.versions||[];
     const tabs=card.querySelectorAll(".library-version-tab"),content=card.querySelector(".library-version-content");
     tabs.forEach(tab=>tab.addEventListener("click",()=>{
-      const isShortcut=tab.dataset.sectionType==="shortcuts";
-      const index=Number(tab.dataset.versionIndex);
-      const v=versions[index];
-      if(!content||(!isShortcut&&!v))return;
-      tabs.forEach(item=>{
-        const active=item===tab;
-        item.classList.toggle("active",active);
-        item.setAttribute("aria-pressed",String(active));
-      });
-      content.innerHTML=isShortcut?
-        '<div class="library-version-summary"><b>Shortcut files</b><span>Keyboard shortcut layouts and presets</span></div><div class="library-files">'+renderFiles(shortcuts)+'</div>':
-        '<div class="library-version-summary"><b>'+esc(v.version)+'</b><span>'+
-        esc([v.platform,v.architecture,v.releaseDate].filter(Boolean).join(" · ")||"Related resources")+
-        '</span></div><div class="library-files">'+renderFiles(v.files)+'</div>';
+      const index=Number(tab.dataset.versionIndex),v=versions[index];
+      if(!v||!content)return;
+      tabs.forEach((item,i)=>{const active=i===index;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));});
+      content.innerHTML=renderVersionContent(v);
     }));
   });
   empty.classList.add("hidden");
