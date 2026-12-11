@@ -350,114 +350,51 @@ section#stitchInspection, details.technical, #previewNote,
 }
 
 @media print{
- @page{size:A4 portrait;margin:6mm}
+ @page{size:A4 portrait;margin:4mm}
  html,body{width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important}
  body>*{display:none!important}
- body>#productionPrintSheet{display:block!important;position:static!important;inset:auto!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;transform:none!important;color:#111!important;background:#fff!important;font:7pt/1.12 Arial,sans-serif!important}
- #productionPrintSheet *{visibility:visible!important}
- #productionPrintSheet .pws-header{height:8mm;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #222;padding:0 0 1mm;margin:0 0 2mm}
- #productionPrintSheet h1{font-size:13pt;margin:0}
- #productionPrintSheet h2{font-size:8pt;margin:2mm 0 1mm;border-bottom:1px solid #aaa;padding-bottom:.6mm}
- #productionPrintSheet .pws-muted{color:#555;font-size:6pt}
- #productionPrintSheet .pws-top{display:grid;grid-template-columns:31% 69%;gap:2mm;height:34mm;margin:0 0 2mm;break-inside:avoid;page-break-inside:avoid}
- #productionPrintSheet .pws-preview{border:1px solid #aaa;display:flex;align-items:center;justify-content:center;min-height:0;padding:1mm;overflow:hidden}
- #productionPrintSheet .pws-preview img{max-width:100%;max-height:100%;object-fit:contain}
- #productionPrintSheet .pws-preview{position:relative}
- #productionPrintSheet .pws-measure-wrap{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
- #productionPrintSheet .pws-measure-wrap img{max-width:76%;max-height:78%;object-fit:contain;position:relative;z-index:1}
+ body>#productionPrintSheet{display:block!important;position:static!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:0!important;color:#111827!important;background:#fff!important;font:6pt/1.08 Arial,sans-serif!important}
+ #productionPrintSheet *{box-sizing:border-box!important;visibility:visible!important}
+ #productionPrintSheet .pws-header{height:15mm;background:#142c72!important;color:#fff!important;border-radius:2mm;padding:2mm 4mm;display:flex;align-items:center;justify-content:space-between;margin:0 0 2mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #productionPrintSheet .pws-header h1{font-size:17pt;line-height:1;margin:0 0 1mm;color:#fff!important}
+ #productionPrintSheet .pws-brand{font-size:7pt;color:#e7ecff!important;letter-spacing:.3px}
+ #productionPrintSheet .pws-file{font-size:9pt;color:#fff!important}
+ #productionPrintSheet .pws-top{display:grid;grid-template-columns:35% 65%;gap:2mm;height:53mm;margin-bottom:2mm;break-inside:avoid;page-break-inside:avoid}
+ #productionPrintSheet .pws-preview{border:1px solid #7c8798;border-radius:1.5mm;position:relative;display:flex;align-items:center;justify-content:center;min-height:0;padding:2mm;overflow:hidden}
+ #productionPrintSheet .pws-measure-wrap{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+ #productionPrintSheet .pws-measure-wrap img{max-width:76%;max-height:72%;object-fit:contain;position:relative;z-index:1}
  #productionPrintSheet .pws-measure-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:2;pointer-events:none}
- #productionPrintSheet .pws-measure-svg line{stroke:#d62828;stroke-width:1;fill:none}
- #productionPrintSheet .pws-measure-label{position:absolute;color:#b91c1c!important;-webkit-text-fill-color:#b91c1c!important;font:700 7pt/1 Arial,sans-serif!important;letter-spacing:0!important;white-space:nowrap;opacity:1!important;text-shadow:none!important;z-index:3}
+ #productionPrintSheet .pws-measure-svg line{stroke:#dc2626;stroke-width:1;fill:none}
+ #productionPrintSheet .pws-measure-label{position:absolute;color:#b91c1c!important;-webkit-text-fill-color:#b91c1c!important;font:700 6pt/1 Arial,sans-serif!important;white-space:nowrap;z-index:3}
  #productionPrintSheet .pws-width-label{left:47%;bottom:1%;transform:translateX(-50%)}
- #productionPrintSheet .pws-height-label{left:86%;top:49%;transform:translate(-50%,-50%) rotate(-90deg);transform-origin:center}
- #productionPrintSheet .pws-metrics{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr);gap:1mm}
- #productionPrintSheet .pws-metric{border:1px solid #ccc;padding:1.2mm;display:flex;flex-direction:column;justify-content:center;min-width:0}
- #productionPrintSheet .pws-metric span{display:block;color:#555;font-size:6pt}
- #productionPrintSheet .pws-metric b{font-size:8pt}
- #productionPrintSheet .pws-section-head{display:flex;justify-content:space-between;align-items:baseline}
- #productionPrintSheet table{width:auto;max-width:100%;margin:0 auto 1mm;border-collapse:collapse;table-layout:auto;font-size:6.6pt;line-height:1}
- #productionPrintSheet th,#productionPrintSheet td{border:1px solid #aaa;padding:1mm 2mm;text-align:left;vertical-align:middle;line-height:1.05}
- #productionPrintSheet th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- #productionPrintSheet th,
- #productionPrintSheet th *{
-  color:#202124!important;
-  -webkit-text-fill-color:#202124!important;
-  opacity:1!important;
-  visibility:visible!important;
-  text-shadow:none!important;
-  filter:none!important;
-  font-weight:800!important;
- }
- #productionPrintSheet thead th{background:#e8edf2!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
- /* Force readable dark text in every production table body cell */
- #productionPrintSheet table tbody td,
- #productionPrintSheet table tbody td *,
- #productionPrintSheet table tbody td span,
- #productionPrintSheet table tbody td b,
- #productionPrintSheet table tbody td i{
-  color:#202124!important;
-  -webkit-text-fill-color:#202124!important;
-  opacity:1!important;
-  visibility:visible!important;
-  filter:none!important;
-  text-shadow:none!important;
-  font-weight:500!important;
- }
- #productionPrintSheet table tbody td .pws-swatch{
-  display:inline-block!important;
-  opacity:1!important;
-  border:1px solid #444!important;
-  -webkit-print-color-adjust:exact!important;
-  print-color-adjust:exact!important;
- }
- #productionPrintSheet table tbody td .pws-repeat-tag{
-  color:#111827!important;
-  -webkit-text-fill-color:#111827!important;
-  font-weight:800!important;
- }
- #productionPrintSheet .pws-swatch{display:inline-block;width:3mm;height:3mm;border:1px solid #555;margin-right:1.3mm;vertical-align:middle;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- #productionPrintSheet .pws-color-cell{white-space:nowrap}
- #productionPrintSheet .pws-total{font-size:7pt;font-weight:bold}
- #productionPrintSheet .pws-repeat-first td{background:#f1f5f9!important;border-top:1.1px solid #64748b;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- #productionPrintSheet .pws-repeat-first,
- #productionPrintSheet .pws-repeat-first td,
- #productionPrintSheet .pws-repeat-first td *,
- #productionPrintSheet .pws-repeat-divider,
- #productionPrintSheet .pws-repeat-divider td,
- #productionPrintSheet .pws-repeat-divider td *{
-  color:#202124!important;
-  -webkit-text-fill-color:#202124!important;
-  opacity:1!important;
-  visibility:visible!important;
-  filter:none!important;
-  text-shadow:none!important;
- }
- #productionPrintSheet .pws-repeat-first .pws-repeat-tag{
-  color:#111827!important;
-  -webkit-text-fill-color:#111827!important;
-  opacity:1!important;
-  font-weight:800!important;
- }
- #productionPrintSheet .pws-repeat-first .pws-swatch,
- #productionPrintSheet .pws-repeat-divider .pws-swatch{
-  opacity:1!important;
-  -webkit-print-color-adjust:exact!important;
-  print-color-adjust:exact!important;
- }
- #productionPrintSheet .pws-repeat-first .pws-repeat-tag{font-size:5.5pt;color:#334155;font-weight:bold;margin-left:2mm}
- #productionPrintSheet .pws-repeat-divider td{
-  border-top:4px solid #e53935!important;
-  background:#fff!important;
-  -webkit-print-color-adjust:exact!important;
-  print-color-adjust:exact!important;
- }
- #productionPrintSheet .pws-repeat-divider td:first-child{
-  border-top:4px solid #e53935!important;
-  color:#202124!important;
-  font-weight:800!important;
- }
- #productionPrintSheet .pws-repeat-divider td:first-child{font-weight:bold;color:#334155}
- #productionPrintSheet .pws-note{display:none}
+ #productionPrintSheet .pws-height-label{left:91%;top:49%;transform:translate(-50%,-50%) rotate(-90deg);transform-origin:center}
+ #productionPrintSheet .pws-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,1fr);gap:1mm;min-width:0}
+ #productionPrintSheet .pws-metric{border:1px solid #9aa5b5;border-radius:1.2mm;background:#f0f4ff!important;padding:1.4mm;display:flex;align-items:center;gap:2mm;min-width:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #productionPrintSheet .pws-icon{width:6mm;height:6mm;flex:none;fill:none;stroke:#1f2937;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+ #productionPrintSheet .pws-metric span{display:block;color:#4b5563!important;font-size:5.5pt;margin-bottom:.5mm}
+ #productionPrintSheet .pws-metric b{display:block;color:#111827!important;font-size:8pt;line-height:1.05;overflow-wrap:anywhere}
+ #productionPrintSheet .pws-section-title{height:8mm;display:flex;align-items:center;justify-content:space-between;background:#e7e8ff!important;border-radius:1.5mm;padding:0 3mm;margin:1mm 0 1mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #productionPrintSheet .pws-section-title b{font-size:9pt;color:#152d73!important}
+ #productionPrintSheet .pws-section-title strong{font-size:8pt;color:#111827!important}
+ #productionPrintSheet .pws-section-title span{font-size:5pt;color:#475569!important}
+ #productionPrintSheet table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:5.5pt;line-height:1}
+ #productionPrintSheet th,#productionPrintSheet td{border:1px solid #9ca3af;padding:.8mm 1mm;vertical-align:middle;text-align:left;line-height:1.05;overflow:hidden}
+ #productionPrintSheet th{height:6mm;background:#e9edf7!important;color:#111827!important;-webkit-text-fill-color:#111827!important;font-size:6pt;font-weight:800!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #productionPrintSheet td{height:4.2mm;color:#202124!important;-webkit-text-fill-color:#202124!important;font-weight:500!important}
+ #productionPrintSheet .pws-colour-table{margin-bottom:2mm}
+ #productionPrintSheet .pws-num,#productionPrintSheet .pws-center{text-align:center!important;white-space:nowrap}
+ #productionPrintSheet .pws-color-cell{white-space:nowrap;text-overflow:clip}
+ #productionPrintSheet .pws-swatch{display:inline-block;width:3mm;height:3mm;border:1px solid #4b5563;margin-right:1mm;vertical-align:middle;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #productionPrintSheet .pws-repeat-tag{display:inline-block;margin-left:1mm;font-size:4.3pt;font-weight:800;color:#111827!important}
+ #productionPrintSheet .pws-sequence-title{margin-top:1mm}
+ #productionPrintSheet .pws-sequence-grid{display:grid;grid-template-columns:1fr 1fr;gap:2mm;align-items:start}
+ #productionPrintSheet .pws-sequence-table{font-size:5.1pt}
+ #productionPrintSheet .pws-sequence-table th{height:5.5mm;font-size:5.3pt}
+ #productionPrintSheet .pws-sequence-table td{height:4.05mm;padding:.55mm .7mm}
+ #productionPrintSheet .pws-sequence-table .pws-swatch{width:2.5mm;height:2.5mm;margin-right:.7mm}
+ #productionPrintSheet .pws-repeat-first td{background:#edf2ff!important;font-weight:700!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #productionPrintSheet .pws-repeat-divider td{border-top:1.2mm solid #e53935!important;background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #productionPrintSheet .pws-repeat-divider td:first-child{font-weight:800!important}
  #productionPrintSheet tr{break-inside:avoid;page-break-inside:avoid}
 }
 </style>
@@ -2049,31 +1986,43 @@ function exportProductionPDF(){
  const rows=Array.isArray(data.sequenceRows)?data.sequenceRows:[];
  const fmt=n=>Number.isFinite(Number(n))?Number(n).toLocaleString("en-IN"):"Not available";
  const val=n=>n==null||n===""?"Not available":String(n);
- const colorKey=r=>r.colorValue!=null?`emb:${r.colorValue}`:`name:${String(r.color||"unknown").trim().toLowerCase()}`;
+ const colorKey=r=>r.colorValue!=null?\`emb:\${r.colorValue}\`:\`name:\${String(r.color||"unknown").trim().toLowerCase()}\`;
  const repeatedPatterns=findRepeatedThreadPatterns(rows,colorKey);
  const swatch=r=>r.decodedColor?.hex||threadSwatch(r.color||"Unknown");
  const totals={};
  rows.forEach(r=>{const key=r.color||"Unknown";if(!totals[key])totals[key]={stitches:0,thread:0,hex:swatch(r)};totals[key].stitches+=Number(r.stitches)||0;if(Number.isFinite(r.threadLengthM))totals[key].thread+=r.threadLengthM});
- const colorRows=Object.entries(totals).map(([name,v])=>'<tr><td class="pws-color-cell"><i class="pws-swatch" style="background:'+v.hex+'"></i>'+escapeHTML(name)+'</td><td>'+fmt(v.stitches)+'</td><td>'+(v.thread?v.thread.toFixed(2)+" m":"Not available")+'</td></tr>').join("");
- const sequenceRows=rows.map((r,i)=>{
-  const pattern=repeatedPatterns.get(i),first=pattern?.type==="first",divider=pattern?.type==="divider";
-  const label=first&&i===pattern.start?'<span class="pws-repeat-tag">FIRST PATTERN · '+pattern.repeats+' CYCLES</span>':"";
-  return '<tr class="'+(first?"pws-repeat-first ":"")+(divider?"pws-repeat-divider":"")+'"><td>'+(divider?"↻ "+(i+1):(i+1))+'</td><td class="pws-color-cell"><i class="pws-swatch" style="background:'+swatch(r)+'"></i>'+escapeHTML(r.color||"Unknown")+label+'</td><td>'+fmt(r.stitches)+'</td><td>'+(Number.isFinite(r.threadLengthM)?r.threadLengthM.toFixed(2)+" m":"Not available")+'</td></tr>';
+ const colorRows=Object.entries(totals).map(([name,v],i)=>'<tr><td class="pws-num">'+(i+1)+'</td><td class="pws-color-cell"><i class="pws-swatch" style="background:'+v.hex+'"></i>'+escapeHTML(name)+'</td><td class="pws-center">'+fmt(v.stitches)+'</td><td class="pws-center">'+(v.thread?v.thread.toFixed(2)+" m":"Not available")+'</td></tr>').join("");
+ const renderSequenceTable=(slice,offset)=>slice.map((r,j)=>{
+  const i=offset+j,pattern=repeatedPatterns.get(i),first=pattern?.type==="first",divider=pattern?.type==="divider";
+  const label=first&&i===pattern.start?'<span class="pws-repeat-tag">FIRST · '+pattern.repeats+' CYCLES</span>':"";
+  return '<tr class="'+(first?"pws-repeat-first ":"")+(divider?"pws-repeat-divider":"")+'"><td class="pws-num">'+(divider?"↻ ":"")+(i+1)+'</td><td class="pws-color-cell"><i class="pws-swatch" style="background:'+swatch(r)+'"></i>'+escapeHTML(r.color||"Unknown")+label+'</td><td class="pws-center">'+fmt(r.stitches)+'</td><td class="pws-center">'+(Number.isFinite(r.threadLengthM)?r.threadLengthM.toFixed(2)+" m":"N/A")+'</td></tr>';
  }).join("");
  const preview=$("preview").querySelector("img");
  const widthMm=Number(data.dimensionsMm?.width),heightMm=Number(data.dimensionsMm?.height);
  const hasDims=Number.isFinite(widthMm)&&widthMm>0&&Number.isFinite(heightMm)&&heightMm>0;
- const previewHTML=preview?'<div class="pws-measure-wrap"><img src="'+escapeHTML(preview.src)+'" alt="Embroidery design preview">'+(hasDims?'<svg class="pws-measure-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="Design width and height measurements"><defs><marker id="pwsArrow" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto-start-reverse"><path d="M0,0 L5,2.5 L0,5" fill="#d62828"/></marker></defs><line x1="13" y1="88" x2="82" y2="88" marker-start="url(#pwsArrow)" marker-end="url(#pwsArrow)"/><line x1="78" y1="13" x2="78" y2="84" marker-start="url(#pwsArrow)" marker-end="url(#pwsArrow)"/></svg><span class="pws-measure-label pws-width-label">W: '+widthMm.toFixed(2)+' mm</span><span class="pws-measure-label pws-height-label">H: '+heightMm.toFixed(2)+' mm</span>':'')+'</div>':'<span class="pws-muted">Preview unavailable</span>';
+ const previewHTML=preview?'<div class="pws-measure-wrap"><img src="'+escapeHTML(preview.src)+'" alt="Embroidery design preview">'+(hasDims?'<svg class="pws-measure-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="Design width and height measurements"><defs><marker id="pwsArrow" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto-start-reverse"><path d="M0,0 L5,2.5 L0,5" fill="#dc2626"/></marker></defs><line x1="12" y1="88" x2="82" y2="88" marker-start="url(#pwsArrow)" marker-end="url(#pwsArrow)"/><line x1="86" y1="12" x2="86" y2="84" marker-start="url(#pwsArrow)" marker-end="url(#pwsArrow)"/></svg><span class="pws-measure-label pws-width-label">W: '+widthMm.toFixed(2)+' mm</span><span class="pws-measure-label pws-height-label">H: '+heightMm.toFixed(2)+' mm</span>':'')+'</div>':'<span class="pws-muted">Preview unavailable</span>';
  const dims=hasDims?widthMm.toFixed(2)+" × "+heightMm.toFixed(2)+" mm":"Not available";
- const metrics=[["Design name",data.designName],["Total stitches",fmt(data.stitches)],["Design size",dims],["Colors",val(data.colors)],["Color changes",val(data.colorChanges)],["Stops",val(data.stops)],["Trims",val(data.trims)]];
+ const icon=(path)=>'<svg class="pws-icon" viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>';
+ const metrics=[
+  ["Design name",data.designName,icon('<path d="M4 5h16v14H4z"/><path d="M7 9h10M7 13h7"/>')],
+  ["Total stitches",fmt(data.stitches),icon('<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="7" cy="7" r="1"/><circle cx="17" cy="12" r="1"/>')],
+  ["Design size",dims,icon('<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path d="M8 16 16 8"/>')],
+  ["Colors",val(data.colors),icon('<circle cx="12" cy="12" r="8"/><path d="M8 10h.01M12 7h.01M16 10h.01M9 15h6"/>')],
+  ["Color changes",val(data.colorChanges),icon('<path d="M4 8h15l-3-3M20 16H5l3 3"/>')],
+  ["Stops",val(data.stops),icon('<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>')],
+  ["Trims",val(data.trims),icon('<path d="m5 5 14 14M19 5 5 19"/><circle cx="7" cy="7" r="2"/><circle cx="17" cy="17" r="2"/>')]
+ ];
  const totalThread=rows.reduce((sum,r)=>sum+(Number.isFinite(r.threadLengthM)?r.threadLengthM:0),0);
+ const midpoint=Math.ceil(rows.length/2);
+ const leftRows=renderSequenceTable(rows.slice(0,midpoint),0);
+ const rightRows=renderSequenceTable(rows.slice(midpoint),midpoint);
  productionPrintSheet.innerHTML=
- '<div class="pws-header"><div><h1>Production Worksheet</h1><div class="pws-muted">STITCHDESK · EMBROIDERY PRODUCTION</div></div><div><b>'+escapeHTML(data.designName||currentFileName)+'</b></div></div>'+
- '<div class="pws-top"><div class="pws-preview">'+previewHTML+'</div><div class="pws-metrics">'+metrics.map(([k,v])=>'<div class="pws-metric"><span>'+escapeHTML(k)+'</span><b>'+escapeHTML(val(v))+'</b></div>').join("")+'</div></div>'+
- '<div class="pws-section-head"><h2>Thread consumption by colour</h2><span class="pws-total">Total: '+(totalThread?totalThread.toFixed(2)+" m":"Not available")+'</span></div>'+
- '<table><thead><tr><th>Thread / colour</th><th>Stitches</th><th>Thread length</th></tr></thead><tbody>'+(colorRows||'<tr><td colspan="3">Thread colour information not available.</td></tr>')+'</tbody></table>'+
- '<h2>Stop / sequence list</h2>'+
- '<table><thead><tr><th>#</th><th>Thread / colour</th><th>Stitches</th><th>Thread length</th></tr></thead><tbody>'+(sequenceRows||'<tr><td colspan="4">Sequence information not available.</td></tr>')+'</tbody></table>';
+ '<div class="pws-header"><div><h1>Production Worksheet</h1><div class="pws-brand">STITCHDESK · EMBROIDERY PRODUCTION</div></div><b class="pws-file">'+escapeHTML(data.designName||currentFileName)+'</b></div>'+
+ '<div class="pws-top"><div class="pws-preview">'+previewHTML+'</div><div class="pws-metrics">'+metrics.map(([k,v,ic])=>'<div class="pws-metric">'+ic+'<div><span>'+escapeHTML(k)+'</span><b>'+escapeHTML(val(v))+'</b></div></div>').join("")+'</div></div>'+
+ '<div class="pws-section-title"><b>Thread consumption by colour</b><strong>Total: '+(totalThread?totalThread.toFixed(2)+" m":"Not available")+'</strong></div>'+
+ '<table class="pws-colour-table"><colgroup><col style="width:8%"><col style="width:48%"><col style="width:22%"><col style="width:22%"></colgroup><thead><tr><th>#</th><th>Thread / colour</th><th>Stitches</th><th>Thread length</th></tr></thead><tbody>'+(colorRows||'<tr><td colspan="4">Thread colour information not available.</td></tr>')+'</tbody></table>'+
+ '<div class="pws-section-title pws-sequence-title"><b>Stop / sequence list</b><span>SEQUENCE 1–'+rows.length+'</span></div>'+
+ '<div class="pws-sequence-grid"><table class="pws-sequence-table"><colgroup><col style="width:9%"><col style="width:51%"><col style="width:20%"><col style="width:20%"></colgroup><thead><tr><th>#</th><th>Thread / colour</th><th>Stitches</th><th>Length</th></tr></thead><tbody>'+leftRows+'</tbody></table><table class="pws-sequence-table"><colgroup><col style="width:9%"><col style="width:51%"><col style="width:20%"><col style="width:20%"></colgroup><thead><tr><th>#</th><th>Thread / colour</th><th>Stitches</th><th>Length</th></tr></thead><tbody>'+rightRows+'</tbody></table></div>';
  window.print();
 }
 productionPdfButton?.addEventListener("click",exportProductionPDF);
