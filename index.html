@@ -369,7 +369,7 @@ section#stitchInspection, details.technical, #previewNote,
  #productionPrintSheet .pws-measure-svg line{stroke:#d62828;stroke-width:1;fill:none}
  #productionPrintSheet .pws-measure-label{position:absolute;color:#b91c1c!important;-webkit-text-fill-color:#b91c1c!important;font:700 7pt/1 Arial,sans-serif!important;letter-spacing:0!important;white-space:nowrap;opacity:1!important;text-shadow:none!important;z-index:3}
  #productionPrintSheet .pws-width-label{left:47%;bottom:1%;transform:translateX(-50%)}
- #productionPrintSheet .pws-height-label{right:1%;top:49%;transform:translateY(-50%) rotate(-90deg);transform-origin:center}
+ #productionPrintSheet .pws-height-label{left:91%;top:49%;transform:translateY(-50%) rotate(-90deg);transform-origin:center}
  #productionPrintSheet .pws-metrics{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr);gap:1mm}
  #productionPrintSheet .pws-metric{border:1px solid #ccc;padding:1.2mm;display:flex;flex-direction:column;justify-content:center;min-width:0}
  #productionPrintSheet .pws-metric span{display:block;color:#555;font-size:6pt}
@@ -2063,7 +2063,7 @@ function exportProductionPDF(){
  const preview=$("preview").querySelector("img");
  const widthMm=Number(data.dimensionsMm?.width),heightMm=Number(data.dimensionsMm?.height);
  const hasDims=Number.isFinite(widthMm)&&widthMm>0&&Number.isFinite(heightMm)&&heightMm>0;
- const previewHTML=preview?'<div class="pws-measure-wrap"><img src="'+escapeHTML(preview.src)+'" alt="Embroidery design preview">'+(hasDims?'<svg class="pws-measure-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="Design width and height measurements"><defs><marker id="pwsArrow" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto-start-reverse"><path d="M0,0 L5,2.5 L0,5" fill="#d62828"/></marker></defs><line x1="13" y1="88" x2="82" y2="88" marker-start="url(#pwsArrow)" marker-end="url(#pwsArrow)"/><line x1="88" y1="13" x2="88" y2="84" marker-start="url(#pwsArrow)" marker-end="url(#pwsArrow)"/></svg><span class="pws-measure-label pws-width-label">W: '+widthMm.toFixed(2)+' mm</span><span class="pws-measure-label pws-height-label">H: '+heightMm.toFixed(2)+' mm</span>':'')+'</div>':'<span class="pws-muted">Preview unavailable</span>';
+ const previewHTML=preview?'<div class="pws-measure-wrap"><img src="'+escapeHTML(preview.src)+'" alt="Embroidery design preview">'+(hasDims?'<svg class="pws-measure-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="Design width and height measurements"><defs><marker id="pwsArrow" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto-start-reverse"><path d="M0,0 L5,2.5 L0,5" fill="#d62828"/></marker></defs><line x1="13" y1="88" x2="82" y2="88" marker-start="url(#pwsArrow)" marker-end="url(#pwsArrow)"/><line x1="85" y1="13" x2="85" y2="84" marker-start="url(#pwsArrow)" marker-end="url(#pwsArrow)"/></svg><span class="pws-measure-label pws-width-label">W: '+widthMm.toFixed(2)+' mm</span><span class="pws-measure-label pws-height-label">H: '+heightMm.toFixed(2)+' mm</span>':'')+'</div>':'<span class="pws-muted">Preview unavailable</span>';
  const dims=hasDims?widthMm.toFixed(2)+" × "+heightMm.toFixed(2)+" mm":"Not available";
  const metrics=[["Design name",data.designName],["Total stitches",fmt(data.stitches)],["Design size",dims],["Colors",val(data.colors)],["Color changes",val(data.colorChanges)],["Stops",val(data.stops)],["Trims",val(data.trims)]];
  const totalThread=rows.reduce((sum,r)=>sum+(Number.isFinite(r.threadLengthM)?r.threadLengthM:0),0);
