@@ -396,8 +396,11 @@ section#stitchInspection, details.technical, #previewNote,
   font-weight:500!important;
  }
  #productionPrintSheet table tbody td .pws-swatch{
-  -webkit-text-fill-color:initial!important;
-  background-color:var(--pws-swatch-color)!important;
+  display:inline-block!important;
+  opacity:1!important;
+  border:1px solid #444!important;
+  -webkit-print-color-adjust:exact!important;
+  print-color-adjust:exact!important;
  }
  #productionPrintSheet table tbody td .pws-repeat-tag{
   color:#111827!important;
