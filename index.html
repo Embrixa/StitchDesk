@@ -325,6 +325,8 @@ section#stitchInspection, details.technical, #previewNote,
 .library-shortcuts{border-top:1px solid var(--md-outline);margin-top:10px;padding-top:10px}
 .library-shortcuts-heading{font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:var(--md-primary);padding:2px 11px 0}
 .library-file-group{border:0;padding:0}
+.library-file-group{display:flex;flex-direction:column;gap:8px}
+.library-shortcuts .library-files{padding-top:8px}
 .library-file-group-title{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--md-primary);font-weight:850;margin:2px 2px 6px}
 .library-file{padding:9px;gap:9px;border-radius:10px}
 .library-file-icon{width:31px;height:31px;flex-basis:31px;font-size:15px}
@@ -1841,12 +1843,12 @@ const $ = id => document.getElementById(id);
     empty.classList.add("hidden");return;
   }
   if(!filtered.length){grid.innerHTML="";empty.classList.remove("hidden");return;}
-  const renderFiles=files=>{
+  const renderFiles=(files,showGroupHeading=true)=>{
     if(!files||!files.length)return '<div class="library-no-files">No files have been added to this section yet.</div>';
     const groups={};
     files.forEach(f=>(groups[f.type||"Other"]??=[]).push(f));
     return Object.entries(groups).map(([type,items])=>
-      '<div class="library-file-group"><div class="library-file-group-title">'+esc(type)+'</div>'+
+      '<div class="library-file-group">'+(showGroupHeading?'<div class="library-file-group-title">'+esc(type)+'</div>':"")+
       items.map(f=>{
         const meta=[f.format,f.size].filter(Boolean).join(" · ");
         const url=f.downloadUrl||f.mirrorUrl;
