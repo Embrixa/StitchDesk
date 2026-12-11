@@ -1824,24 +1824,23 @@ const $ = id => document.getElementById(id);
     const hay=[s.name,s.description,s.category,...s.versions.flatMap(v=>[
       v.version,v.platform,v.architecture,
       ...v.files.flatMap(f=>[f.name,f.type,f.format,f.size,f.notes])
-    ])].join(" ").toLowerCase();
+    ]),...(s.shortcutFiles||[]).flatMap(f=>[f.name,f.type,f.format,f.size,f.notes])].join(" ").toLowerCase();
     return (filter==="all"||s.category===filter)&&hay.includes(q);
   });
   count.textContent=String(filtered.length).padStart(2,"0")+" SOFTWARE";
   if(!softwareData.length){
     grid.innerHTML='<div class="library-empty"><div class="library-empty-icon">↓</div><h3>Software downloads are being prepared</h3><p>Published software, versions and related files will appear here.</p></div>';
-    empty.classList.add("hidden");
-    return;
+    empty.classList.add("hidden");return;
   }
   if(!filtered.length){grid.innerHTML="";empty.classList.remove("hidden");return;}
-  const renderFiles=v=>{
-    if(!v||!v.files.length)return '<div class="library-no-files">No files have been added to this section yet.</div>';
+  const renderFiles=files=>{
+    if(!files||!files.length)return '<div class="library-no-files">No files have been added to this section yet.</div>';
     const groups={};
-    v.files.forEach(f=>(groups[f.type||"Other"]??=[]).push(f));
-    return Object.entries(groups).map(([type,files])=>
+    files.forEach(f=>(groups[f.type||"Other"]??=[]).push(f));
+    return Object.entries(groups).map(([type,items])=>
       '<div class="library-file-group"><div class="library-file-group-title">'+esc(type)+'</div>'+
-      files.map(f=>{
-        const meta=[f.format,f.size,f.platform].filter(Boolean).join(" · ");
+      items.map(f=>{
+        const meta=[f.format,f.size].filter(Boolean).join(" · ");
         const url=f.downloadUrl||f.mirrorUrl;
         const isVideo=/video|tutorial|guide/i.test((f.type||"")+" "+(f.format||"")+" "+f.name);
         const action=isVideo?"Watch":"Download";
@@ -1855,38 +1854,53 @@ const $ = id => document.getElementById(id);
     ).join("");
   };
   grid.innerHTML=filtered.map(s=>{
-    const originalIndex=softwareData.indexOf(s),versionCount=s.versions.length;
-    const fileCount=s.versions.reduce((n,v)=>n+v.files.length,0),first=s.versions[0];
-    const tabs=s.versions.map((v,i)=>
+    const originalIndex=softwareData.indexOf(s),versions=s.versions||[],shortcuts=s.shortcutFiles||[];
+    const versionCount=versions.length,fileCount=versions.reduce((n,v)=>n+v.files.length,0)+shortcuts.length;
+    const tabs=versions.map((v,i)=>
       '<button type="button" class="library-version-tab '+(i===0?"active":"")+
-      '" data-version-index="'+i+'" aria-pressed="'+(i===0?"true":"false")+'">'+esc(v.version)+'</button>'
+      '" data-section-type="version" data-version-index="'+i+'" aria-pressed="'+(i===0?"true":"false")+'">'+esc(v.version)+'</button>'
     ).join("");
+    const shortcutTab=shortcuts.length?
+      '<button type="button" class="library-version-tab library-shortcut-tab '+(!versionCount?"active":"")+
+      '" data-section-type="shortcuts" aria-pressed="'+(!versionCount?"true":"false")+'">Shortcut files</button>':"";
+    const first=versions[0];
+    const initialContent=versionCount?
+      '<div class="library-version-summary"><b>'+esc(first.version)+'</b><span>'+
+      esc([first.platform,first.architecture,first.releaseDate].filter(Boolean).join(" · ")||"Related resources")+
+      '</span></div><div class="library-files">'+renderFiles(first.files)+'</div>':
+      '<div class="library-files">'+renderFiles(shortcuts)+'</div>';
     return '<details class="library-software" data-software-index="'+originalIndex+'">'+
       '<summary class="library-software-head"><span class="library-software-icon"><span>'+
       esc((s.name.trim().charAt(0)||"S").toUpperCase())+'</span>'+
       (s.icon?'<img src="'+esc(s.icon)+'" alt="" loading="lazy" onerror="this.remove()">':"")+
       '</span><span class="library-software-title"><h3>'+esc(s.name)+'</h3><p>'+
       esc(s.description||categoryLabel(s.category))+'</p></span><span class="library-software-count">'+
-      versionCount+' '+(versionCount===1?"SECTION":"VERSIONS")+' · '+fileCount+' FILES</span></summary>'+
-      '<div class="library-versions">'+(versionCount?
-        '<div class="library-version-tabs" role="group" aria-label="'+esc(s.name)+' versions">'+tabs+'</div>'+
-        '<div class="library-version-content"><div class="library-version-summary"><b>'+
-        esc(first.version)+'</b><span>'+
-        esc([first.platform,first.architecture,first.releaseDate].filter(Boolean).join(" · ")||"Related resources")+
-        '</span></div><div class="library-files">'+renderFiles(first)+'</div></div>':
+      versionCount+' '+(versionCount===1?"VERSION":"VERSIONS")+' · '+fileCount+' FILES</span></summary>'+
+      '<div class="library-versions">'+(versionCount||shortcuts.length?
+        '<div class="library-version-tabs" role="group" aria-label="'+esc(s.name)+' downloads">'+tabs+shortcutTab+'</div>'+
+        '<div class="library-version-content">'+initialContent+'</div>':
         '<div class="library-no-files">No versions have been added yet.</div>')+
       '</div></details>';
   }).join("");
   grid.querySelectorAll(".library-software").forEach(card=>{
-    const versions=softwareData[Number(card.dataset.softwareIndex)]?.versions||[];
+    const software=softwareData[Number(card.dataset.softwareIndex)];
+    const versions=software?.versions||[],shortcuts=software?.shortcutFiles||[];
     const tabs=card.querySelectorAll(".library-version-tab"),content=card.querySelector(".library-version-content");
     tabs.forEach(tab=>tab.addEventListener("click",()=>{
-      const index=Number(tab.dataset.versionIndex),v=versions[index];
-      if(!v||!content)return;
-      tabs.forEach((item,i)=>{const active=i===index;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active));});
-      content.querySelector(".library-version-summary").innerHTML='<b>'+esc(v.version)+'</b><span>'+
-        esc([v.platform,v.architecture,v.releaseDate].filter(Boolean).join(" · ")||"Related resources")+'</span>';
-      content.querySelector(".library-files").innerHTML=renderFiles(v);
+      const isShortcut=tab.dataset.sectionType==="shortcuts";
+      const index=Number(tab.dataset.versionIndex);
+      const v=versions[index];
+      if(!content||(!isShortcut&&!v))return;
+      tabs.forEach(item=>{
+        const active=item===tab;
+        item.classList.toggle("active",active);
+        item.setAttribute("aria-pressed",String(active));
+      });
+      content.innerHTML=isShortcut?
+        '<div class="library-version-summary"><b>Shortcut files</b><span>Keyboard shortcut layouts and presets</span></div><div class="library-files">'+renderFiles(shortcuts)+'</div>':
+        '<div class="library-version-summary"><b>'+esc(v.version)+'</b><span>'+
+        esc([v.platform,v.architecture,v.releaseDate].filter(Boolean).join(" · ")||"Related resources")+
+        '</span></div><div class="library-files">'+renderFiles(v.files)+'</div>';
     }));
   });
   empty.classList.add("hidden");
