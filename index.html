@@ -326,7 +326,12 @@ section#stitchInspection, details.technical, #previewNote,
 .library-shortcuts-heading{font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;color:var(--md-primary);padding:2px 11px 0}
 .library-file-group{border:0;padding:0}
 .library-file-group{display:flex;flex-direction:column;gap:8px}
-.library-shortcuts .library-files{padding-top:8px}
+.library-shortcut-options{display:flex;flex-direction:column;gap:8px;padding:10px 11px 12px}
+.library-shortcut-option{display:flex;align-items:center;gap:10px;min-width:0}
+.library-shortcut-chip{display:inline-flex;align-items:center;min-height:32px;padding:6px 12px;border:1px solid var(--md-outline);border-radius:999px;background:var(--md-surface2);color:var(--md-text);font-size:11px;font-weight:800;white-space:nowrap}
+.library-shortcut-download{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:32px;padding:7px 13px;border-radius:8px;background:var(--md-primary);color:var(--md-on-primary);font-size:10px;font-weight:850;text-decoration:none;white-space:nowrap}
+.library-shortcut-download.disabled{background:var(--md-surface2);color:var(--md-muted);border:1px solid var(--md-outline);pointer-events:none;cursor:not-allowed;opacity:.7}
+@media(max-width:600px){.library-shortcut-option{gap:8px}.library-shortcut-chip{font-size:10px;padding:5px 10px}.library-shortcut-download{font-size:9px;padding:6px 10px}}
 .library-file-group-title{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--md-primary);font-weight:850;margin:2px 2px 6px}
 .library-file{padding:9px;gap:9px;border-radius:10px}
 .library-file-icon{width:31px;height:31px;flex-basis:31px;font-size:15px}
@@ -1863,12 +1868,21 @@ const $ = id => document.getElementById(id);
       }).join("")+'</div>'
     ).join("");
   };
+  const renderShortcutFiles=files=>{
+    if(!files||!files.length)return "";
+    return '<div class="library-shortcuts"><div class="library-shortcuts-heading">Shortcut Files</div><div class="library-shortcut-options">'+
+      files.map(f=>{
+        const url=f.downloadUrl||f.mirrorUrl;
+        return '<div class="library-shortcut-option"><span class="library-shortcut-chip">'+esc(f.name)+'</span>'+
+          '<a class="library-shortcut-download '+(url?"":"disabled")+'" '+
+          (url?'href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"':'aria-disabled="true" tabindex="-1"')+
+          '>'+ (url?'Download <span aria-hidden="true">↗</span>':'Unavailable')+'</a></div>';
+      }).join("")+'</div></div>';
+  };
   const renderVersionContent=v=>{
-    const shortcuts=(v.shortcutFiles||[]).length?
-      '<div class="library-shortcuts"><div class="library-shortcuts-heading">Shortcut Files</div><div class="library-files">'+renderFiles(v.shortcutFiles,false)+'</div></div>':"";
     return '<div class="library-version-summary"><b>'+esc(v.version)+'</b><span>'+
       esc([v.platform,v.architecture,v.releaseDate].filter(Boolean).join(" · ")||"Related resources")+
-      '</span></div><div class="library-files">'+renderFiles(v.files)+'</div>'+shortcuts;
+      '</span></div><div class="library-files">'+renderFiles(v.files)+'</div>'+renderShortcutFiles(v.shortcutFiles);
   };
   grid.innerHTML=filtered.map(s=>{
     const originalIndex=softwareData.indexOf(s),versions=s.versions||[];
