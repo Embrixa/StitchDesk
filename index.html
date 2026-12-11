@@ -362,6 +362,14 @@ section#stitchInspection, details.technical, #previewNote,
  #productionPrintSheet .pws-top{display:grid;grid-template-columns:31% 69%;gap:2mm;height:34mm;margin:0 0 2mm;break-inside:avoid;page-break-inside:avoid}
  #productionPrintSheet .pws-preview{border:1px solid #aaa;display:flex;align-items:center;justify-content:center;min-height:0;padding:1mm;overflow:hidden}
  #productionPrintSheet .pws-preview img{max-width:100%;max-height:100%;object-fit:contain}
+ #productionPrintSheet .pws-preview{position:relative}
+ #productionPrintSheet .pws-measure-wrap{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
+ #productionPrintSheet .pws-measure-wrap img{max-width:76%;max-height:78%;object-fit:contain;position:relative;z-index:1}
+ #productionPrintSheet .pws-measure-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:2;pointer-events:none}
+ #productionPrintSheet .pws-measure-svg line{stroke:#d62828;stroke-width:1.25;fill:none}
+ #productionPrintSheet .pws-measure-svg text{fill:#b91c1c;font:bold 7px Arial,sans-serif;text-anchor:middle}
+ #productionPrintSheet .pws-measure-svg .pws-width-label{font-size:6px}
+ #productionPrintSheet .pws-measure-svg .pws-height-label{font-size:6px}
  #productionPrintSheet .pws-metrics{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr);gap:1mm}
  #productionPrintSheet .pws-metric{border:1px solid #ccc;padding:1.2mm;display:flex;flex-direction:column;justify-content:center;min-width:0}
  #productionPrintSheet .pws-metric span{display:block;color:#555;font-size:6pt}
@@ -2052,8 +2060,11 @@ function exportProductionPDF(){
   const label=first&&i===pattern.start?'<span class="pws-repeat-tag">FIRST PATTERN · '+pattern.repeats+' CYCLES</span>':"";
   return '<tr class="'+(first?"pws-repeat-first ":"")+(divider?"pws-repeat-divider":"")+'"><td>'+(divider?"↻ "+(i+1):(i+1))+'</td><td class="pws-color-cell"><i class="pws-swatch" style="background:'+swatch(r)+'"></i>'+escapeHTML(r.color||"Unknown")+label+'</td><td>'+fmt(r.stitches)+'</td><td>'+(Number.isFinite(r.threadLengthM)?r.threadLengthM.toFixed(2)+" m":"Not available")+'</td></tr>';
  }).join("");
- const preview=$("preview").querySelector("img"),previewHTML=preview?'<img src="'+escapeHTML(preview.src)+'" alt="Embroidery design preview">':'<span class="pws-muted">Preview unavailable</span>';
- const dims=data.dimensionsMm?data.dimensionsMm.width.toFixed(2)+" × "+data.dimensionsMm.height.toFixed(2)+" mm":"Not available";
+ const preview=$("preview").querySelector("img");
+ const widthMm=Number(data.dimensionsMm?.width),heightMm=Number(data.dimensionsMm?.height);
+ const hasDims=Number.isFinite(widthMm)&&widthMm>0&&Number.isFinite(heightMm)&&heightMm>0;
+ const previewHTML=preview?'<div class="pws-measure-wrap"><img src="'+escapeHTML(preview.src)+'" alt="Embroidery design preview">'+(hasDims?'<svg class="pws-measure-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-label="Design width and height measurements"><defs><marker id="pwsArrow" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto-start-reverse"><path d="M0,0 L5,2.5 L0,5" fill="#d62828"/></marker></defs><line x1="13" y1="88" x2="82" y2="88" marker-start="url(#pwsArrow)" marker-end="url(#pwsArrow)"/><line x1="88" y1="13" x2="88" y2="84" marker-start="url(#pwsArrow)" marker-end="url(#pwsArrow)"/><text class="pws-width-label" x="47" y="97">W: '+widthMm.toFixed(2)+' mm</text><text class="pws-height-label" x="96" y="49" transform="rotate(-90 96 49)">H: '+heightMm.toFixed(2)+' mm</text></svg>':'')+'</div>':'<span class="pws-muted">Preview unavailable</span>';
+ const dims=hasDims?widthMm.toFixed(2)+" × "+heightMm.toFixed(2)+" mm":"Not available";
  const metrics=[["Design name",data.designName],["Total stitches",fmt(data.stitches)],["Design size",dims],["Colors",val(data.colors)],["Color changes",val(data.colorChanges)],["Stops",val(data.stops)],["Trims",val(data.trims)]];
  const totalThread=rows.reduce((sum,r)=>sum+(Number.isFinite(r.threadLengthM)?r.threadLengthM:0),0);
  productionPrintSheet.innerHTML=
