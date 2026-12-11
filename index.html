@@ -349,7 +349,32 @@ section#stitchInspection, details.technical, #previewNote,
  .library-download{margin-left:40px}
 }
 
-@media print{@page{size:A4 portrait;margin:10mm}body *{visibility:hidden!important}#productionPrintSheet,#productionPrintSheet *{visibility:visible!important}#productionPrintSheet{display:block!important;position:absolute!important;inset:0 auto auto 0!important;width:100%!important;color:#111!important;background:#fff!important;font:9pt/1.35 Arial,sans-serif!important}#productionPrintSheet .pws-header{display:flex;justify-content:space-between;gap:14px;border-bottom:2px solid #222;padding-bottom:8px;margin-bottom:10px}#productionPrintSheet h1{font-size:19pt;margin:0 0 3px}#productionPrintSheet h2{font-size:11pt;margin:12px 0 6px;border-bottom:1px solid #999;padding-bottom:3px}#productionPrintSheet .pws-muted{color:#555;font-size:8pt}#productionPrintSheet .pws-top{display:grid;grid-template-columns:1fr 1fr;gap:10px}#productionPrintSheet .pws-preview{border:1px solid #aaa;min-height:100px;display:flex;align-items:center;justify-content:center;padding:5px}#productionPrintSheet .pws-preview img{max-width:100%;max-height:230px;object-fit:contain}#productionPrintSheet .pws-metrics{display:grid;grid-template-columns:1fr 1fr;gap:5px}#productionPrintSheet .pws-metric{border:1px solid #ddd;padding:5px}#productionPrintSheet .pws-metric span{display:block;color:#555;font-size:7pt}#productionPrintSheet .pws-metric b{font-size:9pt}#productionPrintSheet table{width:100%;border-collapse:collapse;font-size:8pt}#productionPrintSheet th,#productionPrintSheet td{border:1px solid #bbb;padding:4px 5px;text-align:left;vertical-align:top}#productionPrintSheet th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#productionPrintSheet .pws-swatch{display:inline-block;width:10px;height:10px;border:1px solid #777;margin-right:5px;vertical-align:middle}#productionPrintSheet .pws-note{font-size:7pt;color:#555;margin-top:8px}#productionPrintSheet tr{break-inside:avoid}}
+@media print{
+ @page{size:A4 landscape;margin:5mm}
+ body *{visibility:hidden!important}
+ #productionPrintSheet,#productionPrintSheet *{visibility:visible!important}
+ #productionPrintSheet{display:block!important;position:absolute!important;left:0!important;top:0!important;width:100%!important;height:auto!important;overflow:visible!important;color:#111!important;background:#fff!important;font:6.4pt/1.12 Arial,sans-serif!important}
+ #productionPrintSheet .pws-header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5px solid #222;padding-bottom:3px;margin-bottom:4px}
+ #productionPrintSheet h1{font-size:14pt;margin:0}
+ #productionPrintSheet h2{font-size:8pt;margin:4px 0 2px;border-bottom:1px solid #aaa;padding-bottom:2px}
+ #productionPrintSheet .pws-muted{color:#555;font-size:6pt}
+ #productionPrintSheet .pws-top{display:grid;grid-template-columns:31% 69%;gap:5px;height:49mm;margin-bottom:3px}
+ #productionPrintSheet .pws-preview{border:1px solid #aaa;display:flex;align-items:center;justify-content:center;min-height:0;padding:2px;overflow:hidden}
+ #productionPrintSheet .pws-preview img{max-width:100%;max-height:100%;object-fit:contain}
+ #productionPrintSheet .pws-metrics{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:3px}
+ #productionPrintSheet .pws-metric{border:1px solid #ccc;padding:4px;display:flex;flex-direction:column;justify-content:center}
+ #productionPrintSheet .pws-metric span{display:block;color:#555;font-size:6pt}
+ #productionPrintSheet .pws-metric b{font-size:8pt}
+ #productionPrintSheet .pws-section-head{display:flex;justify-content:space-between;align-items:baseline}
+ #productionPrintSheet table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:6pt}
+ #productionPrintSheet th,#productionPrintSheet td{border:1px solid #bbb;padding:1.1mm 1.5mm;text-align:left;vertical-align:middle;line-height:1.05}
+ #productionPrintSheet th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #productionPrintSheet .pws-swatch{display:inline-block;width:3mm;height:3mm;border:1px solid #777;margin-right:1.2mm;vertical-align:middle;flex:none}
+ #productionPrintSheet .pws-color-cell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #productionPrintSheet .pws-total{font-size:7pt;font-weight:bold}
+ #productionPrintSheet .pws-note{font-size:5.5pt;color:#555;margin-top:2px}
+ #productionPrintSheet tr{break-inside:avoid}
+}
 </style>
 
 <style id="stitchdesk-cleanup-v13">
@@ -1939,14 +1964,33 @@ function exportProductionPDF(){
  const rows=Array.isArray(data.sequenceRows)?data.sequenceRows:[];
  const fmt=n=>Number.isFinite(Number(n))?Number(n).toLocaleString("en-IN"):"Not available";
  const val=n=>n==null||n===""?"Not available":String(n);
- const totalThread=rows.reduce((sum,r)=>sum+(Number.isFinite(r.threadLengthM)?r.threadLengthM:0),0),totals={};
- rows.forEach(r=>{const k=r.color||"Unknown";if(!totals[k])totals[k]={stitches:0,thread:0,code:r.threadCode||"",palette:r.palette||"",hex:r.decodedColor?.hex||""};totals[k].stitches+=Number(r.stitches)||0;if(Number.isFinite(r.threadLengthM))totals[k].thread+=r.threadLengthM});
- const colorRows=Object.entries(totals).map(([name,v])=>'<tr><td><i class="pws-swatch" style="background:'+(v.hex||"#ddd")+'"></i>'+escapeHTML(name)+'</td><td>'+fmt(v.stitches)+'</td><td>'+(v.thread?v.thread.toFixed(2)+" m":"Not available")+'</td><td>'+escapeHTML(v.code||"Not available")+'</td><td>'+escapeHTML(v.palette||"Not available")+'</td></tr>').join("");
- const sequenceRows=rows.map(r=>'<tr><td>'+escapeHTML(val(r.sequence))+'</td><td>'+escapeHTML(val(r.color))+'</td><td>'+fmt(r.stitches)+'</td><td>'+escapeHTML(val(r.threadCode))+'</td><td>'+(Number.isFinite(r.threadLengthM)?r.threadLengthM.toFixed(2)+" m":"Not available")+'</td></tr>').join("");
- const preview=$("preview").querySelector("img"),previewHTML=preview?'<img src="'+escapeHTML(preview.src)+'" alt="Embedded design preview">':'<span class="pws-muted">No embedded design preview available.</span>';
+ const swatch=r=>r.decodedColor?.hex||threadSwatch(r.color||"Unknown");
+ const totals={};
+ rows.forEach(r=>{
+  const key=r.color||"Unknown";
+  if(!totals[key])totals[key]={stitches:0,thread:0,hex:swatch(r)};
+  totals[key].stitches+=Number(r.stitches)||0;
+  if(Number.isFinite(r.threadLengthM))totals[key].thread+=r.threadLengthM;
+ });
+ const colorRows=Object.entries(totals).map(([name,v])=>
+  '<tr><td class="pws-color-cell"><i class="pws-swatch" style="background:'+v.hex+'"></i>'+escapeHTML(name)+'</td><td>'+fmt(v.stitches)+'</td><td>'+(v.thread?v.thread.toFixed(2)+" m":"Not available")+'</td></tr>'
+ ).join("");
+ const sequenceRows=rows.map((r,i)=>
+  '<tr><td>'+(i+1)+'</td><td class="pws-color-cell"><i class="pws-swatch" style="background:'+swatch(r)+'"></i>'+escapeHTML(r.color||"Unknown")+'</td><td>'+fmt(r.stitches)+'</td><td>'+(Number.isFinite(r.threadLengthM)?r.threadLengthM.toFixed(2)+" m":"Not available")+'</td></tr>'
+ ).join("");
+ const preview=$("preview").querySelector("img");
+ const previewHTML=preview?'<img src="'+escapeHTML(preview.src)+'" alt="Embroidery design preview">':'<span class="pws-muted">Preview unavailable</span>';
  const dims=data.dimensionsMm?data.dimensionsMm.width.toFixed(2)+" × "+data.dimensionsMm.height.toFixed(2)+" mm":"Not available";
- const metrics=[["Design name",data.designName],["Stitches",data.stitches],["Design size",dims],["Colors",data.colors],["Color changes",data.colorChanges],["Stops",data.stops],["Trims",data.trims],["Machine",data.machine],["Wilcom version",data.wilcomVersion],["Source file",currentFileName+".emb"],["Sequence records",rows.length],["Sequence stitch sum",fmt(data.sequenceStitchSum)]];
- productionPrintSheet.innerHTML='<div class="pws-header"><div><h1>Production Worksheet</h1><div>StitchDesk · EMB Production Report</div><div class="pws-muted">Generated from readable metadata in the selected EMB file</div></div><div style="text-align:right"><b>'+escapeHTML(data.designName||currentFileName)+'</b><div class="pws-muted">'+new Date().toLocaleString()+'</div></div></div><div class="pws-top"><div class="pws-preview">'+previewHTML+'</div><div class="pws-metrics">'+metrics.map(([k,v])=>'<div class="pws-metric"><span>'+escapeHTML(k)+'</span><b>'+escapeHTML(val(v))+'</b></div>').join("")+'</div></div><h2>Thread consumption by colour</h2><table><thead><tr><th>Thread / colour</th><th>Stitches</th><th>Estimated thread</th><th>Thread code</th><th>Palette</th></tr></thead><tbody>'+(colorRows||'<tr><td colspan="5">Thread colour records are not available.</td></tr>')+'</tbody></table><p><b>Calculated thread total:</b> '+(totalThread?totalThread.toFixed(2)+" m":"Not available")+'</p><h2>Stop / sequence list</h2><table><thead><tr><th>#</th><th>Thread / colour</th><th>Stitches</th><th>Thread code</th><th>Estimated thread</th></tr></thead><tbody>'+(sequenceRows||'<tr><td colspan="5">Sequence records are not available.</td></tr>')+'</tbody></table><p class="pws-note">Source: selected EMB file. Thread length is estimated from decoded sequence metadata, not measured consumption. Unavailable fields are not inferred. Object-level stitch types, underlay, density, stitch angle and machine runtime are not decoded. In the browser print dialog, choose Save as PDF.</p>';
+ const metrics=[["Design name",data.designName],["Total stitches",fmt(data.stitches)],["Design size",dims],["Colors",val(data.colors)],["Color changes",val(data.colorChanges)],["Stops",val(data.stops)],["Trims",val(data.trims)]];
+ const totalThread=rows.reduce((sum,r)=>sum+(Number.isFinite(r.threadLengthM)?r.threadLengthM:0),0);
+ productionPrintSheet.innerHTML=
+ '<div class="pws-header"><div><h1>Production Worksheet</h1><div class="pws-muted">STITCHDESK · EMBROIDERY PRODUCTION</div></div><div><b>'+escapeHTML(data.designName||currentFileName)+'</b></div></div>'+
+ '<div class="pws-top"><div class="pws-preview">'+previewHTML+'</div><div class="pws-metrics">'+metrics.map(([k,v])=>'<div class="pws-metric"><span>'+escapeHTML(k)+'</span><b>'+escapeHTML(val(v))+'</b></div>').join("")+'</div></div>'+
+ '<div class="pws-section-head"><h2>Thread consumption by colour</h2><span class="pws-total">Total: '+(totalThread?totalThread.toFixed(2)+" m":"Not available")+'</span></div>'+
+ '<table><colgroup><col style="width:56%"><col style="width:20%"><col style="width:24%"></colgroup><thead><tr><th>Thread / colour</th><th>Stitches</th><th>Thread length</th></tr></thead><tbody>'+(colorRows||'<tr><td colspan="3">Thread colour information not available.</td></tr>')+'</tbody></table>'+
+ '<h2>Stop / sequence list</h2>'+
+ '<table><colgroup><col style="width:7%"><col style="width:49%"><col style="width:22%"><col style="width:22%"></colgroup><thead><tr><th>#</th><th>Thread / colour</th><th>Stitches</th><th>Thread length</th></tr></thead><tbody>'+(sequenceRows||'<tr><td colspan="4">Sequence information not available.</td></tr>')+'</tbody></table>'+
+ '<p class="pws-note">Thread length is an estimate from decoded EMB sequence metadata. Unavailable values are not inferred.</p>';
  window.print();
 }
 productionPdfButton?.addEventListener("click",exportProductionPDF);
