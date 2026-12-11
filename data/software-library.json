@@ -30,6 +30,44 @@
             "mirrorUrl": "",
             "notes": ""
           }
+        ],
+        "shortcutFiles": [
+          {
+            "name": "Default",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1xqIIrgXHiKMaUJ_0R1waeBExukHQLHDX",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "New v1",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1ldLYeCShlEyFnHLWr5yIO8VXeqCi-Fqx",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "New v2",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1MsXHKvHM9c-SBhGiYSumuMMFGNZOILvZ",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "List v2",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          }
         ]
       },
       {
@@ -56,6 +94,44 @@
             "mirrorUrl": "",
             "notes": ""
           }
+        ],
+        "shortcutFiles": [
+          {
+            "name": "Default",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "New v1",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "New v2",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "List v2",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          }
         ]
       },
       {
@@ -63,14 +139,90 @@
         "platform": "Windows",
         "architecture": "",
         "releaseDate": "",
-        "files": []
+        "files": [],
+        "shortcutFiles": [
+          {
+            "name": "Default",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "New v1",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "New v2",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "List v2",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          }
+        ]
       },
       {
         "version": "2006",
         "platform": "Windows",
         "architecture": "",
         "releaseDate": "",
-        "files": []
+        "files": [],
+        "shortcutFiles": [
+          {
+            "name": "Default",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "New v1",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "New v2",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "List v2",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          }
+        ]
       },
       {
         "version": "Related files",
@@ -78,35 +230,6 @@
         "architecture": "",
         "releaseDate": "",
         "files": []
-      }
-    ],
-    "shortcutFiles": [
-      {
-        "name": "e4.2 Default shortcut file",
-        "type": "Shortcut file",
-        "format": "Download",
-        "size": "",
-        "downloadUrl": "https://drive.google.com/uc?export=download&id=1xqIIrgXHiKMaUJ_0R1waeBExukHQLHDX",
-        "mirrorUrl": "",
-        "notes": ""
-      },
-      {
-        "name": "e4.2 New v1 shortcut file",
-        "type": "Shortcut file",
-        "format": "Download",
-        "size": "",
-        "downloadUrl": "https://drive.google.com/uc?export=download&id=1ldLYeCShlEyFnHLWr5yIO8VXeqCi-Fqx",
-        "mirrorUrl": "",
-        "notes": ""
-      },
-      {
-        "name": "e4.2 New v2 shortcut file",
-        "type": "Shortcut file",
-        "format": "Download",
-        "size": "",
-        "downloadUrl": "https://drive.google.com/uc?export=download&id=1MsXHKvHM9c-SBhGiYSumuMMFGNZOILvZ",
-        "mirrorUrl": "",
-        "notes": ""
       }
     ]
   },
@@ -141,6 +264,35 @@
             "mirrorUrl": "",
             "notes": ""
           }
+        ],
+        "shortcutFiles": [
+          {
+            "name": "Default",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "New v1",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "List v1",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          }
         ]
       },
       {
@@ -167,6 +319,35 @@
             "mirrorUrl": "",
             "notes": ""
           }
+        ],
+        "shortcutFiles": [
+          {
+            "name": "Default",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1NCSZnMhzHDKLXAQLYLeq0VcmcGEKOadM",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "New v1",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1xzJheqJ7mnsxyEqMcsu3jnwa-3KexZj7",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "List v1",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          }
         ]
       },
       {
@@ -185,26 +366,6 @@
             "notes": ""
           }
         ]
-      }
-    ],
-    "shortcutFiles": [
-      {
-        "name": "WingsXP Default shortcut file",
-        "type": "Shortcut file",
-        "format": "Download",
-        "size": "",
-        "downloadUrl": "https://drive.google.com/uc?export=download&id=1NCSZnMhzHDKLXAQLYLeq0VcmcGEKOadM",
-        "mirrorUrl": "",
-        "notes": ""
-      },
-      {
-        "name": "WingsXP New v1 shortcut file",
-        "type": "Shortcut file",
-        "format": "Download",
-        "size": "",
-        "downloadUrl": "https://drive.google.com/uc?export=download&id=1xzJheqJ7mnsxyEqMcsu3jnwa-3KexZj7",
-        "mirrorUrl": "",
-        "notes": ""
       }
     ]
   },
@@ -239,6 +400,35 @@
             "mirrorUrl": "",
             "notes": ""
           }
+        ],
+        "shortcutFiles": [
+          {
+            "name": "Default",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1YYVbS38KylaKbLLCnS_GLrqC8vzHfhID",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "New v1",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1l5MzsXrNcDBoiAstVe92mncbf2GGfH2N",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "List v1",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          }
         ]
       },
       {
@@ -253,6 +443,35 @@
             "format": "Download",
             "size": "",
             "downloadUrl": "https://drive.google.com/uc?export=download&id=1qEGblzCo_ZyHgSPFKSYTYEMVQ5NrRESi",
+            "mirrorUrl": "",
+            "notes": ""
+          }
+        ],
+        "shortcutFiles": [
+          {
+            "name": "Default",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "New v1",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "List v1",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
             "mirrorUrl": "",
             "notes": ""
           }
@@ -273,6 +492,35 @@
             "mirrorUrl": "",
             "notes": ""
           }
+        ],
+        "shortcutFiles": [
+          {
+            "name": "Default",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "New v1",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "List v1",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          }
         ]
       },
       {
@@ -290,6 +538,35 @@
             "mirrorUrl": "",
             "notes": "Archive password: 123"
           }
+        ],
+        "shortcutFiles": [
+          {
+            "name": "Default",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "New v1",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "List v1",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          }
         ]
       },
       {
@@ -306,6 +583,35 @@
             "downloadUrl": "https://drive.google.com/uc?export=download&id=15fZRxEV8KY6XESAq1X9mJ_92TcxM0odd",
             "mirrorUrl": "",
             "notes": "Archive password: 123"
+          }
+        ],
+        "shortcutFiles": [
+          {
+            "name": "Default",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "New v1",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "List v1",
+            "type": "Shortcut file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "",
+            "mirrorUrl": "",
+            "notes": ""
           }
         ]
       },
@@ -334,26 +640,6 @@
             "notes": "Verify this file before running it."
           }
         ]
-      }
-    ],
-    "shortcutFiles": [
-      {
-        "name": "EMCAD Default shortcut file",
-        "type": "Shortcut file",
-        "format": "Download",
-        "size": "",
-        "downloadUrl": "https://drive.google.com/uc?export=download&id=1YYVbS38KylaKbLLCnS_GLrqC8vzHfhID",
-        "mirrorUrl": "",
-        "notes": ""
-      },
-      {
-        "name": "EMCAD New v1 shortcut file",
-        "type": "Shortcut file",
-        "format": "Download",
-        "size": "",
-        "downloadUrl": "https://drive.google.com/uc?export=download&id=1l5MzsXrNcDBoiAstVe92mncbf2GGfH2N",
-        "mirrorUrl": "",
-        "notes": ""
       }
     ]
   }
