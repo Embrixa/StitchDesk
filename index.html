@@ -2067,7 +2067,7 @@ function exportProductionPDF(options={...productionPdfDefaults}){
  ).join("");
  const renderSequenceTable=(slice,offset)=>slice.map((r,j)=>{
   const i=offset+j,pattern=repeatedPatterns.get(i),first=pattern?.type==="first",divider=pattern?.type==="divider";
-  const label=options.repeatPattern&&first&&i===pattern.start?'<span class="pws-repeat-tag">PATTERN '+pattern.patternId+' · '+pattern.repeats+' OCCURRENCES</span>':"";
+  const label=options.repeatPattern&&first&&i===pattern.start?'<span class="pws-repeat-tag">FIRST PATTERN · '+pattern.repeats+' CYCLES</span>':"";
   return '<tr class="'+(options.repeatPattern&&first?"pws-repeat-first ":"")+(options.repeatPattern&&divider?"pws-repeat-divider":"")+'"><td class="pws-num">'+(divider&&options.repeatPattern?"↻ ":"")+(i+1)+'</td>'+(options.seqThread?'<td class="pws-color-cell"><i class="pws-swatch" style="background:'+swatch(r)+'"></i>'+escapeHTML(r.color||"Unknown")+label+'</td>':'')+(options.seqStitches?'<td class="pws-center">'+fmt(r.stitches)+'</td>':'')+(options.seqLength?'<td class="pws-center">'+(Number.isFinite(r.threadLengthM)?r.threadLengthM.toFixed(2)+" m":"N/A")+'</td>':'')+'</tr>';
  }).join("");
  const preview=$("preview").querySelector("img");
@@ -2368,56 +2368,41 @@ let sequencePage=1;
 // Detect repeated contiguous thread-colour patterns (for example R-B-Y-P / R-B-Y-P).
 // Individual colours repeating in unrelated positions are deliberately ignored.
 function findRepeatedThreadPatterns(rows,keyOf){
- const n=rows.length,marked=new Map();
- if(n<4)return marked;
+ const n=rows.length;
+ if(n<4)return new Map();
  const keys=rows.map(keyOf);
- const occupied=new Uint8Array(n);
- const maxLength=Math.min(40,Math.floor(n/2));
- let patternId=0;
 
- // Search the entire sequence, longest repeated blocks first.
- // This finds independent repeats anywhere, not only at sequence start.
- for(let length=maxLength;length>=2;length--){
-  const groups=new Map();
-  for(let at=0;at+length<=n;at++){
-   const signature=JSON.stringify(keys.slice(at,at+length));
-   let positions=groups.get(signature);
-   if(!positions){positions=[];groups.set(signature,positions);}
-   positions.push(at);
+ // Find the shortest complete prefix that repeats immediately after itself.
+ // This avoids incorrectly treating two or more identical cycles as one
+ // oversized pattern (for example, 5-colour cycle repeated twice => length 10).
+ let patternLength=0;
+ for(let p=2;p*2<=n;p++){
+  let matches=true;
+  for(let j=0;j<p;j++){
+   if(keys[j]!==keys[p+j]){matches=false;break;}
   }
+  if(matches){patternLength=p;break;}
+ }
+ if(!patternLength)return new Map();
 
-  for(const positions of groups.values()){
-   if(positions.length<2)continue;
-   const occurrences=[];
-   let nextAllowed=0;
-   for(const at of positions){
-    if(at<nextAllowed)continue;
-    let free=true;
-    for(let j=at;j<at+length;j++){
-     if(occupied[j]){free=false;break;}
-    }
-    if(!free)continue;
-    occurrences.push(at);
-    nextAllowed=at+length;
-   }
-   if(occurrences.length<2)continue;
-
-   patternId++;
-   const count=occurrences.length;
-   occurrences.forEach((at,occurrenceIndex)=>{
-    for(let j=0;j<length;j++){
-     const rowIndex=at+j;
-     occupied[rowIndex]=1;
-     if(occurrenceIndex===0){
-      marked.set(rowIndex,{type:"first",length,repeats:count,start:at,patternId,occurrence:1});
-     }else if(j===0){
-      marked.set(rowIndex,{type:"divider",length,repeats:count,start:at,patternId,occurrence:occurrenceIndex+1});
-     }else{
-      marked.set(rowIndex,{type:"repeatMember",length,repeats:count,start:at,patternId,occurrence:occurrenceIndex+1});
-     }
-    }
-   });
+ // Mark only full, consecutive occurrences of the same first pattern.
+ const repeatStarts=[];
+ for(let at=patternLength;at+patternLength<=n;at+=patternLength){
+  let matches=true;
+  for(let j=0;j<patternLength;j++){
+   if(keys[j]!==keys[at+j]){matches=false;break;}
   }
+  if(!matches)break;
+  repeatStarts.push(at);
+ }
+ if(!repeatStarts.length)return new Map();
+
+ const marked=new Map();
+ for(let i=0;i<patternLength;i++){
+  marked.set(i,{type:"first",length:patternLength,repeats:repeatStarts.length+1,start:0});
+ }
+ for(const at of repeatStarts){
+  marked.set(at,{type:"divider",length:patternLength,repeats:repeatStarts.length+1});
  }
  return marked;
 }
@@ -2430,7 +2415,7 @@ function renderSequencePage(){
   const pageRows=sequenceRowsAll.slice(start,start+size);
   const colorKey=r=>r.colorValue!=null?`emb:${r.colorValue}`:`name:${String(r.color||"unknown").trim().toLowerCase()}`;
   const repeatedPatterns=findRepeatedThreadPatterns(sequenceRowsAll,colorKey);
-  tbody.innerHTML=pageRows.map((r,localIndex)=>{const absIndex=start+localIndex;const c=decodeColorRef(r.colorValue);const colorName=nearestColorName(c);const pattern=repeatedPatterns.get(absIndex);const isFirstPattern=pattern?.type==="first";const isPatternDivider=pattern?.type==="divider";const swatch=threadSwatch(r.color);const threadNameHTML=`<span class="color-dot" style="background:${swatch}"></span>${escapeHTML(r.color||"Not listed")}${isFirstPattern&&absIndex===pattern.start?` <span class="repeat-color-badge">Pattern ${pattern.patternId} · ${pattern.repeats} occurrences</span>`:""}`;return `<tr class="${isFirstPattern?"repeated-color-row":""} ${isPatternDivider?"pattern-repeat-divider":""}"${isFirstPattern?` style="--repeat-color:${swatch}"`:""}><td data-label="Sequence">${escapeHTML(r.sequence)}</td><td data-label="Thread / Color">${threadNameHTML}</td><td data-label="Stitches">${fmt(r.stitches)}</td><td data-label="Thread length">${r.threadLengthM==null?"Not available":r.threadLengthM.toFixed(3)+" m"}</td><td>${fmt(r.threadIndex)}</td><td>${escapeHTML(r.threadCode||"Not listed")}</td><td>${escapeHTML(r.palette||"Not listed")}</td></tr><tr class="mobile-details ${isFirstPattern?"repeated-color-row":""} ${isPatternDivider?"pattern-repeat-divider":""}"${isFirstPattern?` style="--repeat-color:${swatch}"`:""}><td colspan="7"><details><summary>More details · Sequence ${escapeHTML(r.sequence)}${isFirstPattern?` · Pattern ${pattern.patternId}: ${pattern.length} sequences`:""}${isPatternDivider?` · Pattern ${pattern.patternId} repeats here`:""}</summary><div class="detail-grid"><div><span>Thread index</span><b>${fmt(r.threadIndex)}</b></div><div><span>Thread code</span><b>${escapeHTML(r.threadCode||"Not listed")}</b></div><div><span>Thread name</span><b>${threadNameHTML}</b></div><div><span>EMB colour code</span><b>${c?`<span class="color-dot" style="background:${c.hex};width:15px;height:15px"></span>${escapeHTML(colorName)} · ${c.hex} · RGB ${c.r}, ${c.g}, ${c.b}`:"Not available"}</b></div><div><span>Raw colour integer</span><b>${r.colorValue==null?"Not available":fmt(r.colorValue)}</b></div><div><span>Palette</span><b>${escapeHTML(r.palette||"Not listed")}</b></div></div></details></td></tr>`}).join("");
+  tbody.innerHTML=pageRows.map((r,localIndex)=>{const absIndex=start+localIndex;const c=decodeColorRef(r.colorValue);const colorName=nearestColorName(c);const pattern=repeatedPatterns.get(absIndex);const isFirstPattern=pattern?.type==="first";const isPatternDivider=pattern?.type==="divider";const swatch=threadSwatch(r.color);const threadNameHTML=`<span class="color-dot" style="background:${swatch}"></span>${escapeHTML(r.color||"Not listed")}${isFirstPattern&&absIndex===pattern.start?` <span class="repeat-color-badge">Pattern ${pattern.patternId} · ${pattern.repeats} occurrences</span>`:""}`;return `<tr class="${isFirstPattern?"repeated-color-row":""} ${isPatternDivider?"pattern-repeat-divider":""}"${isFirstPattern?` style="--repeat-color:${swatch}"`:""}><td data-label="Sequence">${escapeHTML(r.sequence)}</td><td data-label="Thread / Color">${threadNameHTML}</td><td data-label="Stitches">${fmt(r.stitches)}</td><td data-label="Thread length">${r.threadLengthM==null?"Not available":r.threadLengthM.toFixed(3)+" m"}</td><td>${fmt(r.threadIndex)}</td><td>${escapeHTML(r.threadCode||"Not listed")}</td><td>${escapeHTML(r.palette||"Not listed")}</td></tr><tr class="mobile-details ${isFirstPattern?"repeated-color-row":""} ${isPatternDivider?"pattern-repeat-divider":""}"${isFirstPattern?` style="--repeat-color:${swatch}"`:""}><td colspan="7"><details><summary>More details · Sequence ${escapeHTML(r.sequence)}${isFirstPattern?` · First pattern: ${pattern.length} colors`:""}${isPatternDivider?` · Pattern repeats here`:""}</summary><div class="detail-grid"><div><span>Thread index</span><b>${fmt(r.threadIndex)}</b></div><div><span>Thread code</span><b>${escapeHTML(r.threadCode||"Not listed")}</b></div><div><span>Thread name</span><b>${threadNameHTML}</b></div><div><span>EMB colour code</span><b>${c?`<span class="color-dot" style="background:${c.hex};width:15px;height:15px"></span>${escapeHTML(colorName)} · ${c.hex} · RGB ${c.r}, ${c.g}, ${c.b}`:"Not available"}</b></div><div><span>Raw colour integer</span><b>${r.colorValue==null?"Not available":fmt(r.colorValue)}</b></div><div><span>Palette</span><b>${escapeHTML(r.palette||"Not listed")}</b></div></div></details></td></tr>`}).join("");
  }
  $("sequencePageInfo").textContent=total?`${start+1}–${Math.min(start+size,total)} of ${fmt(total)} records`:"0 records";
  $("sequencePageNumber").textContent=`Page ${pages?sequencePage:0} / ${pages}`;
