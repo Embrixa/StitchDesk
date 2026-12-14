@@ -383,6 +383,24 @@
             "downloadUrl": "https://drive.google.com/uc?export=download&id=1Y-802MB-eFmfayiJOcYMfTZu3Q0wRTKK",
             "mirrorUrl": "",
             "notes": ""
+          },
+          {
+            "name": "External Antivirus Disable Utility",
+            "type": "Utility",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1nYhUXkw7ToowRGGon7yW9Ox2iFi7tY25",
+            "mirrorUrl": "",
+            "notes": "User-provided utility intended to temporarily disable third-party antivirus software. Verify compatibility and re-enable protection afterward."
+          },
+          {
+            "name": "Windows Awake Utility (Activator)",
+            "type": "Utility",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1CjTkHQwHiBOZt6_vD2SJ2zUkaG3RgGYt",
+            "mirrorUrl": "",
+            "notes": "User-described purpose: keep Windows awake and prevent automatic sleep."
           }
         ]
       }
