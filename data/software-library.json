@@ -229,7 +229,26 @@
         "platform": "Windows",
         "architecture": "",
         "releaseDate": "",
-        "files": []
+        "files": [
+          {
+            "name": "LDK Error 0x7101 Troubleshooting",
+            "type": "Troubleshooting file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1IIz5GkoURPkF6gb5hY4IYsnns0b2_3aU",
+            "mirrorUrl": "",
+            "notes": ""
+          },
+          {
+            "name": "Internet Access Configuration",
+            "type": "Configuration file",
+            "format": "Download",
+            "size": "",
+            "downloadUrl": "https://drive.google.com/uc?export=download&id=1J5WLV3TaqFMV9CVHK-dQnOVV18UFZYir",
+            "mirrorUrl": "",
+            "notes": ""
+          }
+        ]
       }
     ]
   },
