@@ -385,7 +385,7 @@
             "notes": ""
           },
           {
-            "name": "External Antivirus Disable Utility",
+            "name": "Antivirus Disable",
             "type": "Utility",
             "format": "Download",
             "size": "",
@@ -394,7 +394,7 @@
             "notes": "User-provided utility intended to temporarily disable third-party antivirus software. Verify compatibility and re-enable protection afterward."
           },
           {
-            "name": "Windows Awake Utility (Activator)",
+            "name": "Activator",
             "type": "Utility",
             "format": "Download",
             "size": "",
