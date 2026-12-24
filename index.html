@@ -2695,6 +2695,15 @@ const $ = id => document.getElementById(id);
     const readTutorialSetting=(name,fallback)=>{try{const value=JSON.parse(localStorage.getItem("stitchdesk-tutorial-setting-"+name)||"null");return value==null?fallback:value;}catch{return fallback;}};
     try{localStorage.setItem("stitchdesk-last-tutorial-session",JSON.stringify({softwareId:software.id,version:String(version.version),savedAt:Date.now()}));if(readTutorialSetting("remember-software",true))localStorage.setItem("stitchdesk-last-tutorial-software",software.id);}catch{}
     const entries=[...(software.tutorials||[]),...(version.tutorials||[])];
+    // Re-enable course actions whenever a new course is opened.
+    // A previous empty course disables these shared buttons on the overlay.
+    [".tutorial-save",".tutorial-share",".tutorial-youtube",".tutorial-downloader",".tutorial-pip",".tutorial-complete",".tutorial-prev",".tutorial-next"].forEach(selector=>{
+      const button=tutorialOverlay.querySelector(selector);
+      if(button)button.disabled=entries.length===0;
+    });
+    const shareButton=tutorialOverlay.querySelector(".tutorial-share");
+    if(shareButton)shareButton.textContent="↗ Share";
+
     const key="stitchdesk-tutorial-progress-"+software.id+"-"+version.version;
     const noteKey=key+"-notes",bookmarkKey=key+"-bookmarks",qaKey=key+"-qa",historyKey=key+"-history",watchKey=key+"-watch-state",watchProgressKey=key+"-watch-progress";
     let savedWatch={index:0,time:0};try{savedWatch=JSON.parse(localStorage.getItem(watchKey)||'{"index":0,"time":0}')||savedWatch;}catch{}
