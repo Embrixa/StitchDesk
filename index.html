@@ -1806,7 +1806,8 @@ body details[class~="technical"] { display:none !important; visibility:hidden !i
 <style id="tutorial-history-and-counts">
 .tutorial-qa-count,.tutorial-chapter-count,.tutorial-notes-count,.tutorial-download-count,.tutorial-bookmark-count{font-variant-numeric:tabular-nums}
 </style>
-<style id="tutorial-ui-final-fix">
+<style id="tutorial-ui-final-fix">html.tutorial-open,html.tutorial-open body{overflow:hidden!important;overscroll-behavior:none!important}
+
 .tutorial-overlay{position:fixed!important;inset:0!important;z-index:10000!important;display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;padding:clamp(8px,1.2vw,18px)!important;overflow:hidden!important;background:rgba(5,5,9,.88)!important;backdrop-filter:blur(8px)}
 .tutorial-overlay[hidden]{display:none!important}
 .tutorial-shell{box-sizing:border-box!important;width:min(98vw,1900px)!important;height:min(94dvh,1160px)!important;max-width:1900px!important;max-height:94dvh!important;min-height:0!important;margin:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;border-radius:20px!important}
@@ -2357,9 +2358,9 @@ const $ = id => document.getElementById(id);
     const key="stitchdesk-tutorial-progress-"+software.id+"-"+version.version;
     const noteKey=key+"-notes",bookmarkKey=key+"-bookmarks",qaKey=key+"-qa",historyKey=key+"-history";
     let currentIndex=0,activeSide="playlist",activeDetail="about",completed=[],bookmarks=[],filterMode="all",sortAscending=true,qaItems=[],historyItems=[];try{qaItems=JSON.parse(localStorage.getItem(qaKey)||"[]");if(!Array.isArray(qaItems))qaItems=[];}catch{qaItems=[];}try{historyItems=JSON.parse(localStorage.getItem(historyKey)||"[]");if(!Array.isArray(historyItems))historyItems=[];}catch{historyItems=[];}
-    try{completed=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(completed))completed=[];}catch{completed=[];}
+    try{completed=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(completed))completed=[];}catch{completed=[];}completed=[...new Set(completed.filter(index=>Number.isInteger(index)&&index>=0&&index<entries.length))];
     const $t=selector=>tutorialOverlay.querySelector(selector);
-    try{bookmarks=JSON.parse(localStorage.getItem(bookmarkKey)||"[]");if(!Array.isArray(bookmarks))bookmarks=[];}catch{bookmarks=[];}
+    try{bookmarks=JSON.parse(localStorage.getItem(bookmarkKey)||"[]");if(!Array.isArray(bookmarks))bookmarks=[];}catch{bookmarks=[];}bookmarks=[...new Set(bookmarks.filter(index=>Number.isInteger(index)&&index>=0&&index<entries.length))];historyItems=[...new Set(historyItems.filter(index=>Number.isInteger(index)&&index>=0&&index<entries.length))];
     const titleOf=item=>item?.title||"Untitled tutorial";
     $t(".tutorial-heading").textContent=software.name+" · Tutorials";
     $t(".tutorial-subheading").textContent=version.version+" · Step by Step Video Lessons";
@@ -2432,7 +2433,7 @@ const $ = id => document.getElementById(id);
     tutorialOverlay.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>{filterMode=button.dataset.filter;tutorialOverlay.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b===button));renderPlaylist();}));
     // Course overview details are displayed in the sidebar summary cards.
     tutorialOverlay.querySelectorAll("[data-side-tab]").forEach(button=>button.addEventListener("click",()=>renderSideTab(button.dataset.sideTab)));
-    tutorialOverlay.querySelectorAll("[data-detail-tab]").forEach(button=>button.addEventListener("click",()=>renderDetail(button.dataset.detailTab)));
+    tutorialOverlay.querySelectorAll("[data-detail-tab]").forEach(button=>button.addEventListener("click",()=>{const tab=button.dataset.detailTab;renderDetail(tab);const rail=tab==="downloads"?"downloads":tab==="bookmarks"?"bookmarks":"tutorials";tutorialOverlay.querySelectorAll("[data-rail]").forEach(b=>b.classList.toggle("active",b.dataset.rail===rail));}));
     $t(".tutorial-prev").onclick=()=>{if(currentIndex>0)selectVideo(currentIndex-1);};
     $t(".tutorial-next").onclick=()=>{if(currentIndex<entries.length-1)selectVideo(currentIndex+1);};
     $t(".tutorial-complete").onclick=()=>{if(completed.includes(currentIndex))completed=completed.filter(x=>x!==currentIndex);else completed.push(currentIndex);saveProgress();renderPlaylist();updateProgress();};
