@@ -2673,6 +2673,7 @@ const $ = id => document.getElementById(id);
   let tutorialHistoryStateActive=false;
   function closeTutorialOverlay(fromPopState=false){
     if(tutorialOverlay.hidden)return;
+    try{window.__stitchdeskTutorialSessionCleanup?.();window.__stitchdeskTutorialSessionCleanup=null;}catch(error){console.warn("Tutorial session cleanup failed:",error);}
     tutorialOverlay.hidden=true;
     tutorialOverlay.classList.remove("tutorial-soft-hidden");
     tutorialOverlay.dataset.initialized="false";
@@ -2695,6 +2696,9 @@ const $ = id => document.getElementById(id);
     const readTutorialSetting=(name,fallback)=>{try{const value=JSON.parse(localStorage.getItem("stitchdesk-tutorial-setting-"+name)||"null");return value==null?fallback:value;}catch{return fallback;}};
     try{localStorage.setItem("stitchdesk-last-tutorial-session",JSON.stringify({softwareId:software.id,version:String(version.version),savedAt:Date.now()}));if(readTutorialSetting("remember-software",true))localStorage.setItem("stitchdesk-last-tutorial-software",software.id);}catch{}
     const entries=[...(software.tutorials||[]),...(version.tutorials||[])];
+    // Stop the previous course's timer/player before reusing the shared tutorial UI.
+    try{window.__stitchdeskTutorialSessionCleanup?.();}catch(error){console.warn("Previous tutorial session cleanup failed:",error);}
+
     // Re-enable course actions whenever a new course is opened.
     // A previous empty course disables these shared buttons on the overlay.
     [".tutorial-save",".tutorial-share",".tutorial-youtube",".tutorial-downloader",".tutorial-pip",".tutorial-complete",".tutorial-prev",".tutorial-next"].forEach(selector=>{
@@ -2820,9 +2824,8 @@ const $ = id => document.getElementById(id);
     function updateWatchProgressUI(index,time,duration){
       const total=duration||parseDuration(entries[index]?.duration)||0,pct=total?Math.min(100,Math.max(0,time/total*100)):0;
       const bar=tutorialItems.querySelector('[data-watch-bar="'+index+'"]');if(bar)bar.style.width=pct+"%";
-      const label=formatTime(time)+" / "+formatTime(total);
-      const badge=tutorialItems.querySelector('[data-watch-time="'+index+'"]');if(badge)badge.textContent=label;
-      if(index===currentIndex)$t(".tutorial-duration").textContent=label;
+      // Keep lesson duration labels stable. Live elapsed time belongs to the YouTube controls.
+      if(index===currentIndex)$t(".tutorial-duration").textContent="Duration: "+formatTime(total);
     }
     function loadYouTubeApi(){
       if(window.YT?.Player)return Promise.resolve();
@@ -2846,6 +2849,13 @@ const $ = id => document.getElementById(id);
         watchSaveTimer=setInterval(saveWatchPosition,1000);
       }catch(error){console.warn("Tutorial playback position tracking unavailable:",error);}
     }
+    function cleanupTutorialSession(){
+      if(watchSaveTimer){clearInterval(watchSaveTimer);watchSaveTimer=null;}
+      try{saveWatchPosition();}catch{}
+      try{youtubePlayer?.destroy?.();}catch{}
+      youtubePlayer=null;
+    }
+    window.__stitchdeskTutorialSessionCleanup=cleanupTutorialSession;
     document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")saveWatchPosition();});
     function selectVideo(index,shouldAutoplay=true){
       if(index<0||index>=entries.length)return;
@@ -2859,7 +2869,7 @@ const $ = id => document.getElementById(id);
       $t(".tutorial-level").textContent=item.lessonType||"Video lesson";if($t(".tutorial-difficulty"))$t(".tutorial-difficulty").textContent=item.difficulty||"Beginner";const chapters=Array.isArray(item.chapters)?item.chapters:[];$t(".tutorial-chapter-count").textContent="("+chapters.length+")";
       const frame=$t(".tutorial-video");
       let resumeAt=0;if(readTutorialSetting("autoresume",true)!==false){try{const saved=watchProgress[index];if(saved&&!saved.ended)resumeAt=Math.max(0,Number(saved.time)||0);}catch{}}
-      $t(".tutorial-duration").textContent=formatTime(resumeAt)+" / "+formatTime(watchProgress[index]?.duration||parseDuration(item.duration));
+      $t(".tutorial-duration").textContent="Duration: "+formatTime(watchProgress[index]?.duration||parseDuration(item.duration));
       shouldAutoplay=shouldAutoplay&&readTutorialSetting("autoplay",true)!==false;
       frame.innerHTML=id?'<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay='+(shouldAutoplay?1:0)+'&playsinline=1&controls=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" title="'+esc(titleOf(item))+'" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>':'<div class="tutorial-placeholder"><div><strong>Video link unavailable</strong>Add a valid YouTube URL to this tutorial entry.</div></div>';
       const trackedFrame=frame.querySelector("iframe");if(trackedFrame)attachTrackedPlayer(trackedFrame,index,resumeAt,shouldAutoplay);
