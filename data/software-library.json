@@ -77,6 +77,14 @@
             "mirrorUrl": "",
             "notes": ""
           }
+        ],
+        "tutorials": [
+          {
+            "title": "Video 001",
+            "url": "https://www.youtube.com/watch?v=BQZ6C5g9Yj0",
+            "duration": "",
+            "description": ""
+          }
         ]
       },
       {
