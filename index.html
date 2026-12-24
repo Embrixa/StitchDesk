@@ -2422,12 +2422,28 @@ const $ = id => document.getElementById(id);
   },{passive:false});
   window.addEventListener("pointerup",event=>{
     if(!universalDrag||event.pointerId!==universalDrag.pointerId)return;
-    if(universalDrag.moved)universalSuppressClick=true;
+    const wasDrag=universalDrag.moved;
     universalDrag=null;
+    if(wasDrag){
+      universalSuppressClick=true;
+      // Browsers may omit the synthetic click after a drag. Never let that
+      // stale suppression state swallow the next intentional button click.
+      setTimeout(()=>{universalSuppressClick=false;},0);
+    }else{
+      universalSuppressClick=false;
+    }
   });
-  window.addEventListener("pointercancel",event=>{if(universalDrag&&event.pointerId===universalDrag.pointerId)universalDrag=null;});
+  window.addEventListener("pointercancel",event=>{
+    if(universalDrag&&event.pointerId===universalDrag.pointerId)universalDrag=null;
+    universalSuppressClick=false;
+  });
   universalFab.addEventListener("click",event=>{
-    if(universalSuppressClick){universalSuppressClick=false;event.preventDefault();event.stopPropagation();return;}
+    if(universalSuppressClick){
+      universalSuppressClick=false;
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
     toggleUniversalTutorial();
   });
   universalFab.addEventListener("keydown",event=>{
