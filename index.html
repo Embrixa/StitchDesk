@@ -2716,9 +2716,9 @@ async function openFile(file){
 // Google Drive link import for the existing EMB and DST viewers.
 function stitchDriveFileId(value){
  let url;try{url=new URL(String(value||"").trim())}catch(_){throw Error("Enter a valid Google Drive sharing URL.")}
- if(!/(^|\\.)drive\\.google\\.com$/i.test(url.hostname)&&url.hostname!=="docs.google.com")throw Error("Only Google Drive file links are supported.");
+ if(!/(^|\.)drive\.google\.com$/i.test(url.hostname)&&url.hostname!=="docs.google.com")throw Error("Only Google Drive file links are supported.");
  let id=url.searchParams.get("id");
- if(!id){const m=url.pathname.match(/\\/file\\/d\\/([a-zA-Z0-9_-]+)/)||url.pathname.match(/\\/d\\/([a-zA-Z0-9_-]+)/);if(m)id=m[1]}
+ if(!id){const m=url.pathname.match(/\/file\/d\/([a-zA-Z0-9_-]+)/)||url.pathname.match(/\/d\/([a-zA-Z0-9_-]+)/);if(m)id=m[1]}
  if(!id||!/^[a-zA-Z0-9_-]{10,}$/.test(id))throw Error("Could not find a valid Drive file ID in this link.");
  return id;
 }
