@@ -2882,7 +2882,7 @@ const $ = id => document.getElementById(id);
     tutorialOverlay.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>{filterMode=button.dataset.filter;tutorialOverlay.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b===button));renderPlaylist();}));
     // Course overview details are displayed in the sidebar summary cards.
     tutorialOverlay.querySelectorAll("[data-side-tab]").forEach(button=>button.addEventListener("click",()=>renderSideTab(button.dataset.sideTab)));
-    tutorialOverlay.querySelectorAll("[data-detail-tab]").forEach(button=>button.addEventListener("click",()=>{const tab=button.dataset.detailTab;renderDetail(tab);const rail=tab==="downloads"?"downloads":tab==="bookmarks"?"bookmarks":"tutorials";tutorialOverlay.querySelectorAll("[data-rail]").forEach(b=>b.classList.toggle("active",b.dataset.rail===rail));}));
+    tutorialOverlay.querySelectorAll("[data-detail-tab]").forEach(button=>button.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();renderDetail(button.dataset.detailTab);}));
     $t(".tutorial-prev").onclick=()=>{if(currentIndex>0)selectVideo(currentIndex-1);};
     $t(".tutorial-next").onclick=()=>{if(currentIndex<entries.length-1)selectVideo(currentIndex+1);};
     $t(".tutorial-complete").onclick=()=>{if(completed.includes(currentIndex))completed=completed.filter(x=>x!==currentIndex);else completed.push(currentIndex);saveProgress();renderPlaylist();updateProgress();};
