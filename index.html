@@ -2388,6 +2388,7 @@ const $ = id => document.getElementById(id);
   }catch{placeUniversalFab(Math.max(0,innerWidth-92),Math.max(0,Math.round(innerHeight*.19)),false);}
   window.addEventListener("resize",()=>{const r=universalFab.getBoundingClientRect();placeUniversalFab(r.left,r.top);});
   function toggleUniversalTutorial(){
+    if(!softwareData.length){universalPanel.hidden=false;universalResults.innerHTML='<p class="universal-empty">Loading tutorial library...</p>';return;}
     if(tutorialOverlay.hidden||tutorialOverlay.dataset.initialized!=="true"){
       const first=softwareData.find(software=>software.versions?.some(version=>[...(software.tutorials||[]),...(version.tutorials||[])].length));
       if(!first){universalPanel.hidden=false;renderUniversalTutorials();return;}
@@ -2406,23 +2407,32 @@ const $ = id => document.getElementById(id);
       document.documentElement.style.setProperty("overscroll-behavior","auto","important");document.body.style.setProperty("overscroll-behavior","auto","important");
     }
   }
+  let universalSuppressClick=false;
   universalFab.addEventListener("pointerdown",event=>{
     if(event.button!==0)return;
     const r=universalFab.getBoundingClientRect();
     universalDrag={pointerId:event.pointerId,dx:event.clientX-r.left,dy:event.clientY-r.top,startX:event.clientX,startY:event.clientY,moved:false};
+    universalSuppressClick=false;
   });
   window.addEventListener("pointermove",event=>{
     if(!universalDrag||event.pointerId!==universalDrag.pointerId)return;
     const dx=event.clientX-universalDrag.startX,dy=event.clientY-universalDrag.startY;
-    if(Math.hypot(dx,dy)>9)universalDrag.moved=true;
-    if(universalDrag.moved){event.preventDefault();placeUniversalFab(event.clientX-universalDrag.dx,event.clientY-universalDrag.dy);}
+    if(Math.hypot(dx,dy)>8)universalDrag.moved=true;
+    if(universalDrag.moved){universalSuppressClick=true;event.preventDefault();placeUniversalFab(event.clientX-universalDrag.dx,event.clientY-universalDrag.dy);}
   },{passive:false});
   window.addEventListener("pointerup",event=>{
     if(!universalDrag||event.pointerId!==universalDrag.pointerId)return;
-    const moved=universalDrag.moved;universalDrag=null;
-    if(!moved)toggleUniversalTutorial();
+    if(universalDrag.moved)universalSuppressClick=true;
+    universalDrag=null;
   });
   window.addEventListener("pointercancel",event=>{if(universalDrag&&event.pointerId===universalDrag.pointerId)universalDrag=null;});
+  universalFab.addEventListener("click",event=>{
+    if(universalSuppressClick){universalSuppressClick=false;event.preventDefault();event.stopPropagation();return;}
+    toggleUniversalTutorial();
+  });
+  universalFab.addEventListener("keydown",event=>{
+    if(event.key==="Enter"||event.key===" "){event.preventDefault();toggleUniversalTutorial();}
+  });
   universalWrap.querySelector("#universal-tutorial-hide").addEventListener("click",()=>{universalPanel.hidden=true;});
   let universalTab="videos";
   function buildUniversalTutorialIndex(source=softwareData){
