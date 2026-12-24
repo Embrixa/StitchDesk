@@ -1976,36 +1976,82 @@ const $ = id => document.getElementById(id);
   }
   function openTutorials(software,version){
     const entries=[...(software.tutorials||[]),...(version.tutorials||[])];
-    tutorialOverlay.querySelector(".tutorial-heading").textContent=software.name+" · Tutorials";
-    tutorialOverlay.querySelector(".tutorial-subheading").textContent=version.version+" · Video lessons";
-    tutorialOverlay.querySelector(".tutorial-count").textContent=entries.length+" "+(entries.length===1?"video":"videos");
+    const key="stitchdesk-tutorial-progress-"+software.id+"-"+version.version;
+    const noteKey=key+"-notes";
+    let currentIndex=0,activeSide="playlist",activeDetail="about",completed=[];
+    try{completed=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(completed))completed=[];}catch{completed=[];}
+    const $t=selector=>tutorialOverlay.querySelector(selector);
+    const titleOf=item=>item?.title||"Untitled tutorial";
+    $t(".tutorial-heading").textContent=software.name+" · Tutorials";
+    $t(".tutorial-subheading").textContent=version.version+" · Step by Step Video Lessons";
+    $t(".tutorial-count").textContent=entries.length+" "+(entries.length===1?"video":"videos");
+    $t(".tutorial-course-name").textContent=version.version+" Tutorial Course";
+    $t(".tutorial-course-meta").textContent=entries.length+" Videos";
     tutorialOverlay.hidden=false;
-    const searchBox=tutorialOverlay.querySelector(".tutorial-search");
-    searchBox.value="";
-    function selectVideo(item,index){
-      tutorialItems.querySelectorAll(".tutorial-item").forEach((el,i)=>el.classList.toggle("active",i===index));
-      tutorialOverlay.querySelector(".tutorial-current-title").textContent=String(index+1).padStart(2,"0")+" · "+item.title;
-      const id=youtubeId(item.url||"");
-      const frame=tutorialOverlay.querySelector(".tutorial-video");
-      frame.innerHTML=id?'<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1" title="'+esc(item.title)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>':'<div class="tutorial-placeholder"><div><strong>Video link unavailable</strong>Add a valid YouTube URL to this tutorial entry.</div></div>';
-      tutorialOverlay.querySelector(".tutorial-description").textContent=item.description||"";
+    const searchBox=$t(".tutorial-search");searchBox.value="";
+    function saveProgress(){try{localStorage.setItem(key,JSON.stringify(completed));}catch{}}
+    function updateProgress(){
+      const pct=entries.length?Math.round(completed.length/entries.length*100):0;
+      $t(".tutorial-progress-label").textContent=completed.length+" / "+entries.length+" ("+pct+"%)";
+      $t(".tutorial-progress-track i").style.width=pct+"%";
+      $t(".tutorial-complete").textContent=completed.includes(currentIndex)?"✓ Completed · Mark incomplete":"✓ Mark as Completed";
+      $t(".tutorial-complete").classList.toggle("is-complete",completed.includes(currentIndex));
     }
-    function renderItems(){
+    function renderPlaylist(){
       const q=searchBox.value.trim().toLowerCase();
-      const visible=entries.map((item,index)=>({item,index})).filter(x=>(x.item.title||"").toLowerCase().includes(q));
+      const visible=entries.map((item,index)=>({item,index})).filter(x=>titleOf(x.item).toLowerCase().includes(q));
       tutorialItems.innerHTML=visible.length?visible.map(({item,index})=>{
         const id=youtubeId(item.url||""),thumb=item.thumbnail||(id?"https://img.youtube.com/vi/"+id+"/mqdefault.jpg":"");
-        return '<button type="button" class="tutorial-item" data-tutorial-index="'+index+'">'+
+        return '<button type="button" class="tutorial-item '+(index===currentIndex?"active":"")+'" data-tutorial-index="'+index+'">'+
           (thumb?'<img class="tutorial-thumb" src="'+esc(thumb)+'" alt="" loading="lazy">':'<span class="tutorial-thumb"></span>')+
-          '<span><b>'+String(index+1).padStart(2,"0")+'. '+esc(item.title||"Untitled tutorial")+'</b><small>'+esc(item.duration||"Video tutorial")+'</small></span></button>';
-      }).join(""):'<div class="tutorial-empty"><b>'+ (entries.length?"No matching videos":"Tutorials coming soon") +'</b>'+(entries.length?"Try another search.":"YouTube video links and thumbnails have not been added for this software yet.")+'</div>';
-      tutorialItems.querySelectorAll(".tutorial-item").forEach(button=>button.addEventListener("click",()=>selectVideo(entries[Number(button.dataset.tutorialIndex)],Number(button.dataset.tutorialIndex))));
+          '<span class="tutorial-item-copy"><b>'+String(index+1).padStart(2,"0")+'. '+esc(titleOf(item))+'</b><small>'+esc(item.duration||"Video tutorial")+'</small></span>'+
+          '<span class="tutorial-item-status">'+(completed.includes(index)?"✓":"")+'</span></button>';
+      }).join(""):'<div class="tutorial-empty"><b>'+(entries.length?"No matching videos":"Tutorials coming soon")+'</b>'+(entries.length?"Try another search.":"Add YouTube video links to populate this playlist.")+'</div>';
+      tutorialItems.querySelectorAll(".tutorial-item").forEach(button=>button.addEventListener("click",()=>selectVideo(Number(button.dataset.tutorialIndex))));
     }
-    renderItems();
-    searchBox.oninput=renderItems;
-    tutorialOverlay.querySelector(".tutorial-current-title").textContent=entries.length?"Select a video from the playlist":"No tutorial videos added";
-    tutorialOverlay.querySelector(".tutorial-video").innerHTML='<div class="tutorial-placeholder"><div><strong>'+ (entries.length?"Choose a lesson":"Tutorials coming soon") +'</strong>'+(entries.length?"Select a video from the left playlist to play it here.":"Add YouTube video links to the software library to populate this playlist.")+'</div></div>';
-    tutorialOverlay.querySelector(".tutorial-description").textContent="";
+    function renderSideTab(tab){
+      activeSide=tab;
+      tutorialOverlay.querySelectorAll("[data-side-tab]").forEach(b=>b.classList.toggle("active",b.dataset.sideTab===tab));
+      tutorialItems.hidden=tab!=="playlist";
+      const panel=$t(".tutorial-side-content");panel.hidden=tab==="playlist";
+      if(tab==="chapters")panel.innerHTML='<div class="tutorial-empty"><b>Chapter list unavailable</b>Chapter timestamps have not been supplied for these videos.</div>';
+      if(tab==="notes"){let saved="";try{saved=localStorage.getItem(noteKey)||"";}catch{}panel.innerHTML='<label class="tutorial-notes-label">Your course notes</label><textarea class="tutorial-notes" placeholder="Write your notes for this course...">'+esc(saved)+'</textarea><small class="tutorial-notes-status">Notes are saved in this browser.</small>';panel.querySelector("textarea").addEventListener("input",e=>{try{localStorage.setItem(noteKey,e.target.value);}catch{}});}
+      if(tab==="resources"){const files=[...(version.files||[]),...(version.shortcutFiles||[])];panel.innerHTML=files.length?files.map(file=>{const url=file.downloadUrl||file.mirrorUrl;return '<div class="tutorial-resource"><span>↓ '+esc(file.name)+'</span>'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open ↗</a>':'<small>Unavailable</small>')+'</div>';}).join(""):'<div class="tutorial-empty"><b>No resources added</b>Resources for this software version will appear here.</div>';}
+    }
+    function renderDetail(tab){
+      activeDetail=tab;
+      tutorialOverlay.querySelectorAll("[data-detail-tab]").forEach(b=>b.classList.toggle("active",b.dataset.detailTab===tab));
+      const panel=$t(".tutorial-detail-panel"),item=entries[currentIndex];
+      if(tab==="about")panel.innerHTML='<div class="tutorial-about"><div class="tutorial-channel"><span class="tutorial-channel-avatar">▶</span><div><b>'+esc(item?.channel||"YouTube tutorial")+'</b><small>Video lesson</small></div></div><p>'+esc(item?.description||"Watch this lesson and use your notes to record the important steps.")+'</p></div>';
+      if(tab==="chapters")panel.innerHTML='<div class="tutorial-empty">Chapter timestamps are not available for this video yet.</div>';
+      if(tab==="notes"){let saved="";try{saved=localStorage.getItem(noteKey+"-"+currentIndex)||"";}catch{}panel.innerHTML='<textarea class="tutorial-notes" placeholder="Write notes for this video...">'+esc(saved)+'</textarea><small class="tutorial-notes-status">Saved locally in this browser.</small>';panel.querySelector("textarea").addEventListener("input",e=>{try{localStorage.setItem(noteKey+"-"+currentIndex,e.target.value);}catch{}});}
+      if(tab==="downloads"){const files=[...(version.files||[]),...(version.shortcutFiles||[])];panel.innerHTML=files.length?files.map(file=>{const url=file.downloadUrl||file.mirrorUrl;return '<div class="tutorial-resource"><span>↓ '+esc(file.name)+'</span>'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Download ↗</a>':'<small>Unavailable</small>')+'</div>';}).join(""):'<div class="tutorial-empty">No downloads are attached to this software version.</div>';}
+      if(tab==="qa")panel.innerHTML='<div class="tutorial-empty"><b>Questions &amp; answers</b>Open this lesson on YouTube to ask questions and view creator replies.</div>';
+    }
+    function selectVideo(index){
+      if(index<0||index>=entries.length)return;
+      currentIndex=index;const item=entries[index],id=youtubeId(item.url||"");
+      $t(".tutorial-number").textContent=String(index+1).padStart(2,"0");
+      $t(".tutorial-current-title").textContent=titleOf(item);
+      $t(".tutorial-duration").textContent="Duration: "+(item.duration||"Not specified");
+      $t(".tutorial-version-label").textContent=version.version;
+      $t(".tutorial-level").textContent=item.level||"Video lesson";
+      const frame=$t(".tutorial-video");
+      frame.innerHTML=id?'<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1" title="'+esc(titleOf(item))+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>':'<div class="tutorial-placeholder"><div><strong>Video link unavailable</strong>Add a valid YouTube URL to this tutorial entry.</div></div>';
+      renderPlaylist();renderDetail(activeDetail);updateProgress();
+    }
+    searchBox.oninput=renderPlaylist;
+    $t(".tutorial-filter").onclick=()=>{searchBox.value="";renderPlaylist();searchBox.focus();};
+    tutorialOverlay.querySelectorAll("[data-side-tab]").forEach(button=>button.addEventListener("click",()=>renderSideTab(button.dataset.sideTab)));
+    tutorialOverlay.querySelectorAll("[data-detail-tab]").forEach(button=>button.addEventListener("click",()=>renderDetail(button.dataset.detailTab)));
+    $t(".tutorial-prev").onclick=()=>selectVideo(currentIndex-1);
+    $t(".tutorial-next").onclick=()=>selectVideo(currentIndex+1);
+    $t(".tutorial-complete").onclick=()=>{if(completed.includes(currentIndex))completed=completed.filter(x=>x!==currentIndex);else completed.push(currentIndex);saveProgress();renderPlaylist();updateProgress();};
+    $t(".tutorial-save").onclick=()=>{try{const saved=JSON.parse(localStorage.getItem("stitchdesk-saved-tutorials")||"[]");const id=software.id+"-"+version.version;if(saved.includes(id)){localStorage.setItem("stitchdesk-saved-tutorials",JSON.stringify(saved.filter(x=>x!==id)));$t(".tutorial-save").textContent="☆ Save";}else{saved.push(id);localStorage.setItem("stitchdesk-saved-tutorials",JSON.stringify(saved));$t(".tutorial-save").textContent="★ Saved";}}catch{}};
+    $t(".tutorial-share").onclick=()=>{const url=entries[currentIndex]?.url||location.href;if(navigator.share)navigator.share({title:titleOf(entries[currentIndex]),url}).catch(()=>{});else if(navigator.clipboard?.writeText){navigator.clipboard.writeText(url);$t(".tutorial-share").textContent="✓ Copied";}};
+    $t(".tutorial-youtube").onclick=()=>{const url=entries[currentIndex]?.url;if(url)window.open(url,"_blank","noopener,noreferrer");};
+    renderSideTab("playlist");renderPlaylist();renderDetail("about");
+    if(entries.length)selectVideo(0);else{updateProgress();$t(".tutorial-current-title").textContent="No tutorial videos added";}
   }
   tutorialOverlay.querySelector(".tutorial-close").addEventListener("click",()=>{tutorialOverlay.hidden=true;tutorialOverlay.querySelector(".tutorial-video").innerHTML="";});
   tutorialOverlay.addEventListener("click",event=>{if(event.target===tutorialOverlay){tutorialOverlay.hidden=true;tutorialOverlay.querySelector(".tutorial-video").innerHTML="";}});
