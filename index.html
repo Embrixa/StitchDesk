@@ -2061,6 +2061,16 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
  .tutorial-side-content{height:auto!important;max-height:50dvh!important;overflow-y:auto!important}
  .tutorial-video{max-height:none!important}
 }
+
+/* Restore the full-width 16:9 video area used by the earlier player view. */
+.tutorial-overlay:not([hidden]) .tutorial-player .tutorial-video{
+  display:block!important;width:100%!important;height:auto!important;min-height:0!important;
+  max-width:none!important;max-height:none!important;aspect-ratio:16/9!important;
+  flex:0 0 auto!important;overflow:hidden!important;
+}
+.tutorial-overlay:not([hidden]) .tutorial-player .tutorial-video iframe{
+  display:block!important;width:100%!important;height:100%!important;min-height:0!important;
+}
 </style>
 </head>
 <body>
