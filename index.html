@@ -1656,6 +1656,71 @@ html.tutorial-open,html.tutorial-open body{overflow:hidden!important}
  .tutorial-playlist,.tutorial-player{width:100%!important}
  .tutorial-items,.tutorial-side-content{overflow:visible!important}
 }
+
+/* Final tutorial card layout: lesson number | thumbnail | text */
+.tutorial-overlay .tutorial-item{
+  position:relative;
+  display:grid;
+  grid-template-columns:30px 116px minmax(0,1fr);
+  gap:10px;
+  align-items:center;
+  min-width:0;
+  padding:9px 34px 9px 9px;
+  text-align:left;
+}
+.tutorial-overlay .tutorial-item-number{
+  grid-column:1;
+  grid-row:1;
+  width:28px;
+  height:28px;
+  justify-self:center;
+  align-self:center;
+}
+.tutorial-overlay .tutorial-thumb-wrap{
+  grid-column:2;
+  grid-row:1;
+  width:100%;
+  max-width:180px;
+  min-width:0;
+}
+.tutorial-overlay .tutorial-item-copy{
+  grid-column:3;
+  grid-row:1;
+  width:100%;
+  min-width:0;
+  overflow:hidden;
+}
+.tutorial-overlay .tutorial-item-copy b{
+  display:block;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.tutorial-overlay .tutorial-item-status{
+  position:absolute;
+  right:11px;
+  top:50%;
+  transform:translateY(-50%);
+  grid-column:auto;
+  grid-row:auto;
+}
+@media(max-width:760px){
+  .tutorial-overlay .tutorial-item{
+    grid-template-columns:28px minmax(100px,34%) minmax(0,1fr);
+    gap:8px;
+    padding:8px 29px 8px 7px;
+  }
+  .tutorial-overlay .tutorial-item-number{
+    width:26px;
+    height:26px;
+  }
+  .tutorial-overlay .tutorial-item-thumb-wrap{width:100%}
+  .tutorial-overlay .tutorial-thumb-wrap{
+    width:100%;
+    max-width:none;
+  }
+  .tutorial-overlay .tutorial-item-status{right:8px}
+}
 </style>
 </head>
 <body>
