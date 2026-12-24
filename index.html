@@ -1587,7 +1587,6 @@ body details[class~="technical"] { display:none !important; visibility:hidden !i
 
 <style id="tutorial-zoom-responsive-v2">
 /* Reference-accurate tutorial workspace with zoom-safe responsive sizing. */
-.tutorial-course-overview{display:none!important}
 .tutorial-overlay{
   box-sizing:border-box;
   width:100%;
@@ -2236,7 +2235,7 @@ const $ = id => document.getElementById(id);
       const pct=entries.length?Math.round(completed.length/entries.length*100):0;
       $t(".tutorial-progress-label").textContent=completed.length+" / "+entries.length+" ("+pct+"%)";
       $t(".tutorial-progress-track i").style.width=pct+"%";
-      $t(".tutorial-stat-total").textContent=entries.length;$t(".tutorial-stat-completed").textContent=completed.length;$t(".tutorial-stat-progress").textContent=pct+"%";
+      if($t(".tutorial-stat-total"))$t(".tutorial-stat-total").textContent=entries.length;if($t(".tutorial-stat-completed"))$t(".tutorial-stat-completed").textContent=completed.length;if($t(".tutorial-stat-progress"))$t(".tutorial-stat-progress").textContent=pct+"%";
       const totalSeconds=entries.reduce((sum,item)=>{const p=String(item.duration||"").split(":").map(Number);return sum+(p.length===2?p[0]*60+p[1]:p.length===3?p[0]*3600+p[1]*60+p[2]:0);},0);$t(".tutorial-stat-duration").textContent=Math.floor(totalSeconds/60)+":"+String(totalSeconds%60).padStart(2,"0");
       $t(".tutorial-complete").textContent=completed.includes(currentIndex)?"✓ Completed · Mark incomplete":"✓ Mark as Completed";
       $t(".tutorial-complete").classList.toggle("is-complete",completed.includes(currentIndex));
