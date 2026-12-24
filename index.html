@@ -2640,7 +2640,7 @@ const $ = id => document.getElementById(id);
       $t(".tutorial-version-label").textContent=version.version;
       $t(".tutorial-level").textContent=item.lessonType||"Video lesson";if($t(".tutorial-difficulty"))$t(".tutorial-difficulty").textContent=item.difficulty||"Beginner";const chapters=Array.isArray(item.chapters)?item.chapters:[];$t(".tutorial-chapter-count").textContent="("+chapters.length+")";
       const frame=$t(".tutorial-video");
-      let resumeAt=0;try{const saved=watchProgress[index];if(saved&&!saved.ended)resumeAt=Math.max(0,Number(saved.time)||0);}catch{}
+      let resumeAt=0;if(readLocal("stitchdesk-tutorial-setting-autoresume",true)!==false){try{const saved=watchProgress[index];if(saved&&!saved.ended)resumeAt=Math.max(0,Number(saved.time)||0);}catch{}}
       $t(".tutorial-duration").textContent=formatTime(resumeAt)+" / "+formatTime(watchProgress[index]?.duration||parseDuration(item.duration));
       frame.innerHTML=id?'<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay='+(shouldAutoplay?1:0)+'&playsinline=1&controls=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" title="'+esc(titleOf(item))+'" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>':'<div class="tutorial-placeholder"><div><strong>Video link unavailable</strong>Add a valid YouTube URL to this tutorial entry.</div></div>';
       const trackedFrame=frame.querySelector("iframe");if(trackedFrame)attachTrackedPlayer(trackedFrame,index,resumeAt,shouldAutoplay);
