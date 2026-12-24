@@ -2067,7 +2067,7 @@ const $ = id => document.getElementById(id);
     const software=Number.isInteger(softwareIndex)?softwareData[softwareIndex]:null;
     const version=software?.versions?.find(v=>String(v.version)===String(button.getAttribute("data-tutorial-version")));
     if(!software||!version){console.error("StitchDesk tutorial: software/version not found",softwareIndex,button.getAttribute("data-tutorial-version"));return;}
-    try{openTutorials(software,version);}catch(error){console.error("StitchDesk tutorial failed to open:",error);window.alert("Tutorial open nahi ho paya. Page refresh karke dobara try karein.");}
+    try{openTutorials(software,version);}catch(error){console.error("StitchDesk tutorial failed to open:",error);window.alert("Tutorial error: "+(error?.message||String(error))+". Browser Console (F12) mein details dekhein.");}
   };
   grid.querySelectorAll(".library-software").forEach(card=>{
     const versions=softwareData[Number(card.dataset.softwareIndex)]?.versions||[];
