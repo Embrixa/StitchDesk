@@ -2517,10 +2517,10 @@ const $ = id => document.getElementById(id);
       const url=entries[currentIndex]?.url;if(!url)return;
       let copied=false;
       try{await navigator.clipboard.writeText(url);copied=true;}catch(error){console.warn("Clipboard copy failed:",error);}
-      window.open("https://ytgot.com/","_blank","noopener,noreferrer");
+      window.open("https://ripify.co/","_blank","noopener,noreferrer");
       const button=$t(".tutorial-downloader");
       const original=button.textContent;
-      button.textContent=copied?"✓ Link Copied · Paste in YtGot":"Open YtGot · Copy link manually";
+      button.textContent=copied?"✓ Link Copied · Paste in Ripify":"Open Ripify · Copy link manually";
       setTimeout(()=>{button.textContent=original;},3500);
     };
     $t(".tutorial-pip").onclick=async()=>{
