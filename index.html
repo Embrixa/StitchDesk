@@ -2174,6 +2174,7 @@ const $ = id => document.getElementById(id);
     try{const u=new URL(url);if(u.hostname.includes("youtu.be"))return u.pathname.slice(1).split("/")[0];return u.searchParams.get("v")||((u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)||[])[1]||"");}catch{return "";}
   }
   function openTutorials(software,version){
+    try{localStorage.setItem("stitchdesk-last-tutorial-session",JSON.stringify({softwareId:software.id,version:String(version.version),savedAt:Date.now()}));}catch{}
     const entries=[...(software.tutorials||[]),...(version.tutorials||[])];
     const key="stitchdesk-tutorial-progress-"+software.id+"-"+version.version;
     const noteKey=key+"-notes",bookmarkKey=key+"-bookmarks",qaKey=key+"-qa",historyKey=key+"-history",watchKey=key+"-watch-state";
@@ -2381,6 +2382,21 @@ const $ = id => document.getElementById(id);
      const parsed=JSON.parse(await response.text());
      softwareData=normalizeLibrary(parsed);
      renderLibrary();
+     if(!window.__stitchdeskRestoredTutorial){
+       window.__stitchdeskRestoredTutorial=true;
+       try{
+         const last=JSON.parse(localStorage.getItem("stitchdesk-last-tutorial-session")||"null");
+         if(last&&Date.now()-Number(last.savedAt||0)<1000*60*60*24*90){
+           const software=softwareData.find(item=>String(item.id)===String(last.softwareId));
+           const version=software?.versions?.find(item=>String(item.version)===String(last.version));
+           if(software&&version&&[...(software.tutorials||[]),...(version.tutorials||[])].length){
+             openTutorials(software,version);
+             const card=grid.querySelector('.library-software[data-software-index="'+softwareData.indexOf(software)+'"]');
+             if(card)card.open=true;
+           }
+         }
+       }catch(error){console.warn("Could not restore last tutorial:",error);}
+     }
    }catch(err){
      if(!softwareData.length){
        grid.innerHTML='<div class="library-empty"><div class="library-empty-icon">↓</div><h3>Software downloads are being prepared</h3><p>The download library is temporarily unavailable. Please try again later.</p></div>';
