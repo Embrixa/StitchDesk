@@ -2185,7 +2185,28 @@ const $ = id => document.getElementById(id);
     try{completed=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(completed))completed=[];}catch{completed=[];}completed=[...new Set(completed.filter(index=>Number.isInteger(index)&&index>=0&&index<entries.length))];
     const $t=selector=>tutorialOverlay.querySelector(selector);
     try{bookmarks=JSON.parse(localStorage.getItem(bookmarkKey)||"[]");if(!Array.isArray(bookmarks))bookmarks=[];}catch{bookmarks=[];}bookmarks=[...new Set(bookmarks.filter(index=>Number.isInteger(index)&&index>=0&&index<entries.length))];historyItems=[...new Set(historyItems.filter(index=>Number.isInteger(index)&&index>=0&&index<entries.length))];
-    const titleOf=item=>item?.title||"Untitled tutorial";
+    const youtubeTitleKey=key+"-youtube-title-cache";
+    let youtubeTitles={};try{youtubeTitles=JSON.parse(localStorage.getItem(youtubeTitleKey)||"{}")||{};}catch{youtubeTitles={};}
+    const titleOf=item=>{const id=youtubeId(item?.url||"");return (id&&youtubeTitles[id])||item?.title||"Untitled tutorial";};
+    async function fetchAutomaticYouTubeTitles(){
+      const pending=entries.map(item=>({item,id:youtubeId(item?.url||"")})).filter(x=>x.id&&!youtubeTitles[x.id]);
+      if(!pending.length)return;
+      let changed=false;
+      await Promise.all(pending.map(async({item,id})=>{
+        try{
+          const endpoint="https://www.youtube.com/oembed?format=json&url="+encodeURIComponent(item.url);
+          const response=await fetch(endpoint,{credentials:"omit"});
+          if(!response.ok)return;
+          const data=await response.json();
+          if(typeof data.title==="string"&&data.title.trim()){youtubeTitles[id]=data.title.trim();changed=true;}
+        }catch(error){console.warn("Automatic YouTube title lookup failed:",id,error);}
+      }));
+      if(changed){
+        try{localStorage.setItem(youtubeTitleKey,JSON.stringify(youtubeTitles));}catch{}
+        renderPlaylist();
+        if(entries[currentIndex])$t(".tutorial-current-title").textContent=titleOf(entries[currentIndex]);
+      }
+    }
     $t(".tutorial-heading").textContent=software.name+" · Tutorials";
     $t(".tutorial-subheading").textContent=version.version+" · Step by Step Video Lessons";
     $t(".tutorial-course-name").textContent=version.version+" Tutorial Course";
@@ -2344,6 +2365,7 @@ const $ = id => document.getElementById(id);
       if(!fallback)window.open("https://www.youtube.com/watch?v="+encodeURIComponent(id),"_blank");
     };
     tutorialOverlay.querySelectorAll("[data-rail]").forEach(button=>button.addEventListener("click",()=>{const target=button.dataset.rail;tutorialOverlay.querySelectorAll("[data-rail]").forEach(b=>b.classList.toggle("active",b===button));if(target==="tutorials")renderSideTab("playlist");else if(target==="downloads"){renderSideTab("playlist");renderDetail("downloads");tutorialOverlay.querySelectorAll("[data-rail]").forEach(b=>b.classList.toggle("active",b.dataset.rail==="downloads"));}else if(target==="bookmarks"){renderSideTab("playlist");renderDetail("bookmarks");tutorialOverlay.querySelectorAll("[data-rail]").forEach(b=>b.classList.toggle("active",b.dataset.rail==="bookmarks"));}else if(target==="progress"||target==="courses"){renderSideTab("playlist");$t(".tutorial-course-overview").hidden=false;$t(".tutorial-course-overview").scrollIntoView({behavior:"smooth",block:"nearest"});tutorialOverlay.querySelectorAll("[data-rail]").forEach(b=>b.classList.toggle("active",b.dataset.rail===target));}else if(target==="history")renderSideTab("history");else if(target==="settings"){tutorialOverlay.classList.toggle("tutorial-compact-mode");button.setAttribute("aria-pressed",String(tutorialOverlay.classList.contains("tutorial-compact-mode")));button.title=tutorialOverlay.classList.contains("tutorial-compact-mode")?"Compact layout enabled":"Toggle compact layout";}else if(target==="home")closeTutorialOverlay();}));$t(".tutorial-view-details").onclick=()=>{const overview=$t(".tutorial-course-overview");overview.classList.toggle("is-expanded");$t(".tutorial-view-details").textContent=overview.classList.contains("is-expanded")?"Show Less ↑":"View Details ↗";overview.scrollIntoView({behavior:"smooth",block:"nearest"});};renderSideTab("playlist");renderPlaylist();renderDetail("about");
+    fetchAutomaticYouTubeTitles();
     if(entries.length)selectVideo(Number.isInteger(savedWatch.index)&&savedWatch.index>=0&&savedWatch.index<entries.length?savedWatch.index:0);else{updateProgress();$t(".tutorial-current-title").textContent="No tutorial videos added";[".tutorial-prev",".tutorial-next",".tutorial-complete",".tutorial-save",".tutorial-share",".tutorial-youtube",".tutorial-pip"].forEach(selector=>{$t(selector).disabled=true;});}
   }
   tutorialOverlay.querySelector(".tutorial-close").addEventListener("click",()=>closeTutorialOverlay());
