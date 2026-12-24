@@ -1802,8 +1802,8 @@ body details[class~="technical"] { display:none !important; visibility:hidden !i
     <section class="cost-panel">
       <h3>Embroidery Area Dimensions (cm):</h3>
       <div class="cost-dimension-grid">
-        <label class="cost-dimension">Width: <strong><output id="costWidthValue">15</output> cm</strong><input id="costWidth" type="range" min="1" max="40" value="15"></label>
-        <label class="cost-dimension">Height: <strong><output id="costHeightValue">15</output> cm</strong><input id="costHeight" type="range" min="1" max="40" value="15"></label>
+        <label>Width (cm)<input id="costWidth" type="number" min="0.1" step="0.1" value="15"></label>
+        <label>Height (cm)<input id="costHeight" type="number" min="0.1" step="0.1" value="15"></label>
       </div>
       <h3 style="margin-top:28px">Stitch Density &amp; Fill Type:</h3>
       <div class="cost-density-grid">
@@ -3326,7 +3326,6 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
   else if(/denim|twill/i.test(fabric)){needle="90/14";stabilizer="50g Tear-away Stabilizer";}
   else if(/knit|jersey/i.test(fabric)){needle="75/11 Ballpoint";stabilizer="Medium cut-away + water-soluble topping";}
   if(metallic){needle="90/14 Metallic";stabilizer+="; use metallic-compatible thread path";}
-  $("costWidthValue").textContent=w;$("costHeightValue").textContent=h;
   $("costDimensions").textContent=w+" × "+h+" cm";
   $("costStitches").textContent=fmt(stitches);
   $("costThread").textContent="~"+Math.round(threadM)+" m";
