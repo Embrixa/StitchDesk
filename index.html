@@ -1881,6 +1881,12 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 .tutorial-setting-actions{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 @media(max-width:760px){.tutorial-library-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tutorial-library-lesson{align-items:stretch;flex-wrap:wrap}.tutorial-library-lesson .tutorial-side-chapter{flex-basis:100%}}
 </style>
+
+<style id="tutorial-independent-rail-views">
+.tutorial-overlay .tutorial-player[hidden]{display:none!important}
+.tutorial-layout.tutorial-rail-page{grid-template-columns:minmax(0,1fr)!important}
+.tutorial-layout.tutorial-rail-page .tutorial-playlist{border-right:0!important;max-width:none!important}
+</style>
 </head>
 <body>
 <header id="appHeader" class="app-header">
@@ -2581,6 +2587,7 @@ const $ = id => document.getElementById(id);
     }
     function renderSideTab(tab){
       [".tutorial-side-tabs",".tutorial-search-row",".tutorial-course-summary",".tutorial-filter-panel"].forEach(q=>{const el=$t(q);if(el)el.hidden=false;});
+      $t(".tutorial-player").hidden=false;$t(".tutorial-layout").classList.remove("tutorial-rail-page");
       activeSide=tab;
       tutorialOverlay.querySelectorAll("[data-side-tab]").forEach(b=>b.classList.toggle("active",b.dataset.sideTab===tab));
       tutorialItems.hidden=tab!=="playlist";
@@ -2725,7 +2732,7 @@ const $ = id => document.getElementById(id);
       if(!fallback)window.open("https://www.youtube.com/watch?v="+encodeURIComponent(id),"_blank");
     };
     function renderRailPage(target){
-      const panel=$t(".tutorial-side-content");[".tutorial-side-tabs",".tutorial-search-row",".tutorial-course-summary",".tutorial-filter-panel",".tutorial-items",".tutorial-course-overview"].forEach(q=>{const el=$t(q);if(el)el.hidden=true;});panel.hidden=false;
+      const panel=$t(".tutorial-side-content");[".tutorial-side-tabs",".tutorial-search-row",".tutorial-course-summary",".tutorial-filter-panel",".tutorial-items",".tutorial-course-overview"].forEach(q=>{const el=$t(q);if(el)el.hidden=true;});$t(".tutorial-player").hidden=true;$t(".tutorial-layout").classList.add("tutorial-rail-page");panel.hidden=false;
       const list=(Array.isArray(softwareData)?softwareData:[]).filter(s=>["wilcom-embroiderystudio","wingsxp","emcad"].includes(String(s.id)));
       const lessonCount=s=>(s.versions||[]).reduce((n,v)=>n+(v.tutorials||[]).length,0)+(s.tutorials||[]).length;const primaryVersion=s=>(s.versions||[]).find(v=>(v.tutorials||[]).length)|| (s.versions||[]).find(v=>!String(v.version).toLowerCase().includes("related")) || (s.versions||[])[0];const courseCard=s=>'<button type="button" class="tutorial-side-chapter" data-open-software="'+esc(s.id)+'"><b>'+esc(s.name||s.title||"Software")+'</b><small>'+lessonCount(s)+' lessons</small></button>';
       const readTutorialData=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key)||"null");return value==null?fallback:value;}catch{return fallback;}};
@@ -2739,7 +2746,7 @@ const $ = id => document.getElementById(id);
         const field=target==="bookmarks"?"-bookmarks":"-history";
         const records=allCourseItems.flatMap(x=>{const ids=readTutorialData(x.key+field,[]),watch=readTutorialData(x.key+"-watch-progress",{});return(Array.isArray(ids)?ids:[]).map((index,order)=>({...x,index:Number(index),order,watch:watch[index]||{}})).filter(x=>Number.isInteger(x.index)&&x.index>=0&&x.index<lessonItems(x.s,x.v).length);}).sort((a,b)=>target==="history"?(Number(b.watch.updatedAt)||b.order)-(Number(a.watch.updatedAt)||a.order):b.order-a.order);
         panel.innerHTML='<div class="tutorial-library-page"><h2>'+(target==="bookmarks"?"Bookmarked Lessons":"Watch History")+'</h2><p>'+(target==="bookmarks"?"Saved lessons from every software and version.":"Recently opened lessons and their saved playback positions.")+'</p>'+(target==="history"?'<button type="button" data-clear-history>Clear history</button>':"")+(records.length?records.map(x=>'<div class="tutorial-library-lesson"><button type="button" class="tutorial-side-chapter" data-open-software="'+esc(x.s.id)+'" data-open-version="'+esc(x.v.version)+'" data-open-index="'+x.index+'"><b>'+esc(x.item.title||"Untitled tutorial")+'</b><small>'+esc(x.s.name)+' · '+esc(x.v.version)+(target==="history"?" · Last position "+formatTime(x.watch.time||0):"")+'</small></button>'+(target==="bookmarks"?'<button type="button" data-remove-bookmark="'+esc(x.s.id)+'" data-remove-version="'+esc(x.v.version)+'" data-remove-index="'+x.index+'">Remove</button>':'<button type="button" data-open-software="'+esc(x.s.id)+'" data-open-version="'+esc(x.v.version)+'" data-open-index="'+x.index+'">Resume</button>')+'</div>').join(""):'<div class="tutorial-empty">'+(target==="bookmarks"?"No saved lessons yet.":"No watch history yet.")+'</div>')+'</div>';
-        panel.querySelectorAll("[data-open-software]").forEach(b=>b.addEventListener("click",()=>{const sw=list.find(x=>x.id===b.dataset.openSoftware),ver=sw&&(sw.versions||[]).find(x=>String(x.version)===b.dataset.openVersion);if(sw&&ver)openTutorials(sw,ver,Number(b.dataset.openIndex)||0);}));
+
         panel.querySelectorAll("[data-remove-bookmark]").forEach(b=>b.addEventListener("click",()=>{const sw=list.find(x=>x.id===b.dataset.removeBookmark),ver=sw&&(sw.versions||[]).find(x=>String(x.version)===b.dataset.removeVersion);if(!sw||!ver)return;const k=courseKey(sw,ver)+"-bookmarks",items=readTutorialData(k,[]).filter(i=>Number(i)!==Number(b.dataset.removeIndex));try{localStorage.setItem(k,JSON.stringify(items));}catch{}renderRailPage("bookmarks");}));
         panel.querySelector("[data-clear-history]")?.addEventListener("click",()=>{allCourseItems.forEach(x=>{try{localStorage.setItem(x.key+"-history","[]");}catch{}});renderRailPage("history");});
       }
