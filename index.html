@@ -2399,7 +2399,7 @@ const $ = id => document.getElementById(id);
     }
     tutorialOverlay.hidden=false;
     document.documentElement.classList.add("tutorial-open");
-    const searchBox=$t(".tutorial-search");searchBox.value="";
+    const searchBox=$t(".tutorial-search");const searchStorageKey=key+"-search";try{searchBox.value=localStorage.getItem(searchStorageKey)||"";}catch{searchBox.value="";}
     function saveProgress(){try{localStorage.setItem(key,JSON.stringify(completed));}catch{}}
     function updateProgress(){
       const pct=entries.length?Math.round(completed.length/entries.length*100):0;
@@ -2507,7 +2507,7 @@ const $ = id => document.getElementById(id);
       const trackedFrame=frame.querySelector("iframe");if(trackedFrame)attachTrackedPlayer(trackedFrame,index,resumeAt);
       renderPlaylist();renderDetail(activeDetail);updateProgress();
     }
-    searchBox.oninput=renderPlaylist;
+    searchBox.oninput=()=>{try{localStorage.setItem(searchStorageKey,searchBox.value);}catch(error){console.warn("Could not save tutorial search:",error);}renderPlaylist();};
     $t(".tutorial-filter").onclick=()=>{$t(".tutorial-filter-panel").hidden=!$t(".tutorial-filter-panel").hidden;};
     $t(".tutorial-sort").onclick=()=>{sortAscending=!sortAscending;renderPlaylist();};
     tutorialOverlay.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>{filterMode=button.dataset.filter;tutorialOverlay.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b===button));renderPlaylist();}));
