@@ -2084,6 +2084,50 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
   display:none!important;
 }
 </style>
+<style id="tutorial-playlist-gallery-view">
+.tutorial-playlist-groups{
+ display:grid!important;
+ grid-template-columns:repeat(auto-fill,minmax(155px,1fr))!important;
+ gap:12px!important;
+ max-height:min(42vh,390px)!important;
+ overflow-y:auto!important;
+ padding:2px 4px 12px 2px!important;
+ margin:0 0 12px!important;
+}
+.tutorial-playlist-group{
+ position:relative!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ justify-content:flex-start!important;
+ gap:0!important;
+ min-width:0!important;
+ min-height:0!important;
+ padding:0!important;
+ overflow:hidden!important;
+ border:1px solid var(--md-outline)!important;
+ border-radius:14px!important;
+ background:var(--md-surface2)!important;
+ color:var(--md-text)!important;
+ text-align:left!important;
+ transition:border-color .18s,transform .18s,box-shadow .18s!important;
+}
+.tutorial-playlist-group:hover{transform:translateY(-2px);border-color:var(--md-primary)!important;box-shadow:0 7px 20px rgba(0,0,0,.18)!important}
+.tutorial-playlist-group.active{border:1.5px solid var(--md-primary)!important;background:color-mix(in srgb,var(--md-primary) 9%,var(--md-surface2))!important}
+.tutorial-playlist-art{
+ display:flex;align-items:center;justify-content:center;position:relative;
+ min-height:92px;width:100%;overflow:hidden;
+ background:radial-gradient(circle at 78% 20%,color-mix(in srgb,var(--md-primary) 42%,transparent),transparent 42%),linear-gradient(135deg,var(--md-surface3),var(--md-surface));
+}
+.tutorial-playlist-mark{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--md-primary);color:var(--md-on-primary);font-size:21px;box-shadow:0 5px 18px rgba(0,0,0,.2)}
+.tutorial-playlist-art-label{position:absolute;left:9px;bottom:7px;color:var(--md-muted);font-size:8px;font-weight:850;letter-spacing:1px}
+.tutorial-playlist-info{display:flex;flex-direction:column;gap:6px;min-width:0;padding:11px 12px 13px}
+.tutorial-playlist-info b{font-size:12px!important;line-height:1.35;overflow-wrap:anywhere}
+.tutorial-playlist-info small{color:var(--md-muted)!important;font-size:10px!important}
+.tutorial-playlist-open{position:absolute;right:10px;bottom:12px;color:var(--md-primary);font-size:20px;line-height:1}
+@media(max-width:900px){.tutorial-playlist-groups{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:480px){.tutorial-playlist-groups{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.tutorial-playlist-art{min-height:76px}}
+</style>
 </head>
 <body>
 <header id="appHeader" class="app-header">
@@ -2782,7 +2826,7 @@ const $ = id => document.getElementById(id);
       wrap.innerHTML=availablePlaylists.map(v=>{
         const count=(software.tutorials||[]).length+(v.tutorials||[]).length;
         const selected=String(v.version)===String(version.version);
-        return '<button type="button" class="tutorial-playlist-group '+(selected?"active":"")+'" data-playlist-version="'+esc(v.version)+'" aria-current="'+(selected?"true":"false")+'"><b>'+esc(v.version)+' Tutorial Course</b><small>'+count+' '+(count===1?"video":"videos")+'</small></button>';
+        return '<button type="button" class="tutorial-playlist-group '+(selected?"active":"")+'" data-playlist-version="'+esc(v.version)+'" aria-current="'+(selected?"true":"false")+'"><span class="tutorial-playlist-art"><span class="tutorial-playlist-mark">▶</span><span class="tutorial-playlist-art-label">STITCHDESK · TUTORIALS</span></span><span class="tutorial-playlist-info"><b>'+esc(v.version)+' Tutorial Course</b><small>'+count+' '+(count===1?"video":"videos")+'</small></span><span class="tutorial-playlist-open">›</span></button>';
       }).join("");
       wrap.querySelectorAll("[data-playlist-version]").forEach(button=>button.addEventListener("click",()=>{
         const selectedVersion=availablePlaylists.find(v=>String(v.version)===button.dataset.playlistVersion);
