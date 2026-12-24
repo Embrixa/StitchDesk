@@ -2506,7 +2506,7 @@ const $ = id => document.getElementById(id);
   function youtubeId(url){
     try{const u=new URL(url);if(u.hostname.includes("youtu.be"))return u.pathname.slice(1).split("/")[0];return u.searchParams.get("v")||((u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)||[])[1]||"");}catch{return "";}
   }
-  function openTutorials(software,version,initialIndex=0){
+  function openTutorials(software,version,initialIndex=null){
     const readTutorialSetting=(name,fallback)=>{try{const value=JSON.parse(localStorage.getItem("stitchdesk-tutorial-setting-"+name)||"null");return value==null?fallback:value;}catch{return fallback;}};
     try{localStorage.setItem("stitchdesk-last-tutorial-session",JSON.stringify({softwareId:software.id,version:String(version.version),savedAt:Date.now()}));if(readTutorialSetting("remember-software",true))localStorage.setItem("stitchdesk-last-tutorial-software",software.id);}catch{}
     const entries=[...(software.tutorials||[]),...(version.tutorials||[])];
