@@ -3,7 +3,7 @@
     "id": "wilcom-embroiderystudio",
     "name": "Wilcom EmbroideryStudio",
     "category": "digitizing",
-    "icon": "img/software/wilcom.png",
+    "icon": "",
     "description": "Embroidery digitizing software",
     "versions": [
       {
@@ -273,7 +273,7 @@
     "id": "wingsxp",
     "name": "WingsXP",
     "category": "digitizing",
-    "icon": "img/software/wingsxp.png",
+    "icon": "",
     "description": "Embroidery digitizing software",
     "versions": [
       {
@@ -427,7 +427,7 @@
     "id": "emcad",
     "name": "EMCAD",
     "category": "digitizing",
-    "icon": "img/software/emcad.png",
+    "icon": "",
     "description": "Embroidery digitizing software",
     "versions": [
       {
