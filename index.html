@@ -2399,7 +2399,7 @@ const $ = id => document.getElementById(id);
   });
   universalFab.addEventListener("pointerup",event=>{if(universalDrag&&event.pointerId===universalDrag.pointerId)universalDrag=null;});
   universalFab.addEventListener("pointercancel",()=>{universalDrag=null;});
-  universalFab.addEventListener("click",()=>{if(universalMoved){universalMoved=false;return;}universalPanel.hidden=true;if(tutorialOverlay.dataset.initialized==="true"){tutorialOverlay.classList.toggle("tutorial-soft-hidden");return;}const first=softwareData.find(software=>software.versions?.some(version=>[...(software.tutorials||[]),...(version.tutorials||[])].length));if(!first){universalPanel.hidden=false;renderUniversalTutorials();return;}const version=first.versions.find(version=>[...(first.tutorials||[]),...(version.tutorials||[])].length);openTutorials(first,version);});
+  universalFab.addEventListener("click",()=>{if(universalMoved){universalMoved=false;return;}universalPanel.hidden=true;if(tutorialOverlay.hidden||tutorialOverlay.dataset.initialized!=="true"){const first=softwareData.find(software=>software.versions?.some(version=>[...(software.tutorials||[]),...(version.tutorials||[])].length));if(!first){universalPanel.hidden=false;renderUniversalTutorials();return;}const version=first.versions.find(version=>[...(first.tutorials||[]),...(version.tutorials||[])].length);openTutorials(first,version);return;}const isSoftHidden=tutorialOverlay.classList.contains("tutorial-soft-hidden");if(isSoftHidden){tutorialOverlay.classList.remove("tutorial-soft-hidden");document.documentElement.classList.add("tutorial-open");}else{tutorialOverlay.classList.add("tutorial-soft-hidden");document.documentElement.classList.remove("tutorial-open");document.documentElement.style.overflow="";document.body.style.overflow="";}});
   universalWrap.querySelector("#universal-tutorial-hide").addEventListener("click",()=>{universalPanel.hidden=true;});
   let universalTab="videos";
   function buildUniversalTutorialIndex(source=softwareData){
@@ -2466,8 +2466,12 @@ const $ = id => document.getElementById(id);
   function closeTutorialOverlay(fromPopState=false){
     if(tutorialOverlay.hidden)return;
     tutorialOverlay.hidden=true;
+    tutorialOverlay.classList.remove("tutorial-soft-hidden");
+    tutorialOverlay.dataset.initialized="false";
     tutorialOverlay.querySelector(".tutorial-video").innerHTML="";
     document.documentElement.classList.remove("tutorial-open");
+    document.body.style.overflow="";
+    document.documentElement.style.overflow="";
     const hadHistoryState=tutorialHistoryStateActive;
     tutorialHistoryStateActive=false;
     if(hadHistoryState&&!fromPopState)history.back();
