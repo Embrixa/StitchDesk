@@ -406,9 +406,10 @@ section#stitchInspection, details.technical, #previewNote,
 
 /* StitchDesk production cost estimator */
 .view-cost{max-width:1440px;margin:0 auto;padding:18px 0 38px;color:var(--md-text,var(--text))}
-.cost-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:18px}.cost-head h2{font-size:clamp(23px,3vw,34px);margin:6px 0}.cost-head p{color:var(--md-muted,var(--muted));font-size:13px;margin:0}.cost-tag{font-size:10px;letter-spacing:.08em;border:1px solid #687b30;color:#d9ff84;padding:7px 10px;border-radius:20px;white-space:nowrap}
-.cost-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(290px,.9fr);gap:14px;align-items:start}.cost-panel,.cost-results{background:var(--md-surface,var(--panel));border:1px solid var(--md-outline,var(--line));border-radius:15px;padding:16px;min-width:0}.cost-panel h3{font-size:11px;letter-spacing:.1em;color:var(--md-primary,#c7ff3d);margin:19px 0 10px}.cost-panel h3:first-child{margin-top:0}.cost-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cost-fields label,.cost-full{display:grid;gap:6px;color:var(--md-muted,var(--muted));font-size:11px;min-width:0}.cost-fields input,.cost-fields select,.cost-full select{display:block;width:100%;min-width:0;background:var(--md-surface2,#151519);color:var(--md-text,var(--text));border:1px solid var(--md-outline,var(--line));border-radius:9px;padding:10px;font:inherit;font-size:13px}.cost-check{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:var(--md-text,var(--text))}.cost-check input{display:inline-block;width:17px;height:17px;accent-color:#c7ff3d}.cost-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.cost-actions button{font-size:12px}.cost-result-head{display:flex;justify-content:space-between;gap:10px;color:var(--md-primary,#c7ff3d);font-size:11px;letter-spacing:.06em}.cost-result-head small{color:var(--md-muted,var(--muted));letter-spacing:0}.cost-primary{padding:23px 0 17px;border-bottom:1px solid var(--md-outline,var(--line))}.cost-primary span,.cost-primary small{display:block;color:var(--md-muted,var(--muted));font-size:11px}.cost-primary strong{display:block;font-size:clamp(34px,5vw,48px);letter-spacing:-.04em;margin:4px 0}.cost-result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:17px 0}.cost-result-grid span{display:block;color:var(--md-muted,var(--muted));font-size:10px}.cost-result-grid b{display:block;font-size:16px;margin-top:4px}.cost-total{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--md-outline,var(--line));padding:13px 0;font-size:12px}.cost-total strong{font-size:20px}.cost-quote{color:var(--md-primary,#c7ff3d)}.cost-disclaimer,.cost-recommendations p{color:var(--md-muted,var(--muted));font-size:10px;line-height:1.6}.cost-recommendations{border:1px solid var(--md-outline,var(--line));background:var(--md-surface2,#151519);border-radius:10px;padding:11px;margin-top:8px;font-size:11px}.cost-recommendations p{margin:5px 0 0}
-@media(max-width:850px){.cost-layout{grid-template-columns:1fr}.view-cost{padding-top:12px}}@media(max-width:420px){.cost-fields{grid-template-columns:1fr}.cost-head{flex-direction:column}.cost-result-grid{gap:11px}}
+.cost-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:18px}.cost-head h2{font-size:clamp(23px,3vw,34px);margin:6px 0}.cost-head p{color:var(--md-muted,var(--muted));font-size:13px;margin:0}
+.cost-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(290px,.85fr);gap:18px;align-items:stretch}.cost-panel,.cost-results{background:var(--md-surface,var(--panel));border:1px solid var(--md-outline,var(--line));border-radius:18px;padding:22px;min-width:0}.cost-panel h3{font-size:13px;margin:8px 0 13px;color:var(--md-text,var(--text))}.cost-dimension-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cost-dimension{display:grid;gap:8px;color:var(--md-muted,var(--muted));font-size:12px}.cost-dimension input[type=range]{display:block;width:100%;accent-color:#c77a00}.cost-dimension strong{float:right;color:var(--md-text,var(--text))}.cost-density-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.cost-density{display:block;text-align:left;padding:12px!important;background:var(--md-surface2,#151519)!important;color:var(--md-text,var(--text))!important;border:1px solid var(--md-outline,var(--line))!important;border-radius:14px!important;font-weight:500!important}.cost-density.active{border-color:#c77a00!important;background:#c77a0012!important}.cost-density b,.cost-density small{display:block}.cost-density small{font-size:10px;color:var(--md-muted,var(--muted));margin-top:4px}.cost-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.cost-fields label{display:grid;gap:7px;color:var(--md-text,var(--text));font-size:12px}.cost-fields select{width:100%;background:var(--md-surface2,#151519);color:var(--md-text,var(--text));border:1px solid var(--md-outline,var(--line));border-radius:11px;padding:12px;font:inherit}.cost-check{display:flex;align-items:center;gap:9px;margin-top:18px;padding:14px;border:1px solid var(--md-outline,var(--line));border-radius:14px;font-size:12px;color:var(--md-text,var(--text))}.cost-check input{display:inline-block;width:18px;height:18px;accent-color:#c77a00}.cost-result-head{display:flex;justify-content:space-between;gap:10px;color:#e5ae24;font-size:12px}.cost-result-head small{color:var(--md-muted,var(--muted))}.cost-primary{padding:25px 0 18px;border-bottom:1px solid var(--md-outline,var(--line))}.cost-primary span{display:block;color:var(--md-muted,var(--muted));font-size:12px}.cost-primary strong{display:inline-block;font-size:clamp(34px,5vw,48px);color:#e5c36b;margin:5px 12px 0 0}.cost-primary em{font-style:normal;color:#d6a52b;font-size:14px}.cost-result-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:18px 0}.cost-result-grid span{display:block;color:var(--md-muted,var(--muted));font-size:11px}.cost-result-grid b{display:block;font-size:16px;margin-top:3px}.cost-recommendations{border-top:1px solid var(--md-outline,var(--line));padding-top:15px;font-size:12px}.cost-recommendations b{color:#e5ae24}.cost-recommendations p{margin:5px 0;color:var(--md-muted,var(--muted))}.cost-note{border:1px solid var(--md-outline,var(--line));border-radius:11px;padding:11px;margin-top:14px;font-size:11px;line-height:1.5}.cost-note strong{color:#e5ae24}.cost-whatsapp{display:inline-block;margin-top:8px;color:#16c784;text-decoration:none;font-weight:700}.cost-order{display:block;width:100%;margin-top:18px;padding:15px!important;border-radius:12px!important;background:linear-gradient(110deg,#b47b09,#f4d46b,#a9780b)!important;color:#17120a!important}
+@media(max-width:850px){.cost-layout{grid-template-columns:1fr}.view-cost{padding-top:12px}}@media(max-width:520px){.cost-dimension-grid,.cost-fields{grid-template-columns:1fr 1fr}.cost-density-grid{grid-template-columns:1fr 1fr}.cost-panel,.cost-results{padding:15px}}
+@media print{body *{visibility:hidden!important}.cost-results,.cost-results *{visibility:visible!important}.cost-results{position:absolute;left:0;top:0;width:100%;background:white!important;color:#111!important;border:0!important}}
 @media print{body *{visibility:hidden!important}.cost-results,.cost-results *{visibility:visible!important}.cost-results{position:absolute;left:0;top:0;width:100%;background:white!important;color:#111!important;border:0!important}.cost-results span,.cost-results small,.cost-results p{color:#444!important}.cost-results strong,.cost-results b{color:#111!important}}
 
 </style>
@@ -1795,68 +1796,44 @@ body details[class~="technical"] { display:none !important; visibility:hidden !i
 
 <section id="costEstimator" class="view-cost" aria-label="Embroidery production cost estimator" style="display:none">
   <div class="cost-head">
-    <div><div class="eyebrow">PRODUCTION PLANNING</div><h2>Stitch Count, Thread Usage &amp; Cost Estimator</h2><p>Enter design and production settings to calculate a planning estimate.</p></div>
-    <span class="cost-tag">ESTIMATE ONLY</span>
+    <div><div class="eyebrow">Embroidery Engineering &amp; Cost Tool · Instant Precision Calculator</div><h2>Stitch Count, Thread Usage &amp; Cost Estimator</h2><p>Calculate thread meters needed, embroidery machine runtime, and the right stabilizer specs before production starts.</p></div>
   </div>
   <div class="cost-layout">
     <section class="cost-panel">
-      <h3>DESIGN DIMENSIONS</h3>
-      <div class="cost-fields">
+      <h3>Embroidery Area Dimensions (cm):</h3>
+      <div class="cost-dimension-grid">
         <label>Width (cm)<input id="costWidth" type="number" min="0.1" step="0.1" value="15"></label>
-        <label>Height (cm)<input id="costHeight" type="number" min="0.1" step="0.1" value="31"></label>
+        <label>Height (cm)<input id="costHeight" type="number" min="0.1" step="0.1" value="15"></label>
       </div>
-      <h3>STITCH SETTINGS</h3>
-      <label class="cost-full">Density / fill type
-        <select id="costDensity">
-          <option value="45">Light Sketch · 45 stitches/cm²</option>
-          <option value="80" selected>Standard Satin · 80 stitches/cm²</option>
-          <option value="130">Dense Tatami Fill · 130 stitches/cm²</option>
-          <option value="185">3D Raised Puff · 185 stitches/cm²</option>
-        </select>
-      </label>
-      <div class="cost-fields">
-        <label>Average stitch length (mm)<input id="costStitchLength" type="number" min="0.1" step="0.1" value="4.5"></label>
-        <label>Thread allowance / wastage (%)<input id="costAllowance" type="number" min="0" step="1" value="15"></label>
-        <label>Machine speed (stitches/min)<input id="costSpeed" type="number" min="1" step="50" value="700"></label>
-        <label>Underlay stitch allowance (%)<input id="costUnderlayRate" type="number" min="0" step="1" value="8"></label>
-        <label>Trim events (count)<input id="costTrims" type="number" min="0" step="1" value="0"></label>
-        <label>Colour changes (count)<input id="costColorChanges" type="number" min="0" step="1" value="0"></label>
-        <label>Seconds per trim<input id="costTrimSeconds" type="number" min="0" step="1" value="3"></label>
-        <label>Seconds per colour change<input id="costColorSeconds" type="number" min="0" step="1" value="20"></label>
-        <label>Setup time (minutes)<input id="costSetupMinutes" type="number" min="0" step="1" value="5"></label>
-        <label>Labour time (minutes)<input id="costLaborMinutes" type="number" min="0" step="1" value="10"></label>
+      <h3 style="margin-top:28px">Stitch Density &amp; Fill Type:</h3>
+      <div class="cost-density-grid">
+        <button type="button" class="cost-density" data-density="45"><b>Light Sketch</b><small>45 st/cm²</small></button>
+        <button type="button" class="cost-density active" data-density="80"><b>Standard Satin</b><small>80 st/cm²</small></button>
+        <button type="button" class="cost-density" data-density="130"><b>Dense Tatami Fill</b><small>130 st/cm²</small></button>
+        <button type="button" class="cost-density" data-density="185"><b>3D Raised Puff</b><small>185 st/cm²</small></button>
       </div>
-      <label class="cost-check"><input id="costUnderlay" type="checkbox" checked> Include estimated underlay stitches</label>
-      <h3>THREAD &amp; FABRIC</h3>
-      <div class="cost-fields">
-        <label>Thread type<select id="costThreadType"><option>Rayon 40wt</option><option>Polyester 40wt</option><option>Cotton</option><option>Metallic</option><option>Other</option></select></label>
-        <label>Fabric<select id="costFabric"><option>Standard woven</option><option>Knitted fabric</option><option>Felt</option><option>Denim</option><option>Cap / structured fabric</option><option>Other</option></select></label>
+      <div class="cost-fields" style="margin-top:25px">
+        <label>Preferred Thread Type:
+          <select id="costThreadType"><option value="rayon">Glossy Rayon Silk (40wt)</option><option value="metallic">Gold / Silver Metallic Thread</option><option value="polyester">Heavy-Duty Polyester (40wt)</option></select>
+        </label>
+        <label>Target Fabric Material:
+          <select id="costFabric"><option>Denim / Heavy Twill</option><option>Graduation Cap Felt</option><option>Standard Woven Cotton</option><option>Knitted Fabric</option><option>Jersey / Stretch Fabric</option></select>
+        </label>
       </div>
-      <h3>YOUR COST RATES (₹)</h3>
-      <div class="cost-fields">
-        <label>Thread cost per 1000 m<input id="costThreadRate" type="number" min="0" step="1" value="350"></label>
-        <label>Machine cost per hour<input id="costMachineRate" type="number" min="0" step="1" value="100"></label>
-        <label>Labour cost per hour<input id="costLaborRate" type="number" min="0" step="1" value="150"></label>
-        <label>Digitizing cost (fixed)<input id="costDigitizingRate" type="number" min="0" step="1" value="0"></label>
-        <label>Profit margin (%)<input id="costMargin" type="number" min="0" step="1" value="20"></label>
-      </div>
-      <div class="cost-actions"><button type="button" id="costReset" class="tool secondary">Reset defaults</button><button type="button" id="costPrint" class="tool">Print estimate</button></div>
+      <label class="cost-check"><input id="costUnderlay" type="checkbox" checked><span><b>Include Underlay Stitches:</b> Always recommended to anchor the fabric, prevent puckering, and lift top stitches cleanly.</span></label>
     </section>
     <section class="cost-results">
-      <div class="cost-result-head"><span>ESTIMATED ANALYSIS REPORT</span><small id="costDimensions">15 × 31 cm</small></div>
-      <div class="cost-primary"><span id="costSourceLabel">Estimated stitch count</span><strong id="costStitches">37,200</strong><small id="costSourceDetail">Area × density estimate. Load a DST file for decoded stitch count.</small></div>
+      <div class="cost-result-head"><b>Estimated Analysis Report</b><small id="costDimensions">15 × 15 cm</small></div>
+      <div class="cost-primary"><span>Estimated Total Stitch Count:</span><strong id="costStitches">21,960</strong><em>stitches</em></div>
       <div class="cost-result-grid">
-        <div><span>Thread required</span><b id="costThread">192.5 m</b></div>
-        <div><span>Machine runtime incl. trims/setup</span><b id="costRuntime">53 min</b></div>
-        <div><span>Thread cost</span><b id="costThreadCost">₹67</b></div>
-        <div><span>Machine cost</span><b id="costMachineCost">₹88</b></div>
-        <div><span>Labour cost</span><b id="costLaborCost">₹25</b></div>
-        <div><span>Digitizing cost</span><b id="costDigitizingCost">₹0</b></div>
+        <div><span>Thread Required:</span><b id="costThread">~114 m</b></div>
+        <div><span>Machine Runtime:</span><b id="costRuntime">~35 min</b></div>
+        <div><span>Estimated Digitizing Cost:</span><b id="costDigitizingCost">605 EGP</b></div>
+        <div><span>Recommended Needle:</span><b id="costNeedle">80/12</b></div>
       </div>
-      <div class="cost-total"><span>Estimated production cost</span><strong id="costTotal">₹287</strong></div>
-      <div class="cost-total cost-quote"><span>Suggested quote with margin</span><strong id="costQuote">₹344</strong></div>
-      <p class="cost-disclaimer">Planning estimate only. Actual stitch count and thread consumption depend on the digitized design, trims, jumps, underlay, object types and machine settings. Use EMB/DST file analysis for actual stitch count when available.</p>
-      <div class="cost-recommendations"><b>Production recommendations</b><p id="costNotes">Select fabric and thread to view a starting recommendation. Confirm with a sewn sample.</p></div>
+      <div class="cost-recommendations"><b>Recommended Stabilizer:</b><p id="costStabilizer">50g Tear-away Stabilizer</p></div>
+      <div class="cost-note"><strong>Important Note:</strong> Values shown above are estimates; final pricing is spec-based (complexity, dimensions, and stitch architecture) rather than flat across all jobs. Contact us on WhatsApp for an exact quote.<br><a class="cost-whatsapp" href="https://wa.me/201022068264" target="_blank" rel="noopener">▣ WhatsApp Inquiry: 01022068264</a></div>
+      <button type="button" class="cost-order" id="costOrder">Order This Pattern &amp; Specs Now ✦</button>
     </section>
   </div>
 </section>
@@ -3330,42 +3307,40 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
  switches.forEach(node=>toolbar.appendChild(node));
 })(); 
 
-/* Cost estimator: uses decoded DST metrics when available, otherwise labels the area-density estimate. */
+/* Cost estimator: compact reference layout and simple planning estimates. */
 (()=>{
- const ids=["costWidth","costHeight","costDensity","costStitchLength","costAllowance","costSpeed","costUnderlayRate","costUnderlay","costTrims","costColorChanges","costTrimSeconds","costColorSeconds","costSetupMinutes","costLaborMinutes","costThreadRate","costMachineRate","costLaborRate","costDigitizingRate","costMargin"];
- const defaults={costWidth:15,costHeight:31,costDensity:80,costStitchLength:4.5,costAllowance:15,costSpeed:700,costUnderlayRate:8,costUnderlay:true,costTrims:0,costColorChanges:0,costTrimSeconds:3,costColorSeconds:20,costSetupMinutes:5,costLaborMinutes:10,costThreadRate:350,costMachineRate:100,costLaborRate:150,costDigitizingRate:0,costMargin:20};
- const num=id=>Math.max(0,Number($(id)?.value)||0),fmt=n=>Math.round(n).toLocaleString("en-IN"),money=n=>"₹"+fmt(n);
+ const ids=["costWidth","costHeight","costUnderlay"];
+ let density=80;
+ const num=id=>Math.max(0,Number($(id)?.value)||0),fmt=n=>Math.round(n).toLocaleString("en-IN");
  function calculate(){
-  const w=num("costWidth"),h=num("costHeight"),density=num("costDensity"),dst=typeof dstModel!=="undefined"&&dstModel&&Number.isFinite(dstModel.stitches);
-  const base=Math.round(w*h*density),stitches=dst?dstModel.stitches:Math.round(base*( $("costUnderlay").checked?1+num("costUnderlayRate")/100:1));
-  const pathM=dst&&Number.isFinite(dstModel.stitchLength)?dstModel.stitchLength:stitches*num("costStitchLength")/1000;
-  const threadM=pathM*(1+num("costAllowance")/100);
-  const speed=num("costSpeed"),sewingMin=speed>0?stitches/speed:0;
-  const trimMin=num("costTrims")*num("costTrimSeconds")/60,colorMin=num("costColorChanges")*num("costColorSeconds")/60,setupMin=num("costSetupMinutes");
-  const runtimeMin=sewingMin+trimMin+colorMin+setupMin,runtimeHr=runtimeMin/60,laborHr=num("costLaborMinutes")/60;
-  const threadCost=threadM/1000*num("costThreadRate"),machineCost=runtimeHr*num("costMachineRate"),laborCost=laborHr*num("costLaborRate"),digitizing=num("costDigitizingRate");
-  const total=threadCost+machineCost+laborCost+digitizing,quote=total*(1+num("costMargin")/100);
-  $("costDimensions").textContent=(dst?dstModel.width.toFixed(1)+" × "+dstModel.height.toFixed(1)+" mm":w+" × "+h+" cm");
+  const w=num("costWidth"),h=num("costHeight"),underlay=$("costUnderlay").checked;
+  const dst=typeof dstModel!=="undefined"&&dstModel&&Number.isFinite(dstModel.stitches);
+  const estimated=Math.round(w*h*density*(underlay?1.22:1));
+  const stitches=dst?dstModel.stitches:estimated;
+  const threadFactor=$("costThreadType").value==="metallic"?1.25:$("costThreadType").value==="polyester"?1.08:1;
+  const threadM=(stitches*4.5/1000*1.15*threadFactor);
+  const runtimeMin=stitches/700+3;
+  const fabric=$("costFabric").value,metallic=$("costThreadType").value==="metallic";
+  let needle="80/12",stabilizer="50g Tear-away Stabilizer";
+  if(/felt|cap/i.test(fabric)){needle="80/12";stabilizer="Cap backing / firm tear-away stabilizer";}
+  else if(/denim|twill/i.test(fabric)){needle="90/14";stabilizer="50g Tear-away Stabilizer";}
+  else if(/knit|jersey/i.test(fabric)){needle="75/11 Ballpoint";stabilizer="Medium cut-away + water-soluble topping";}
+  if(metallic){needle="90/14 Metallic";stabilizer+="; use metallic-compatible thread path";}
+  $("costDimensions").textContent=w+" × "+h+" cm";
   $("costStitches").textContent=fmt(stitches);
-  $("costSourceLabel").textContent=dst?"Decoded DST needle stitches":"Estimated stitch count";
-  $("costSourceDetail").textContent=dst?"Read from loaded DST file. Underlay is already reflected only if it exists in the DST stitch path.":"Area × density estimate, with optional underlay allowance. Not actual digitized geometry.";
-  $("costThread").textContent=threadM.toFixed(1)+" m";
-  $("costRuntime").textContent=runtimeMin<60?runtimeMin.toFixed(1)+" min":(runtimeMin/60).toFixed(2)+" hr";
-  $("costThreadCost").textContent=money(threadCost);$("costMachineCost").textContent=money(machineCost);
-  $("costLaborCost").textContent=money(laborCost);$("costDigitizingCost").textContent=money(digitizing);
-  $("costTotal").textContent=money(total);$("costQuote").textContent=money(quote);
-  const fabric=$("costFabric").value,thread=$("costThreadType").value;
-  let needle="75/11 sharp or universal needle as a sample starting point",stabilizer="Medium cut-away for unstable or knitted fabric; tear-away for stable woven fabric";
-  if(/felt|cap/i.test(fabric)){needle="75/11 or 80/12 sharp needle, test on the actual material";stabilizer="Cap backing or firm tear-away/cut-away support, based on cap construction";}
-  else if(/denim/i.test(fabric)){needle="90/14 jeans needle";stabilizer="Firm tear-away or cut-away backing";}
-  else if(/knit/i.test(fabric)){needle="75/11 ballpoint or embroidery needle";stabilizer="Cut-away backing, plus water-soluble topping for pile";}
-  if(/metallic/i.test(thread)){needle="90/14 metallic-compatible needle with a larger eye";stabilizer+=". Reduce speed and test metallic thread path.";}
-  $("costNotes").textContent="Fabric: "+fabric+". Thread: "+thread+". Starting needle: "+needle+". Stabilizer: "+stabilizer+". These are starting guidelines, not guaranteed settings. Sew a test and verify tension, density and puckering.";
+  $("costThread").textContent="~"+Math.round(threadM)+" m";
+  $("costRuntime").textContent="~"+Math.round(runtimeMin)+" min";
+  $("costDigitizingCost").textContent=Math.round(stitches*.02755).toLocaleString("en-US")+" EGP";
+  $("costNeedle").textContent=needle;$("costStabilizer").textContent=stabilizer;
  }
+ document.querySelectorAll(".cost-density").forEach(button=>button.addEventListener("click",()=>{
+  density=Number(button.dataset.density);
+  document.querySelectorAll(".cost-density").forEach(b=>b.classList.toggle("active",b===button));
+  calculate();
+ }));
  ids.forEach(id=>$(id)?.addEventListener("input",calculate));
  $("costFabric")?.addEventListener("change",calculate);$("costThreadType")?.addEventListener("change",calculate);
- $("costReset")?.addEventListener("click",()=>{Object.entries(defaults).forEach(([id,value])=>{if(id==="costUnderlay")$(id).checked=value;else $(id).value=value});calculate()});
- $("costPrint")?.addEventListener("click",()=>window.print());
+ $("costOrder")?.addEventListener("click",()=>{const msg="I want to order this embroidery pattern. Size: "+$("costWidth").value+" × "+$("costHeight").value+" cm. Density: "+density+" stitches/cm². Thread: "+$("costThreadType").selectedOptions[0].text+". Fabric: "+$("costFabric").value+".";window.open("https://wa.me/201022068264?text="+encodeURIComponent(msg),"_blank","noopener");});
  window.addEventListener("dst-model-updated",calculate);
  calculate();
 })();
