@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#101114">
+<title>StitchDesk · Picture in Picture</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#090a0d;color:#f4f4f6;font:14px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}body{display:flex;flex-direction:column}.bar{height:42px;min-height:42px;padding:0 13px;display:flex;align-items:center;justify-content:space-between;background:#17181d;border-bottom:1px solid #30313a}.name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}.hint{color:#a9aab4;font-size:11px;margin-left:12px;white-space:nowrap}.player{flex:1;min-height:0;background:#000}.player iframe{display:block;width:100%;height:100%;border:0}
+</style>
+</head>
+<body>
+<div class="bar"><span class="name" id="title">StitchDesk · Picture in Picture</span><span class="hint">Use YouTube player controls for native PiP</span></div>
+<main class="player" id="player"></main>
+<script>
+(()=>{const params=new URLSearchParams(location.search);const id=params.get("video")||"";const title=params.get("title")||"StitchDesk tutorial";const safeId=/^[A-Za-z0-9_-]{11}$/.test(id);document.title=title+" · StitchDesk";document.getElementById("title").textContent=title;if(!safeId){document.getElementById("player").textContent="Invalid YouTube video link.";return;}const frame=document.createElement("iframe");frame.title=title;frame.referrerPolicy="strict-origin-when-cross-origin";frame.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";frame.allowFullscreen=true;frame.src="https://www.youtube.com/embed/"+encodeURIComponent(id)+"?autoplay=1&playsinline=1&controls=1&enablejsapi=1&origin="+encodeURIComponent(location.origin);document.getElementById("player").appendChild(frame);})();
+</script>
+</body>
+</html>
