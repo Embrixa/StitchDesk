@@ -526,6 +526,7 @@ section#stitchInspection, details.technical, #previewNote,
 .tutorial-bookmark-item{display:flex;gap:10px;width:100%;padding:12px;border:1px solid var(--md-outline);border-radius:10px;background:var(--md-surface2);color:var(--md-text);margin-bottom:7px;text-align:left}
 @media(max-width:1180px){.tutorial-top{grid-template-columns:minmax(220px,1fr) minmax(180px,.7fr)}.tutorial-actions{grid-column:1/-1;justify-content:flex-end}.tutorial-layout{height:min(850px,calc(96vh - 130px))}.tutorial-about{grid-template-columns:1fr}.tutorial-about p{padding:10px 0 0;border-left:0;border-top:1px solid var(--md-outline)}}
 @media(max-width:760px){.tutorial-overlay{display:block;padding:5px}.tutorial-shell{width:100%;max-height:none;min-height:calc(100vh - 10px)}.tutorial-top{display:flex;flex-wrap:wrap;padding:11px}.tutorial-brand,.tutorial-progress{flex:1 1 100%}.tutorial-actions{width:100%;flex-wrap:wrap;justify-content:flex-start}.tutorial-layout{height:auto;grid-template-columns:1fr;overflow:visible}.tutorial-playlist{border-right:0;border-bottom:1px solid var(--md-outline);max-height:none}.tutorial-items{max-height:34vh}.tutorial-player{overflow:visible;padding:11px}.tutorial-overview-grid{gap:4px}.tutorial-stat{padding:8px 2px}.tutorial-stat>b{font-size:15px}.tutorial-stat small{font-size:9px}.tutorial-detail-tabs{flex-wrap:nowrap}.tutorial-meta-row>span,.tutorial-complete{font-size:10px;padding:8px}.tutorial-complete{margin-left:0}.tutorial-about{grid-template-columns:1fr}.tutorial-about p{padding:10px 0 0;border:0;border-top:1px solid var(--md-outline)}}
+.tutorial-overlay.tutorial-soft-hidden{visibility:hidden!important;pointer-events:none!important;}
 </style>
 
 <style id="stitchdesk-cleanup-v13">
@@ -2398,7 +2399,7 @@ const $ = id => document.getElementById(id);
   });
   universalFab.addEventListener("pointerup",event=>{if(universalDrag&&event.pointerId===universalDrag.pointerId)universalDrag=null;});
   universalFab.addEventListener("pointercancel",()=>{universalDrag=null;});
-  universalFab.addEventListener("click",()=>{if(universalMoved){universalMoved=false;return;}const first=softwareData.find(software=>software.versions?.some(version=>[...(software.tutorials||[]),...(version.tutorials||[])].length));if(!first){universalPanel.hidden=false;renderUniversalTutorials();return;}const version=first.versions.find(version=>[...(first.tutorials||[]),...(version.tutorials||[])].length);universalPanel.hidden=true;openTutorials(first,version);});
+  universalFab.addEventListener("click",()=>{if(universalMoved){universalMoved=false;return;}universalPanel.hidden=true;if(tutorialOverlay.dataset.initialized==="true"){tutorialOverlay.classList.toggle("tutorial-soft-hidden");return;}const first=softwareData.find(software=>software.versions?.some(version=>[...(software.tutorials||[]),...(version.tutorials||[])].length));if(!first){universalPanel.hidden=false;renderUniversalTutorials();return;}const version=first.versions.find(version=>[...(first.tutorials||[]),...(version.tutorials||[])].length);openTutorials(first,version);});
   universalWrap.querySelector("#universal-tutorial-hide").addEventListener("click",()=>{universalPanel.hidden=true;});
   let universalTab="videos";
   function buildUniversalTutorialIndex(source=softwareData){
@@ -2520,6 +2521,8 @@ const $ = id => document.getElementById(id);
       tutorialHistoryStateActive=true;
     }
     tutorialOverlay.hidden=false;
+    tutorialOverlay.classList.remove("tutorial-soft-hidden");
+    tutorialOverlay.dataset.initialized="true";
     document.documentElement.classList.add("tutorial-open");
     const searchBox=$t(".tutorial-search");const searchStorageKey=key+"-search";try{searchBox.value=localStorage.getItem(searchStorageKey)||"";}catch{searchBox.value="";}
     function saveProgress(){try{localStorage.setItem(key,JSON.stringify(completed));}catch{}}
