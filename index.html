@@ -413,7 +413,7 @@ section#stitchInspection, details.technical, #previewNote,
 @media print{body *{visibility:hidden!important}.cost-results,.cost-results *{visibility:visible!important}.cost-results{position:absolute;left:0;top:0;width:100%;background:white!important;color:#111!important;border:0!important}.cost-results span,.cost-results small,.cost-results p{color:#444!important}.cost-results strong,.cost-results b{color:#111!important}}
 
 
-</style>
+.library-tutorial-action{padding:0 12px 10px}.library-tutorial-button{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--md-primary);border-radius:10px;background:color-mix(in srgb,var(--md-primary) 16%,var(--md-surface));color:var(--md-text);font-weight:800;font-size:12px;cursor:pointer}.library-tutorial-button:hover{background:var(--md-primary);color:var(--md-on-primary)}.tutorial-overlay{position:fixed;inset:0;z-index:9999;background:rgba(4,8,15,.88);backdrop-filter:blur(8px);padding:22px;overflow:auto}.tutorial-shell{max-width:1380px;margin:0 auto;background:var(--md-bg,var(--md-surface));border:1px solid var(--md-outline);border-radius:20px;overflow:hidden;box-shadow:0 24px 80px #0009}.tutorial-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-bottom:1px solid var(--md-outline)}.tutorial-top h2{margin:0;font-size:19px}.tutorial-top p{margin:3px 0 0;color:var(--md-muted);font-size:12px}.tutorial-close{background:var(--md-surface2);color:var(--md-text);border:1px solid var(--md-outline);border-radius:10px;padding:9px 13px;cursor:pointer}.tutorial-layout{display:grid;grid-template-columns:minmax(280px,390px) minmax(0,1fr);min-height:560px}.tutorial-playlist{padding:16px;border-right:1px solid var(--md-outline);min-width:0}.tutorial-playlist-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.tutorial-playlist-head b{font-size:14px}.tutorial-search{display:block;width:100%;padding:11px 12px;border:1px solid var(--md-outline);border-radius:10px;background:var(--md-surface2);color:var(--md-text);font:inherit;margin-bottom:12px}.tutorial-items{display:grid;gap:8px;max-height:570px;overflow:auto}.tutorial-item{display:grid;grid-template-columns:116px minmax(0,1fr);gap:10px;align-items:center;text-align:left;padding:7px;border:1px solid var(--md-outline);border-radius:11px;background:var(--md-surface2);color:var(--md-text);cursor:pointer}.tutorial-item.active{border-color:var(--md-primary);background:color-mix(in srgb,var(--md-primary) 13%,var(--md-surface2))}.tutorial-thumb{width:116px;aspect-ratio:16/9;object-fit:cover;border-radius:7px;background:#080d18}.tutorial-item b{display:block;font-size:12px;line-height:1.4}.tutorial-item small{display:block;color:var(--md-muted);font-size:10px;margin-top:5px}.tutorial-player{padding:18px;min-width:0}.tutorial-player h3{font-size:17px;margin:0 0 14px}.tutorial-video{width:100%;aspect-ratio:16/9;background:#05070c;border:1px solid var(--md-outline);border-radius:13px;overflow:hidden}.tutorial-video iframe{width:100%;height:100%;border:0}.tutorial-placeholder{height:100%;display:grid;place-items:center;text-align:center;padding:28px;color:var(--md-muted)}.tutorial-placeholder strong{display:block;color:var(--md-text);font-size:18px;margin-bottom:8px}.tutorial-description{font-size:13px;color:var(--md-muted);line-height:1.6;margin-top:13px}.tutorial-empty{padding:30px 16px;text-align:center;border:1px dashed var(--md-outline);border-radius:12px;color:var(--md-muted);font-size:12px}.tutorial-empty b{display:block;color:var(--md-text);font-size:14px;margin-bottom:6px}@media(max-width:760px){.tutorial-overlay{padding:8px}.tutorial-layout{grid-template-columns:1fr}.tutorial-playlist{border-right:0;border-bottom:1px solid var(--md-outline)}.tutorial-items{max-height:300px}.tutorial-player{padding:12px}.tutorial-item{grid-template-columns:100px minmax(0,1fr)}.tutorial-thumb{width:100px}}</style>
 
 <style id="stitchdesk-cleanup-v13">
 /* Hide the entire raw EMB binary inspection area and technical drawers. */
@@ -1872,6 +1872,7 @@ const $ = id => document.getElementById(id);
  const categoryLabel=c=>({digitizing:"Digitizing",graphics:"Graphics",viewer:"Viewer",utility:"Utilities"}[c]||"Other");
  function normalizeLibrary(data){
    if(!Array.isArray(data))throw new Error("JSON file ka root array hona chahiye.");
+   const normalizeTutorials=items=>Array.isArray(items)?items.map(item=>({title:String(item.title||"Untitled tutorial"),url:String(item.url||""),thumbnail:String(item.thumbnail||""),duration:String(item.duration||""),description:String(item.description||"")})):[];
    const normalizeFiles=files=>Array.isArray(files)?files.map(f=>({
      name:String(f.name||"Unnamed file"),type:String(f.type||"Other"),format:String(f.format||""),size:String(f.size||""),
      downloadUrl:String(f.downloadUrl||""),mirrorUrl:String(f.mirrorUrl||""),notes:String(f.notes||"")
@@ -1879,9 +1880,10 @@ const $ = id => document.getElementById(id);
    return data.map((s,i)=>({
      id:String(s.id||("software-"+i)),name:String(s.name||"Unnamed software"),category:String(s.category||"other").toLowerCase(),
      icon:String(s.icon||""),description:String(s.description||""),
+     tutorials:normalizeTutorials(s.tutorials),
      versions:Array.isArray(s.versions)?s.versions.map((v,j)=>({
        version:String(v.version||("Version "+(j+1))),platform:String(v.platform||""),architecture:String(v.architecture||""),releaseDate:String(v.releaseDate||""),
-       files:normalizeFiles(v.files),shortcutFiles:normalizeFiles(v.shortcutFiles)
+       tutorials:normalizeTutorials(v.tutorials),files:normalizeFiles(v.files),shortcutFiles:normalizeFiles(v.shortcutFiles)
      })):[]
    }));
  }
@@ -1938,7 +1940,8 @@ const $ = id => document.getElementById(id);
   const renderVersionContent=v=>{
     return '<div class="library-version-summary"><b>'+esc(v.version)+'</b><span>'+
       esc([v.platform,v.architecture,v.releaseDate].filter(Boolean).join(" · ")||"Related resources")+
-      '</span></div><div class="library-files">'+renderFiles(v.files)+'</div>'+renderShortcutFiles(v.shortcutFiles);
+      '</span></div><div class="library-tutorial-action"><button type="button" class="library-tutorial-button" data-tutorial-version="'+esc(v.version)+'">▶ Tutorial</button></div>'+
+      '<div class="library-files">'+renderFiles(v.files)+'</div>'+renderShortcutFiles(v.shortcutFiles);
   };
   grid.innerHTML=filtered.map(s=>{
     const originalIndex=softwareData.indexOf(s),versions=s.versions||[];
@@ -1962,6 +1965,58 @@ const $ = id => document.getElementById(id);
         '<div class="library-no-files">No versions have been added yet.</div>')+
       '</div></details>';
   }).join("");
+  const tutorialOverlay=document.createElement("div");
+  tutorialOverlay.className="tutorial-overlay";
+  tutorialOverlay.hidden=true;
+  tutorialOverlay.innerHTML='<div class="tutorial-shell" role="dialog" aria-modal="true" aria-label="Software tutorials"><div class="tutorial-top"><div><h2 class="tutorial-heading"></h2><p class="tutorial-subheading"></p></div><button type="button" class="tutorial-close">Close ✕</button></div><div class="tutorial-layout"><aside class="tutorial-playlist"><div class="tutorial-playlist-head"><b>Tutorial playlist</b><span class="tutorial-count"></span></div><input class="tutorial-search" type="search" placeholder="Search tutorials..." aria-label="Search tutorials"><div class="tutorial-items"></div></aside><section class="tutorial-player"><h3 class="tutorial-current-title">Select a video</h3><div class="tutorial-video"><div class="tutorial-placeholder"><div><strong>Video player</strong>Tutorial video will appear here when a lesson is selected.</div></div></div><p class="tutorial-description"></p></section></div></div>';
+  document.body.appendChild(tutorialOverlay);
+  const tutorialItems=tutorialOverlay.querySelector(".tutorial-items");
+  function youtubeId(url){
+    try{const u=new URL(url);if(u.hostname.includes("youtu.be"))return u.pathname.slice(1).split("/")[0];return u.searchParams.get("v")||((u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)||[])[1]||"");}catch{return "";}
+  }
+  function openTutorials(software,version){
+    const entries=[...(software.tutorials||[]),...(version.tutorials||[])];
+    tutorialOverlay.querySelector(".tutorial-heading").textContent=software.name+" · Tutorials";
+    tutorialOverlay.querySelector(".tutorial-subheading").textContent=version.version+" · Video lessons";
+    tutorialOverlay.querySelector(".tutorial-count").textContent=entries.length+" videos";
+    tutorialOverlay.hidden=false;
+    const searchBox=tutorialOverlay.querySelector(".tutorial-search");
+    searchBox.value="";
+    function selectVideo(item,index){
+      tutorialItems.querySelectorAll(".tutorial-item").forEach((el,i)=>el.classList.toggle("active",i===index));
+      tutorialOverlay.querySelector(".tutorial-current-title").textContent=String(index+1).padStart(2,"0")+" · "+item.title;
+      const id=youtubeId(item.url||"");
+      const frame=tutorialOverlay.querySelector(".tutorial-video");
+      frame.innerHTML=id?'<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1" title="'+esc(item.title)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>':'<div class="tutorial-placeholder"><div><strong>Video link unavailable</strong>Add a valid YouTube URL to this tutorial entry.</div></div>';
+      tutorialOverlay.querySelector(".tutorial-description").textContent=item.description||"";
+    }
+    function renderItems(){
+      const q=searchBox.value.trim().toLowerCase();
+      const visible=entries.map((item,index)=>({item,index})).filter(x=>(x.item.title||"").toLowerCase().includes(q));
+      tutorialItems.innerHTML=visible.length?visible.map(({item,index})=>{
+        const id=youtubeId(item.url||""),thumb=item.thumbnail||(id?"https://img.youtube.com/vi/"+id+"/mqdefault.jpg":"");
+        return '<button type="button" class="tutorial-item" data-tutorial-index="'+index+'">'+
+          (thumb?'<img class="tutorial-thumb" src="'+esc(thumb)+'" alt="" loading="lazy">':'<span class="tutorial-thumb"></span>')+
+          '<span><b>'+String(index+1).padStart(2,"0")+'. '+esc(item.title||"Untitled tutorial")+'</b><small>'+esc(item.duration||"Video tutorial")+'</small></span></button>';
+      }).join(""):'<div class="tutorial-empty"><b>'+ (entries.length?"No matching videos":"Tutorials coming soon") +'</b>'+(entries.length?"Try another search.":"YouTube video links and thumbnails have not been added for this software yet.")+'</div>';
+      tutorialItems.querySelectorAll(".tutorial-item").forEach(button=>button.addEventListener("click",()=>selectVideo(entries[Number(button.dataset.tutorialIndex)],Number(button.dataset.tutorialIndex))));
+    }
+    renderItems();
+    searchBox.oninput=renderItems;
+    tutorialOverlay.querySelector(".tutorial-current-title").textContent=entries.length?"Select a video from the playlist":"No tutorial videos added";
+    tutorialOverlay.querySelector(".tutorial-video").innerHTML='<div class="tutorial-placeholder"><div><strong>'+ (entries.length?"Choose a lesson":"Tutorials coming soon") +'</strong>'+(entries.length?"Select a video from the left playlist to play it here.":"Add YouTube video links to the software library to populate this playlist.")+'</div></div>';
+    tutorialOverlay.querySelector(".tutorial-description").textContent="";
+  }
+  tutorialOverlay.querySelector(".tutorial-close").addEventListener("click",()=>{tutorialOverlay.hidden=true;tutorialOverlay.querySelector(".tutorial-video").innerHTML="";});
+  tutorialOverlay.addEventListener("click",event=>{if(event.target===tutorialOverlay){tutorialOverlay.hidden=true;tutorialOverlay.querySelector(".tutorial-video").innerHTML="";}});
+  document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!tutorialOverlay.hidden){tutorialOverlay.hidden=true;tutorialOverlay.querySelector(".tutorial-video").innerHTML="";}});
+  grid.addEventListener("click",event=>{
+    const button=event.target.closest(".library-tutorial-button");
+    if(!button)return;
+    const card=button.closest(".library-software"),software=softwareData[Number(card?.dataset.softwareIndex)];
+    const version=software?.versions.find(v=>v.version===button.dataset.tutorialVersion);
+    if(software&&version)openTutorials(software,version);
+  });
   grid.querySelectorAll(".library-software").forEach(card=>{
     const versions=softwareData[Number(card.dataset.softwareIndex)]?.versions||[];
     const tabs=card.querySelectorAll(".library-version-tab"),content=card.querySelector(".library-version-content");
