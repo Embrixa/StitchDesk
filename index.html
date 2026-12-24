@@ -2033,6 +2033,35 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 @media(max-width:1100px) and (min-width:761px){.tutorial-home-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.tutorial-home-recent-grid,.tutorial-home-course-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.tutorial-overlay .tutorial-side-content .tutorial-home-page{padding:15px!important}.tutorial-home-hero{padding:18px}.tutorial-home-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.tutorial-home-recent-grid,.tutorial-home-course-grid{grid-template-columns:1fr}}
 </style>
+
+<style id="tutorial-workspace-scroll-v2">
+/* Tutorial workspace: fixed header and player, independent left-side scrolling. */
+@media(min-width:761px){
+ html.tutorial-open,html.tutorial-open body{height:100%!important;overflow:hidden!important}
+ .tutorial-overlay{position:fixed!important;inset:0!important;padding:10px!important;overflow:hidden!important;display:flex!important;align-items:stretch!important;justify-content:center!important}
+ .tutorial-shell{width:min(1900px,100%)!important;height:100%!important;min-height:0!important;max-height:100%!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;margin:0 auto!important}
+ .tutorial-top{position:relative!important;flex:0 0 auto!important;min-height:76px!important}
+ .tutorial-layout:not(.tutorial-rail-page){display:grid!important;grid-template-columns:68px minmax(300px,36%) minmax(0,1fr)!important;flex:1 1 auto!important;height:0!important;min-height:0!important;overflow:hidden!important}
+ .tutorial-app-rail{min-height:0!important;height:100%!important;overflow-y:auto!important;overflow-x:hidden!important}
+ .tutorial-playlist{display:flex!important;flex-direction:column!important;min-height:0!important;height:100%!important;overflow:hidden!important}
+ .tutorial-side-tabs,.tutorial-search-row,.tutorial-course-summary,.tutorial-filter-panel{flex:0 0 auto!important}
+ .tutorial-items{flex:1 1 auto!important;height:0!important;min-height:100px!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;scrollbar-gutter:stable!important}
+ .tutorial-side-content{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;scrollbar-gutter:stable!important}
+ .tutorial-course-overview{flex:0 0 auto!important;max-height:34%!important;overflow-y:auto!important}
+ .tutorial-player{height:100%!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important}
+ .tutorial-video{max-height:calc(100dvh - 365px)!important}
+}
+@media(max-width:760px){
+ .tutorial-overlay{position:fixed!important;inset:0!important;overflow:auto!important;display:block!important;padding:6px!important}
+ .tutorial-shell{width:100%!important;height:auto!important;min-height:calc(100dvh - 12px)!important;max-height:none!important;overflow:visible!important}
+ .tutorial-top{position:sticky!important;top:0!important;z-index:20!important;flex-wrap:wrap!important}
+ .tutorial-layout:not(.tutorial-rail-page){display:flex!important;flex-direction:column!important;height:auto!important;min-height:0!important;overflow:visible!important}
+ .tutorial-playlist,.tutorial-player{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+ .tutorial-items{height:auto!important;max-height:42dvh!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+ .tutorial-side-content{height:auto!important;max-height:50dvh!important;overflow-y:auto!important}
+ .tutorial-video{max-height:none!important}
+}
+</style>
 </head>
 <body>
 <header id="appHeader" class="app-header">
