@@ -2056,13 +2056,19 @@ const $ = id => document.getElementById(id);
   tutorialOverlay.querySelector(".tutorial-close").addEventListener("click",()=>{tutorialOverlay.hidden=true;tutorialOverlay.querySelector(".tutorial-video").innerHTML="";});
   tutorialOverlay.addEventListener("click",event=>{if(event.target===tutorialOverlay){tutorialOverlay.hidden=true;tutorialOverlay.querySelector(".tutorial-video").innerHTML="";}});
   document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!tutorialOverlay.hidden){tutorialOverlay.hidden=true;tutorialOverlay.querySelector(".tutorial-video").innerHTML="";}});
-  grid.addEventListener("click",event=>{
-    const button=event.target.closest(".library-tutorial-button");
+  grid.onclick=event=>{
+    const target=event.target instanceof Element?event.target:event.target?.parentElement;
+    const button=target?.closest(".library-tutorial-button");
     if(!button)return;
-    const card=button.closest(".library-software"),software=softwareData[Number(card?.dataset.softwareIndex)];
-    const version=software?.versions.find(v=>v.version===button.dataset.tutorialVersion);
-    if(software&&version)openTutorials(software,version);
-  });
+    event.preventDefault();
+    event.stopPropagation();
+    const card=button.closest(".library-software");
+    const softwareIndex=Number(card?.getAttribute("data-software-index"));
+    const software=Number.isInteger(softwareIndex)?softwareData[softwareIndex]:null;
+    const version=software?.versions?.find(v=>String(v.version)===String(button.getAttribute("data-tutorial-version")));
+    if(!software||!version){console.error("StitchDesk tutorial: software/version not found",softwareIndex,button.getAttribute("data-tutorial-version"));return;}
+    try{openTutorials(software,version);}catch(error){console.error("StitchDesk tutorial failed to open:",error);window.alert("Tutorial open nahi ho paya. Page refresh karke dobara try karein.");}
+  };
   grid.querySelectorAll(".library-software").forEach(card=>{
     const versions=softwareData[Number(card.dataset.softwareIndex)]?.versions||[];
     const tabs=card.querySelectorAll(".library-version-tab"),content=card.querySelector(".library-version-content");
