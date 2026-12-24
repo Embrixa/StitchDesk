@@ -2135,6 +2135,44 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 .tutorial-playlist-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 .tutorial-playlist-info{padding:10px 12px 12px!important}
 </style>
+<style id="tutorial-downloads-resources-layout-fix">
+/* Downloads & Resources: keep every control and resource inside the left workspace. */
+.tutorial-layout.tutorial-rail-page .tutorial-library-page:has(.tutorial-download-list){
+  width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:20px;overflow-x:hidden;
+}
+.tutorial-layout.tutorial-rail-page .tutorial-library-page:has(.tutorial-download-list)>h2,
+.tutorial-layout.tutorial-rail-page .tutorial-library-page:has(.tutorial-download-list)>p{max-width:100%;overflow-wrap:anywhere}
+.tutorial-layout.tutorial-rail-page .tutorial-library-filters{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin:16px 0 18px;
+}
+.tutorial-layout.tutorial-rail-page .tutorial-library-filters label{min-width:0;width:100%}
+.tutorial-layout.tutorial-rail-page .tutorial-library-filters select{
+  display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;
+}
+.tutorial-layout.tutorial-rail-page .tutorial-download-list{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:9px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;
+}
+.tutorial-layout.tutorial-rail-page .tutorial-resource{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;
+  width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:12px 13px;
+  border:1px solid var(--md-outline);border-radius:12px;background:var(--md-surface2);
+}
+.tutorial-layout.tutorial-rail-page .tutorial-resource>span{min-width:0;max-width:100%;overflow:hidden}
+.tutorial-layout.tutorial-rail-page .tutorial-resource>span>b{display:block;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.tutorial-layout.tutorial-rail-page .tutorial-resource>span small{font-size:10px;line-height:1.45;color:var(--md-muted);overflow-wrap:anywhere}
+.tutorial-layout.tutorial-rail-page .tutorial-resource>a{
+  display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 11px;
+  border:1px solid var(--md-outline);border-radius:9px;background:rgba(190,158,255,.12);
+  color:#d5bdff;text-decoration:none;font-size:11px;font-weight:800;white-space:nowrap;
+}
+.tutorial-layout.tutorial-rail-page .tutorial-resource>a:hover{border-color:#c5a5ff;background:rgba(190,158,255,.2)}
+@media(max-width:600px){
+ .tutorial-layout.tutorial-rail-page .tutorial-library-page:has(.tutorial-download-list){padding:14px}
+ .tutorial-layout.tutorial-rail-page .tutorial-library-filters{grid-template-columns:minmax(0,1fr)}
+ .tutorial-layout.tutorial-rail-page .tutorial-resource{grid-template-columns:minmax(0,1fr)}
+ .tutorial-layout.tutorial-rail-page .tutorial-resource>a{justify-self:start}
+}
+</style>
 </head>
 <body>
 <header id="appHeader" class="app-header">
