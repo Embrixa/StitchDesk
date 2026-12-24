@@ -2513,15 +2513,27 @@ const $ = id => document.getElementById(id);
     $t(".tutorial-save").onclick=()=>{if(bookmarks.includes(currentIndex))bookmarks=bookmarks.filter(x=>x!==currentIndex);else bookmarks.push(currentIndex);try{localStorage.setItem(bookmarkKey,JSON.stringify(bookmarks));}catch{}$t(".tutorial-save").textContent=bookmarks.includes(currentIndex)?"★ Saved":"☆ Save";updateProgress();if(activeDetail==="bookmarks")renderDetail("bookmarks");};
     $t(".tutorial-share").onclick=async()=>{const url=entries[currentIndex]?.url||location.href;try{if(navigator.share){await navigator.share({title:titleOf(entries[currentIndex]),url});}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);$t(".tutorial-share").textContent="✓ Copied";}else{window.prompt("Copy this tutorial link:",url);}}catch(error){if(error?.name!=="AbortError"){try{window.prompt("Copy this tutorial link:",url);}catch{}$t(".tutorial-share").textContent="Copy link";}}};
     $t(".tutorial-youtube").onclick=()=>{const url=entries[currentIndex]?.url;if(url)window.open(url,"_blank","noopener,noreferrer");};
-    $t(".tutorial-downloader").onclick=async()=>{
-      const url=entries[currentIndex]?.url;if(!url)return;
-      let copied=false;
-      try{await navigator.clipboard.writeText(url);copied=true;}catch(error){console.warn("Clipboard copy failed:",error);}
-      window.open("https://ripify.co/","_blank","noopener,noreferrer");
-      const button=$t(".tutorial-downloader");
-      const original=button.textContent;
-      button.textContent=copied?"✓ Link Copied · Paste in Ripify":"Open Ripify · Copy link manually";
-      setTimeout(()=>{button.textContent=original;},3500);
+    $t(".tutorial-downloader").onclick=()=>{
+      const raw=entries[currentIndex]?.url;if(!raw)return;
+      try{
+        const video=new URL(raw);
+        const host=video.hostname.toLowerCase();
+        if(host==="youtu.be"){
+          const id=video.pathname.split("/").filter(Boolean)[0];
+          if(!id)throw new Error("Invalid YouTube short URL");
+          const target=new URL("https://youtubeprint.com/watch");
+          target.searchParams.set("v",id);
+          for(const key of ["t","start","list","index"])if(video.searchParams.has(key))target.searchParams.set(key,video.searchParams.get(key));
+          window.open(target.href,"_blank","noopener,noreferrer");
+          return;
+        }
+        if(host==="youtube.com"||host==="www.youtube.com"||host==="m.youtube.com"){
+          video.hostname="youtubeprint.com";
+          window.open(video.href,"_blank","noopener,noreferrer");
+          return;
+        }
+        throw new Error("Unsupported video URL");
+      }catch(error){console.warn("Could not prepare YouTubePrint link:",error);window.open("https://www.youtubeprint.com/","_blank","noopener,noreferrer");}
     };
     $t(".tutorial-pip").onclick=async()=>{
       const item=entries[currentIndex];const id=youtubeId(item?.url||"");
