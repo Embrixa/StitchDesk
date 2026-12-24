@@ -2298,14 +2298,31 @@ const $ = id => document.getElementById(id);
     $t(".tutorial-share").onclick=async()=>{const url=entries[currentIndex]?.url||location.href;try{if(navigator.share){await navigator.share({title:titleOf(entries[currentIndex]),url});}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);$t(".tutorial-share").textContent="✓ Copied";}else{window.prompt("Copy this tutorial link:",url);}}catch(error){if(error?.name!=="AbortError"){try{window.prompt("Copy this tutorial link:",url);}catch{}$t(".tutorial-share").textContent="Copy link";}}};
     $t(".tutorial-youtube").onclick=()=>{const url=entries[currentIndex]?.url;if(url)window.open(url,"_blank","noopener,noreferrer");};
     $t(".tutorial-downloader").onclick=()=>{const url=entries[currentIndex]?.url;if(!url)return;window.open("https://www.y-download.com/?url="+encodeURIComponent(url),"_blank","noopener,noreferrer");};
-    $t(".tutorial-pip").onclick=()=>{
+    $t(".tutorial-pip").onclick=async()=>{
       const item=entries[currentIndex];const id=youtubeId(item?.url||"");
       if(!id)return;
       const pipUrl=new URL("pip.html",location.href);
       pipUrl.searchParams.set("video",id);
       pipUrl.searchParams.set("title",titleOf(item));
-      const pipWindow=window.open(pipUrl.href,"StitchDeskPiP","popup=yes,width=720,height=450,resizable=yes");
-      if(!pipWindow)window.open("https://www.youtube.com/watch?v="+encodeURIComponent(id),"_blank");
+      if("documentPictureInPicture" in window){
+        try{
+          const pipWindow=await window.documentPictureInPicture.requestWindow({width:720,height:450});
+          pipWindow.document.title="StitchDesk · Always on Top";
+          pipWindow.document.body.style.cssText="margin:0;width:100vw;height:100vh;overflow:hidden;background:#090a0d";
+          const player=pipWindow.document.createElement("iframe");
+          player.title=titleOf(item);
+          player.referrerPolicy="strict-origin-when-cross-origin";
+          player.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+          player.allowFullscreen=true;
+          player.style.cssText="display:block;width:100%;height:100%;border:0";
+          player.src=pipUrl.href;
+          pipWindow.document.body.appendChild(player);
+          pipWindow.addEventListener("pagehide",()=>{try{player.src="about:blank";}catch{}});
+          return;
+        }catch(error){console.warn("Document PiP unavailable:",error);}
+      }
+      const fallback=window.open(pipUrl.href,"StitchDeskPiP","popup=yes,width=720,height=450,resizable=yes");
+      if(!fallback)window.open("https://www.youtube.com/watch?v="+encodeURIComponent(id),"_blank");
     };
     tutorialOverlay.querySelectorAll("[data-rail]").forEach(button=>button.addEventListener("click",()=>{const target=button.dataset.rail;tutorialOverlay.querySelectorAll("[data-rail]").forEach(b=>b.classList.toggle("active",b===button));if(target==="tutorials")renderSideTab("playlist");else if(target==="downloads"){renderSideTab("playlist");renderDetail("downloads");tutorialOverlay.querySelectorAll("[data-rail]").forEach(b=>b.classList.toggle("active",b.dataset.rail==="downloads"));}else if(target==="bookmarks"){renderSideTab("playlist");renderDetail("bookmarks");tutorialOverlay.querySelectorAll("[data-rail]").forEach(b=>b.classList.toggle("active",b.dataset.rail==="bookmarks"));}else if(target==="progress"||target==="courses"){renderSideTab("playlist");$t(".tutorial-course-overview").hidden=false;$t(".tutorial-course-overview").scrollIntoView({behavior:"smooth",block:"nearest"});tutorialOverlay.querySelectorAll("[data-rail]").forEach(b=>b.classList.toggle("active",b.dataset.rail===target));}else if(target==="history")renderSideTab("history");else if(target==="settings"){tutorialOverlay.classList.toggle("tutorial-compact-mode");button.setAttribute("aria-pressed",String(tutorialOverlay.classList.contains("tutorial-compact-mode")));button.title=tutorialOverlay.classList.contains("tutorial-compact-mode")?"Compact layout enabled":"Toggle compact layout";}else if(target==="home")closeTutorialOverlay();}));$t(".tutorial-view-details").onclick=()=>{const overview=$t(".tutorial-course-overview");overview.classList.toggle("is-expanded");$t(".tutorial-view-details").textContent=overview.classList.contains("is-expanded")?"Show Less ↑":"View Details ↗";overview.scrollIntoView({behavior:"smooth",block:"nearest"});};renderSideTab("playlist");renderPlaylist();renderDetail("about");
     if(entries.length)selectVideo(Number.isInteger(savedWatch.index)&&savedWatch.index>=0&&savedWatch.index<entries.length?savedWatch.index:0);else{updateProgress();$t(".tutorial-current-title").textContent="No tutorial videos added";[".tutorial-prev",".tutorial-next",".tutorial-complete",".tutorial-save",".tutorial-share",".tutorial-youtube",".tutorial-pip"].forEach(selector=>{$t(selector).disabled=true;});}
