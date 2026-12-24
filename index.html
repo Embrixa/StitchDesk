@@ -2216,7 +2216,7 @@ const $ = id => document.getElementById(id);
         const saved=watchProgress[index]||{};const watched=Math.max(0,Number(saved.time)||0);const total=Math.max(0,Number(saved.duration)||parseDuration(item.duration));const pct=total?Math.min(100,watched/total*100):0;
         return '<button type="button" class="tutorial-item '+(index===currentIndex?"active":"")+'" data-tutorial-index="'+index+'">'+
           '<span class="tutorial-thumb-wrap">'+(thumb?'<img class="tutorial-thumb" src="'+esc(thumb)+'" alt="" loading="lazy">':'<span class="tutorial-thumb"></span>')+'<span class="tutorial-watch-track"><i data-watch-bar="'+index+'" style="width:'+pct+'%"></i></span><span class="tutorial-watch-time" data-watch-time="'+index+'">'+formatTime(watched)+' / '+formatTime(total)+'</span></span>'+
-          '<span class="tutorial-item-copy"><b>'+String(index+1).padStart(2,"0")+'. '+esc(titleOf(item))+'</b><small data-watch-copy="'+index+'">'+(total?formatTime(watched)+' / '+formatTime(total):esc(item.duration||"Video tutorial"))+'</small></span>'+
+          '<span class="tutorial-item-copy"><b>'+String(index+1).padStart(2,"0")+'. '+esc(titleOf(item))+'</b><small>'+esc(item.duration||"Video tutorial")+'</small></span>'+
           '<span class="tutorial-item-status">'+(completed.includes(index)?"✓":"")+'</span></button>';
       }).join(""):'<div class="tutorial-empty"><b>'+(entries.length?"No matching videos":"Tutorials coming soon")+'</b>'+(entries.length?"Try another search.":"Add YouTube video links to populate this playlist.")+'</div>';
       tutorialItems.querySelectorAll(".tutorial-item").forEach(button=>button.addEventListener("click",()=>selectVideo(Number(button.dataset.tutorialIndex))));
@@ -2261,7 +2261,6 @@ const $ = id => document.getElementById(id);
       const bar=tutorialItems.querySelector('[data-watch-bar="'+index+'"]');if(bar)bar.style.width=pct+"%";
       const label=formatTime(time)+" / "+formatTime(total);
       const badge=tutorialItems.querySelector('[data-watch-time="'+index+'"]');if(badge)badge.textContent=label;
-      const copy=tutorialItems.querySelector('[data-watch-copy="'+index+'"]');if(copy&&total)copy.textContent=label;
       if(index===currentIndex)$t(".tutorial-duration").textContent=label;
     }
     function loadYouTubeApi(){
