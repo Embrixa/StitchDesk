@@ -3105,14 +3105,17 @@ const $ = id => document.getElementById(id);
        window.__stitchdeskRestoredTutorial=true;
        try{
          const last=JSON.parse(localStorage.getItem("stitchdesk-last-tutorial-session")||"null");
-         if(last&&Date.now()-Number(last.savedAt||0)<1000*60*60*24*90){
-           const software=softwareData.find(item=>String(item.id)===String(last.softwareId));
-           const version=software?.versions?.find(item=>String(item.version)===String(last.version));
-           if(software&&version&&[...(software.tutorials||[]),...(version.tutorials||[])].length){
-             openTutorials(software,version);
-             const card=grid.querySelector('.library-software[data-software-index="'+softwareData.indexOf(software)+'"]');
-             if(card)card.open=true;
-           }
+         // Restore the last opened course whenever the browser returns.
+         // Keep this preference until the user opens a different course.
+         const rememberedId=last?.softwareId||localStorage.getItem("stitchdesk-last-tutorial-software");
+         const software=softwareData.find(item=>String(item.id)===String(rememberedId));
+         const version=software?.versions?.find(item=>String(item.version)===String(last?.version))
+           ||software?.versions?.find(item=>!String(item.version||"").toLowerCase().includes("related")&&[...(software.tutorials||[]),...(item.tutorials||[])].length)
+           ||software?.versions?.find(item=>!String(item.version||"").toLowerCase().includes("related"));
+         if(software&&version){
+           openTutorials(software,version);
+           const card=grid.querySelector('.library-software[data-software-index="'+softwareData.indexOf(software)+'"]');
+           if(card)card.open=true;
          }
        }catch(error){console.warn("Could not restore last tutorial:",error);}
      }
