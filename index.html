@@ -1832,6 +1832,13 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
   .tutorial-overlay:not([hidden]) .tutorial-player{grid-column:1!important;grid-row:3!important;height:auto!important;max-height:none!important}
 }
 </style>
+<style id="hide-tutorial-course-overview">
+/* Keep the playlist focused on lesson cards; hide the redundant Course Overview block. */
+.tutorial-overlay .tutorial-course-overview,
+.tutorial-overlay .tutorial-course-overview[hidden]{
+  display:none!important;
+}
+</style>
 </head>
 <body>
 <header id="appHeader" class="app-header">
