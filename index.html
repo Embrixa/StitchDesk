@@ -2072,6 +2072,18 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
   display:block!important;width:100%!important;height:100%!important;min-height:0!important;
 }
 </style>
+<style id="tutorial-tab-hidden-state-fix">
+/* Respect tab visibility even when component layout rules define display:flex/grid. */
+.tutorial-search-row[hidden],
+.tutorial-course-summary[hidden],
+.tutorial-filter-panel[hidden],
+.tutorial-items[hidden],
+.tutorial-playlist-groups[hidden],
+.tutorial-side-content[hidden],
+.tutorial-course-overview[hidden]{
+  display:none!important;
+}
+</style>
 </head>
 <body>
 <header id="appHeader" class="app-header">
