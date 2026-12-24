@@ -1636,6 +1636,26 @@ body details[class~="technical"] { display:none !important; visibility:hidden !i
 @media(prefers-reduced-motion:reduce){.tutorial-overlay *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 .tutorial-course-overview.is-expanded{max-height:75%!important}.tutorial-course-overview.is-expanded .tutorial-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 </style>
+<style id="tutorial-scroll-hard-fix">
+/* Scroll reliability fix: one scroll container for the whole tutorial workspace. */
+html.tutorial-open,html.tutorial-open body{overflow:hidden!important}
+.tutorial-overlay{position:fixed!important;inset:0!important;display:block!important;align-items:initial!important;justify-content:initial!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior-y:contain!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important;padding:12px!important}
+.tutorial-shell{width:min(98vw,1900px)!important;height:auto!important;min-height:calc(100dvh - 24px)!important;max-height:none!important;overflow:visible!important;margin:0 auto!important}
+.tutorial-top{position:relative!important;top:auto!important}
+.tutorial-layout{height:auto!important;min-height:0!important;flex:0 0 auto!important;overflow:visible!important;align-items:stretch!important}
+.tutorial-playlist,.tutorial-player{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;overscroll-behavior:auto!important}
+.tutorial-items,.tutorial-side-content{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;overscroll-behavior:auto!important;touch-action:pan-y!important}
+.tutorial-course-overview{max-height:none!important;overflow:visible!important}
+.tutorial-player{align-self:stretch!important}
+.tutorial-detail-panel{max-height:none!important;overflow:visible!important}
+@media(max-width:760px){
+ .tutorial-overlay{padding:5px!important}
+ .tutorial-shell{width:100%!important;min-height:calc(100dvh - 10px)!important}
+ .tutorial-layout{display:flex!important;flex-direction:column!important}
+ .tutorial-playlist,.tutorial-player{width:100%!important}
+ .tutorial-items,.tutorial-side-content{overflow:visible!important}
+}
+</style>
 </head>
 <body>
 <header id="appHeader" class="app-header">
