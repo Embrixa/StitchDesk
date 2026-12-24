@@ -2316,12 +2316,12 @@ const $ = id => document.getElementById(id);
         pipWindow.document.title="StitchDesk · Picture in Picture";
         pipWindow.document.body.style.cssText="margin:0;background:#050505;overflow:hidden";
         const player=pipWindow.document.createElement("iframe");
-        player.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=1&playsinline=1&controls=1&enablejsapi=1&origin="+encodeURIComponent(location.origin);
         player.title=titleOf(entries[currentIndex]);
         player.referrerPolicy="strict-origin-when-cross-origin";
         player.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
         player.allowFullscreen=true;
         player.style.cssText="display:block;width:100vw;height:100vh;border:0";
+        player.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=1&playsinline=1&controls=1&enablejsapi=1&origin="+encodeURIComponent(location.origin);
         pipWindow.document.body.appendChild(player);
         pipWindow.addEventListener("pagehide",()=>{try{player.src="about:blank";}catch{}});
       }catch(error){
