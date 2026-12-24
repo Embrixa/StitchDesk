@@ -2236,7 +2236,7 @@ const $ = id => document.getElementById(id);
       $t(".tutorial-progress-label").textContent=completed.length+" / "+entries.length+" ("+pct+"%)";
       $t(".tutorial-progress-track i").style.width=pct+"%";
       if($t(".tutorial-stat-total"))$t(".tutorial-stat-total").textContent=entries.length;if($t(".tutorial-stat-completed"))$t(".tutorial-stat-completed").textContent=completed.length;if($t(".tutorial-stat-progress"))$t(".tutorial-stat-progress").textContent=pct+"%";
-      const totalSeconds=entries.reduce((sum,item)=>{const p=String(item.duration||"").split(":").map(Number);return sum+(p.length===2?p[0]*60+p[1]:p.length===3?p[0]*3600+p[1]*60+p[2]:0);},0);$t(".tutorial-stat-duration").textContent=Math.floor(totalSeconds/60)+":"+String(totalSeconds%60).padStart(2,"0");
+      const totalSeconds=entries.reduce((sum,item)=>{const p=String(item.duration||"").split(":").map(Number);return sum+(p.length===2?p[0]*60+p[1]:p.length===3?p[0]*3600+p[1]*60+p[2]:0);},0);if($t(".tutorial-stat-duration"))$t(".tutorial-stat-duration").textContent=Math.floor(totalSeconds/60)+":"+String(totalSeconds%60).padStart(2,"0");
       $t(".tutorial-complete").textContent=completed.includes(currentIndex)?"✓ Completed · Mark incomplete":"✓ Mark as Completed";
       $t(".tutorial-complete").classList.toggle("is-complete",completed.includes(currentIndex));
     }
@@ -2289,7 +2289,7 @@ const $ = id => document.getElementById(id);
     $t(".tutorial-filter").onclick=()=>{$t(".tutorial-filter-panel").hidden=!$t(".tutorial-filter-panel").hidden;};
     $t(".tutorial-sort").onclick=()=>{sortAscending=!sortAscending;renderPlaylist();};
     tutorialOverlay.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>{filterMode=button.dataset.filter;tutorialOverlay.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b===button));renderPlaylist();}));
-    $t(".tutorial-view-details").onclick=()=>renderSideTab("chapters");
+    // Course overview is intentionally omitted from the reference layout.
     tutorialOverlay.querySelectorAll("[data-side-tab]").forEach(button=>button.addEventListener("click",()=>renderSideTab(button.dataset.sideTab)));
     tutorialOverlay.querySelectorAll("[data-detail-tab]").forEach(button=>button.addEventListener("click",()=>renderDetail(button.dataset.detailTab)));
     $t(".tutorial-prev").onclick=()=>selectVideo(currentIndex-1);
