@@ -1933,6 +1933,44 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
  .tutorial-layout.tutorial-rail-page .tutorial-resource{align-items:flex-start}
 }
 </style>
+
+<style id="tutorial-rail-full-width-and-card-fix">
+/* Keep the navigation rail, but let every independent page use the remaining workspace width. */
+.tutorial-layout.tutorial-rail-page{display:grid!important;grid-template-columns:68px minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;width:100%!important;min-width:0!important;overflow:visible!important}
+.tutorial-layout.tutorial-rail-page>.tutorial-app-rail{display:flex!important;grid-column:1!important;grid-row:1!important}
+.tutorial-layout.tutorial-rail-page>.tutorial-playlist{display:flex!important;grid-column:2!important;grid-row:1!important;flex-direction:column!important;width:100%!important;max-width:none!important;min-width:0!important;min-height:0!important;box-sizing:border-box!important;border-right:0!important;overflow:visible!important}
+.tutorial-layout.tutorial-rail-page>.tutorial-playlist>.tutorial-side-content{display:block!important;grid-column:auto!important;width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important}
+.tutorial-layout.tutorial-rail-page .tutorial-player[hidden],
+.tutorial-layout.tutorial-rail-page .tutorial-items[hidden],
+.tutorial-layout.tutorial-rail-page .tutorial-side-tabs[hidden],
+.tutorial-layout.tutorial-rail-page .tutorial-search-row[hidden],
+.tutorial-layout.tutorial-rail-page .tutorial-course-summary[hidden],
+.tutorial-layout.tutorial-rail-page .tutorial-filter-panel[hidden],
+.tutorial-layout.tutorial-rail-page .tutorial-course-overview[hidden],
+.tutorial-layout.tutorial-rail-page .tutorial-progress[hidden],
+.tutorial-layout.tutorial-rail-page .tutorial-actions .tutorial-action[hidden]{display:none!important}
+.tutorial-layout.tutorial-rail-page .tutorial-library-page{width:100%;max-width:1500px;margin:0 auto;padding:clamp(16px,2.4vw,32px);box-sizing:border-box;overflow:visible;max-height:none}
+.tutorial-layout.tutorial-rail-page .tutorial-side-chapter{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;gap:5px!important;width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;white-space:normal!important;text-align:left!important;overflow:visible!important}
+.tutorial-layout.tutorial-rail-page .tutorial-side-chapter>b{display:block!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.4!important}
+.tutorial-layout.tutorial-rail-page .tutorial-side-chapter>small{display:block!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.5!important}
+.tutorial-layout.tutorial-rail-page .tutorial-library-lesson{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:10px!important;width:100%!important;min-width:0!important}
+.tutorial-layout.tutorial-rail-page .tutorial-library-lesson .tutorial-side-chapter{min-width:0!important}
+.tutorial-layout.tutorial-rail-page .tutorial-library-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tutorial-layout.tutorial-rail-page .tutorial-library-filters{display:grid;grid-template-columns:repeat(2,minmax(220px,320px));gap:14px;margin:18px 0}
+.tutorial-layout.tutorial-rail-page .tutorial-library-filters select{width:100%;min-width:0;box-sizing:border-box}
+.tutorial-layout.tutorial-rail-page .tutorial-download-list{width:100%;max-width:1100px}
+.tutorial-layout.tutorial-rail-page .tutorial-course-group{width:100%;max-width:1100px}
+.tutorial-layout.tutorial-rail-page .tutorial-course-progress{width:100%;max-width:1100px;box-sizing:border-box}
+@media(max-width:760px){
+ .tutorial-layout.tutorial-rail-page{display:flex!important;flex-direction:column!important}
+ .tutorial-layout.tutorial-rail-page>.tutorial-app-rail{display:none!important}
+ .tutorial-layout.tutorial-rail-page>.tutorial-playlist{width:100%!important}
+ .tutorial-layout.tutorial-rail-page .tutorial-library-page{padding:15px}
+ .tutorial-layout.tutorial-rail-page .tutorial-library-filters{grid-template-columns:minmax(0,1fr)}
+ .tutorial-layout.tutorial-rail-page .tutorial-library-lesson{grid-template-columns:minmax(0,1fr)!important}
+ .tutorial-layout.tutorial-rail-page .tutorial-library-lesson>button:not(.tutorial-side-chapter){justify-self:start}
+}
+</style>
 </head>
 <body>
 <header id="appHeader" class="app-header">
