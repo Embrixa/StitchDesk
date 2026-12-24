@@ -2173,6 +2173,12 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
  .tutorial-layout.tutorial-rail-page .tutorial-resource>a{justify-self:start}
 }
 </style>
+
+/* Ensure filtered resource cards are removed from layout despite card display rules. */
+<style id="tutorial-download-filter-hidden-fix">
+.tutorial-layout.tutorial-rail-page .tutorial-download-list .tutorial-resource[hidden],
+.tutorial-layout.tutorial-rail-page .tutorial-download-list [data-download-item][hidden]{display:none!important}
+</style>
 </head>
 <body>
 <header id="appHeader" class="app-header">
