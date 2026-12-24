@@ -1978,7 +1978,7 @@ const $ = id => document.getElementById(id);
     const entries=[...(software.tutorials||[]),...(version.tutorials||[])];
     tutorialOverlay.querySelector(".tutorial-heading").textContent=software.name+" · Tutorials";
     tutorialOverlay.querySelector(".tutorial-subheading").textContent=version.version+" · Video lessons";
-    tutorialOverlay.querySelector(".tutorial-count").textContent=entries.length+" videos";
+    tutorialOverlay.querySelector(".tutorial-count").textContent=entries.length+" "+(entries.length===1?"video":"videos");
     tutorialOverlay.hidden=false;
     const searchBox=tutorialOverlay.querySelector(".tutorial-search");
     searchBox.value="";
