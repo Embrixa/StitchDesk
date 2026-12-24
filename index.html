@@ -2482,7 +2482,7 @@ const $ = id => document.getElementById(id);
         await loadYouTubeApi();
         if(currentIndex!==index||!iframe.isConnected)return;
         youtubePlayer=new YT.Player(iframe,{events:{
-          onReady:event=>{if(resumeAt>0)event.target.seekTo(resumeAt,true);if(!shouldAutoplay)event.target.pauseVideo();const duration=event.target.getDuration()||parseDuration(entries[index]?.duration);updateWatchProgressUI(index,resumeAt,duration);},
+          onReady:event=>{if(!shouldAutoplay){const videoId=youtubeId(entries[index]?.url||"");if(videoId)event.target.cueVideoById({videoId,startSeconds:resumeAt});}else if(resumeAt>0)event.target.seekTo(resumeAt,true);const duration=event.target.getDuration()||parseDuration(entries[index]?.duration);updateWatchProgressUI(index,resumeAt,duration);},
           onStateChange:event=>{if(event.data===YT.PlayerState.PLAYING&&watchProgress[index]?.ended)watchProgress[index].ended=false;if(event.data===YT.PlayerState.PAUSED||event.data===YT.PlayerState.ENDED){saveWatchPosition();if(event.data===YT.PlayerState.ENDED){const total=event.target.getDuration()||parseDuration(entries[index]?.duration);watchProgress[index]={time:total,duration:total,updatedAt:Date.now(),ended:true};try{localStorage.setItem(watchProgressKey,JSON.stringify(watchProgress));}catch{}updateWatchProgressUI(index,total,total);}}}
         }});
         if(watchSaveTimer)clearInterval(watchSaveTimer);
