@@ -2799,19 +2799,31 @@ const $ = id => document.getElementById(id);
       tutorialItems.querySelectorAll(".tutorial-item").forEach(button=>button.addEventListener("click",()=>selectVideo(Number(button.dataset.tutorialIndex))));
     }
     function renderSideTab(tab){
-      [".tutorial-side-tabs",".tutorial-search-row",".tutorial-course-summary",".tutorial-filter-panel"].forEach(q=>{const el=$t(q);if(el)el.hidden=false;});
-      $t(".tutorial-player").hidden=false;$t(".tutorial-layout").classList.remove("tutorial-rail-page");$t(".tutorial-progress").hidden=false;$t(".tutorial-actions").querySelectorAll(".tutorial-action").forEach(b=>b.hidden=false);
-      $t(".tutorial-heading").textContent=software.name+" · Tutorials";$t(".tutorial-subheading").textContent=version.version+" · Step by Step Video Lessons";
+      const isPlaylist=tab==="playlist";
+      const isVideos=tab==="videos";
+      const isLibraryTab=isPlaylist||isVideos;
+      [".tutorial-side-tabs"].forEach(q=>{const el=$t(q);if(el)el.hidden=false;});
+      [".tutorial-search-row",".tutorial-course-summary",".tutorial-filter-panel"].forEach(q=>{const el=$t(q);if(el)el.hidden=!isVideos;});
+      $t(".tutorial-player").hidden=false;
+      $t(".tutorial-layout").classList.remove("tutorial-rail-page");
+      $t(".tutorial-progress").hidden=false;
+      $t(".tutorial-actions").querySelectorAll(".tutorial-action").forEach(b=>b.hidden=false);
+      $t(".tutorial-heading").textContent=software.name+" · Tutorials";
+      $t(".tutorial-subheading").textContent=version.version+" · Step by Step Video Lessons";
       activeSide=tab;
       tutorialOverlay.querySelectorAll("[data-side-tab]").forEach(b=>b.classList.toggle("active",b.dataset.sideTab===tab));
-      tutorialItems.hidden=tab!=="playlist";
-      $t(".tutorial-course-overview").hidden=tab!=="playlist";
+      const groups=$t(".tutorial-playlist-groups");
+      if(groups)groups.hidden=!isPlaylist;
+      tutorialItems.hidden=!isVideos;
+      $t(".tutorial-course-overview").hidden=true;
       renderPlaylistGroups();
-      const panel=$t(".tutorial-side-content");panel.hidden=tab==="playlist";
+      const panel=$t(".tutorial-side-content");
+      panel.hidden=isLibraryTab;
+      if(isVideos)renderPlaylist();
       tutorialOverlay.querySelectorAll("[data-rail]").forEach(b=>b.classList.toggle("active",b.dataset.rail===(tab==="history"?"history":"tutorials")&&["playlist","videos","notes","resources","history"].includes(tab)));
-      if(tab==="videos"){panel.innerHTML=entries.length?entries.map((item,index)=>'<button type="button" class="tutorial-side-chapter" data-side-video="'+index+'"><b>'+String(index+1).padStart(2,"0")+". "+esc(titleOf(item))+'</b><small>'+esc(item.duration||"Video lesson")+"</small></button>").join(""):'<div class="tutorial-empty"><b>No videos in this playlist</b>Videos added to this playlist will appear here.</div>';panel.querySelectorAll("[data-side-video]").forEach(button=>button.addEventListener("click",()=>selectVideo(Number(button.dataset.sideVideo))));}
       if(tab==="notes"){let saved="";try{saved=localStorage.getItem(noteKey)||"";}catch{}panel.innerHTML='<label class="tutorial-notes-label">Your course notes for this software version</label><textarea class="tutorial-notes" placeholder="Write notes for this software course...">'+esc(saved)+'</textarea><small class="tutorial-notes-status">Notes are saved in this browser.</small>';panel.querySelector("textarea").addEventListener("input",e=>{try{localStorage.setItem(noteKey,e.target.value);}catch{}});}
-      if(tab==="history"){const recent=historyItems.map(index=>({item:entries[index],index})).filter(x=>x.item).reverse();panel.innerHTML=recent.length?recent.map(({item,index})=>'<button type="button" class="tutorial-side-chapter" data-history-video="'+index+'"><b>'+esc(titleOf(item))+'</b><small>'+esc(item.duration||"Video lesson")+'</small></button>').join(""):'<div class="tutorial-empty"><b>No watch history yet</b>Lessons you open will appear here.</div>';panel.querySelectorAll("[data-history-video]").forEach(button=>button.addEventListener("click",()=>selectVideo(Number(button.dataset.historyVideo))));}if(tab==="resources"){const files=[...(version.files||[]),...(version.shortcutFiles||[])];panel.innerHTML=files.length?files.map(file=>{const url=file.downloadUrl||file.mirrorUrl;return '<div class="tutorial-resource"><span>↓ '+esc(file.name)+'</span>'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open ↗</a>':'<small>Unavailable</small>')+'</div>';}).join(""):'<div class="tutorial-empty"><b>No resources added</b>Resources for this software version will appear here.</div>';}
+      if(tab==="history"){const recent=historyItems.map(index=>({item:entries[index],index})).filter(x=>x.item).reverse();panel.innerHTML=recent.length?recent.map(({item,index})=>'<button type="button" class="tutorial-side-chapter" data-history-video="'+index+'"><b>'+esc(titleOf(item))+'</b><small>'+esc(item.duration||"Video lesson")+'</small></button>').join(""):'<div class="tutorial-empty"><b>No watch history yet</b>Lessons you open will appear here.</div>';panel.querySelectorAll("[data-history-video]").forEach(button=>button.addEventListener("click",()=>selectVideo(Number(button.dataset.historyVideo))));}
+      if(tab==="resources"){const files=[...(version.files||[]),...(version.shortcutFiles||[])];panel.innerHTML=files.length?files.map(file=>{const url=file.downloadUrl||file.mirrorUrl;return '<div class="tutorial-resource"><span>↓ '+esc(file.name)+'</span>'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open ↗</a>':'<small>Unavailable</small>')+'</div>';}).join(""):'<div class="tutorial-empty"><b>No resources added</b>Resources for this software version will appear here.</div>';}
     }
     function renderDetail(tab){
       activeDetail=tab;
