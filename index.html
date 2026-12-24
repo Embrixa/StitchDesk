@@ -1887,7 +1887,7 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 .tutorial-layout.tutorial-rail-page{grid-template-columns:minmax(0,1fr)!important}
 .tutorial-layout.tutorial-rail-page .tutorial-playlist{border-right:0!important;max-width:none!important}
 </style>
-</head>
+<style id="tutorial-header-independent-view-fix">.tutorial-top [hidden]{display:none!important}</style></head>
 <body>
 <header id="appHeader" class="app-header">
 <button type="button" class="menu-trigger" id="openDrawer" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -2587,7 +2587,8 @@ const $ = id => document.getElementById(id);
     }
     function renderSideTab(tab){
       [".tutorial-side-tabs",".tutorial-search-row",".tutorial-course-summary",".tutorial-filter-panel"].forEach(q=>{const el=$t(q);if(el)el.hidden=false;});
-      $t(".tutorial-player").hidden=false;$t(".tutorial-layout").classList.remove("tutorial-rail-page");
+      $t(".tutorial-player").hidden=false;$t(".tutorial-layout").classList.remove("tutorial-rail-page");$t(".tutorial-progress").hidden=false;$t(".tutorial-actions").querySelectorAll(".tutorial-action").forEach(b=>b.hidden=false);
+      $t(".tutorial-heading").textContent=software.name+" · Tutorials";$t(".tutorial-subheading").textContent=version.version+" · Step by Step Video Lessons";
       activeSide=tab;
       tutorialOverlay.querySelectorAll("[data-side-tab]").forEach(b=>b.classList.toggle("active",b.dataset.sideTab===tab));
       tutorialItems.hidden=tab!=="playlist";
@@ -2732,7 +2733,7 @@ const $ = id => document.getElementById(id);
       if(!fallback)window.open("https://www.youtube.com/watch?v="+encodeURIComponent(id),"_blank");
     };
     function renderRailPage(target){
-      const panel=$t(".tutorial-side-content");[".tutorial-side-tabs",".tutorial-search-row",".tutorial-course-summary",".tutorial-filter-panel",".tutorial-items",".tutorial-course-overview"].forEach(q=>{const el=$t(q);if(el)el.hidden=true;});$t(".tutorial-player").hidden=true;$t(".tutorial-layout").classList.add("tutorial-rail-page");panel.hidden=false;
+      const panel=$t(".tutorial-side-content");[".tutorial-side-tabs",".tutorial-search-row",".tutorial-course-summary",".tutorial-filter-panel",".tutorial-items",".tutorial-course-overview"].forEach(q=>{const el=$t(q);if(el)el.hidden=true;});$t(".tutorial-player").hidden=true;$t(".tutorial-layout").classList.add("tutorial-rail-page");$t(".tutorial-progress").hidden=true;$t(".tutorial-actions").querySelectorAll(".tutorial-action").forEach(b=>b.hidden=true);$t(".tutorial-heading").textContent=target==="home"?"StitchDesk Learning":target.charAt(0).toUpperCase()+target.slice(1);$t(".tutorial-subheading").textContent="Embroidery software learning workspace";panel.hidden=false;
       const list=(Array.isArray(softwareData)?softwareData:[]).filter(s=>["wilcom-embroiderystudio","wingsxp","emcad"].includes(String(s.id)));
       const lessonCount=s=>(s.versions||[]).reduce((n,v)=>n+(v.tutorials||[]).length,0)+(s.tutorials||[]).length;const primaryVersion=s=>(s.versions||[]).find(v=>(v.tutorials||[]).length)|| (s.versions||[]).find(v=>!String(v.version).toLowerCase().includes("related")) || (s.versions||[])[0];const courseCard=s=>'<button type="button" class="tutorial-side-chapter" data-open-software="'+esc(s.id)+'"><b>'+esc(s.name||s.title||"Software")+'</b><small>'+lessonCount(s)+' lessons</small></button>';
       const readTutorialData=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key)||"null");return value==null?fallback:value;}catch{return fallback;}};
