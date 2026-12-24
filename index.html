@@ -2485,8 +2485,9 @@ const $ = id => document.getElementById(id);
   function youtubeId(url){
     try{const u=new URL(url);if(u.hostname.includes("youtu.be"))return u.pathname.slice(1).split("/")[0];return u.searchParams.get("v")||((u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)||[])[1]||"");}catch{return "";}
   }
-  function openTutorials(software,version){
-    try{localStorage.setItem("stitchdesk-last-tutorial-session",JSON.stringify({softwareId:software.id,version:String(version.version),savedAt:Date.now()}));}catch{}
+  function openTutorials(software,version,initialIndex=0){
+    const readTutorialSetting=(name,fallback)=>{try{const value=JSON.parse(localStorage.getItem("stitchdesk-tutorial-setting-"+name)||"null");return value==null?fallback:value;}catch{return fallback;}};
+    try{localStorage.setItem("stitchdesk-last-tutorial-session",JSON.stringify({softwareId:software.id,version:String(version.version),savedAt:Date.now()}));if(readTutorialSetting("remember-software",true))localStorage.setItem("stitchdesk-last-tutorial-software",software.id);}catch{}
     const entries=[...(software.tutorials||[]),...(version.tutorials||[])];
     const key="stitchdesk-tutorial-progress-"+software.id+"-"+version.version;
     const noteKey=key+"-notes",bookmarkKey=key+"-bookmarks",qaKey=key+"-qa",historyKey=key+"-history",watchKey=key+"-watch-state",watchProgressKey=key+"-watch-progress";
@@ -2639,8 +2640,9 @@ const $ = id => document.getElementById(id);
       $t(".tutorial-version-label").textContent=version.version;
       $t(".tutorial-level").textContent=item.lessonType||"Video lesson";if($t(".tutorial-difficulty"))$t(".tutorial-difficulty").textContent=item.difficulty||"Beginner";const chapters=Array.isArray(item.chapters)?item.chapters:[];$t(".tutorial-chapter-count").textContent="("+chapters.length+")";
       const frame=$t(".tutorial-video");
-      let resumeAt=0;try{const saved=watchProgress[index];if(saved&&!saved.ended)resumeAt=Math.max(0,Number(saved.time)||0);}catch{}
+      let resumeAt=0;if(readTutorialSetting("autoresume",true)!==false){try{const saved=watchProgress[index];if(saved&&!saved.ended)resumeAt=Math.max(0,Number(saved.time)||0);}catch{}}
       $t(".tutorial-duration").textContent=formatTime(resumeAt)+" / "+formatTime(watchProgress[index]?.duration||parseDuration(item.duration));
+      shouldAutoplay=shouldAutoplay&&readTutorialSetting("autoplay",true)!==false;
       frame.innerHTML=id?'<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay='+(shouldAutoplay?1:0)+'&playsinline=1&controls=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" title="'+esc(titleOf(item))+'" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>':'<div class="tutorial-placeholder"><div><strong>Video link unavailable</strong>Add a valid YouTube URL to this tutorial entry.</div></div>';
       const trackedFrame=frame.querySelector("iframe");if(trackedFrame)attachTrackedPlayer(trackedFrame,index,resumeAt,shouldAutoplay);
       renderPlaylist();renderDetail(activeDetail);updateProgress();
@@ -2732,7 +2734,7 @@ const $ = id => document.getElementById(id);
     }
     tutorialOverlay.querySelectorAll("[data-rail]").forEach(button=>button.addEventListener("click",()=>{const target=button.dataset.rail;tutorialOverlay.querySelectorAll("[data-rail]").forEach(b=>b.classList.toggle("active",b===button));if(target==="tutorials"){renderSideTab("playlist");return;}if(target==="bookmarks"||target==="history"){renderRailPage(target);return;}renderRailPage(target);}));$t(".tutorial-view-details").onclick=()=>{const overview=$t(".tutorial-course-overview");overview.classList.toggle("is-expanded");$t(".tutorial-view-details").textContent=overview.classList.contains("is-expanded")?"Show Less ↑":"View Details ↗";overview.scrollIntoView({behavior:"smooth",block:"nearest"});};renderSideTab("playlist");renderPlaylist();renderDetail("about");
     fetchAutomaticYouTubeTitles();
-    if(entries.length)selectVideo(Number.isInteger(savedWatch.index)&&savedWatch.index>=0&&savedWatch.index<entries.length?savedWatch.index:0,false);else{updateProgress();$t(".tutorial-current-title").textContent="No tutorial videos added";[".tutorial-prev",".tutorial-next",".tutorial-complete",".tutorial-save",".tutorial-share",".tutorial-youtube",".tutorial-pip"].forEach(selector=>{$t(selector).disabled=true;});}
+    if(entries.length){const startIndex=Number.isInteger(initialIndex)&&initialIndex>=0&&initialIndex<entries.length?initialIndex:(Number.isInteger(savedWatch.index)&&savedWatch.index>=0&&savedWatch.index<entries.length?savedWatch.index:0);selectVideo(startIndex,readTutorialSetting("autoplay",true)!==false);}else{updateProgress();$t(".tutorial-current-title").textContent="No tutorial videos added";[".tutorial-prev",".tutorial-next",".tutorial-complete",".tutorial-save",".tutorial-share",".tutorial-youtube",".tutorial-pip"].forEach(selector=>{$t(selector).disabled=true;});}
   }
   tutorialOverlay.querySelector(".tutorial-close").addEventListener("click",()=>closeTutorialOverlay());
   tutorialOverlay.addEventListener("click",event=>{if(event.target===tutorialOverlay)closeTutorialOverlay();});
