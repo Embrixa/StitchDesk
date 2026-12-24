@@ -1971,6 +1971,31 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
  .tutorial-layout.tutorial-rail-page .tutorial-library-lesson>button:not(.tutorial-side-chapter){justify-self:start}
 }
 </style>
+
+<style id="tutorial-persistent-video-split-view">
+/* Keep the lesson player mounted and visible while navigating every library section. */
+@media(min-width:761px){
+ html.tutorial-open,html.tutorial-open body{height:100%!important;overflow:hidden!important}
+ .tutorial-overlay:not([hidden]){position:fixed!important;inset:0!important;display:block!important;padding:12px!important;overflow:hidden!important;overscroll-behavior:none!important}
+ .tutorial-overlay:not([hidden]) .tutorial-shell{width:min(98vw,1900px)!important;height:calc(100dvh - 24px)!important;min-height:0!important;max-height:none!important;margin:0 auto!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+ .tutorial-overlay:not([hidden]) .tutorial-layout{display:grid!important;grid-template-columns:68px minmax(280px,34%) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;flex:1 1 auto!important;min-height:0!important;height:auto!important;overflow:hidden!important}
+ .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page{display:grid!important;grid-template-columns:68px minmax(280px,34%) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;overflow:hidden!important}
+ .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-app-rail{display:flex!important;grid-column:1!important;grid-row:1!important;min-height:0!important;overflow-y:auto!important}
+ .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-playlist{display:flex!important;grid-column:2!important;grid-row:1!important;flex-direction:column!important;width:auto!important;max-width:none!important;min-width:0!important;min-height:0!important;height:100%!important;overflow:hidden!important;border-right:1px solid var(--md-outline)!important}
+ .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-side-content{display:block!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;touch-action:pan-y!important}
+ .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-player{display:flex!important;grid-column:3!important;grid-row:1!important;width:auto!important;min-width:0!important;min-height:0!important;height:100%!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important}
+ .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-player[hidden]{display:flex!important}
+ .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-playlist>.tutorial-side-content[hidden]{display:none!important}
+}
+@media(max-width:760px){
+ .tutorial-overlay:not([hidden]){overflow-y:auto!important;overflow-x:hidden!important}
+ .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page{display:flex!important;flex-direction:column!important;height:auto!important;overflow:visible!important}
+ .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-app-rail{display:none!important}
+ .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-playlist{display:flex!important;width:100%!important;min-height:240px!important;overflow:visible!important}
+ .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-side-content{display:block!important;overflow:visible!important}
+ .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-player{display:flex!important;width:100%!important;min-height:0!important;overflow:visible!important}
+}
+</style>
 </head>
 <body>
 <header id="appHeader" class="app-header">
@@ -2817,7 +2842,7 @@ const $ = id => document.getElementById(id);
       if(!fallback)window.open("https://www.youtube.com/watch?v="+encodeURIComponent(id),"_blank");
     };
     function renderRailPage(target){
-      const panel=$t(".tutorial-side-content");[".tutorial-side-tabs",".tutorial-search-row",".tutorial-course-summary",".tutorial-filter-panel",".tutorial-items",".tutorial-course-overview"].forEach(q=>{const el=$t(q);if(el)el.hidden=true;});$t(".tutorial-player").hidden=true;$t(".tutorial-layout").classList.add("tutorial-rail-page");$t(".tutorial-progress").hidden=true;$t(".tutorial-actions").querySelectorAll(".tutorial-action").forEach(b=>b.hidden=true);$t(".tutorial-heading").textContent=target==="home"?"StitchDesk Learning":target.charAt(0).toUpperCase()+target.slice(1);$t(".tutorial-subheading").textContent="Embroidery software learning workspace";panel.hidden=false;
+      const panel=$t(".tutorial-side-content");[".tutorial-side-tabs",".tutorial-search-row",".tutorial-course-summary",".tutorial-filter-panel",".tutorial-items",".tutorial-course-overview"].forEach(q=>{const el=$t(q);if(el)el.hidden=true;});$t(".tutorial-player").hidden=false;$t(".tutorial-layout").classList.add("tutorial-rail-page");$t(".tutorial-progress").hidden=true;$t(".tutorial-actions").querySelectorAll(".tutorial-action").forEach(b=>b.hidden=true);$t(".tutorial-heading").textContent=target==="home"?"StitchDesk Learning":target.charAt(0).toUpperCase()+target.slice(1);$t(".tutorial-subheading").textContent="Embroidery software learning workspace";panel.hidden=false;
       const list=(Array.isArray(softwareData)?softwareData:[]).filter(s=>["wilcom-embroiderystudio","wingsxp","emcad"].includes(String(s.id)));
       const lessonCount=s=>(s.versions||[]).reduce((n,v)=>n+(v.tutorials||[]).length,0)+(s.tutorials||[]).length;const primaryVersion=s=>(s.versions||[]).find(v=>(v.tutorials||[]).length)|| (s.versions||[]).find(v=>!String(v.version).toLowerCase().includes("related")) || (s.versions||[])[0];const courseCard=s=>'<button type="button" class="tutorial-side-chapter" data-open-software="'+esc(s.id)+'"><b>'+esc(s.name||s.title||"Software")+'</b><small>'+lessonCount(s)+' lessons</small></button>';
       const readTutorialData=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key)||"null");return value==null?fallback:value;}catch{return fallback;}};
