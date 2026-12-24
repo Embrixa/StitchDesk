@@ -465,6 +465,66 @@ section#stitchInspection, details.technical, #previewNote,
  .tutorial-video{max-height:none}
  .tutorial-detail-tabs{flex-wrap:nowrap}
 }
+
+/* Approved reference layout, exact StitchDesk Material theme tokens */
+.tutorial-overlay{background:color-mix(in srgb,var(--md-bg) 90%,transparent);padding:clamp(8px,1.2vw,20px)}
+.tutorial-shell{width:min(1680px,99vw);max-height:96vh;background:var(--md-bg);border-color:var(--md-outline);color:var(--md-text);border-radius:22px}
+.tutorial-top{display:grid;grid-template-columns:minmax(260px,1.15fr) minmax(220px,.8fr) auto;align-items:center;gap:20px;padding:13px 18px;background:var(--md-surface)}
+.tutorial-brand-icon{background:var(--md-primary);color:var(--md-on-primary);border-color:var(--md-outline);width:52px;height:52px}
+.tutorial-progress-label-row{display:flex;justify-content:space-between;gap:10px;font-size:12px}
+.tutorial-progress-track{height:9px;background:var(--md-surface3)}
+.tutorial-progress-track i{background:var(--md-primary)}
+.tutorial-actions{display:flex;gap:8px;flex-wrap:nowrap}
+.tutorial-action,.tutorial-close,.tutorial-next-prev button,.tutorial-filter,.tutorial-sort{background:var(--md-surface2);color:var(--md-text);border-color:var(--md-outline);border-radius:12px}
+.tutorial-action,.tutorial-close{display:inline-flex;align-items:center;gap:7px;padding:10px 12px;font-size:12px;font-weight:750}
+.tutorial-youtube .tut-icon{color:#e53935}
+.tutorial-layout{grid-template-columns:minmax(330px,36%) minmax(0,1fr);height:min(820px,calc(96vh - 82px));min-height:0;overflow:hidden}
+.tutorial-playlist{background:var(--md-surface);padding:14px 15px;display:flex;flex-direction:column;gap:12px}
+.tutorial-side-tabs,.tutorial-detail-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.tutorial-side-tabs button,.tutorial-detail-tabs button{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;padding:10px 12px;border:1px solid var(--md-outline);border-radius:12px;background:var(--md-surface2);color:var(--md-text);font-size:12px;font-weight:750}
+.tutorial-side-tabs button.active,.tutorial-detail-tabs button.active{background:var(--md-primary);color:var(--md-on-primary);border-color:var(--md-primary)}
+.tutorial-search-row{display:flex;gap:8px}
+.tutorial-search-wrap{display:flex;align-items:center;gap:9px;flex:1;min-width:0;border:1px solid var(--md-outline);border-radius:12px;background:var(--md-surface2);padding:0 12px}
+.tutorial-search{margin:0;border:0;background:transparent;padding:13px 0;min-width:0}
+.tutorial-filter,.tutorial-sort{width:44px;height:44px;flex:0 0 44px;font-size:18px;cursor:pointer}
+.tutorial-course-summary{display:flex;justify-content:space-between;padding:2px 2px 9px;border-bottom:1px solid var(--md-outline);font-size:13px}
+.tutorial-course-summary b{font-size:15px}
+.tutorial-course-meta{color:var(--md-muted)}
+.tutorial-filter-panel{display:flex;gap:7px;flex-wrap:wrap}
+.tutorial-filter-panel[hidden]{display:none}
+.tutorial-filter-panel button{border:1px solid var(--md-outline);border-radius:9px;padding:7px 10px;background:var(--md-surface2);color:var(--md-text);font-size:11px}
+.tutorial-filter-panel button.active{background:var(--md-primary);color:var(--md-on-primary)}
+.tutorial-items{flex:1;min-height:90px;max-height:none;align-content:start;gap:9px}
+.tutorial-item{grid-template-columns:minmax(110px,44%) minmax(0,1fr) 24px;padding:9px;border-radius:14px;gap:12px}
+.tutorial-item.active{background:color-mix(in srgb,var(--md-primary) 10%,var(--md-surface2));border:1.5px solid var(--md-primary)}
+.tutorial-item b{font-size:13px;line-height:1.4;-webkit-line-clamp:4}
+.tutorial-course-overview{flex:0 0 auto;padding:12px;border:1px solid var(--md-outline);border-radius:15px;background:var(--md-surface2)}
+.tutorial-overview-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px;font-size:13px}
+.tutorial-view-details{border:1px solid var(--md-outline);border-radius:9px;background:var(--md-surface3);color:var(--md-text);padding:6px 9px;font-size:10px}
+.tutorial-overview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tutorial-stat{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 3px;border:1px solid var(--md-outline);border-radius:12px;background:var(--md-surface)}
+.tutorial-stat>span{color:var(--md-primary);font-size:17px}
+.tutorial-stat>b{font-size:18px;font-weight:850}
+.tutorial-stat small{font-size:10px;color:var(--md-muted);text-align:center;white-space:nowrap}
+.tutorial-stat.is-good>span{color:var(--md-good)}.tutorial-stat.is-info>span{color:#65b9e8}
+.tutorial-player{padding:14px 16px;background:var(--md-bg);display:flex;flex-direction:column;gap:0;overflow:auto}
+.tutorial-player-heading{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.tutorial-number{width:48px;height:48px;flex:0 0 48px;background:var(--md-surface2);border-color:var(--md-outline);color:var(--md-primary);border-radius:13px}
+.tutorial-player h3{flex:1;min-width:0;font-size:clamp(16px,1.55vw,23px);line-height:1.35;overflow-wrap:anywhere}
+.tutorial-next-prev button{width:42px;height:42px;display:grid;place-items:center}
+.tutorial-video{aspect-ratio:16/9;max-height:none;flex:0 0 auto;border-radius:15px;border-color:var(--md-outline)}
+.tutorial-detail-tabs{flex:0 0 auto;flex-wrap:nowrap;margin-top:12px;padding:7px;border:1px solid var(--md-outline);border-radius:13px;background:var(--md-surface)}
+.tutorial-detail-panel{flex:0 0 auto;min-height:100px;margin-top:8px;padding:13px;border:1px solid var(--md-outline);border-radius:14px;background:var(--md-surface)}
+.tutorial-about{grid-template-columns:minmax(230px,.95fr) minmax(0,1.25fr);gap:18px}
+.tutorial-channel-avatar{width:50px;height:50px;flex:0 0 50px;object-fit:cover;border-radius:50%}
+.tutorial-subscribe{display:inline-flex;align-items:center;margin-left:auto;padding:8px 11px;border-radius:99px;background:var(--md-primary);color:var(--md-on-primary);font-size:11px;font-weight:850;text-decoration:none}
+.tutorial-about p{padding-left:16px;border-left:1px solid var(--md-outline);color:var(--md-text)}
+.tutorial-meta-row>span,.tutorial-complete{background:var(--md-surface2);border-color:var(--md-outline);color:var(--md-text);border-radius:11px}
+.tutorial-complete{background:var(--md-primary);color:var(--md-on-primary);border-color:var(--md-primary)}
+.tutorial-complete.is-complete{background:color-mix(in srgb,var(--md-good) 17%,var(--md-surface2));border-color:var(--md-good);color:var(--md-good)}
+.tutorial-bookmark-item{display:flex;gap:10px;width:100%;padding:12px;border:1px solid var(--md-outline);border-radius:10px;background:var(--md-surface2);color:var(--md-text);margin-bottom:7px;text-align:left}
+@media(max-width:1180px){.tutorial-top{grid-template-columns:minmax(220px,1fr) minmax(180px,.7fr)}.tutorial-actions{grid-column:1/-1;justify-content:flex-end}.tutorial-layout{height:min(850px,calc(96vh - 130px))}.tutorial-about{grid-template-columns:1fr}.tutorial-about p{padding:10px 0 0;border-left:0;border-top:1px solid var(--md-outline)}}
+@media(max-width:760px){.tutorial-overlay{display:block;padding:5px}.tutorial-shell{width:100%;max-height:none;min-height:calc(100vh - 10px)}.tutorial-top{display:flex;flex-wrap:wrap;padding:11px}.tutorial-brand,.tutorial-progress{flex:1 1 100%}.tutorial-actions{width:100%;flex-wrap:wrap;justify-content:flex-start}.tutorial-layout{height:auto;grid-template-columns:1fr;overflow:visible}.tutorial-playlist{border-right:0;border-bottom:1px solid var(--md-outline);max-height:none}.tutorial-items{max-height:34vh}.tutorial-player{overflow:visible;padding:11px}.tutorial-overview-grid{gap:4px}.tutorial-stat{padding:8px 2px}.tutorial-stat>b{font-size:15px}.tutorial-stat small{font-size:9px}.tutorial-detail-tabs{flex-wrap:nowrap}.tutorial-meta-row>span,.tutorial-complete{font-size:10px;padding:8px}.tutorial-complete{margin-left:0}.tutorial-about{grid-template-columns:1fr}.tutorial-about p{padding:10px 0 0;border:0;border-top:1px solid var(--md-outline)}}
 </style>
 
 <style id="stitchdesk-cleanup-v13">
@@ -2020,7 +2080,7 @@ const $ = id => document.getElementById(id);
   const tutorialOverlay=document.createElement("div");
   tutorialOverlay.className="tutorial-overlay";
   tutorialOverlay.hidden=true;
-  tutorialOverlay.innerHTML='<div class="tutorial-shell" role="dialog" aria-modal="true" aria-label="Software tutorials"><header class="tutorial-top"><div class="tutorial-brand"><span class="tutorial-brand-icon">W</span><div><h2 class="tutorial-heading"></h2><p class="tutorial-subheading"></p></div></div><div class="tutorial-progress"><div><b>Course Progress</b><span class="tutorial-progress-label">0 / 0 (0%)</span></div><div class="tutorial-progress-track"><i></i></div></div><div class="tutorial-actions"><button type="button" class="tutorial-action tutorial-save">☆ Save</button><button type="button" class="tutorial-action tutorial-share">↗ Share</button><button type="button" class="tutorial-action tutorial-youtube">▶ View in YouTube</button><button type="button" class="tutorial-close">Close ✕</button></div></header><div class="tutorial-layout"><aside class="tutorial-playlist"><nav class="tutorial-side-tabs"><button class="active" data-side-tab="playlist">☷ Playlist</button><button data-side-tab="chapters">▤ Chapters</button><button data-side-tab="notes">▧ Notes</button><button data-side-tab="resources">♧ Resources</button></nav><div class="tutorial-search-row"><input class="tutorial-search" type="search" placeholder="Search tutorials..." aria-label="Search tutorials"><button type="button" class="tutorial-filter" title="Clear search">⌕</button></div><div class="tutorial-course-summary"><b class="tutorial-course-name"></b><span class="tutorial-course-meta"></span></div><div class="tutorial-items"></div><div class="tutorial-side-content" hidden></div></aside><section class="tutorial-player"><div class="tutorial-player-heading"><span class="tutorial-number">01</span><h3 class="tutorial-current-title">Select a video</h3><div class="tutorial-next-prev"><button type="button" class="tutorial-prev" aria-label="Previous video">‹</button><button type="button" class="tutorial-next" aria-label="Next video">›</button></div></div><div class="tutorial-video"><div class="tutorial-placeholder"><div><strong>Video player</strong>Select a lesson from the playlist.</div></div></div><nav class="tutorial-detail-tabs"><button class="active" data-detail-tab="about">ⓘ About</button><button data-detail-tab="chapters">☷ Chapters</button><button data-detail-tab="notes">▤ Notes</button><button data-detail-tab="downloads">♧ Downloads</button><button data-detail-tab="qa">▢ Q&amp;A</button></nav><div class="tutorial-detail-panel"></div><div class="tutorial-meta-row"><span>▶ <b class="tutorial-duration">Duration: --</b></span><span>▥ <b>Software: <i class="tutorial-version-label"></i></b></span><span>✓ <b class="tutorial-level">Video lesson</b></span><button type="button" class="tutorial-complete">✓ Mark as Completed</button></div></section></div></div>';
+  tutorialOverlay.innerHTML='<div class="tutorial-shell" role="dialog" aria-modal="true" aria-label="Software tutorials"><header class="tutorial-top"><div class="tutorial-brand"><span class="tutorial-brand-icon">W</span><div><h2 class="tutorial-heading"></h2><p class="tutorial-subheading"></p></div></div><div class="tutorial-progress"><div><b>Course Progress</b><span class="tutorial-progress-label">0 / 0 (0%)</span></div><div class="tutorial-progress-track"><i></i></div></div><div class="tutorial-actions"><button type="button" class="tutorial-action tutorial-save">☆ Save</button><button type="button" class="tutorial-action tutorial-share">↗ Share</button><button type="button" class="tutorial-action tutorial-youtube">▶ View in YouTube</button><button type="button" class="tutorial-close">Close ✕</button></div></header><div class="tutorial-layout"><aside class="tutorial-playlist"><nav class="tutorial-side-tabs"><button class="active" data-side-tab="playlist">☷ Playlist</button><button data-side-tab="chapters">▤ Chapters</button><button data-side-tab="notes">▧ Notes</button><button data-side-tab="resources">♧ Resources</button></nav><div class="tutorial-search-row"><input class="tutorial-search" type="search" placeholder="Search tutorials..." aria-label="Search tutorials"><button type="button" class="tutorial-filter" title="Filter lessons">☷</button><button type="button" class="tutorial-sort" title="Sort lessons">↕</button></div><div class="tutorial-course-summary"><b class="tutorial-course-name"></b><span class="tutorial-course-meta"></span></div><div class="tutorial-filter-panel" hidden><button type="button" class="active" data-filter="all">All</button><button type="button" data-filter="pending">Pending</button><button type="button" data-filter="completed">Completed</button></div><div class="tutorial-items"></div><div class="tutorial-side-content" hidden></div><section class="tutorial-course-overview"><div class="tutorial-overview-heading"><b>▥ Course Overview</b><button type="button" class="tutorial-view-details">View Details →</button></div><div class="tutorial-overview-grid"><div class="tutorial-stat"><span>▷</span><b class="tutorial-stat-total">0</b><small>Total Lessons</small></div><div class="tutorial-stat is-good"><span>✓</span><b class="tutorial-stat-completed">0</b><small>Completed</small></div><div class="tutorial-stat is-info"><span>◷</span><b class="tutorial-stat-duration">0:00</b><small>Total Duration</small></div><div class="tutorial-stat is-primary"><span>◔</span><b class="tutorial-stat-progress">0%</b><small>Progress</small></div></div></section></aside><section class="tutorial-player"><div class="tutorial-player-heading"><span class="tutorial-number">01</span><h3 class="tutorial-current-title">Select a video</h3><div class="tutorial-next-prev"><button type="button" class="tutorial-prev" aria-label="Previous video">‹</button><button type="button" class="tutorial-next" aria-label="Next video">›</button></div></div><div class="tutorial-video"><div class="tutorial-placeholder"><div><strong>Video player</strong>Select a lesson from the playlist.</div></div></div><nav class="tutorial-detail-tabs"><button class="active" data-detail-tab="about">ⓘ About</button><button data-detail-tab="chapters">☷ Chapters</button><button data-detail-tab="notes">▤ Notes</button><button data-detail-tab="downloads">♧ Downloads</button><button data-detail-tab="qa">▢ Q&amp;A</button><button data-detail-tab="bookmarks">♧ Bookmarks</button><button data-detail-tab="bookmarks">♧ Bookmarks</button></nav><div class="tutorial-detail-panel"></div><div class="tutorial-meta-row"><span>▶ <b class="tutorial-duration">Duration: --</b></span><span>▥ <b>Software: <i class="tutorial-version-label"></i></b></span><span>✓ <b class="tutorial-level">Video lesson</b></span><button type="button" class="tutorial-complete">✓ Mark as Completed</button></div></section></div></div>';
   document.body.appendChild(tutorialOverlay);
   const tutorialItems=tutorialOverlay.querySelector(".tutorial-items");
   function youtubeId(url){
@@ -2029,10 +2089,11 @@ const $ = id => document.getElementById(id);
   function openTutorials(software,version){
     const entries=[...(software.tutorials||[]),...(version.tutorials||[])];
     const key="stitchdesk-tutorial-progress-"+software.id+"-"+version.version;
-    const noteKey=key+"-notes";
-    let currentIndex=0,activeSide="playlist",activeDetail="about",completed=[];
+    const noteKey=key+"-notes",bookmarkKey=key+"-bookmarks";
+    let currentIndex=0,activeSide="playlist",activeDetail="about",completed=[],bookmarks=[],filterMode="all",sortAscending=true;
     try{completed=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(completed))completed=[];}catch{completed=[];}
     const $t=selector=>tutorialOverlay.querySelector(selector);
+    try{bookmarks=JSON.parse(localStorage.getItem(bookmarkKey)||"[]");if(!Array.isArray(bookmarks))bookmarks=[];}catch{bookmarks=[];}
     const titleOf=item=>item?.title||"Untitled tutorial";
     $t(".tutorial-heading").textContent=software.name+" · Tutorials";
     $t(".tutorial-subheading").textContent=version.version+" · Step by Step Video Lessons";
@@ -2045,12 +2106,15 @@ const $ = id => document.getElementById(id);
       const pct=entries.length?Math.round(completed.length/entries.length*100):0;
       $t(".tutorial-progress-label").textContent=completed.length+" / "+entries.length+" ("+pct+"%)";
       $t(".tutorial-progress-track i").style.width=pct+"%";
+      $t(".tutorial-stat-total").textContent=entries.length;$t(".tutorial-stat-completed").textContent=completed.length;$t(".tutorial-stat-progress").textContent=pct+"%";
+      const totalSeconds=entries.reduce((sum,item)=>{const p=String(item.duration||"").split(":").map(Number);return sum+(p.length===2?p[0]*60+p[1]:p.length===3?p[0]*3600+p[1]*60+p[2]:0);},0);$t(".tutorial-stat-duration").textContent=Math.floor(totalSeconds/60)+":"+String(totalSeconds%60).padStart(2,"0");
       $t(".tutorial-complete").textContent=completed.includes(currentIndex)?"✓ Completed · Mark incomplete":"✓ Mark as Completed";
       $t(".tutorial-complete").classList.toggle("is-complete",completed.includes(currentIndex));
     }
     function renderPlaylist(){
       const q=searchBox.value.trim().toLowerCase();
-      const visible=entries.map((item,index)=>({item,index})).filter(x=>titleOf(x.item).toLowerCase().includes(q));
+      let visible=entries.map((item,index)=>({item,index})).filter(x=>titleOf(x.item).toLowerCase().includes(q));
+      if(filterMode==="completed")visible=visible.filter(x=>completed.includes(x.index));if(filterMode==="pending")visible=visible.filter(x=>!completed.includes(x.index));if(!sortAscending)visible.reverse();
       tutorialItems.innerHTML=visible.length?visible.map(({item,index})=>{
         const id=youtubeId(item.url||""),thumb=item.thumbnail||(id?"https://img.youtube.com/vi/"+id+"/mqdefault.jpg":"");
         return '<button type="button" class="tutorial-item '+(index===currentIndex?"active":"")+'" data-tutorial-index="'+index+'">'+
@@ -2073,11 +2137,12 @@ const $ = id => document.getElementById(id);
       activeDetail=tab;
       tutorialOverlay.querySelectorAll("[data-detail-tab]").forEach(b=>b.classList.toggle("active",b.dataset.detailTab===tab));
       const panel=$t(".tutorial-detail-panel"),item=entries[currentIndex];
-      if(tab==="about")panel.innerHTML='<div class="tutorial-about"><div class="tutorial-channel"><span class="tutorial-channel-avatar">▶</span><div><b>'+esc(item?.channel||"YouTube tutorial")+'</b><small>Video lesson</small></div></div><p>'+esc(item?.description||"Watch this lesson and use your notes to record the important steps.")+'</p></div>';
+      if(tab==="about"){const desc=item?.description||"Watch this lesson and use your notes to record the important steps.";const channel=item?.channel||(desc.includes("·")?desc.split("·")[0].trim():"YouTube tutorial");const summary=desc.includes("·")?desc.split("·").slice(1).join("·").trim():desc;const id=youtubeId(item?.url||"");const thumb=item?.thumbnail||(id?"https://img.youtube.com/vi/"+id+"/mqdefault.jpg":"");panel.innerHTML='<div class="tutorial-about"><div class="tutorial-channel">'+(thumb?'<img class="tutorial-channel-avatar" src="'+esc(thumb)+'" alt="">':'<span class="tutorial-channel-avatar">▶</span>')+'<div><b>'+esc(channel)+'</b><small>Video instructor</small></div><a class="tutorial-subscribe" href="'+esc(item?.url||"#")+'" target="_blank" rel="noopener noreferrer">▶ Subscribe</a></div><p>'+esc(summary)+'</p></div>';}
       if(tab==="chapters")panel.innerHTML='<div class="tutorial-empty">Chapter timestamps are not available for this video yet.</div>';
       if(tab==="notes"){let saved="";try{saved=localStorage.getItem(noteKey+"-"+currentIndex)||"";}catch{}panel.innerHTML='<textarea class="tutorial-notes" placeholder="Write notes for this video...">'+esc(saved)+'</textarea><small class="tutorial-notes-status">Saved locally in this browser.</small>';panel.querySelector("textarea").addEventListener("input",e=>{try{localStorage.setItem(noteKey+"-"+currentIndex,e.target.value);}catch{}});}
       if(tab==="downloads"){const files=[...(version.files||[]),...(version.shortcutFiles||[])];panel.innerHTML=files.length?files.map(file=>{const url=file.downloadUrl||file.mirrorUrl;return '<div class="tutorial-resource"><span>↓ '+esc(file.name)+'</span>'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Download ↗</a>':'<small>Unavailable</small>')+'</div>';}).join(""):'<div class="tutorial-empty">No downloads are attached to this software version.</div>';}
       if(tab==="qa")panel.innerHTML='<div class="tutorial-empty"><b>Questions &amp; answers</b>Open this lesson on YouTube to ask questions and view creator replies.</div>';
+      if(tab==="bookmarks"){const saved=bookmarks.map(index=>({item:entries[index],index})).filter(x=>x.item);panel.innerHTML=saved.length?saved.map(({item,index})=>'<button type="button" class="tutorial-bookmark-item" data-bookmark-index="'+index+'">♧ '+esc(titleOf(item))+'</button>').join(""):'<div class="tutorial-empty"><b>No bookmarks yet</b>Save a lesson to add it here.</div>';panel.querySelectorAll("[data-bookmark-index]").forEach(button=>button.addEventListener("click",()=>selectVideo(Number(button.dataset.bookmarkIndex))));}
     }
     function selectVideo(index){
       if(index<0||index>=entries.length)return;
@@ -2092,13 +2157,16 @@ const $ = id => document.getElementById(id);
       renderPlaylist();renderDetail(activeDetail);updateProgress();
     }
     searchBox.oninput=renderPlaylist;
-    $t(".tutorial-filter").onclick=()=>{searchBox.value="";renderPlaylist();searchBox.focus();};
+    $t(".tutorial-filter").onclick=()=>{$t(".tutorial-filter-panel").hidden=!$t(".tutorial-filter-panel").hidden;};
+    $t(".tutorial-sort").onclick=()=>{sortAscending=!sortAscending;renderPlaylist();};
+    tutorialOverlay.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>{filterMode=button.dataset.filter;tutorialOverlay.querySelectorAll("[data-filter]").forEach(b=>b.classList.toggle("active",b===button));renderPlaylist();}));
+    $t(".tutorial-view-details").onclick=()=>renderSideTab("chapters");
     tutorialOverlay.querySelectorAll("[data-side-tab]").forEach(button=>button.addEventListener("click",()=>renderSideTab(button.dataset.sideTab)));
     tutorialOverlay.querySelectorAll("[data-detail-tab]").forEach(button=>button.addEventListener("click",()=>renderDetail(button.dataset.detailTab)));
     $t(".tutorial-prev").onclick=()=>selectVideo(currentIndex-1);
     $t(".tutorial-next").onclick=()=>selectVideo(currentIndex+1);
     $t(".tutorial-complete").onclick=()=>{if(completed.includes(currentIndex))completed=completed.filter(x=>x!==currentIndex);else completed.push(currentIndex);saveProgress();renderPlaylist();updateProgress();};
-    $t(".tutorial-save").onclick=()=>{try{const saved=JSON.parse(localStorage.getItem("stitchdesk-saved-tutorials")||"[]");const id=software.id+"-"+version.version;if(saved.includes(id)){localStorage.setItem("stitchdesk-saved-tutorials",JSON.stringify(saved.filter(x=>x!==id)));$t(".tutorial-save").textContent="☆ Save";}else{saved.push(id);localStorage.setItem("stitchdesk-saved-tutorials",JSON.stringify(saved));$t(".tutorial-save").textContent="★ Saved";}}catch{}};
+    $t(".tutorial-save").onclick=()=>{if(bookmarks.includes(currentIndex))bookmarks=bookmarks.filter(x=>x!==currentIndex);else bookmarks.push(currentIndex);try{localStorage.setItem(bookmarkKey,JSON.stringify(bookmarks));}catch{}$t(".tutorial-save").textContent=bookmarks.includes(currentIndex)?"★ Saved":"☆ Save";if(activeDetail==="bookmarks")renderDetail("bookmarks");};
     $t(".tutorial-share").onclick=()=>{const url=entries[currentIndex]?.url||location.href;if(navigator.share)navigator.share({title:titleOf(entries[currentIndex]),url}).catch(()=>{});else if(navigator.clipboard?.writeText){navigator.clipboard.writeText(url);$t(".tutorial-share").textContent="✓ Copied";}};
     $t(".tutorial-youtube").onclick=()=>{const url=entries[currentIndex]?.url;if(url)window.open(url,"_blank","noopener,noreferrer");};
     renderSideTab("playlist");renderPlaylist();renderDetail("about");
