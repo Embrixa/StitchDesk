@@ -1984,7 +1984,6 @@ const $ = id => document.getElementById(id);
     const titleOf=item=>item?.title||"Untitled tutorial";
     $t(".tutorial-heading").textContent=software.name+" · Tutorials";
     $t(".tutorial-subheading").textContent=version.version+" · Step by Step Video Lessons";
-    $t(".tutorial-count").textContent=entries.length+" "+(entries.length===1?"video":"videos");
     $t(".tutorial-course-name").textContent=version.version+" Tutorial Course";
     $t(".tutorial-course-meta").textContent=entries.length+" Videos";
     tutorialOverlay.hidden=false;
