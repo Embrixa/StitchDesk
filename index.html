@@ -1872,6 +1872,7 @@ const $ = id => document.getElementById(id);
  const categoryLabel=c=>({digitizing:"Digitizing",graphics:"Graphics",viewer:"Viewer",utility:"Utilities"}[c]||"Other");
  function normalizeLibrary(data){
    if(!Array.isArray(data))throw new Error("JSON file ka root array hona chahiye.");
+   const normalizeTutorials=items=>Array.isArray(items)?items.map(item=>({title:String(item.title||"Untitled tutorial"),url:String(item.url||""),thumbnail:String(item.thumbnail||""),duration:String(item.duration||""),description:String(item.description||"")})):[];
    const normalizeFiles=files=>Array.isArray(files)?files.map(f=>({
      name:String(f.name||"Unnamed file"),type:String(f.type||"Other"),format:String(f.format||""),size:String(f.size||""),
      downloadUrl:String(f.downloadUrl||""),mirrorUrl:String(f.mirrorUrl||""),notes:String(f.notes||"")
@@ -1879,9 +1880,10 @@ const $ = id => document.getElementById(id);
    return data.map((s,i)=>({
      id:String(s.id||("software-"+i)),name:String(s.name||"Unnamed software"),category:String(s.category||"other").toLowerCase(),
      icon:String(s.icon||""),description:String(s.description||""),
+     tutorials:normalizeTutorials(s.tutorials),
      versions:Array.isArray(s.versions)?s.versions.map((v,j)=>({
        version:String(v.version||("Version "+(j+1))),platform:String(v.platform||""),architecture:String(v.architecture||""),releaseDate:String(v.releaseDate||""),
-       files:normalizeFiles(v.files),shortcutFiles:normalizeFiles(v.shortcutFiles)
+       tutorials:normalizeTutorials(v.tutorials),files:normalizeFiles(v.files),shortcutFiles:normalizeFiles(v.shortcutFiles)
      })):[]
    }));
  }
