@@ -1784,83 +1784,52 @@ html.tutorial-open,html.tutorial-open body{overflow:hidden!important}
 }
 </style>
 <style id="tutorial-independent-column-scroll">
-/* Keep the tutorial workspace inside the viewport. Each content column scrolls independently. */
-html:has(.tutorial-overlay:not([hidden])),
-body:has(.tutorial-overlay:not([hidden])){
-  overflow:hidden!important;
-  overscroll-behavior:none!important;
+/* Three-column tutorial workspace: app rail | playlist | player */
+html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden])){
+  overflow:hidden!important;overscroll-behavior:none!important;
 }
 .tutorial-overlay:not([hidden]){
-  position:fixed!important;
-  inset:0!important;
-  height:100vh!important;
-  height:100dvh!important;
-  box-sizing:border-box!important;
-  padding:12px!important;
-  overflow:hidden!important;
-  overscroll-behavior:contain!important;
+  position:fixed!important;inset:0!important;height:100vh!important;height:100dvh!important;
+  box-sizing:border-box!important;padding:12px!important;overflow:hidden!important;overscroll-behavior:contain!important;
 }
 .tutorial-overlay:not([hidden]) .tutorial-shell{
-  display:flex!important;
-  flex-direction:column!important;
-  width:100%!important;
-  height:100%!important;
-  max-height:100%!important;
-  min-height:0!important;
-  overflow:hidden!important;
+  display:flex!important;flex-direction:column!important;width:100%!important;height:100%!important;
+  max-height:100%!important;min-height:0!important;overflow:hidden!important;
 }
-.tutorial-overlay:not([hidden]) .tutorial-top{
-  flex:0 0 auto!important;
-}
+.tutorial-overlay:not([hidden]) .tutorial-top{flex:0 0 auto!important}
 .tutorial-overlay:not([hidden]) .tutorial-layout{
-  display:grid!important;
-  grid-template-columns:minmax(280px,390px) minmax(0,1fr)!important;
-  flex:1 1 auto!important;
-  min-height:0!important;
-  height:0!important;
-  overflow:hidden!important;
+  display:grid!important;grid-template-columns:64px minmax(300px, min(34%, 440px)) minmax(0,1fr)!important;
+  grid-template-rows:minmax(0,1fr)!important;flex:1 1 auto!important;min-height:0!important;height:0!important;overflow:hidden!important;
+}
+.tutorial-overlay:not([hidden]) .tutorial-app-rail{
+  grid-column:1!important;grid-row:1!important;min-width:0!important;min-height:0!important;
+  height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;
 }
 .tutorial-overlay:not([hidden]) .tutorial-playlist{
-  min-width:0!important;
-  min-height:0!important;
-  height:100%!important;
-  max-height:100%!important;
-  overflow-x:hidden!important;
-  overflow-y:auto!important;
-  overscroll-behavior-y:contain!important;
-  scrollbar-gutter:stable!important;
-  -webkit-overflow-scrolling:touch!important;
+  grid-column:2!important;grid-row:1!important;min-width:0!important;min-height:0!important;
+  height:100%!important;max-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior-y:contain!important;scrollbar-gutter:stable!important;-webkit-overflow-scrolling:touch!important;
 }
-.tutorial-overlay:not([hidden]) .tutorial-items{
-  max-height:none!important;
-  overflow:visible!important;
-}
+.tutorial-overlay:not([hidden]) .tutorial-items{max-height:none!important;overflow:visible!important}
 .tutorial-overlay:not([hidden]) .tutorial-player{
-  min-width:0!important;
-  min-height:0!important;
-  height:100%!important;
-  max-height:100%!important;
-  overflow-x:hidden!important;
-  overflow-y:auto!important;
-  overscroll-behavior-y:contain!important;
-  -webkit-overflow-scrolling:touch!important;
+  grid-column:3!important;grid-row:1!important;min-width:0!important;min-height:0!important;
+  height:100%!important;max-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;
 }
 @media(max-width:760px){
   .tutorial-overlay:not([hidden]){padding:6px!important}
   .tutorial-overlay:not([hidden]) .tutorial-layout{
-    grid-template-columns:minmax(0,1fr)!important;
-    grid-template-rows:minmax(220px,46%) minmax(0,1fr)!important;
+    grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important;
+  }
+  .tutorial-overlay:not([hidden]) .tutorial-app-rail{
+    grid-column:1!important;grid-row:1!important;display:flex!important;flex-direction:row!important;
+    width:100%!important;height:auto!important;overflow-x:auto!important;overflow-y:hidden!important;
   }
   .tutorial-overlay:not([hidden]) .tutorial-playlist{
-    height:auto!important;
-    max-height:none!important;
-    border-right:0!important;
-    border-bottom:1px solid var(--md-outline)!important;
+    grid-column:1!important;grid-row:2!important;height:auto!important;max-height:none!important;
+    border-right:0!important;border-bottom:1px solid var(--md-outline)!important;
   }
-  .tutorial-overlay:not([hidden]) .tutorial-player{
-    height:auto!important;
-    max-height:none!important;
-  }
+  .tutorial-overlay:not([hidden]) .tutorial-player{grid-column:1!important;grid-row:3!important;height:auto!important;max-height:none!important}
 }
 </style>
 </head>
