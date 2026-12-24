@@ -412,6 +412,16 @@ section#stitchInspection, details.technical, #previewNote,
 @media print{body *{visibility:hidden!important}.cost-results,.cost-results *{visibility:visible!important}.cost-results{position:absolute;left:0;top:0;width:100%;background:white!important;color:#111!important;border:0!important}}
 @media print{body *{visibility:hidden!important}.cost-results,.cost-results *{visibility:visible!important}.cost-results{position:absolute;left:0;top:0;width:100%;background:white!important;color:#111!important;border:0!important}.cost-results span,.cost-results small,.cost-results p{color:#444!important}.cost-results strong,.cost-results b{color:#111!important}}
 
+
+/* Google Drive import controls, scoped to the existing EMB and DST upload panels. */
+.drive-import{max-width:720px;margin:13px auto 0;text-align:left;padding-top:12px;border-top:1px solid var(--line,#303038)}
+.drive-import>label{display:block;color:var(--muted,#aaa);font-size:12px;font-weight:700;margin-bottom:7px}
+.drive-import-row{display:flex;gap:8px;align-items:stretch}
+.drive-import-row input{display:block!important;min-width:0;flex:1;background:#151519;color:var(--text,#f5f5f7);border:1px solid #393943;border-radius:9px;padding:11px 12px;font:inherit;font-size:13px}
+.drive-import-row button{white-space:nowrap;padding:10px 13px}
+.drive-import-status{margin-top:7px;color:var(--muted,#aaa);font-size:11px;overflow-wrap:anywhere}
+.drive-import-status[data-state="error"]{color:#ff9b9b}.drive-import-status[data-state="success"]{color:#a8f0d8}
+@media(max-width:520px){.drive-import-row{flex-direction:column}.drive-import-row button{width:100%}}
 </style>
 
 <style id="stitchdesk-cleanup-v13">
@@ -1534,6 +1544,7 @@ body details[class~="technical"] { display:none !important; visibility:hidden !i
 <p>Select an .EMB file from your phone or computer. The file stays in your browser.</p>
 <label class="filebtn" for="file">Choose EMB file</label><input id="file" type="file" accept=".emb,application/octet-stream">
 <div class="filename" id="filename">No file selected</div>
+<div class="drive-import" id="embDriveImport"><label for="embDriveUrl">Or open from Google Drive</label><div class="drive-import-row"><input id="embDriveUrl" type="url" placeholder="Paste Google Drive EMB file link" autocomplete="url"><button type="button" id="embDriveOpen">Open Drive File</button></div><div class="drive-import-status" id="embDriveStatus" role="status" aria-live="polite">Set sharing to “Anyone with the link” before opening.</div></div>
 </section>
 <div class="grid view-emb">
 <section class="card">
@@ -1607,6 +1618,7 @@ body details[class~="technical"] { display:none !important; visibility:hidden !i
     <label class="filebtn" for="dstFile">Choose DST file</label>
     <input id="dstFile" type="file" accept=".dst,application/octet-stream" style="display:none">
     <div class="filename" id="dstFilename">No DST file selected</div>
+<div class="drive-import" id="dstDriveImport"><label for="dstDriveUrl">Or open from Google Drive</label><div class="drive-import-row"><input id="dstDriveUrl" type="url" placeholder="Paste Google Drive DST file link" autocomplete="url"><button type="button" id="dstDriveOpen">Open Drive File</button></div><div class="drive-import-status" id="dstDriveStatus" role="status" aria-live="polite">Set sharing to “Anyone with the link” before opening.</div></div>
   </div>
   <h2>DST MACHINE ANALYZER · 2D STITCH STUDIO</h2>
   <div class="dst-studio-shell">
@@ -2701,6 +2713,40 @@ async function openFile(file){
   else{$("preview").innerHTML='<div class="placeholder">No supported embedded preview image was found.</div>';$ ("previewNote").textContent="No embedded preview image was identified in the readable streams."}
  }catch(err){if(productionPdfButton)productionPdfButton.disabled=true;renderEmbDimensions(null);$("preview").innerHTML='<div class="placeholder">Could not read this file.<br>'+escapeHTML(err.message)+'</div>';$("previewNote").textContent="Check that this is a valid OLE2-based EMB file.";$("streams").innerHTML="";$("diagnostics").innerHTML="";$("designDocReport").innerHTML="";currentStreams=null;currentInspection=null;$("sequenceSummary").innerHTML="";sequenceRowsAll=[];sequencePage=1;renderSequencePage();$("technicalFields").innerHTML="";$("structureKpis").innerHTML="";$("streamStructure").innerHTML="";$("recordValidation").innerHTML="";setMetrics([["Design name",""],["Stitches",""],["Colors",""],["Stops",""],["Color changes",""],["Machine",""],["Wilcom version",""],["File size",file.size.toLocaleString()+" bytes"],["File name",file.name||"Not available"]])}
 }
+// Google Drive link import for the existing EMB and DST viewers.
+function stitchDriveFileId(value){
+ let url;try{url=new URL(String(value||"").trim())}catch(_){throw Error("Enter a valid Google Drive sharing URL.")}
+ if(!/(^|\\.)drive\\.google\\.com$/i.test(url.hostname)&&url.hostname!=="docs.google.com")throw Error("Only Google Drive file links are supported.");
+ let id=url.searchParams.get("id");
+ if(!id){const m=url.pathname.match(/\\/file\\/d\\/([a-zA-Z0-9_-]+)/)||url.pathname.match(/\\/d\\/([a-zA-Z0-9_-]+)/);if(m)id=m[1]}
+ if(!id||!/^[a-zA-Z0-9_-]{10,}$/.test(id))throw Error("Could not find a valid Drive file ID in this link.");
+ return id;
+}
+async function stitchFetchDriveFile(link,extension,statusEl){
+ const id=stitchDriveFileId(link);statusEl.dataset.state="loading";statusEl.textContent="Connecting to Google Drive…";
+ let response;
+ try{response=await fetch("https://drive.google.com/uc?export=download&id="+encodeURIComponent(id),{method:"GET",mode:"cors",credentials:"omit",redirect:"follow"})}
+ catch(_){throw Error("Google Drive blocked browser access (CORS). The file must be publicly shared. If this continues, a secure Drive API connection or download proxy is required.")}
+ if(!response.ok)throw Error("Google Drive returned HTTP "+response.status+". Check the link and sharing permission.");
+ const blob=await response.blob();
+ if(!blob.size)throw Error("The downloaded Drive file is empty.");
+ if(blob.type.includes("text/html"))throw Error("Google Drive returned a permission or confirmation page instead of the design file. Set access to Anyone with the link.");
+ const file=new File([blob],"drive-"+id+"."+extension,{type:"application/octet-stream",lastModified:Date.now()});
+ statusEl.textContent="Downloaded "+(file.size/1048576).toFixed(2)+" MB. Opening viewer…";
+ return file;
+}
+async function stitchOpenDriveEmb(){
+ const input=$("embDriveUrl"),status=$("embDriveStatus"),button=$("embDriveOpen");const link=input.value.trim();if(!link){status.dataset.state="error";status.textContent="Paste a Google Drive file link first.";return}
+ button.disabled=true;try{const file=await stitchFetchDriveFile(link,"emb",status);await openFile(file);status.dataset.state="success";status.textContent="Drive EMB file opened in the EMB Viewer."}catch(error){status.dataset.state="error";status.textContent=error.message||String(error)}finally{button.disabled=false}
+}
+async function stitchOpenDriveDst(){
+ const input=$("dstDriveUrl"),status=$("dstDriveStatus"),button=$("dstDriveOpen");const link=input.value.trim();if(!link){status.dataset.state="error";status.textContent="Paste a Google Drive file link first.";return}
+ button.disabled=true;try{const file=await stitchFetchDriveFile(link,"dst",status);$("dst3DStatus").textContent="Parsing Google Drive file in background…";$("dstFilename").textContent="Loading "+file.name+" · "+(file.size/1048576).toFixed(2)+" MB";const parsed=await dstParseInWorker(file);await dstShow(file,parsed);$("dst3DStatus").textContent="Ready";status.dataset.state="success";status.textContent="Drive DST file opened in the DST Viewer."}catch(error){status.dataset.state="error";status.textContent=error.message||String(error);$("dst3DStatus").textContent="Drive import failed"}finally{button.disabled=false}
+}
+$("embDriveOpen").addEventListener("click",stitchOpenDriveEmb);
+$("embDriveUrl").addEventListener("keydown",e=>{if(e.key==="Enter")stitchOpenDriveEmb()});
+$("dstDriveOpen").addEventListener("click",stitchOpenDriveDst);
+$("dstDriveUrl").addEventListener("keydown",e=>{if(e.key==="Enter")stitchOpenDriveDst()});
 $("file").addEventListener("change",e=>{if(e.target.files[0])openFile(e.target.files[0])});
 const drop=$("drop");drop.addEventListener("dragover",e=>{e.preventDefault();drop.style.borderColor="#61d6b3"});drop.addEventListener("dragleave",()=>drop.style.borderColor="");drop.addEventListener("drop",e=>{e.preventDefault();drop.style.borderColor="";let f=e.dataTransfer.files[0];if(f)openFile(f)});
 
