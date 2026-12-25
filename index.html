@@ -5285,3 +5285,47 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
   max-height:58vh!important;
  }
 }
+
+
+/* Final scroll containment for every left tutorial tab: Videos, Course Notes, Resources */
+.tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-playlist{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ min-width:0!important;min-height:0!important;height:100%!important;max-height:100%!important;
+ overflow:hidden!important;
+}
+.tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-playlist>.tutorial-side-tabs{
+ display:flex!important;flex:0 0 auto!important;min-height:0!important;
+}
+.tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-playlist>.tutorial-side-content:not([hidden]),
+.tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-playlist>.tutorial-items:not([hidden]){
+ display:block!important;flex:1 1 0!important;min-height:0!important;height:0!important;
+ max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;
+ overscroll-behavior-y:contain!important;touch-action:pan-y!important;
+ -webkit-overflow-scrolling:touch!important;scrollbar-gutter:stable!important;
+}
+.tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-playlist>.tutorial-items:not([hidden]){
+ display:grid!important;align-content:start!important;
+}
+.tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-playlist>.tutorial-side-content[hidden],
+.tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-playlist>.tutorial-items[hidden]{display:none!important}
+.tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-playlist>.tutorial-side-content .tutorial-notes{
+ display:block!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+}
+@media(max-width:760px){
+ .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page){
+  grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr) auto!important;
+  height:auto!important;min-height:0!important;overflow:visible!important;
+ }
+ .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-playlist{
+  grid-column:1!important;grid-row:2!important;width:100%!important;height:auto!important;
+  min-height:0!important;max-height:none!important;overflow:visible!important;
+ }
+ .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-playlist>.tutorial-side-content:not([hidden]),
+ .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-playlist>.tutorial-items:not([hidden]){
+  flex:0 1 auto!important;height:auto!important;min-height:120px!important;max-height:55dvh!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+ }
+ .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-player{
+  grid-column:1!important;grid-row:3!important;
+ }
+}
