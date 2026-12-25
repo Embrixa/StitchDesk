@@ -3190,6 +3190,19 @@ const $ = id => document.getElementById(id);
           const courseSelect=panel.querySelector("[data-bookmark-course]");
           const playlistSelect=panel.querySelector("[data-bookmark-playlist]");
           const rows=()=>Array.from(panel.querySelectorAll("[data-bookmark-row]"));
+          const bookmarkFilterStorageKey="stitchdesk-bookmark-sidebar-filters";
+          const readBookmarkFilterState=()=>{try{const value=JSON.parse(localStorage.getItem(bookmarkFilterStorageKey)||"{}");return value&&typeof value==="object"?value:{};}catch{return {};}};
+          const saveBookmarkFilterState=()=>{try{localStorage.setItem(bookmarkFilterStorageKey,JSON.stringify({sort:sortSelect.value,course:courseSelect.value,playlist:playlistSelect.value}));}catch(error){console.warn("Could not save bookmark filters:",error);}};
+          const restoreBookmarkFilterState=()=>{
+            const saved=readBookmarkFilterState();
+            if(["newest","oldest"].includes(saved.sort))sortSelect.value=saved.sort;
+            if([...courseSelect.options].some(option=>option.value===String(saved.course||"")))courseSelect.value=String(saved.course);
+            const selected=courseSelect.value;
+            const available=records.filter(record=>selected==="all"||String(record.s.id)===selected);
+            const playlists=[...new Map(available.map(record=>[String(record.s.id)+"|"+String(record.v.version),record.v.playlistName||record.v.version+" Tutorial Course"]))];
+            playlistSelect.innerHTML='<option value="all">All playlists</option>'+playlists.map(([id,name])=>'<option value="'+esc(id)+'">'+esc(name)+'</option>').join("");
+            if(playlists.some(([id])=>id===String(saved.playlist||"")))playlistSelect.value=String(saved.playlist);
+          };
           const refreshBookmarkFilters=()=>{
             const course=courseSelect.value,playlist=playlistSelect.value,sort=sortSelect.value;
             const visible=rows().filter(row=>(course==="all"||row.dataset.softwareId===course)&&(playlist==="all"||row.dataset.playlistId===playlist));
@@ -3202,7 +3215,9 @@ const $ = id => document.getElementById(id);
             const empty=panel.querySelector("[data-bookmark-filter-empty]");
             if(empty)empty.remove();
             if(!visible.length){const note=document.createElement("div");note.className="tutorial-empty";note.dataset.bookmarkFilterEmpty="true";note.textContent="No bookmarks match these filters.";listContainer.appendChild(note);}
+            saveBookmarkFilterState();
           };
+          restoreBookmarkFilterState();
           courseSelect.addEventListener("change",()=>{
             const selected=courseSelect.value,current=playlistSelect.value;
             const available=records.filter(record=>selected==="all"||String(record.s.id)===selected);
