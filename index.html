@@ -2969,6 +2969,51 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
  }
 }
 
+
+/* Phase 7: search, filter, empty-state and responsive feedback polish */
+@keyframes sdPhase7EmptyIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes sdPhase7FilterIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sdPhase7SearchFocus{0%{box-shadow:0 0 0 0 #bd8cff00}100%{box-shadow:0 0 0 3px #bd8cff20}}
+.tutorial-empty{animation:sdPhase7EmptyIn .24s ease both;border-color:#79658e;background:linear-gradient(145deg,#c99aff08,transparent 70%);line-height:1.55}
+.tutorial-empty b{letter-spacing:.01em}
+.tutorial-filter-panel:not([hidden]){animation:sdPhase7FilterIn .2s ease both;transform-origin:top}
+.tutorial-search-row input,.tutorial-search-row select,
+#universal-tutorial-search{
+ transition:border-color .2s ease,background-color .2s ease,box-shadow .2s ease!important
+}
+.tutorial-search-row input:focus,#universal-tutorial-search:focus{
+ border-color:#c99aff!important;background:#211b2b!important;
+ box-shadow:0 0 0 3px #bd8cff20!important;outline:none
+}
+.tutorial-search-row input::placeholder,#universal-tutorial-search::placeholder{transition:opacity .18s ease}
+.tutorial-search-row input:focus::placeholder,#universal-tutorial-search:focus::placeholder{opacity:.55}
+.tutorial-filter-panel select:focus,.tutorial-filter-panel button:focus-visible,
+.tutorial-search-row button:focus-visible,#universal-tutorial-tabs button:focus-visible{
+ outline:2px solid #c99aff;outline-offset:2px
+}
+.tutorial-filter-panel button,.tutorial-search-row button{
+ transition:transform .16s ease,background-color .16s ease,border-color .16s ease!important
+}
+.tutorial-filter-panel button:active,.tutorial-search-row button:active{transform:scale(.96)}
+.tutorial-items:empty:after{content:"No lessons available";display:block;padding:28px 12px;text-align:center;color:#a69aad;font-size:12px;animation:sdPhase7EmptyIn .2s ease both}
+#universal-tutorial-results:empty:after{content:"No tutorials found";display:block;padding:30px 12px;text-align:center;color:#b6aabe;font-size:13px;animation:sdPhase7EmptyIn .2s ease both}
+.tutorial-course-summary,.tutorial-search-row,.tutorial-filter-panel{transition:opacity .2s ease,transform .2s ease}
+.tutorial-course-summary:not([hidden]){animation:sdPhase7FilterIn .2s ease both}
+.tutorial-layout,.tutorial-shell,.tutorial-playlist,.tutorial-player{min-width:0}
+@media(max-width:760px){
+ .tutorial-empty{padding:22px 12px}
+ .tutorial-filter-panel:not([hidden]){animation-duration:.16s}
+ .tutorial-search-row input:focus,#universal-tutorial-search:focus{box-shadow:0 0 0 2px #bd8cff20!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .tutorial-empty,.tutorial-filter-panel:not([hidden]),.tutorial-items:empty:after,
+ #universal-tutorial-results:empty:after,.tutorial-course-summary:not([hidden]){
+  animation:none!important
+ }
+ .tutorial-search-row input,.tutorial-search-row select,#universal-tutorial-search,
+ .tutorial-filter-panel button,.tutorial-search-row button{transition:none!important}
+}
+
 .tlm-engine-status{margin-top:7px;color:#b6e9a0;font-size:11px;font-weight:700}.tlm-engine-status.is-error{color:#ff9b9b}.tlm-live-search{display:block!important;width:100%;margin:10px 0;padding:10px 12px;border:1px solid var(--md-outline,#393943);border-radius:9px;background:var(--md-surface,#151519);color:var(--md-text,#eee);font:inherit;font-size:12px}.tlm-content-row[hidden]{display:none!important}.tlm-backup-actions button:disabled{opacity:.35;cursor:not-allowed}
 </style>
 
