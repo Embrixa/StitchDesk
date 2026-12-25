@@ -2495,6 +2495,76 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 .tutorial-manager-page .tlm-inline-form input::placeholder{color:#898493!important;opacity:1!important}
 .tutorial-manager-page .tlm-form-grid input:focus,
 .tutorial-manager-page .tlm-inline-form input:focus{outline:0!important;border-color:#c7a7ff!important;box-shadow:0 0 0 3px rgba(190,160,255,.15)!important}
+
+/* Compact Course & Playlist Manager, preserving all existing controls and data hooks */
+.tutorial-manager-page{max-width:1180px!important;padding:clamp(12px,2vw,22px)!important}
+.tlm-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;margin:0 0 12px!important}
+.tlm-heading h2{font-size:clamp(21px,2.4vw,28px)!important;margin:3px 0!important}
+.tlm-heading p{font-size:12px!important;line-height:1.45!important;margin:4px 0!important}
+.tlm-local-badge{padding:7px 10px!important;font-size:10px!important;white-space:nowrap}
+.tlm-backup{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important;flex-wrap:wrap!important;padding:9px 11px!important;margin:0 0 12px!important;border-radius:11px!important}
+.tlm-backup>div:first-child{margin-right:auto!important;gap:2px!important}
+.tlm-backup>div:first-child b{font-size:12px!important}
+.tlm-backup small{font-size:10px!important}
+.tlm-backup-actions{gap:6px!important}
+.tlm-backup-actions button{padding:7px 10px!important;font-size:11px!important}
+.tlm-accordion.tlm-step{padding:0!important;margin:0 0 9px!important;overflow:hidden!important;border-radius:12px!important;background:var(--surface2,rgba(35,34,42,.72))!important}
+.tlm-accordion-summary{display:flex!important;align-items:center!important;gap:12px!important;min-height:54px!important;padding:10px 14px!important;cursor:pointer!important;list-style:none!important}
+.tlm-accordion-summary::-webkit-details-marker{display:none!important}
+.tlm-accordion-summary:after{content:"⌄";margin-left:auto;color:var(--accent,#c7a7ff);font-size:22px;line-height:1;transition:transform .18s ease}
+.tlm-accordion[open]>.tlm-accordion-summary:after{transform:rotate(180deg)}
+.tlm-accordion-summary .tlm-step-title{display:flex!important;align-items:center!important;gap:11px!important;min-width:0!important;width:100%!important;margin:0!important}
+.tlm-accordion-summary .tlm-step-title>div{display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important;flex-wrap:wrap!important}
+.tlm-accordion-summary .tlm-step-title h3{font-size:14px!important;margin:0!important;white-space:normal!important}
+.tlm-accordion-summary .tlm-step-title p{font-size:11px!important;margin:0!important;line-height:1.35!important}
+.tlm-step-no{width:30px!important;height:30px!important;flex:0 0 30px!important;border-radius:9px!important;font-size:12px!important}
+.tlm-accordion-body{padding:0 14px 14px!important;border-top:1px solid var(--border,#45434d)!important}
+.tlm-accordion-body>.tlm-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:12px 0!important}
+.tlm-accordion-body .tlm-current{padding:10px 12px!important;margin:8px 0!important;gap:10px!important}
+.tlm-accordion-body .tlm-row-actions{gap:5px!important}
+.tlm-accordion-body .tlm-secondary,.tlm-accordion-body .tlm-danger{min-height:34px!important;padding:6px 9px!important;font-size:10px!important}
+.tlm-accordion-body .tlm-add-course{margin-top:10px!important;padding:11px!important}
+.tlm-accordion-body .tlm-add-course summary{margin:0!important;font-size:12px!important}
+.tlm-accordion-body .tlm-add-course[open] summary{margin-bottom:10px!important}
+.tlm-accordion-body .tlm-inline-form{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr)) auto!important;gap:9px!important;margin:10px 0!important}
+.tlm-accordion-body .tlm-inline-form label{min-width:0!important}
+.tlm-accordion-body .tlm-inline-form button{grid-column:auto!important;min-width:0!important;white-space:nowrap!important}
+.tlm-accordion-body .tlm-form-grid input,.tlm-accordion-body .tlm-form-grid select,.tlm-accordion-body .tlm-form-grid textarea,.tlm-accordion-body .tlm-inline-form input,.tlm-accordion-body .tlm-card textarea{min-height:38px!important;padding:9px 10px!important;font-size:12px!important}
+.tlm-accordion-body .tlm-form-grid textarea,.tlm-accordion-body .tlm-card textarea{min-height:76px!important}
+.tlm-accordion-body .tlm-primary{min-height:38px!important;padding:8px 13px!important;font-size:12px!important}
+.tlm-accordion-body .tlm-list{margin-top:8px!important}
+.tlm-accordion-body .tlm-row{padding:8px 0!important;gap:8px!important}
+.tlm-accordion-body .tlm-row b{font-size:11px!important}
+.tlm-accordion-body .tlm-row small{font-size:10px!important}
+.tlm-accordion-body .tlm-list-heading{margin-top:12px!important;padding-top:10px!important}
+.tlm-accordion-body .tlm-block-label{margin:10px 0!important}
+.tlm-accordion-body .tlm-footnote{font-size:10px!important;padding:4px 0 10px!important}
+@media(max-width:760px){
+ .tutorial-manager-page{padding:12px 10px!important}
+ .tlm-heading{align-items:flex-start!important;flex-direction:column!important;gap:6px!important}
+ .tlm-heading h2{font-size:22px!important}
+ .tlm-backup{justify-content:flex-start!important}
+ .tlm-backup>div:first-child{flex:1 0 100%!important}
+ .tlm-backup-actions{width:100%!important}
+ .tlm-backup-actions button{flex:1 1 auto!important}
+ .tlm-accordion-summary{min-height:50px!important;padding:9px 10px!important;gap:8px!important}
+ .tlm-accordion-summary .tlm-step-title{gap:8px!important}
+ .tlm-accordion-summary .tlm-step-title>div{display:grid!important;gap:2px!important}
+ .tlm-accordion-summary .tlm-step-title h3{font-size:13px!important}
+ .tlm-accordion-summary .tlm-step-title p{font-size:10px!important}
+ .tlm-accordion-body{padding:0 10px 12px!important}
+ .tlm-accordion-body>.tlm-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+ .tlm-accordion-body .tlm-inline-form{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .tlm-accordion-body .tlm-inline-form button{grid-column:1/-1!important;justify-self:start!important}
+ .tlm-accordion-body .tlm-row{align-items:flex-start!important;flex-wrap:wrap!important}
+ .tlm-accordion-body .tlm-row-actions{width:100%!important;justify-content:flex-start!important}
+ .tlm-accordion-body .tlm-current{align-items:flex-start!important;flex-direction:column!important}
+}
+@media(max-width:420px){
+ .tlm-accordion-body>.tlm-form-grid{grid-template-columns:minmax(0,1fr)!important}
+ .tlm-accordion-body .tlm-inline-form{grid-template-columns:minmax(0,1fr)!important}
+ .tlm-accordion-body .tlm-inline-form button{grid-column:1!important;width:100%!important}
+}
 </style>
 
 
@@ -3537,6 +3607,33 @@ const $ = id => document.getElementById(id);
       '<section class="tlm-card tlm-step"><div class="tlm-step-title"><span class="tlm-step-no">5</span><div><h3>Resources & downloads</h3><p>PDF, files, reference links aur downloads add karo.</p></div></div><div class="tlm-inline-form"><label>Resource name<input data-resource-name placeholder="Example: Practice worksheet PDF"></label><label>Resource URL<input data-resource-url type="url" placeholder="Paste download or website link"></label><button type="button" data-add-resource class="tlm-primary">＋ Add resource</button></div><div class="tlm-list">'+(resourceRows||'<p class="tlm-empty">Abhi koi extra resource add nahi hua.</p>')+'</div></section>':
       '<section class="tlm-card"><p class="tlm-empty">Step 1 mein course aur Step 2 mein playlist create/select karo. Uske baad video, notes aur resources ke options khul jayenge.</p></section>')+
       '<p class="tlm-footnote">Changes browser mein save hote hain, website ke public database mein nahi. Dusre device par le jane ke liye Export backup use karo. Import current local library ko replace karega.</p></div>';
+      /* Compact manager: turn the five long setup cards into accessible accordions. */
+      const managerSteps=[...panel.querySelectorAll(".tlm-step")];
+      const managerStepNames=["Course Setup","Playlist Setup","Add Video Lesson","Playlist Notes","Resources & Downloads"];
+      managerSteps.forEach((section,index)=>{
+        const heading=section.querySelector(".tlm-step-title");
+        if(!heading)return;
+        const accordion=document.createElement("details");
+        accordion.className=section.className+" tlm-accordion";
+        accordion.open=index===0;
+        const summary=document.createElement("summary");
+        summary.className="tlm-accordion-summary";
+        const title=heading.querySelector("h3");
+        if(title)title.textContent=managerStepNames[index]||title.textContent;
+        const description=heading.querySelector("p");
+        if(description)description.classList.add("tlm-accordion-description");
+        summary.append(heading);
+        const body=document.createElement("div");
+        body.className="tlm-accordion-body";
+        [...section.childNodes].forEach(node=>{if(node!==heading)body.appendChild(node);});
+        accordion.append(summary,body);
+        section.replaceWith(accordion);
+      });
+      panel.querySelectorAll(".tlm-accordion").forEach(item=>{
+        item.addEventListener("toggle",()=>{
+          if(item.open)panel.querySelectorAll(".tlm-accordion").forEach(other=>{if(other!==item)other.open=false;});
+        });
+      });
       const courseSelect=panel.querySelector("[data-manager-course]"),versionSelect=panel.querySelector("[data-manager-version]");
       if(courseSelect)courseSelect.addEventListener("change",()=>renderTutorialLibraryManager(panel,courseSelect.value,""));
       if(versionSelect)versionSelect.addEventListener("change",()=>renderTutorialLibraryManager(panel,courseSelect.value,versionSelect.value));
