@@ -2616,6 +2616,46 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
  .tlm-accordion-body .tlm-inline-form button{grid-column:1/-1!important;justify-self:start!important}
 }
 
+
+/* Video lesson list: keep details readable and actions in a horizontal toolbar */
+.tutorial-manager-page .tlm-video-entry{
+ display:grid!important;
+ grid-template-columns:34px minmax(0,1fr)!important;
+ grid-template-rows:auto auto!important;
+ align-items:start!important;
+ column-gap:12px!important;
+ row-gap:9px!important;
+}
+.tutorial-manager-page .tlm-video-entry>.tlm-row-index{grid-column:1!important;grid-row:1 / span 2!important;align-self:start!important}
+.tutorial-manager-page .tlm-video-entry>.tlm-row-main{grid-column:2!important;grid-row:1!important;width:100%!important;min-width:0!important}
+.tutorial-manager-page .tlm-video-entry>.tlm-row-actions{
+ grid-column:2!important;grid-row:2!important;
+ display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;
+ align-items:center!important;justify-content:flex-start!important;
+ width:100%!important;max-width:none!important;min-width:0!important;
+ gap:6px!important;margin:0!important;
+}
+.tutorial-manager-page .tlm-video-entry>.tlm-row-actions button{
+ display:inline-flex!important;flex:0 0 auto!important;
+ width:auto!important;min-width:38px!important;max-width:100%!important;
+ min-height:34px!important;padding:6px 10px!important;
+ white-space:nowrap!important;
+}
+.tutorial-manager-page .tlm-video-entry .tlm-row-main b,
+.tutorial-manager-page .tlm-video-entry .tlm-row-main small{
+ display:block!important;width:100%!important;max-width:100%!important;
+ overflow-wrap:anywhere!important;word-break:break-word!important;
+}
+@media(min-width:761px){
+ .tutorial-manager-page .tlm-video-entry{column-gap:14px!important;row-gap:7px!important}
+ .tutorial-manager-page .tlm-video-entry>.tlm-row-actions button{min-height:32px!important}
+}
+@media(max-width:420px){
+ .tutorial-manager-page .tlm-video-entry{grid-template-columns:28px minmax(0,1fr)!important;column-gap:8px!important}
+ .tutorial-manager-page .tlm-video-entry>.tlm-row-actions{gap:5px!important}
+ .tutorial-manager-page .tlm-video-entry>.tlm-row-actions button{font-size:10px!important;padding:6px 8px!important}
+}
+
 .tlm-engine-status{margin-top:7px;color:#b6e9a0;font-size:11px;font-weight:700}.tlm-engine-status.is-error{color:#ff9b9b}.tlm-live-search{display:block!important;width:100%;margin:10px 0;padding:10px 12px;border:1px solid var(--md-outline,#393943);border-radius:9px;background:var(--md-surface,#151519);color:var(--md-text,#eee);font:inherit;font-size:12px}.tlm-content-row[hidden]{display:none!important}.tlm-backup-actions button:disabled{opacity:.35;cursor:not-allowed}
 </style>
 
@@ -3656,7 +3696,7 @@ const $ = id => document.getElementById(id);
       const versions=course?safeVersions(course):[],version=versions.find(v=>String(v.version)===String(selectedVersionName))||versions[0]||null;
       const courseOptions=softwareData.map(s=>'<option value="'+esc(s.id)+'" '+(course&&s.id===course.id?"selected":"")+'>'+esc(s.name)+'</option>').join("");
       const versionOptions=versions.map(v=>'<option value="'+esc(v.version)+'" '+(version&&v.version===version.version?"selected":"")+'>'+esc(v.version)+'</option>').join("");
-      const videoRows=version?(version.tutorials||[]).map((item,index)=>'<div class="tlm-row tlm-content-row"><span class="tlm-row-index">'+String(index+1).padStart(2,"0")+'</span><span class="tlm-row-main"><b>'+esc(item.title)+'</b><small>'+esc(item.url||"No video URL")+'</small><small>'+esc([item.duration,item.difficulty,item.channel].filter(Boolean).join(" · "))+'</small></span><span class="tlm-row-actions"><button type="button" data-edit-video="'+index+'" class="tlm-secondary">Edit</button><button type="button" data-duplicate-video="'+index+'" class="tlm-secondary">Copy</button><button type="button" data-video-up="'+index+'" class="tlm-secondary" '+(index===0?"disabled":"")+' aria-label="Move video up">↑</button><button type="button" data-video-down="'+index+'" class="tlm-secondary" '+(index===version.tutorials.length-1?"disabled":"")+' aria-label="Move video down">↓</button><button type="button" data-remove-video="'+index+'" class="tlm-danger">Delete</button></span></div>').join(""):"";
+      const videoRows=version?(version.tutorials||[]).map((item,index)=>'<div class="tlm-row tlm-content-row tlm-video-entry"><span class="tlm-row-index">'+String(index+1).padStart(2,"0")+'</span><span class="tlm-row-main"><b>'+esc(item.title)+'</b><small>'+esc(item.url||"No video URL")+'</small><small>'+esc([item.duration,item.difficulty,item.channel].filter(Boolean).join(" · "))+'</small></span><span class="tlm-row-actions"><button type="button" data-edit-video="'+index+'" class="tlm-secondary">Edit</button><button type="button" data-duplicate-video="'+index+'" class="tlm-secondary">Copy</button><button type="button" data-video-up="'+index+'" class="tlm-secondary" '+(index===0?"disabled":"")+' aria-label="Move video up">↑</button><button type="button" data-video-down="'+index+'" class="tlm-secondary" '+(index===version.tutorials.length-1?"disabled":"")+' aria-label="Move video down">↓</button><button type="button" data-remove-video="'+index+'" class="tlm-danger">Delete</button></span></div>').join(""):"";
       const resourceRows=version?(version.resources||[]).map((item,index)=>'<div class="tlm-row tlm-content-row"><span class="tlm-row-main"><b>'+esc(item.name)+'</b><small>'+esc(item.url)+'</small></span><span class="tlm-row-actions"><button type="button" data-edit-resource="'+index+'" class="tlm-secondary">Edit</button><button type="button" data-duplicate-resource="'+index+'" class="tlm-secondary">Copy</button><button type="button" data-resource-up="'+index+'" class="tlm-secondary" '+(index===0?"disabled":"")+' aria-label="Move resource up">↑</button><button type="button" data-resource-down="'+index+'" class="tlm-secondary" '+(index===version.resources.length-1?"disabled":"")+' aria-label="Move resource down">↓</button><button type="button" data-remove-resource="'+index+'" class="tlm-danger">Delete</button></span></div>').join(""):"";
       panel.innerHTML='<div class="tutorial-library-page tutorial-manager-page"><div class="tlm-heading"><div><span class="tutorial-home-kicker">CONTENT CONTROL CENTER</span><h2>Course & Playlist Manager</h2><p>Apne courses aur lessons yahin manage karo. Changes isi browser mein save hote hain.</p></div><span class="tlm-local-badge">● Auto-saved locally</span></div>'+
       '<section class="tlm-backup"><div><b>Backup & restore</b><small>Apni library aur learning progress ki JSON copy rakho.</small><div class="tlm-engine-status" data-manager-status role="status" aria-live="polite">● Ready · Local auto-save</div></div><div class="tlm-backup-actions"><button type="button" data-manager-undo disabled>↶ Undo</button><button type="button" data-manager-redo disabled>↷ Redo</button><button type="button" data-library-export>↓ Export backup</button><button type="button" data-library-import>↑ Import backup</button><button type="button" data-library-reset class="tlm-reset">Reset</button><input type="file" accept=".json,application/json" data-library-file hidden></div></section>'+
