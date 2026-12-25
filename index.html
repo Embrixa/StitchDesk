@@ -3642,10 +3642,11 @@ const $ = id => document.getElementById(id);
         localStorage.setItem(watchProgressKey,JSON.stringify(watchProgress));
         const registry=JSON.parse(localStorage.getItem("stitchdesk-global-watch-history")||"{}")||{};
         const previous=registry[identity]||{};
-        registry[identity]={updatedAt:Math.max(stamp,Number(previous.updatedAt)||0),softwareId:String(software.id),version:String(version.version),index,title,url:String(lesson.url||"")};
-        if(title)registry["title:"+title]={updatedAt:stamp,identity,softwareId:String(software.id),version:String(version.version),index,title,url:String(lesson.url||"")};
+        registry[identity]={identity:identity,updatedAt:Math.max(stamp,Number(previous.updatedAt)||0),softwareId:String(software.id),version:String(version.version),index:index,title:title,url:String(lesson.url||""),thumbnail:String(lesson.thumbnail||"")};
         localStorage.setItem("stitchdesk-global-watch-history",JSON.stringify(registry));
       }catch(error){console.warn("Could not save tutorial history:",error);}
+      const historyButton=tutorialOverlay.querySelector('[data-rail="history"].active');
+      if(historyButton)renderRailPage("history");
     }
     function saveWatchPosition(){
       try{
@@ -4141,27 +4142,32 @@ const $ = id => document.getElementById(id);
             });
           }
           const uniqueHistory=new Map();
+          const registry=readTutorialData("stitchdesk-global-watch-history",{});
           allCourseItems.forEach(item=>{
-            const ids=readTutorialData(item.key+"-history",[]),watch=readTutorialData(item.key+"-watch-progress",{});
-            (Array.isArray(ids)?ids:[]).forEach((rawIndex,order)=>{
-              const index=Number(rawIndex);
-              if(!Number.isInteger(index)||index<0||index>=lessonItems(item.s,item.v).length)return;
-              const lesson=lessonItems(item.s,item.v)[index],rawUrl=String(lesson&&lesson.url||"").trim();
-              let videoId="",canonicalUrl="";
-              try{
-                const parsed=new URL(rawUrl),host=parsed.hostname.toLowerCase().replace(/^www\./,"");
-                if(host==="youtu.be")videoId=parsed.pathname.split("/").filter(Boolean)[0]||"";
-                else if(host==="youtube.com"||host.endsWith(".youtube.com")||host==="youtube-nocookie.com"||host.endsWith(".youtube-nocookie.com"))videoId=parsed.searchParams.get("v")||((parsed.pathname.match(/\/(?:embed|shorts|live|v)\/([^/?#]+)/i)||[])[1]||"");
-                if(!videoId){["si","feature","t","start","list","index","utm_source","utm_medium","utm_campaign"].forEach(key=>parsed.searchParams.delete(key));parsed.hash="";canonicalUrl=parsed.origin+parsed.pathname.replace(/\/$/,"")+([...parsed.searchParams].length?"?"+parsed.searchParams.toString():"");}
-              }catch{canonicalUrl=rawUrl.toLowerCase().replace(/[?#].*$/,"").replace(/\/$/,"");}
-              const identity=videoId?"youtube:"+videoId:(canonicalUrl?"url:"+canonicalUrl:"");
-              if(!identity)return;
-              let globalHistory={};try{globalHistory=JSON.parse(localStorage.getItem("stitchdesk-global-watch-history")||"{}")||{};}catch{}
-              const progress=watch[index]||{},historyAt=Math.max(Number(progress.updatedAt)||0,Number(globalHistory[identity]?.updatedAt)||0);
-              const record={...item,index,order,watch:progress,historyAt,identity};
-              const previous=uniqueHistory.get(identity);
-              if(!previous||record.historyAt>previous.historyAt||(record.historyAt===previous.historyAt&&record.order>previous.order))uniqueHistory.set(identity,record);
-            });
+            const index=Number(item.index),lesson=item.item||lessonItems(item.s,item.v)[index];
+            const rawUrl=String(lesson&&lesson.url||"").trim();
+            const videoId=youtubeId(rawUrl);
+            const identity=videoId?"youtube:"+videoId:("url:"+rawUrl.toLowerCase().split("?")[0].replace(/\/$/,""));
+            if(!rawUrl)return;
+            const localIds=readTutorialData(item.key+"-history",[]);
+            const localWatch=readTutorialData(item.key+"-watch-progress",{});
+            const globalRecord=registry[identity]||null;
+            if(!(Array.isArray(localIds)&&localIds.some(function(value){return Number(value)===index;})||globalRecord))return;
+            const record={s:item.s,v:item.v,item:lesson,index:index,key:item.key,watch:localWatch[index]||{},historyAt:Math.max(Number(localWatch[index]&&localWatch[index].updatedAt)||0,Number(globalRecord&&globalRecord.updatedAt)||0),identity:identity};
+            const previous=uniqueHistory.get(identity);
+            if(!previous||record.historyAt>previous.historyAt)uniqueHistory.set(identity,record);
+          });
+          Object.keys(registry).forEach(function(identity){
+            const entry=registry[identity];
+            if(!entry||entry.identity!==identity)return;
+            const sw=list.find(function(item){return String(item.id)===String(entry.softwareId);});
+            const ver=sw&&(sw.versions||[]).find(function(item){return String(item.version)===String(entry.version);});
+            const index=Number(entry.index);
+            if(!sw||!ver||!Number.isInteger(index)||index<0||index>=lessonItems(sw,ver).length)return;
+            const previous=uniqueHistory.get(identity);
+            if(previous&&previous.historyAt>=Number(entry.updatedAt||0))return;
+            const watch=readTutorialData(courseKey(sw,ver)+"-watch-progress",{});
+            uniqueHistory.set(identity,{s:sw,v:ver,item:lessonItems(sw,ver)[index],index:index,key:courseKey(sw,ver),watch:watch[index]||{},historyAt:Number(entry.updatedAt)||0,identity:identity});
           });
           return [...uniqueHistory.values()];
         })().sort((a,b)=>target==="history"?(Number(b.historyAt)-Number(a.historyAt))||((Number(b.watch.time)||0)-(Number(a.watch.time)||0)):(Number(b.savedAt)||Number(b.bookmarkNumber)||0)-(Number(a.savedAt)||Number(a.bookmarkNumber)||0));
