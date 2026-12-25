@@ -3690,16 +3690,18 @@ const $ = id => document.getElementById(id);
         if(targetCourse.versions.some(item=>String(item.version||"").trim().toLowerCase()===name.toLowerCase())){alert("Ye playlist pehle se hai.");return;}
         targetCourse.versions.push({version:name,thumbnail:managerPanel.querySelector("[data-new-playlist-thumbnail]")?.value.trim()||"",platform:"",architecture:"",releaseDate:"",courseNotes:"",resources:[],tutorials:[],files:[],shortcutFiles:[]});
         if(commitManagerState(managerSnapshotBefore)){
+          const versionSelect=managerPanel.querySelector("[data-manager-version]");
+          if(versionSelect){
+            const availableVersions=targetCourse.versions.filter(item=>!String(item.version||"").toLowerCase().includes("related"));
+            versionSelect.innerHTML=availableVersions.map(item=>'<option value="'+esc(item.version)+'">'+esc(item.version)+'</option>').join("")||'<option value="">No playlists</option>';
+            versionSelect.value=name;
+            versionSelect.dispatchEvent(new Event("change",{bubbles:true}));
+          }else{
+            renderTutorialLibraryManager(managerPanel,targetCourse.id,name);
+          }
           renderLibrary();
           buildUniversalTutorialIndex();
-          renderTutorialLibraryManager(managerPanel,targetCourse.id,name);
-          const refreshedSelect=managerPanel.querySelector("[data-manager-version]");
-          if(refreshedSelect){
-            const createdOption=[...refreshedSelect.options].find(option=>option.value===name);
-            if(createdOption){refreshedSelect.value=name;createdOption.selected=true;}
-          }
-          const notice=managerPanel.querySelector("[data-manager-status]");
-          if(notice){notice.textContent="✓ Playlist created and selected: "+name;notice.classList.remove("is-error");}
+          showManagerToast("✓ Playlist created and added to dropdown: "+name);
         }
       });
       const addVideo=panel.querySelector("[data-add-video]");
