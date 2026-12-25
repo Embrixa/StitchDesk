@@ -3418,6 +3418,9 @@ const $ = id => document.getElementById(id);
 // Shared formatter for the universal tutorial index and home dashboard.
 function formatTime(value){const n=Math.max(0,Math.floor(Number(value)||0));const h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;return h?h+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"):m+":"+String(s).padStart(2,"0");}
 
+// Shared duration parser for dashboard and universal tutorial views.
+function parseDuration(value){const parts=String(value||"").split(":").map(Number);if(parts.some(n=>!Number.isFinite(n)))return 0;return parts.length===3?parts[0]*3600+parts[1]*60:parts.length===2?parts[0]*60+parts[1]:parts.length===1?parts[0]:0;}
+
 // Navigation, adaptive header and theme controller.
 (function(){
  const drawer=$("viewerDrawer"), backdrop=$("drawerBackdrop"), header=$("appHeader");
