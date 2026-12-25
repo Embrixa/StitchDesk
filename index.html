@@ -3415,6 +3415,9 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 <script>
 const $ = id => document.getElementById(id);
 
+// Shared formatter for the universal tutorial index and home dashboard.
+function formatTime(value){const n=Math.max(0,Math.floor(Number(value)||0));const h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;return h?h+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"):m+":"+String(s).padStart(2,"0");}
+
 // Navigation, adaptive header and theme controller.
 (function(){
  const drawer=$("viewerDrawer"), backdrop=$("drawerBackdrop"), header=$("appHeader");
