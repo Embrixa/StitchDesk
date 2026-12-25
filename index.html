@@ -4008,7 +4008,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
       if(index<0||index>=entries.length)return;
       if(index===currentIndex){recordTutorialHistory(index);return;}
       saveWatchPosition();isVideoPlaying=false;hasPlayedCurrentVideo=false;youtubePlayer=null;if(watchSaveTimer){clearInterval(watchSaveTimer);watchSaveTimer=null;}
-      currentIndex=index;const historyStamp=Date.now();const item=entries[index],id=youtubeId(item.url||"");recordTutorialHistory(index,historyStamp);
+      currentIndex=index;const historyStamp=Date.now();const item=entries[index],id=youtubeId(item.url||"");try{const saved=watchProgress[index]||{};localStorage.setItem(watchKey,JSON.stringify({index,time:Math.max(0,Number(saved.time)||0),duration:Math.max(0,Number(saved.duration)||parseDuration(item.duration)),updatedAt:historyStamp}));}catch{}recordTutorialHistory(index,historyStamp);
       $t(".tutorial-number").textContent=String(index+1).padStart(2,"0");
       $t(".tutorial-save").textContent=bookmarks.includes(index)?"★ Saved":"☆ Save";$t(".tutorial-save").setAttribute("aria-pressed",String(bookmarks.includes(index)));
       $t(".tutorial-prev").disabled=index<=0;$t(".tutorial-next").disabled=index>=entries.length-1;
@@ -4023,6 +4023,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
       frame.innerHTML=id?'<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay='+(shouldAutoplay?1:0)+'&playsinline=1&controls=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" title="'+esc(titleOf(item))+'" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>':'<div class="tutorial-placeholder"><div><strong>Video link unavailable</strong>Add a valid YouTube URL to this tutorial entry.</div></div>';
       const trackedFrame=frame.querySelector("iframe");if(trackedFrame){trackedFrame.addEventListener("load",()=>frame.classList.remove("is-loading"),{once:true});attachTrackedPlayer(trackedFrame,index,resumeAt,shouldAutoplay);}else frame.classList.remove("is-loading");
       renderPlaylist();renderDetail(activeDetail);updateProgress();
+      requestAnimationFrame(()=>{const activeItem=tutorialItems.querySelector(".tutorial-item.active");if(!activeItem)return;const listRect=tutorialItems.getBoundingClientRect(),itemRect=activeItem.getBoundingClientRect();if(itemRect.top<listRect.top)tutorialItems.scrollTop-=listRect.top-itemRect.top;else if(itemRect.bottom>listRect.bottom)tutorialItems.scrollTop+=itemRect.bottom-listRect.bottom;});
     }
     searchBox.oninput=()=>{try{localStorage.setItem(searchStorageKey,searchBox.value);}catch(error){console.warn("Could not save tutorial search:",error);}renderPlaylist();};
     $t(".tutorial-filter").onclick=()=>{$t(".tutorial-filter-panel").hidden=!$t(".tutorial-filter-panel").hidden;};
