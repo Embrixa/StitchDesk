@@ -3003,7 +3003,7 @@ const $ = id => document.getElementById(id);
       }).join("");
       wrap.querySelectorAll("[data-playlist-version]").forEach(button=>button.addEventListener("click",()=>{
         const selectedVersion=availablePlaylists.find(v=>String(v.version)===button.dataset.playlistVersion);
-        if(selectedVersion&&String(selectedVersion.version)!==String(version.version)){try{const selection={softwareId:String(software.id),version:String(selectedVersion.version),savedAt:Date.now()};localStorage.setItem("stitchdesk-user-selected-course",JSON.stringify(selection));}catch{}openTutorials(software,selectedVersion,0);}
+        if(selectedVersion&&String(selectedVersion.version)!==String(version.version)){try{const selection={softwareId:String(software.id),version:String(selectedVersion.version),savedAt:Date.now()};localStorage.setItem("stitchdesk-user-selected-course",JSON.stringify(selection));}catch{}openTutorials(software,selectedVersion);}
       }));
     }
     function renderPlaylist(){
