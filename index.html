@@ -2135,6 +2135,45 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 .tutorial-playlist-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 .tutorial-playlist-info{padding:10px 12px 12px!important}
 </style>
+<style id="tutorial-emcad-playlist-match-wings">
+/* EMCAD only: match the existing WingsXP placeholder artwork proportions. */
+.tutorial-overlay.tutorial-emcad-playlist-reference .tutorial-playlist-group{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+}
+.tutorial-overlay.tutorial-emcad-playlist-reference .tutorial-playlist-art{
+  display:flex!important;
+  position:relative!important;
+  align-items:center!important;
+  justify-content:center!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:16/9!important;
+  overflow:hidden!important;
+}
+.tutorial-overlay.tutorial-emcad-playlist-reference .tutorial-playlist-mark{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  transform:translate(-50%,-50%)!important;
+}
+.tutorial-overlay.tutorial-emcad-playlist-reference .tutorial-playlist-art-label{
+  position:absolute!important;
+  left:9px!important;
+  bottom:7px!important;
+  top:auto!important;
+}
+.tutorial-overlay.tutorial-emcad-playlist-reference .tutorial-playlist-info{
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-direction:column!important;
+  gap:6px!important;
+  padding:10px 12px 12px!important;
+}
+</style>
 <style id="tutorial-downloads-resources-layout-fix">
 /* Downloads & Resources: keep every control and resource inside the left workspace. */
 .tutorial-layout.tutorial-rail-page .tutorial-library-page:has(.tutorial-download-list){
@@ -2891,6 +2930,7 @@ const $ = id => document.getElementById(id);
     try{const u=new URL(url);if(u.hostname.includes("youtu.be"))return u.pathname.slice(1).split("/")[0];return u.searchParams.get("v")||((u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)||[])[1]||"");}catch{return "";}
   }
   function openTutorials(software,version,initialIndex=null){
+    tutorialOverlay.classList.toggle("tutorial-emcad-playlist-reference",String(software.id)==="emcad");
     const readTutorialSetting=(name,fallback)=>{try{const value=JSON.parse(localStorage.getItem("stitchdesk-tutorial-setting-"+name)||"null");return value==null?fallback:value;}catch{return fallback;}};
     try{const selection={softwareId:String(software.id),version:String(version.version),savedAt:Date.now()};localStorage.setItem("stitchdesk-current-course-selection",JSON.stringify(selection));localStorage.setItem("stitchdesk-last-tutorial-session",JSON.stringify(selection));localStorage.setItem("stitchdesk-last-tutorial-software",String(software.id));}catch{}
     const entries=[...(software.tutorials||[]),...(version.tutorials||[])];
