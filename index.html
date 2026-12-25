@@ -2656,6 +2656,84 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
  .tutorial-manager-page .tlm-video-entry>.tlm-row-actions button{font-size:10px!important;padding:6px 8px!important}
 }
 
+
+/* StitchDesk Tutorials: unified motion and interaction system */
+@keyframes sdTutorialShellIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes sdTutorialContentIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sdTutorialToastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes sdTutorialShimmer{to{background-position:-200% 0}}
+.tutorial-overlay:not([hidden]) .tutorial-shell{animation:sdTutorialShellIn .28s cubic-bezier(.2,.75,.25,1) both;transform-origin:center}
+.tutorial-overlay:not([hidden]) .tutorial-top{animation:sdTutorialContentIn .3s ease both}
+.tutorial-overlay:not([hidden]) .tutorial-playlist,
+.tutorial-overlay:not([hidden]) .tutorial-player{animation:sdTutorialContentIn .34s ease both}
+.tutorial-overlay:not([hidden]) .tutorial-side-content>*{animation:sdTutorialContentIn .22s ease both}
+.tutorial-item,.tutorial-playlist-group,.tutorial-side-tabs button,.tutorial-detail-tabs button,
+.tutorial-action,.tutorial-close,.tutorial-search,.tutorial-filter,
+.tutorial-library-lesson,.tutorial-library-course,.tutorial-library-card,
+.tlm-card,.tlm-accordion-summary,.tlm-secondary,.tlm-primary,.tlm-danger,
+.tlm-backup-actions button,.tutorial-library-open{
+ transition:transform .18s ease,border-color .18s ease,background-color .18s ease,
+ color .18s ease,box-shadow .18s ease,opacity .18s ease!important;
+}
+.tutorial-item{transform:translateZ(0)}
+.tutorial-item:active,.tutorial-playlist-group:active,.tutorial-action:active,
+.tutorial-close:active,.tlm-primary:active,.tlm-secondary:active,.tlm-danger:active{
+ transform:scale(.985)!important
+}
+.tutorial-item.active{box-shadow:inset 3px 0 0 #c77bff,0 5px 18px #a64bff12}
+.tutorial-item.active .tutorial-thumb{transition:transform .25s ease,filter .25s ease}
+.tutorial-item.active .tutorial-thumb{filter:saturate(1.08)}
+.tutorial-playlist-group.active,.tutorial-side-tabs button.active,.tutorial-detail-tabs button.active{
+ box-shadow:0 4px 16px #bd68ec20
+}
+.tutorial-progress-track i,.tutorial-watch-track i{transition:width .35s cubic-bezier(.2,.7,.2,1)!important}
+.tutorial-search:focus,.tlm-live-search:focus{
+ transition:border-color .18s ease,box-shadow .18s ease!important;
+ box-shadow:0 0 0 3px #bd8cff22!important
+}
+.tutorial-action:focus-visible,.tutorial-close:focus-visible,.tutorial-item:focus-visible,
+.tutorial-playlist-group:focus-visible,.tutorial-side-tabs button:focus-visible,
+.tutorial-detail-tabs button:focus-visible,.tlm-card button:focus-visible{
+ outline:2px solid #c78aff!important;outline-offset:3px
+}
+.tlm-accordion{transition:border-color .2s ease,box-shadow .2s ease!important}
+.tlm-accordion[open]{border-color:#8a62ad!important;box-shadow:0 8px 24px #0002}
+.tlm-accordion[open]>.tlm-accordion-summary:after{transition:transform .22s ease!important}
+.tlm-accordion-body{animation:sdTutorialContentIn .22s ease both}
+.tlm-row.tlm-content-row{transition:background-color .16s ease,border-color .16s ease!important}
+.tlm-row.tlm-content-row:hover{background:#ffffff05}
+.tlm-primary:hover,.tlm-launch button:hover{box-shadow:0 5px 18px #baff3628;filter:brightness(1.04)}
+.tlm-secondary:hover,.tlm-backup-actions button:hover,.tutorial-action:hover,.tutorial-close:hover{
+ border-color:#a879d2!important;background-color:#30243c!important
+}
+.tlm-danger:hover{background:#61283a!important;border-color:#d66b91!important}
+#stitchdeskManagerToast.is-visible{animation:sdTutorialToastIn .22s ease both}
+.tutorial-video{transition:border-color .2s ease,box-shadow .2s ease}
+.tutorial-video:focus-within{border-color:#8f60b7;box-shadow:0 0 0 3px #bd8cff18}
+@media(hover:hover) and (pointer:fine){
+ .tutorial-item:hover{transform:translateY(-2px);border-color:#74528f;background:#1b1724;box-shadow:0 7px 20px #0003}
+ .tutorial-playlist-group:hover{transform:translateX(3px);border-color:#80609e}
+ .tutorial-thumb-wrap{overflow:hidden}
+ .tutorial-item:hover .tutorial-thumb{transform:scale(1.035);transition:transform .24s ease}
+ .tutorial-library-open:hover,.tutorial-library-lesson:hover{transform:translateY(-2px)}
+ .tlm-card button:hover{transform:translateY(-1px)}
+}
+@media(hover:none){
+ .tutorial-item:active,.tutorial-playlist-group:active{background:#2a2037}
+}
+@media(prefers-reduced-motion:reduce){
+ .tutorial-overlay:not([hidden]) .tutorial-shell,
+ .tutorial-overlay:not([hidden]) .tutorial-top,
+ .tutorial-overlay:not([hidden]) .tutorial-playlist,
+ .tutorial-overlay:not([hidden]) .tutorial-player,
+ .tutorial-overlay:not([hidden]) .tutorial-side-content>*,
+ .tlm-accordion-body{animation:none!important}
+ .tutorial-item,.tutorial-playlist-group,.tutorial-action,.tutorial-close,
+ .tlm-card button,.tlm-accordion,.tutorial-progress-track i,.tutorial-watch-track i{
+  transition:none!important;transform:none!important
+ }
+}
+
 .tlm-engine-status{margin-top:7px;color:#b6e9a0;font-size:11px;font-weight:700}.tlm-engine-status.is-error{color:#ff9b9b}.tlm-live-search{display:block!important;width:100%;margin:10px 0;padding:10px 12px;border:1px solid var(--md-outline,#393943);border-radius:9px;background:var(--md-surface,#151519);color:var(--md-text,#eee);font:inherit;font-size:12px}.tlm-content-row[hidden]{display:none!important}.tlm-backup-actions button:disabled{opacity:.35;cursor:not-allowed}
 </style>
 
