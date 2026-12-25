@@ -3861,9 +3861,9 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
       const q=searchBox.value.trim().toLowerCase();
       let visible=entries.map((item,index)=>({item,index})).filter(x=>{
         if(!q)return true;
-        const titleMatch=titleOf(x.item).toLowerCase().includes(q);
+        const titleMatch=stitchDeskSearchMatch(q,titleOf(x.item));
         let noteMatch=false;
-        try{noteMatch=(localStorage.getItem(noteKey+"-"+x.index)||"").toLowerCase().includes(q);}catch{}
+        try{noteMatch=stitchDeskSearchMatch(q,localStorage.getItem(noteKey+"-"+x.index)||"");}catch{}
         return titleMatch||noteMatch;
       });
       if(filterMode==="completed")visible=visible.filter(x=>completed.includes(x.index));if(filterMode==="pending")visible=visible.filter(x=>!completed.includes(x.index));if(!sortAscending)visible.reverse();
@@ -4173,7 +4173,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
           if(item.open)panel.querySelectorAll(".tlm-accordion").forEach(other=>{if(other!==item)other.open=false;});
         });
       });
-      const filterManagerRows=(inputSelector,listSelector)=>{const input=panel.querySelector(inputSelector),list=panel.querySelector(listSelector);if(!input||!list)return;input.addEventListener("input",()=>{const q=input.value.trim().toLowerCase();list.querySelectorAll(".tlm-content-row").forEach(row=>{row.hidden=!row.textContent.toLowerCase().includes(q);});});};
+      const filterManagerRows=(inputSelector,listSelector)=>{const input=panel.querySelector(inputSelector),list=panel.querySelector(listSelector);if(!input||!list)return;input.addEventListener("input",()=>{const q=input.value.trim().toLowerCase();list.querySelectorAll(".tlm-content-row").forEach(row=>{row.hidden=!stitchDeskSearchMatch(q,row.textContent);});});};
       filterManagerRows("[data-manager-video-search]","[data-manager-video-list]");
       filterManagerRows("[data-manager-resource-search]","[data-manager-resource-list]");
       const courseSelect=panel.querySelector("[data-manager-course]"),versionSelect=panel.querySelector("[data-manager-version]");
