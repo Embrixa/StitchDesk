@@ -4124,8 +4124,25 @@ const $ = id => document.getElementById(id);
             (Array.isArray(ids)?ids:[]).forEach((rawIndex,order)=>{
               const index=Number(rawIndex);
               if(!Number.isInteger(index)||index<0||index>=lessonItems(item.s,item.v).length)return;
-              const lesson=lessonItems(item.s,item.v)[index],videoId=youtubeId(lesson?.url||"");
-              const identity=videoId?"youtube:"+videoId:(String(lesson?.url||"").trim().toLowerCase()||String(lesson?.title||"").trim().toLowerCase());
+              const lesson=lessonItems(item.s,item.v)[index];
+              const rawUrl=String(lesson && lesson.url || "").trim();
+              let videoId="",canonicalUrl="";
+              try{
+                const parsed=new URL(rawUrl);
+                const host=parsed.hostname.toLowerCase().replace(/^www\./,"");
+                if(host==="youtu.be")videoId=parsed.pathname.split("/").filter(Boolean)[0]||"";
+                else if(host.endsWith("youtube.com")||host==="youtube-nocookie.com"||host.endsWith("youtube-nocookie.com")){
+                  videoId=parsed.searchParams.get("v")||((parsed.pathname.match(/\/(?:embed|shorts|live|v)\/([^/?#]+)/i)||[])[1]||"");
+                }
+                if(!videoId){
+                  ["si","feature","t","start","list","index","utm_source","utm_medium","utm_campaign"].forEach(key=>parsed.searchParams.delete(key));
+                  parsed.hash="";
+                  canonicalUrl=parsed.origin+parsed.pathname.replace(/\/$/,"")+([...parsed.searchParams].length?"?"+parsed.searchParams.toString():"");
+                }
+              }catch{canonicalUrl=rawUrl.toLowerCase().replace(/[?#].*$/,"").replace(/\/$/,"");}
+              videoId=videoId.replace(/[^a-z0-9_-]/gi,"");
+              const titleIdentity=String(lesson && lesson.title || "").trim().toLowerCase().replace(/\s+/g," ");
+              const identity=videoId?"youtube:"+videoId:(canonicalUrl?"url:"+canonicalUrl:(titleIdentity?"title:"+titleIdentity:""));
               if(!identity)return;
               const progress=watch[index]||{};let globalHistory={};try{globalHistory=JSON.parse(localStorage.getItem("stitchdesk-global-watch-history")||"{}")||{};}catch{}const globalStamp=Number(globalHistory[identity]?.updatedAt)||0;const record={...item,index,order,watch:progress,historyAt:Math.max(globalStamp,Number(progress.updatedAt)||0)};
               const previous=uniqueHistory.get(identity);
