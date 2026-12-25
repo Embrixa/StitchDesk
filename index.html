@@ -2819,10 +2819,10 @@ const $ = id => document.getElementById(id);
    const normalizeResources=items=>Array.isArray(items)?items.map(item=>({name:String(item.name||"Resource"),url:String(item.url||item.downloadUrl||""),type:String(item.type||"Link"),description:String(item.description||"")})):[];
    return data.map((s,i)=>({
      id:String(s.id||("software-"+i)),name:String(s.name||"Unnamed software"),category:String(s.category||"other").toLowerCase(),
-     icon:String(s.icon||""),description:String(s.description||""),
+     icon:String(s.icon||""),thumbnail:String(s.thumbnail||s.image||""),description:String(s.description||""),
      tutorials:normalizeTutorials(s.tutorials),
      versions:Array.isArray(s.versions)?s.versions.map((v,j)=>({
-       version:String(v.version||("Version "+(j+1))),platform:String(v.platform||""),architecture:String(v.architecture||""),releaseDate:String(v.releaseDate||""),
+       version:String(v.version||("Version "+(j+1))),thumbnail:String(v.thumbnail||v.image||""),platform:String(v.platform||""),architecture:String(v.architecture||""),releaseDate:String(v.releaseDate||""),
        courseNotes:String(v.courseNotes||""),resources:normalizeResources(v.resources),
        tutorials:normalizeTutorials(v.tutorials),files:normalizeFiles(v.files),shortcutFiles:normalizeFiles(v.shortcutFiles)
      })):[]
@@ -3159,7 +3159,7 @@ const $ = id => document.getElementById(id);
         const count=playlistVideos.length;
         const selected=String(v.version)===String(version.version);
         const firstWithThumbnail=playlistVideos.find(item=>item.thumbnail)||playlistVideos[0];
-        const thumbnail=firstWithThumbnail?.thumbnail||(firstWithThumbnail?.url&&youtubeId(firstWithThumbnail.url)?"https://img.youtube.com/vi/"+youtubeId(firstWithThumbnail.url)+"/hqdefault.jpg":"");
+        const thumbnail=v.thumbnail||firstWithThumbnail?.thumbnail||(firstWithThumbnail?.url&&youtubeId(firstWithThumbnail.url)?"https://img.youtube.com/vi/"+youtubeId(firstWithThumbnail.url)+"/hqdefault.jpg":"");
         const artwork=thumbnail?'<img class="tutorial-playlist-thumbnail" src="'+esc(thumbnail)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':'<span class="tutorial-playlist-mark">▶</span>';
         return '<button type="button" class="tutorial-playlist-group '+(selected?"active":"")+'" data-playlist-version="'+esc(v.version)+'" aria-current="'+(selected?"true":"false")+'"><span class="tutorial-playlist-art">'+artwork+'<span class="tutorial-playlist-art-label">STITCHDESK · TUTORIALS</span></span><span class="tutorial-playlist-info"><b>'+esc(v.version)+' Tutorial Course</b><small>'+count+' '+(count===1?"video":"videos")+'</small></span><span class="tutorial-playlist-open">›</span></button>';
       }).join("");
@@ -3425,13 +3425,13 @@ const $ = id => document.getElementById(id);
       panel.querySelector("[data-add-course]").addEventListener("click",()=>{
         const name=panel.querySelector("[data-new-course-name]").value.trim();if(!name){alert("Course name enter karo.");return;}
         let id=tutorialSlug(name);if(softwareData.some(s=>s.id===id)){let n=2;while(softwareData.some(s=>s.id===id+"-"+n))n++;id=id+"-"+n;}
-        softwareData.push({id,name,category:panel.querySelector("[data-new-course-category]").value,icon:"",description:panel.querySelector("[data-new-course-description]").value.trim(),tutorials:[],versions:[]});
+        softwareData.push({id,name,category:panel.querySelector("[data-new-course-category]").value,icon:"",description:panel.querySelector("[data-new-course-description]").value.trim(),thumbnail:panel.querySelector("[data-new-course-thumbnail]")?.value.trim()||"",tutorials:[],versions:[]});
         if(saveTutorialLibraryLocally()){renderLibrary();buildUniversalTutorialIndex();renderTutorialLibraryManager(panel,id,"");}
       });
       panel.querySelector("[data-add-playlist]").addEventListener("click",()=>{
         const name=panel.querySelector("[data-new-playlist]").value.trim();if(!course||!name){alert("Course select karo aur playlist name enter karo.");return;}
         if(course.versions.some(v=>v.version.toLowerCase()===name.toLowerCase())){alert("Ye playlist pehle se hai.");return;}
-        course.versions.push({version:name,platform:"",architecture:"",releaseDate:"",courseNotes:"",resources:[],tutorials:[],files:[],shortcutFiles:[]});
+        course.versions.push({version:name,thumbnail:"",platform:"",architecture:"",releaseDate:"",courseNotes:"",resources:[],tutorials:[],files:[],shortcutFiles:[]});
         if(saveTutorialLibraryLocally()){renderLibrary();buildUniversalTutorialIndex();renderTutorialLibraryManager(panel,course.id,name);}
       });
       const addVideo=panel.querySelector("[data-add-video]");
