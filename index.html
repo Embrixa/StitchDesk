@@ -3997,7 +3997,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
             ?'<img class="tutorial-channel-avatar" src="'+esc(avatar)+'" alt="'+esc(name)+' channel logo">'
             :'<span class="tutorial-channel-avatar tutorial-channel-initials">'+esc(initials)+'</span>';
           panel.querySelector(".tutorial-channel").innerHTML=avatarMarkup+
-            '<div class="tutorial-channel-info"><b>'+esc(name)+'</b><small>'+(subLabel||"YouTube creator")+'</small><a class="tutorial-avatar-credit" href="https://avatarsapi.com/" target="_blank" rel="noopener noreferrer">Avatar source: avatarsapi.com</a></div>'+
+            '<div class="tutorial-channel-info"><b>'+esc(name)+'</b><small>'+(subLabel||"YouTube creator")+'</small></div>'+
             '<a class="tutorial-subscribe" href="'+esc(channelUrl)+'" target="_blank" rel="noopener noreferrer">▶ Channel ↗</a>';
           const avatarImg=panel.querySelector(".tutorial-channel-avatar img");
           if(avatarImg)avatarImg.addEventListener("error",()=>{
