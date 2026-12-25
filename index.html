@@ -2734,6 +2734,47 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
  }
 }
 
+
+/* Phase 2: lesson switching, playlist, player, search and detail-tab transitions */
+@keyframes sdLessonItemEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sdPlayerFrameEnter{from{opacity:0;transform:scale(.992);filter:brightness(.72)}to{opacity:1;transform:scale(1);filter:brightness(1)}}
+@keyframes sdDetailPanelEnter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sdActiveLessonPulse{0%{box-shadow:inset 3px 0 0 #c77bff,0 0 0 0 #bd68ec00}45%{box-shadow:inset 3px 0 0 #c77bff,0 0 0 5px #bd68ec20}100%{box-shadow:inset 3px 0 0 #c77bff,0 5px 18px #a64bff12}}
+.tutorial-items .tutorial-item{animation:sdLessonItemEnter .24s ease both}
+.tutorial-items .tutorial-item:nth-child(1){animation-delay:0ms}
+.tutorial-items .tutorial-item:nth-child(2){animation-delay:18ms}
+.tutorial-items .tutorial-item:nth-child(3){animation-delay:36ms}
+.tutorial-items .tutorial-item:nth-child(4){animation-delay:54ms}
+.tutorial-items .tutorial-item:nth-child(5){animation-delay:72ms}
+.tutorial-items .tutorial-item:nth-child(n+6){animation-delay:88ms}
+.tutorial-item.active{animation:sdActiveLessonPulse .42s ease both}
+.tutorial-video iframe{animation:sdPlayerFrameEnter .34s cubic-bezier(.2,.7,.2,1) both}
+.tutorial-video .tutorial-placeholder{animation:sdDetailPanelEnter .25s ease both}
+.tutorial-detail-panel>*{animation:sdDetailPanelEnter .24s ease both}
+.tutorial-chapter-row,.tutorial-bookmark-item,.tutorial-resource,.tutorial-qa-item{
+ transition:background-color .18s ease,border-color .18s ease,transform .18s ease,opacity .18s ease!important
+}
+.tutorial-chapter-row:hover,.tutorial-bookmark-item:hover{transform:translateX(3px);border-color:#9168b4!important;background:#241b30!important}
+.tutorial-resource:hover,.tutorial-qa-item:hover{background:#ffffff08}
+.tutorial-search-row .tutorial-search{transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease!important}
+.tutorial-search-row .tutorial-search:focus{background:#211a2b;box-shadow:0 0 0 3px #bd68ec20!important}
+.tutorial-filter-panel{transition:opacity .2s ease,transform .2s ease!important}
+.tutorial-filter-panel:not([hidden]){animation:sdDetailPanelEnter .2s ease both}
+.tutorial-playlist-group{transition:transform .2s ease,border-color .2s ease,background-color .2s ease,box-shadow .2s ease!important}
+.tutorial-playlist-group.active{box-shadow:inset 3px 0 0 #d08cff,0 5px 18px #bd68ec18}
+.tutorial-side-tabs button,.tutorial-detail-tabs button{transition:color .18s ease,background-color .18s ease,border-color .18s ease,transform .18s ease!important}
+.tutorial-side-tabs button:active,.tutorial-detail-tabs button:active{transform:scale(.96)}
+.tutorial-current-title{transition:opacity .18s ease,color .18s ease}
+.tutorial-duration,.tutorial-level,.tutorial-version-label{transition:opacity .18s ease}
+.tutorial-video{position:relative;isolation:isolate}
+.tutorial-video iframe{display:block}
+@media(prefers-reduced-motion:reduce){
+ .tutorial-items .tutorial-item,.tutorial-item.active,.tutorial-video iframe,
+ .tutorial-detail-panel>*,.tutorial-filter-panel:not([hidden]){animation:none!important}
+ .tutorial-chapter-row,.tutorial-bookmark-item,.tutorial-resource,.tutorial-qa-item,
+ .tutorial-side-tabs button,.tutorial-detail-tabs button{transition:none!important;transform:none!important}
+}
+
 .tlm-engine-status{margin-top:7px;color:#b6e9a0;font-size:11px;font-weight:700}.tlm-engine-status.is-error{color:#ff9b9b}.tlm-live-search{display:block!important;width:100%;margin:10px 0;padding:10px 12px;border:1px solid var(--md-outline,#393943);border-radius:9px;background:var(--md-surface,#151519);color:var(--md-text,#eee);font:inherit;font-size:12px}.tlm-content-row[hidden]{display:none!important}.tlm-backup-actions button:disabled{opacity:.35;cursor:not-allowed}
 </style>
 
