@@ -529,6 +529,94 @@ section#stitchInspection, details.technical, #previewNote,
 .tutorial-overlay.tutorial-soft-hidden{visibility:hidden!important;pointer-events:none!important;}
 </style>
 
+<style id="tutorial-all-sections-overlap-containment">
+/* Prevent tutorial header, navigation, filters, cards and player from colliding. */
+.tutorial-overlay,.tutorial-overlay *{box-sizing:border-box}
+.tutorial-overlay:not([hidden]){align-items:center!important;justify-content:center!important;overflow:auto!important}
+.tutorial-overlay .tutorial-shell{
+ display:flex!important;flex-direction:column!important;width:min(1680px,98vw)!important;
+ max-width:calc(100vw - 24px)!important;max-height:calc(100dvh - 24px)!important;
+ min-width:0!important;min-height:0!important;overflow:hidden!important;margin:auto!important;
+}
+.tutorial-overlay .tutorial-top{
+ display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(170px,.7fr) minmax(0,auto)!important;
+ align-items:center!important;gap:12px!important;width:100%!important;min-width:0!important;
+ padding:12px 16px!important;
+}
+.tutorial-overlay .tutorial-brand,.tutorial-overlay .tutorial-progress,.tutorial-overlay .tutorial-actions{
+ min-width:0!important;max-width:100%!important;
+}
+.tutorial-overlay .tutorial-brand{display:flex!important;align-items:center!important;gap:10px!important}
+.tutorial-overlay .tutorial-brand>div:last-child{min-width:0!important}
+.tutorial-overlay .tutorial-brand h2,.tutorial-overlay .tutorial-brand p{
+ max-width:100%!important;overflow-wrap:anywhere!important;white-space:normal!important;
+}
+.tutorial-overlay .tutorial-progress{width:100%!important}
+.tutorial-overlay .tutorial-actions{
+ display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-end!important;
+ gap:6px!important;overflow:visible!important;
+}
+.tutorial-overlay .tutorial-action,.tutorial-overlay .tutorial-close{
+ max-width:100%!important;min-width:0!important;white-space:normal!important;line-height:1.25!important;
+}
+.tutorial-overlay .tutorial-layout{
+ display:grid!important;grid-template-columns:minmax(300px,36%) minmax(0,1fr)!important;
+ width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;
+ flex:1 1 auto!important;overflow:hidden!important;
+}
+.tutorial-overlay .tutorial-playlist,.tutorial-overlay .tutorial-player{
+ min-width:0!important;max-width:100%!important;min-height:0!important;overflow:auto!important;
+}
+.tutorial-overlay .tutorial-playlist{display:flex!important;flex-direction:column!important}
+.tutorial-overlay .tutorial-side-tabs,.tutorial-overlay .tutorial-detail-tabs{
+ display:flex!important;flex-wrap:nowrap!important;min-width:0!important;max-width:100%!important;
+ overflow-x:auto!important;overflow-y:hidden!important;gap:7px!important;
+}
+.tutorial-overlay .tutorial-side-tabs button,.tutorial-overlay .tutorial-detail-tabs button{
+ flex:0 0 auto!important;min-width:max-content!important;max-width:100%!important;
+}
+.tutorial-overlay .tutorial-items{width:100%!important;min-width:0!important;max-width:100%!important;overflow:auto!important}
+.tutorial-overlay .tutorial-item{
+ display:grid!important;grid-template-columns:minmax(76px,34%) minmax(0,1fr) 20px!important;
+ align-items:center!important;gap:9px!important;width:100%!important;min-width:0!important;
+ max-width:100%!important;box-sizing:border-box!important;
+}
+.tutorial-overlay .tutorial-item>*{min-width:0!important;max-width:100%!important}
+.tutorial-overlay .tutorial-item b,.tutorial-overlay .tutorial-item small{
+ white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;
+}
+.tutorial-overlay .tutorial-player h3{min-width:0!important;max-width:100%!important;overflow-wrap:anywhere!important}
+.tutorial-overlay .tutorial-video{position:relative!important;width:100%!important;max-width:100%!important;min-width:0!important;aspect-ratio:16/9!important}
+.tutorial-overlay .tutorial-video iframe{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+.tutorial-overlay .tutorial-player>*{min-width:0!important;max-width:100%!important}
+.tutorial-overlay .tutorial-about,.tutorial-overlay .tutorial-overview-grid{
+ display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))!important;
+ min-width:0!important;max-width:100%!important;
+}
+@media(max-width:1180px){
+ .tutorial-overlay .tutorial-top{grid-template-columns:minmax(0,1fr) minmax(160px,.7fr)!important}
+ .tutorial-overlay .tutorial-actions{grid-column:1/-1!important;justify-content:flex-start!important}
+}
+@media(max-width:820px){
+ .tutorial-overlay:not([hidden]){display:block!important;padding:8px!important}
+ .tutorial-overlay .tutorial-shell{width:100%!important;max-width:100%!important;max-height:none!important;min-height:0!important}
+ .tutorial-overlay .tutorial-top{display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important}
+ .tutorial-overlay .tutorial-brand,.tutorial-overlay .tutorial-progress{flex:1 1 100%!important}
+ .tutorial-overlay .tutorial-actions{width:100%!important;justify-content:flex-start!important}
+ .tutorial-overlay .tutorial-layout{grid-template-columns:minmax(0,1fr)!important;height:auto!important;overflow:visible!important}
+ .tutorial-overlay .tutorial-playlist{max-height:none!important;border-right:0!important;border-bottom:1px solid var(--md-outline)!important}
+ .tutorial-overlay .tutorial-items{max-height:36vh!important;min-height:100px!important}
+ .tutorial-overlay .tutorial-player{overflow:visible!important}
+ .tutorial-overlay .tutorial-item{grid-template-columns:minmax(80px,30%) minmax(0,1fr) 18px!important}
+}
+@media(max-width:480px){
+ .tutorial-overlay .tutorial-top{padding:10px!important}
+ .tutorial-overlay .tutorial-actions{gap:5px!important}
+ .tutorial-overlay .tutorial-action,.tutorial-overlay .tutorial-close{font-size:10px!important;padding:7px 8px!important}
+ .tutorial-overlay .tutorial-item{grid-template-columns:88px minmax(0,1fr)!important;gap:8px!important}
+ .tutorial-overlay .tutorial-item-status{position:static!important;justify-self:end!important}
+}
+</style>
 <style id="stitchdesk-cleanup-v13">
 /* Hide the entire raw EMB binary inspection area and technical drawers. */
 #stitchInspection,
