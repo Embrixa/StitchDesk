@@ -2807,6 +2807,71 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
  .tutorial-complete.is-feedback,#stitchdeskManagerToast{animation:none!important;transition:none!important}
 }
 
+
+/* Phase 4: tutorial navigation and micro-interaction motion */
+@keyframes sdPhase4PageEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sdPhase4RailActive{0%{box-shadow:0 0 0 0 #c99aff00}45%{box-shadow:0 0 0 4px #c99aff20}100%{box-shadow:0 0 0 0 #c99aff00}}
+@keyframes sdPhase4IconNudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes sdPhase4ChipIn{from{opacity:0;transform:translateY(4px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.tutorial-rail-item,.tutorial-side-tabs button,.tutorial-detail-tabs button,
+.tutorial-action,.tutorial-close,.tutorial-item,.tutorial-playlist-group{
+ transition:background-color .2s ease,border-color .2s ease,color .2s ease,
+ box-shadow .2s ease,transform .2s cubic-bezier(.2,.7,.2,1),filter .2s ease!important;
+}
+.tutorial-rail-item.active{animation:sdPhase4RailActive .55s ease both}
+.tutorial-rail-item.active [data-icon]{animation:sdPhase4IconNudge .32s ease}
+.tutorial-rail-item:hover{filter:brightness(1.12)}
+.tutorial-rail-item:active,.tutorial-side-tabs button:active,
+.tutorial-detail-tabs button:active,.tutorial-action:active,.tutorial-close:active{
+ transform:scale(.96)!important
+}
+.tutorial-layout.tutorial-rail-page>.tutorial-player,
+.tutorial-layout.tutorial-rail-page>.tutorial-playlist{
+ animation:sdPhase4PageEnter .25s ease both
+}
+.tutorial-side-content:not([hidden])>*,
+.tutorial-items:not([hidden])>*{
+ animation:sdPhase4PageEnter .22s ease both
+}
+.tutorial-side-tabs button.active,.tutorial-detail-tabs button.active{
+ position:relative;isolation:isolate
+}
+.tutorial-side-tabs button.active:after,.tutorial-detail-tabs button.active:after{
+ content:"";position:absolute;left:12px;right:12px;bottom:-2px;height:2px;
+ border-radius:2px;background:#c99aff;opacity:.8;pointer-events:none
+}
+.tutorial-filter-panel button,.tutorial-filter-chip,.tutorial-course-filter button{
+ transition:background-color .18s ease,border-color .18s ease,transform .18s ease!important
+}
+.tutorial-filter-panel button:active,.tutorial-filter-chip:active,.tutorial-course-filter button:active{
+ transform:scale(.96)
+}
+.tutorial-search-row .tutorial-search{transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease!important}
+.tutorial-search-row .tutorial-search:focus{
+ border-color:#b88bdf!important;box-shadow:0 0 0 3px #bd8cff22!important
+}
+.tutorial-playlist-group:active,.tutorial-item:active{transform:scale(.992)}
+.tutorial-player .tutorial-detail-tabs{scroll-behavior:smooth;scrollbar-width:thin}
+.tutorial-app-rail,.tutorial-playlist,.tutorial-player,.tutorial-side-content,.tutorial-items{
+ overscroll-behavior:contain
+}
+@media(max-width:760px){
+ .tutorial-layout.tutorial-rail-page>.tutorial-player,
+ .tutorial-layout.tutorial-rail-page>.tutorial-playlist{animation-duration:.2s}
+ .tutorial-rail-item.active{animation:none}
+ .tutorial-side-tabs,.tutorial-detail-tabs{scroll-behavior:smooth}
+}
+@media(prefers-reduced-motion:reduce){
+ .tutorial-rail-item,.tutorial-side-tabs button,.tutorial-detail-tabs button,
+ .tutorial-action,.tutorial-close,.tutorial-item,.tutorial-playlist-group,
+ .tutorial-filter-panel button,.tutorial-filter-chip,.tutorial-course-filter button{
+  transition:none!important;animation:none!important;transform:none!important
+ }
+ .tutorial-layout.tutorial-rail-page>.tutorial-player,
+ .tutorial-layout.tutorial-rail-page>.tutorial-playlist,
+ .tutorial-side-content:not([hidden])>*,.tutorial-items:not([hidden])>*{animation:none!important}
+}
+
 .tlm-engine-status{margin-top:7px;color:#b6e9a0;font-size:11px;font-weight:700}.tlm-engine-status.is-error{color:#ff9b9b}.tlm-live-search{display:block!important;width:100%;margin:10px 0;padding:10px 12px;border:1px solid var(--md-outline,#393943);border-radius:9px;background:var(--md-surface,#151519);color:var(--md-text,#eee);font:inherit;font-size:12px}.tlm-content-row[hidden]{display:none!important}.tlm-backup-actions button:disabled{opacity:.35;cursor:not-allowed}
 </style>
 
