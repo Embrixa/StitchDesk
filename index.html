@@ -3441,6 +3441,11 @@ const $ = id => document.getElementById(id);
  const search=$("softwareSearch"),grid=$("softwareGrid"),empty=$("softwareEmpty"),count=$("softwareCount");
  let filter="all",softwareData=[];
  const tutorialLibraryStorageKey="stitchdesk-tutorial-library-v1";
+ const tutorialVideoStorageKey="stitchdesk-video-library-v1";
+ function tutorialVideoMapKey(course,version,item){return [String(course||""),String(version||""),String(item?.title||"").trim().toLowerCase()].join("::");}
+ function readTutorialVideoLibrary(){try{const value=JSON.parse(localStorage.getItem(tutorialVideoStorageKey)||"{}");return value&&typeof value==="object"&&!Array.isArray(value)?value:{};}catch{return{};}}
+ function syncTutorialVideoLibrary(data){const links=readTutorialVideoLibrary();const visit=(course,version,items)=>{(items||[]).forEach(item=>{const key=tutorialVideoMapKey(course,version,item);if(item.url&&!links[key])links[key]=String(item.url);if(links[key])item.url=links[key];});};(data||[]).forEach(course=>{visit(course.id,"__course__",course.tutorials);(course.versions||[]).forEach(version=>visit(course.id,version.version,version.tutorials));});try{localStorage.setItem(tutorialVideoStorageKey,JSON.stringify(links));}catch(error){console.warn("Video link storage unavailable:",error);}return links;}
+ function stripTutorialVideoUrls(data){const copy=JSON.parse(JSON.stringify(data||[]));(copy||[]).forEach(course=>{(course.tutorials||[]).forEach(item=>{item.url="";});(course.versions||[]).forEach(version=>(version.tutorials||[]).forEach(item=>{item.url="";}));});return copy;}
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const categoryLabel=c=>({digitizing:"Digitizing",graphics:"Graphics",viewer:"Viewer",utility:"Utilities"}[c]||"Other");
  function normalizeLibrary(data){
@@ -4058,7 +4063,7 @@ const $ = id => document.getElementById(id);
     };
 
     function saveTutorialLibraryLocally(){
-      const payload={schema:"stitchdesk-tutorial-library",schemaVersion:1,updatedAt:new Date().toISOString(),software:softwareData};
+      syncTutorialVideoLibrary(softwareData);const payload={schema:"stitchdesk-tutorial-library",schemaVersion:2,updatedAt:new Date().toISOString(),software:stripTutorialVideoUrls(softwareData)};
       try{localStorage.setItem(tutorialLibraryStorageKey,JSON.stringify(payload));return true;}
       catch(error){alert("Browser storage full or unavailable. JSON backup export karo. "+error.message);return false;}
     }
@@ -4300,7 +4305,7 @@ const $ = id => document.getElementById(id);
       if(deleteCourse)deleteCourse.addEventListener("click",()=>{
         if(!confirm("Course aur uski sabhi playlists delete karni hain?"))return;softwareData=softwareData.filter(s=>s!==course);if(commitManagerState(managerSnapshotBefore)){renderLibrary();buildUniversalTutorialIndex();renderTutorialLibraryManager(panel,softwareData[0]?.id,"");}
       });
-      panel.querySelector("[data-library-export]").addEventListener("click",()=>{const learningData={};for(const key of Object.keys(localStorage)){if(key.startsWith("stitchdesk-tutorial-progress-")||key.startsWith("stitchdesk-course-playlist-")||key.startsWith("stitchdesk-tutorial-setting-")||["stitchdesk-user-selected-course","stitchdesk-current-course-selection","stitchdesk-last-tutorial-session","stitchdesk-last-tutorial-software","stitchdesk-tutorial-bookmarks","stitchdesk-tutorial-bookmark-sequence"].includes(key))learningData[key]=localStorage.getItem(key);}downloadTutorialJSON("stitchdesk-complete-tutorial-backup.json",{schema:"stitchdesk-tutorial-library",schemaVersion:1,exportedAt:new Date().toISOString(),software:softwareData,learningData});});
+      panel.querySelector("[data-library-export]").addEventListener("click",()=>{const learningData={};for(const key of Object.keys(localStorage)){if(key.startsWith("stitchdesk-tutorial-progress-")||key.startsWith("stitchdesk-course-playlist-")||key.startsWith("stitchdesk-tutorial-setting-")||["stitchdesk-user-selected-course","stitchdesk-current-course-selection","stitchdesk-last-tutorial-session","stitchdesk-last-tutorial-software","stitchdesk-tutorial-bookmarks","stitchdesk-tutorial-bookmark-sequence"].includes(key))learningData[key]=localStorage.getItem(key);}const videoLibrary=syncTutorialVideoLibrary(softwareData);downloadTutorialJSON("stitchdesk-complete-tutorial-backup.json",{schema:"stitchdesk-tutorial-library",schemaVersion:2,exportedAt:new Date().toISOString(),software:stripTutorialVideoUrls(softwareData),videoLibrary,learningData});});
       const importButton=panel.querySelector("[data-library-import]"),fileInput=panel.querySelector("[data-library-file]");
       importButton.addEventListener("click",()=>fileInput.click());
       fileInput.addEventListener("change",async()=>{
@@ -4340,11 +4345,13 @@ const $ = id => document.getElementById(id);
             });
             softwareData=merged;
           }
-          if(!saveTutorialLibraryLocally())return;const learningData=parsed&&typeof parsed==="object"&&!Array.isArray(parsed)?parsed.learningData:null;if(learningData&&typeof learningData==="object"){Object.entries(learningData).forEach(([key,value])=>{if(key.startsWith("stitchdesk-tutorial-progress-")||key.startsWith("stitchdesk-course-playlist-")||key.startsWith("stitchdesk-tutorial-setting-")||["stitchdesk-user-selected-course","stitchdesk-current-course-selection","stitchdesk-last-tutorial-session","stitchdesk-last-tutorial-software","stitchdesk-tutorial-bookmarks","stitchdesk-tutorial-bookmark-sequence"].includes(key)){try{localStorage.setItem(key,String(value));}catch(error){console.warn("Learning data import skipped:",key,error);}}});}renderLibrary();buildUniversalTutorialIndex();renderTutorialLibraryManager(panel,softwareData[0]?.id,"");alert("Course library and available learning data imported.");
+          if(parsed&&parsed.videoLibrary&&typeof parsed.videoLibrary==="object"&&!Array.isArray(parsed.videoLibrary)){const currentLinks=readTutorialVideoLibrary();const incomingLinks=parsed.videoLibrary;Object.entries(incomingLinks).forEach(([key,value])=>{if(typeof value==="string"&&/^https?:\/\//i.test(value))currentLinks[key]=value;});try{localStorage.setItem(tutorialVideoStorageKey,JSON.stringify(currentLinks));}catch(error){throw new Error("Video links browser storage mein restore nahi hue: "+error.message);}}
+          syncTutorialVideoLibrary(softwareData);
+          if(!saveTutorialLibraryLocally())return;const learningData=parsed&&typeof parsed==="object"&&!Array.isArray(parsed)?parsed.learningData:null;if(learningData&&typeof learningData==="object"){Object.entries(learningData).forEach(([key,value])=>{if(key.startsWith("stitchdesk-tutorial-progress-")||key.startsWith("stitchdesk-course-playlist-")||key.startsWith("stitchdesk-tutorial-setting-")||["stitchdesk-user-selected-course","stitchdesk-current-course-selection","stitchdesk-last-tutorial-session","stitchdesk-last-tutorial-software","stitchdesk-tutorial-bookmarks","stitchdesk-tutorial-bookmark-sequence"].includes(key)){try{localStorage.setItem(key,String(value));}catch(error){console.warn("Learning data import skipped:",key,error);}}});}renderLibrary();buildUniversalTutorialIndex();renderTutorialLibraryManager(panel,softwareData[0]?.id,"");alert("Course library, browser video links and available learning data imported.");
         }catch(error){alert("Import failed: "+error.message);}finally{fileInput.value="";}
       });
       panel.querySelector("[data-library-reset]").addEventListener("click",()=>{
-        if(!confirm("Local library override remove karke published website library restore karni hai?"))return;localStorage.removeItem(tutorialLibraryStorageKey);location.reload();
+        if(!confirm("Local library override aur browser video-link library remove karke published website library restore karni hai?"))return;localStorage.removeItem(tutorialLibraryStorageKey);localStorage.removeItem(tutorialVideoStorageKey);location.reload();
       });
     }
 
@@ -4544,6 +4551,7 @@ const $ = id => document.getElementById(id);
      const parsed=JSON.parse(await response.text());
      softwareData=normalizeLibrary(parsed);
      try{const localRaw=localStorage.getItem("stitchdesk-tutorial-library-v1");if(localRaw){const localParsed=JSON.parse(localRaw);softwareData=normalizeLibrary(Array.isArray(localParsed)?localParsed:localParsed.software);}}catch(error){console.warn("Local tutorial library could not be loaded; using published library.",error);}
+     syncTutorialVideoLibrary(softwareData);
      renderLibrary();
      buildUniversalTutorialIndex();
      if(!window.__stitchdeskRestoredTutorial){
