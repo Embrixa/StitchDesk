@@ -4371,17 +4371,18 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
               (incoming.versions||[]).forEach(iv=>{
                 let tv=target.versions.find(v=>String(v.version).toLowerCase()===String(iv.version).toLowerCase());
                 if(!tv){target.versions.push(iv);return;}
-                Object.assign(tv,iv,{tutorials:[...(tv.tutorials||[])],resources:[...(tv.resources||[])]});
-                const normalizeUrl=value=>{try{const u=new URL(String(value||"").trim());u.hash="";u.hostname=u.hostname.toLowerCase();return u.href.replace(/\/$/,"");}catch{return String(value||"").trim().toLowerCase();}};
+                const existingTutorials=[...(tv.tutorials||[])],existingResources=[...(tv.resources||[])];
+                Object.assign(tv,iv,{tutorials:existingTutorials,resources:existingResources});
+                const normalizeUrl=value=>{try{const u=new URL(String(value||"").trim());u.hash="";u.hostname=u.hostname.toLowerCase();if(u.hostname.includes("youtu.be"))return "youtube:"+u.pathname.split("/").filter(Boolean)[0];const videoId=u.searchParams.get("v")||(u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)||[])[1];if(videoId)return "youtube:"+videoId;return u.href.replace(/\/$/,"");}catch{return String(value||"").trim().toLowerCase();}};
+                const sameTutorial=(a,b)=>{const au=normalizeUrl(a.url),bu=normalizeUrl(b.url),at=String(a.title||"").trim().toLowerCase().replace(/\s+/g," "),bt=String(b.title||"").trim().toLowerCase().replace(/\s+/g," ");if(au&&bu)return au===bu;return !!at&&at===bt;};
                 (iv.tutorials||[]).forEach(video=>{
-                  const incomingUrl=normalizeUrl(video.url),incomingTitle=String(video.title||"").trim().toLowerCase();
-                  const existing=tv.tutorials.find(x=>(incomingUrl&&normalizeUrl(x.url)===incomingUrl)||(!incomingUrl&&!normalizeUrl(x.url)&&incomingTitle&&String(x.title||"").trim().toLowerCase()===incomingTitle));
-                  if(existing)Object.assign(existing,video);else tv.tutorials.push(video);
+                  const existing=tv.tutorials.find(x=>sameTutorial(x,video));
+                  if(existing){const oldUrl=existing.url;Object.assign(existing,video);if(!video.url&&oldUrl)existing.url=oldUrl;}else tv.tutorials.push({...video});
                 });
                 (iv.resources||[]).forEach(resource=>{
-                  const incomingUrl=normalizeUrl(resource.url),incomingName=String(resource.name||"").trim().toLowerCase();
-                  const existing=tv.resources.find(x=>(incomingUrl&&normalizeUrl(x.url)===incomingUrl)||(!incomingUrl&&!normalizeUrl(x.url)&&incomingName&&String(x.name||"").trim().toLowerCase()===incomingName));
-                  if(existing)Object.assign(existing,resource);else tv.resources.push(resource);
+                  const incomingUrl=normalizeUrl(resource.url),incomingName=String(resource.name||"").trim().toLowerCase().replace(/\s+/g," ");
+                  const existing=tv.resources.find(x=>{const currentUrl=normalizeUrl(x.url);if(incomingUrl&&currentUrl)return incomingUrl===currentUrl;return !!incomingName&&incomingName===String(x.name||"").trim().toLowerCase().replace(/\s+/g," ");});
+                  if(existing){const oldUrl=existing.url;Object.assign(existing,resource);if(!resource.url&&oldUrl)existing.url=oldUrl;}else tv.resources.push({...resource});
                 });
               });
             });
