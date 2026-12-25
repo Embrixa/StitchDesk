@@ -3703,7 +3703,7 @@ const $ = id => document.getElementById(id);
       if(index<0||index>=entries.length)return;
       if(index===currentIndex){recordTutorialHistory(index);return;}
       saveWatchPosition();isVideoPlaying=false;youtubePlayer=null;if(watchSaveTimer){clearInterval(watchSaveTimer);watchSaveTimer=null;}
-      currentIndex=index;const historyStamp=Date.now();const item=entries[index];recordTutorialHistory(index,historyStamp);
+      currentIndex=index;const historyStamp=Date.now();const item=entries[index],id=youtubeId(item.url||"");recordTutorialHistory(index,historyStamp);
       $t(".tutorial-number").textContent=String(index+1).padStart(2,"0");
       $t(".tutorial-save").textContent=bookmarks.includes(index)?"★ Saved":"☆ Save";$t(".tutorial-save").setAttribute("aria-pressed",String(bookmarks.includes(index)));
       $t(".tutorial-prev").disabled=index<=0;$t(".tutorial-next").disabled=index>=entries.length-1;
