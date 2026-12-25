@@ -3408,9 +3408,20 @@ const $ = id => document.getElementById(id);
            ||software?.versions?.find(item=>!String(item.version||"").toLowerCase().includes("related")&&[...(software.tutorials||[]),...(item.tutorials||[])].length)
            ||software?.versions?.find(item=>!String(item.version||"").toLowerCase().includes("related"));
          if(software&&version){
-           openTutorials(software,version);
-           const card=grid.querySelector('.library-software[data-software-index="'+softwareData.indexOf(software)+'"]');
-           if(card)card.open=true;
+           // The saved user choice is authoritative. Restore it after the published
+           // library has finished loading, rather than allowing a default course to win.
+           const restoreSelectedCourse=()=>{
+             const current=JSON.parse(localStorage.getItem("stitchdesk-user-selected-course")||"null")||last;
+             const selectedSoftware=softwareData.find(item=>String(item.id)===String(current?.softwareId||rememberedId));
+             const selectedVersion=selectedSoftware?.versions?.find(item=>String(item.version)===String(current?.version))
+               ||selectedSoftware?.versions?.find(item=>!String(item.version||"").toLowerCase().includes("related"));
+             if(!selectedSoftware||!selectedVersion)return;
+             openTutorials(selectedSoftware,selectedVersion);
+             const card=grid.querySelector('.library-software[data-software-index="'+softwareData.indexOf(selectedSoftware)+'"]');
+             if(card)card.open=true;
+           };
+           restoreSelectedCourse();
+           setTimeout(restoreSelectedCourse,700);
          }
        }catch(error){console.warn("Could not restore last tutorial:",error);}
      }
