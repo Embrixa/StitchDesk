@@ -6351,5 +6351,17 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
  }
 }
 
+
+/* Fix mobile: browser hidden state must win over broad flex display rules. */
+@media(max-width:760px){
+ .tutorial-overlay:not([hidden]) .tutorial-filter-panel[hidden],
+ .tutorial-overlay:not([hidden]) .tutorial-playlist [hidden]{
+   display:none!important;
+ }
+ .tutorial-overlay:not([hidden]) .tutorial-filter-panel:not([hidden]){
+   display:flex!important;
+ }
+}
+
 </style>
 </body></html>
