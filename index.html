@@ -3961,10 +3961,11 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
       const historyButton=tutorialOverlay.querySelector('[data-rail="history"].active');
       if(historyButton)renderRailPage("history");
     }
-    function saveWatchPosition(){
+    function saveWatchPosition(expectedIndex=currentIndex,expectedPlayer=youtubePlayer){
       try{
-        const seconds=youtubePlayer?.getCurrentTime?.();if(!Number.isFinite(seconds)||seconds<0)return;
-        let duration=0;try{duration=youtubePlayer?.getDuration?.()||0;}catch{}
+        if(expectedIndex!==currentIndex||!expectedPlayer||expectedPlayer!==youtubePlayer)return;
+        const seconds=expectedPlayer?.getCurrentTime?.();if(!Number.isFinite(seconds)||seconds<0)return;
+        let duration=0;try{duration=expectedPlayer?.getDuration?.()||0;}catch{}
         const previous=watchProgress[currentIndex]||{};if(previous.ended||!hasPlayedCurrentVideo)return;
         // YouTube can briefly report 0 while a newly cued iframe is initializing. Never erase a valid resume point with that transient value.
         if(seconds<=0&&Number(previous.time)>0)return;
@@ -3999,7 +4000,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
         if(currentIndex!==index||!iframe.isConnected)return;
         youtubePlayer=new YT.Player(iframe,{events:{
           onReady:event=>{if(!shouldAutoplay){const videoId=youtubeId(entries[index]?.url||"");if(videoId)event.target.cueVideoById({videoId,startSeconds:resumeAt});}else if(resumeAt>0)event.target.seekTo(resumeAt,true);const duration=event.target.getDuration()||parseDuration(entries[index]?.duration);updateWatchProgressUI(index,resumeAt,duration);},
-          onStateChange:event=>{if(event.data===YT.PlayerState.PLAYING){isVideoPlaying=true;hasPlayedCurrentVideo=true;recordTutorialHistory(index);if(watchProgress[index]?.ended)watchProgress[index].ended=false;}if(event.data===YT.PlayerState.PAUSED||event.data===YT.PlayerState.ENDED){isVideoPlaying=false;saveWatchPosition();if(event.data===YT.PlayerState.ENDED){const total=event.target.getDuration()||parseDuration(entries[index]?.duration);watchProgress[index]={time:total,duration:total,updatedAt:Date.now(),ended:true};try{localStorage.setItem(watchProgressKey,JSON.stringify(watchProgress));}catch{}updateWatchProgressUI(index,total,total);}}}
+          onStateChange:event=>{if(event.data===YT.PlayerState.PLAYING){if(index!==currentIndex||event.target!==youtubePlayer)return;isVideoPlaying=true;hasPlayedCurrentVideo=true;recordTutorialHistory(index);if(watchProgress[index]?.ended)watchProgress[index].ended=false;}if(event.data===YT.PlayerState.PAUSED||event.data===YT.PlayerState.ENDED){if(index===currentIndex&&event.target===youtubePlayer)isVideoPlaying=false;saveWatchPosition(index,event.target);if(event.data===YT.PlayerState.ENDED){const total=event.target.getDuration()||parseDuration(entries[index]?.duration);watchProgress[index]={time:total,duration:total,updatedAt:Date.now(),ended:true};try{localStorage.setItem(watchProgressKey,JSON.stringify(watchProgress));}catch{}updateWatchProgressUI(index,total,total);}}}
         }});
         if(watchSaveTimer)clearInterval(watchSaveTimer);
         watchSaveTimer=setInterval(()=>{if(isVideoPlaying)saveWatchPosition();},1000);
