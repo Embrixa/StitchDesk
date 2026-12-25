@@ -3665,10 +3665,25 @@ const $ = id => document.getElementById(id);
         if(commitManagerState(managerSnapshotBefore)){renderLibrary();buildUniversalTutorialIndex();renderTutorialLibraryManager(panel,id,"");const notice=panel.querySelector("[data-manager-status]");if(notice){notice.textContent="✓ Course created: "+name;notice.classList.remove("is-error");}}
       });
       panel.querySelector("[data-add-playlist]").addEventListener("click",()=>{
-        const name=panel.querySelector("[data-new-playlist]").value.trim();if(!course||!name){alert("Course select karo aur playlist name enter karo.");return;}
-        if(course.versions.some(v=>v.version.toLowerCase()===name.toLowerCase())){alert("Ye playlist pehle se hai.");return;}
-        course.versions.push({version:name,thumbnail:panel.querySelector("[data-new-playlist-thumbnail]")?.value.trim()||"",platform:"",architecture:"",releaseDate:"",courseNotes:"",resources:[],tutorials:[],files:[],shortcutFiles:[]});
-        if(commitManagerState(managerSnapshotBefore)){renderLibrary();buildUniversalTutorialIndex();renderTutorialLibraryManager(panel,course.id,name);const notice=panel.querySelector("[data-manager-status]");if(notice){notice.textContent="✓ Playlist created: "+name;notice.classList.remove("is-error");}}
+        const name=panel.querySelector("[data-new-playlist]").value.trim();
+        const selectedCourseId=panel.querySelector("[data-manager-course]")?.value||course?.id;
+        const targetCourse=softwareData.find(item=>String(item.id)===String(selectedCourseId));
+        if(!targetCourse||!name){alert("Course select karo aur playlist name enter karo.");return;}
+        targetCourse.versions=Array.isArray(targetCourse.versions)?targetCourse.versions:[];
+        if(targetCourse.versions.some(item=>String(item.version||"").trim().toLowerCase()===name.toLowerCase())){alert("Ye playlist pehle se hai.");return;}
+        targetCourse.versions.push({version:name,thumbnail:panel.querySelector("[data-new-playlist-thumbnail]")?.value.trim()||"",platform:"",architecture:"",releaseDate:"",courseNotes:"",resources:[],tutorials:[],files:[],shortcutFiles:[]});
+        if(commitManagerState(managerSnapshotBefore)){
+          renderLibrary();
+          buildUniversalTutorialIndex();
+          renderTutorialLibraryManager(panel,targetCourse.id,name);
+          const refreshedSelect=panel.querySelector("[data-manager-version]");
+          if(refreshedSelect){
+            const createdOption=[...refreshedSelect.options].find(option=>option.value===name);
+            if(createdOption){refreshedSelect.value=name;createdOption.selected=true;}
+          }
+          const notice=panel.querySelector("[data-manager-status]");
+          if(notice){notice.textContent="✓ Playlist created and selected: "+name;notice.classList.remove("is-error");}
+        }
       });
       const addVideo=panel.querySelector("[data-add-video]");
       let editingVideoIndex=null;
