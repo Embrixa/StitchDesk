@@ -3450,6 +3450,50 @@ const $ = id => document.getElementById(id);
         try{const parsed=new URL(url);if(!["http:","https:"].includes(parsed.protocol))throw new Error();}catch{alert("Valid http/https URL enter karo.");return;}
         version.resources.push({name,url,type:"Link",description:""});rerender();
       });
+      const videoFormFields={title:panel.querySelector("[data-video-title]"),url:panel.querySelector("[data-video-url]"),thumbnail:panel.querySelector("[data-video-thumbnail]"),duration:panel.querySelector("[data-video-duration]"),description:panel.querySelector("[data-video-description]"),channel:panel.querySelector("[data-video-channel]"),difficulty:panel.querySelector("[data-video-difficulty]"),chapters:panel.querySelector("[data-video-chapters]")};
+      let editingVideoIndex=null;
+      const videoSubmit=panel.querySelector("[data-add-video]");
+      const chapterText=chapters=>Array.isArray(chapters)?chapters.map(ch=>typeof ch==="string"?ch:((ch.timestamp?ch.timestamp+" ":"")+(ch.title||""))).join("\\n"):"";
+      panel.querySelectorAll("[data-edit-video]").forEach(button=>button.addEventListener("click",()=>{
+        editingVideoIndex=Number(button.dataset.editVideo);const item=version.tutorials[editingVideoIndex];if(!item)return;
+        Object.keys(videoFormFields).forEach(key=>{videoFormFields[key].value=key==="chapters"?chapterText(item.chapters):(item[key]||"");});
+        videoSubmit.textContent="Save video changes";videoSubmit.scrollIntoView({behavior:"smooth",block:"center"});
+      }));
+      const readVideoForm=()=>({title:videoFormFields.title.value.trim(),url:videoFormFields.url.value.trim(),thumbnail:videoFormFields.thumbnail.value.trim(),duration:videoFormFields.duration.value.trim(),description:videoFormFields.description.value.trim(),channel:videoFormFields.channel.value.trim(),difficulty:videoFormFields.difficulty.value,lessonType:"Video lesson",chapters:videoFormFields.chapters.value.split(/\\r?\\n/).map(line=>line.trim()).filter(Boolean).map(line=>{const match=line.match(/^(\\d{1,2}:\\d{2}(?::\\d{2})?)\\s+(.+)$/);return match?{timestamp:match[1],title:match[2]}:{timestamp:"",title:line};})});
+      videoSubmit.addEventListener("click",()=>{
+        if(editingVideoIndex===null)return;
+        const updated=readVideoForm();if(!updated.title||!updated.url){alert("Video title aur URL required hain.");return;}
+        try{const parsed=new URL(updated.url);if(!["http:","https:"].includes(parsed.protocol))throw new Error();}catch{alert("Valid http/https URL enter karo.");return;}
+        version.tutorials[editingVideoIndex]=updated;editingVideoIndex=null;rerender();
+      });
+      const swap=(items,index,delta)=>{const next=index+delta;if(next<0||next>=items.length)return;[items[index],items[next]]=[items[next],items[index]];rerender();};
+      panel.querySelectorAll("[data-video-up]").forEach(b=>b.addEventListener("click",()=>swap(version.tutorials,Number(b.dataset.videoUp),-1)));
+      panel.querySelectorAll("[data-video-down]").forEach(b=>b.addEventListener("click",()=>swap(version.tutorials,Number(b.dataset.videoDown),1)));
+      panel.querySelectorAll("[data-resource-up]").forEach(b=>b.addEventListener("click",()=>swap(version.resources,Number(b.dataset.resourceUp),-1)));
+      panel.querySelectorAll("[data-resource-down]").forEach(b=>b.addEventListener("click",()=>swap(version.resources,Number(b.dataset.resourceDown),1)));
+      panel.querySelectorAll("[data-edit-resource]").forEach(b=>b.addEventListener("click",()=>{
+        const index=Number(b.dataset.editResource),item=version.resources[index];if(!item)return;
+        const name=prompt("Resource name:",item.name);if(name===null)return;
+        const url=prompt("Resource URL:",item.url);if(url===null)return;
+        if(!name.trim()||!url.trim()){alert("Resource name aur URL required hain.");return;}
+        try{const parsed=new URL(url.trim());if(!["http:","https:"].includes(parsed.protocol))throw new Error();}catch{alert("Valid http/https URL enter karo.");return;}
+        item.name=name.trim();item.url=url.trim();rerender();
+      }));
+      const editCourse=panel.querySelector("[data-edit-course]");
+      if(editCourse)editCourse.addEventListener("click",()=>{
+        const name=prompt("Course name:",course.name);if(name===null)return;if(!name.trim()){alert("Course name required hai.");return;}
+        const description=prompt("Course description:",course.description||"");if(description===null)return;
+        course.name=name.trim();course.description=description.trim();rerender();
+      });
+      const editPlaylist=panel.querySelector("[data-edit-playlist]");
+      if(editPlaylist)editPlaylist.addEventListener("click",()=>{
+        const name=prompt("Playlist name:",version.version);if(name===null)return;if(!name.trim()){alert("Playlist name required hai.");return;}
+        if(versions.some(v=>v!==version&&v.version.toLowerCase()===name.trim().toLowerCase())){alert("Ye playlist name pehle se hai.");return;}
+        version.version=name.trim();rerender();
+      });
+      const playlistUp=panel.querySelector("[data-playlist-up]"),playlistDown=panel.querySelector("[data-playlist-down]");
+      if(playlistUp)playlistUp.addEventListener("click",()=>swap(course.versions,course.versions.indexOf(version),-1));
+      if(playlistDown)playlistDown.addEventListener("click",()=>swap(course.versions,course.versions.indexOf(version),1));
       panel.querySelectorAll("[data-remove-video]").forEach(button=>button.addEventListener("click",()=>{
         const index=Number(button.dataset.removeVideo);if(!confirm("Is video lesson ko remove karna hai?"))return;version.tutorials.splice(index,1);rerender();
       }));
