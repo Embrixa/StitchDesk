@@ -2651,6 +2651,7 @@ const $ = id => document.getElementById(id);
  // Software Download Library: software > versions > version-specific files.
  const search=$("softwareSearch"),grid=$("softwareGrid"),empty=$("softwareEmpty"),count=$("softwareCount");
  let filter="all",softwareData=[];
+ const tutorialLibraryStorageKey="stitchdesk-tutorial-library-v1";
  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const categoryLabel=c=>({digitizing:"Digitizing",graphics:"Graphics",viewer:"Viewer",utility:"Utilities"}[c]||"Other");
  function normalizeLibrary(data){
@@ -3237,7 +3238,6 @@ const $ = id => document.getElementById(id);
       if(!fallback)window.open("https://www.youtube.com/watch?v="+encodeURIComponent(id),"_blank");
     };
 
-    const tutorialLibraryStorageKey="stitchdesk-tutorial-library-v1";
     function saveTutorialLibraryLocally(){
       const payload={schema:"stitchdesk-tutorial-library",schemaVersion:1,updatedAt:new Date().toISOString(),software:softwareData};
       try{localStorage.setItem(tutorialLibraryStorageKey,JSON.stringify(payload));return true;}
