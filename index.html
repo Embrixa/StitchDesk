@@ -2197,6 +2197,18 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-page:has(.tutorial-bookmark-filters) .tutorial-library-lesson>[data-remove-bookmark]:hover{border-color:rgba(255,130,150,.65)!important;background:rgba(255,100,130,.16)!important}
 .tutorial-layout.tutorial-rail-page .tutorial-library-page:has(.tutorial-bookmark-filters) .tutorial-empty{padding:24px!important;border:1px dashed var(--md-outline)!important;border-radius:13px!important;text-align:center}
 @media(max-width:760px){.tutorial-layout.tutorial-rail-page .tutorial-bookmark-filters{grid-template-columns:minmax(0,1fr)!important;padding:12px!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-page:has(.tutorial-bookmark-filters)>.tutorial-library-lesson{grid-template-columns:minmax(0,1fr) 68px!important;gap:7px!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-page:has(.tutorial-bookmark-filters) .tutorial-library-lesson>.tutorial-library-open{grid-template-columns:28px 82px minmax(0,1fr)!important;gap:8px!important;padding:9px!important;min-height:82px!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-page:has(.tutorial-bookmark-filters) .tutorial-bookmark-number{width:27px!important;height:27px!important;flex-basis:27px!important;font-size:9px!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-page:has(.tutorial-bookmark-filters) .tutorial-library-thumb{width:82px!important;min-width:82px!important;max-width:82px!important;height:48px!important;min-height:48px!important;max-height:48px!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-page:has(.tutorial-bookmark-filters) .tutorial-library-copy b{font-size:11px!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-page:has(.tutorial-bookmark-filters) .tutorial-library-copy small{font-size:9px!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-page:has(.tutorial-bookmark-filters) .tutorial-library-lesson>[data-remove-bookmark]{width:68px!important;padding:6px 4px!important;font-size:10px!important}}
+
+/* Adapt bookmark filters to the actual left-panel width, not the full browser width. */
+.tutorial-layout.tutorial-rail-page .tutorial-library-page:has(.tutorial-bookmark-filters){container-type:inline-size;container-name:bookmarkspace}
+@container bookmarkspace (max-width:720px){
+ .tutorial-layout.tutorial-rail-page .tutorial-bookmark-filters{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .tutorial-layout.tutorial-rail-page .tutorial-bookmark-filters label:last-child{grid-column:1/-1}
+ .tutorial-layout.tutorial-rail-page .tutorial-bookmark-filters select{font-size:12px!important;padding-left:10px!important;padding-right:28px!important}
+}
+@container bookmarkspace (max-width:430px){
+ .tutorial-layout.tutorial-rail-page .tutorial-bookmark-filters{grid-template-columns:minmax(0,1fr)!important}
+ .tutorial-layout.tutorial-rail-page .tutorial-bookmark-filters label:last-child{grid-column:auto}
+}
 </style>
 <style id="tutorial-downloads-premium-ui">
 .tutorial-layout.tutorial-rail-page .tutorial-library-page.tutorial-downloads-page{padding:clamp(18px,2.2vw,30px)!important;background:radial-gradient(ellipse at 8% 0%,rgba(177,139,255,.09),transparent 42%),var(--md-bg);border-radius:16px}
