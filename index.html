@@ -2135,48 +2135,6 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 .tutorial-playlist-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 .tutorial-playlist-info{padding:10px 12px 12px!important}
 </style>
-<style id="tutorial-playlist-artwork-fixed-height">
-/* Keep artwork area the same height for thumbnail and placeholder cards. */
-.tutorial-playlist-art{
-  display:flex!important;
-  position:relative!important;
-  align-items:center!important;
-  justify-content:center!important;
-  flex:0 0 auto!important;
-  width:100%!important;
-  height:auto!important;
-  min-height:0!important;
-  aspect-ratio:16/9!important;
-  overflow:hidden!important;
-  box-sizing:border-box!important;
-}
-.tutorial-playlist-art .tutorial-playlist-thumbnail{
-  position:absolute!important;
-  inset:0!important;
-  display:block!important;
-  width:100%!important;
-  height:100%!important;
-  object-fit:cover!important;
-  object-position:center!important;
-}
-.tutorial-playlist-art .tutorial-playlist-mark{
-  position:absolute!important;
-  left:50%!important;
-  top:50%!important;
-  transform:translate(-50%,-50%)!important;
-  flex:0 0 auto!important;
-}
-.tutorial-playlist-art-label{
-  position:absolute!important;
-  left:9px!important;
-  right:auto!important;
-  top:auto!important;
-  bottom:7px!important;
-  z-index:2!important;
-  line-height:1.2!important;
-  white-space:nowrap!important;
-}
-</style>
 <style id="tutorial-downloads-resources-layout-fix">
 /* Downloads & Resources: keep every control and resource inside the left workspace. */
 .tutorial-layout.tutorial-rail-page .tutorial-library-page:has(.tutorial-download-list){
