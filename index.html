@@ -539,6 +539,11 @@ section#stitchInspection, details.technical, #previewNote,
 @media(max-width:1180px){.tutorial-top{grid-template-columns:minmax(220px,1fr) minmax(180px,.7fr)}.tutorial-actions{grid-column:1/-1;justify-content:flex-end}.tutorial-layout{height:min(850px,calc(96vh - 130px))}.tutorial-about{grid-template-columns:1fr}.tutorial-about p{padding:10px 0 0;border-left:0;border-top:1px solid var(--md-outline)}}
 @media(max-width:760px){.tutorial-overlay{display:block;padding:5px}.tutorial-shell{width:100%;max-height:none;min-height:calc(100vh - 10px)}.tutorial-top{display:flex;flex-wrap:wrap;padding:11px}.tutorial-brand,.tutorial-progress{flex:1 1 100%}.tutorial-actions{width:100%;flex-wrap:wrap;justify-content:flex-start}.tutorial-layout{height:auto;grid-template-columns:1fr;overflow:visible}.tutorial-playlist{border-right:0;border-bottom:1px solid var(--md-outline);max-height:none}.tutorial-items{max-height:34vh}.tutorial-player{overflow:visible;padding:11px}.tutorial-overview-grid{gap:4px}.tutorial-stat{padding:8px 2px}.tutorial-stat>b{font-size:15px}.tutorial-stat small{font-size:9px}.tutorial-detail-tabs{flex-wrap:nowrap}.tutorial-meta-row>span,.tutorial-complete{font-size:10px;padding:8px}.tutorial-complete{margin-left:0}.tutorial-about{grid-template-columns:1fr}.tutorial-about p{padding:10px 0 0;border:0;border-top:1px solid var(--md-outline)}}
 .tutorial-overlay.tutorial-soft-hidden{visibility:hidden!important;pointer-events:none!important;}
+
+/* Manager save feedback toast */
+#stitchdeskManagerToast{position:fixed;z-index:999999;left:50%;bottom:28px;transform:translate(-50%,18px);max-width:min(92vw,520px);padding:13px 18px;border:1px solid rgba(135,220,160,.45);border-radius:12px;background:#17251d;color:#d9ffe3;box-shadow:0 12px 38px rgba(0,0,0,.48);font:700 14px/1.4 system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;text-align:center}
+#stitchdeskManagerToast.is-visible{opacity:1;transform:translate(-50%,0)}
+#stitchdeskManagerToast.is-error{background:#301a1a;border-color:#ff8c8c;color:#ffe1e1}
 </style>
 
 <style id="stitchdesk-cleanup-v13">
@@ -3588,6 +3593,13 @@ const $ = id => document.getElementById(id);
       a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
     }
     function tutorialSlug(value){return String(value||"course").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"course";}
+    function showManagerToast(message,isError=false){
+      let toast=document.getElementById("stitchdeskManagerToast");
+      if(!toast){toast=document.createElement("div");toast.id="stitchdeskManagerToast";toast.setAttribute("role","status");toast.setAttribute("aria-live","polite");document.body.appendChild(toast);}
+      toast.textContent=message;toast.classList.toggle("is-error",isError);toast.classList.add("is-visible");
+      clearTimeout(window.__stitchdeskManagerToastTimer);
+      window.__stitchdeskManagerToastTimer=setTimeout(()=>toast.classList.remove("is-visible"),3200);
+    }
     function renderTutorialLibraryManager(panel,selectedCourseId,selectedVersionName){
       const livePanel=$t(".tutorial-side-content");
       if(livePanel&&livePanel.isConnected)panel=livePanel;
@@ -3655,7 +3667,7 @@ const $ = id => document.getElementById(id);
       const managerStatus=panel.querySelector("[data-manager-status]");
       const setManagerStatus=(message,isError=false)=>{if(managerStatus){managerStatus.textContent="● "+message;managerStatus.classList.toggle("is-error",isError);}};
       const refreshHistoryButtons=()=>{const undo=panel.querySelector("[data-manager-undo]"),redo=panel.querySelector("[data-manager-redo]");if(undo)undo.disabled=!readStack(managerHistoryKey).length;if(redo)redo.disabled=!readStack(managerRedoKey).length;};
-      const commitManagerState=(before)=>{const after=JSON.stringify(softwareData);if(before===after)return false;if(!saveTutorialLibraryLocally()){try{softwareData=normalizeLibrary(JSON.parse(before));}catch(error){console.error("Manager rollback failed:",error);}setManagerStatus("Save failed. Changes were not applied. Export backup and check browser storage.",true);return false;}const history=readStack(managerHistoryKey);history.push(before);const historySaved=writeStack(managerHistoryKey,history);writeStack(managerRedoKey,[]);setManagerStatus("✓ Changes saved · "+new Date().toLocaleTimeString()+(historySaved?"":" · Undo history unavailable (storage limit)"));refreshHistoryButtons();return true;};
+      const commitManagerState=(before)=>{const after=JSON.stringify(softwareData);if(before===after)return false;if(!saveTutorialLibraryLocally()){try{softwareData=normalizeLibrary(JSON.parse(before));}catch(error){console.error("Manager rollback failed:",error);}setManagerStatus("Save failed. Changes were not applied. Export backup and check browser storage.",true);showManagerToast("Save failed. Changes were not saved.",true);return false;}const history=readStack(managerHistoryKey);history.push(before);const historySaved=writeStack(managerHistoryKey,history);writeStack(managerRedoKey,[]);setManagerStatus("✓ Changes saved · "+new Date().toLocaleTimeString()+(historySaved?"":" · Undo history unavailable (storage limit)"));showManagerToast("✓ Changes saved successfully");refreshHistoryButtons();return true;};
       const rerender=()=>{if(!commitManagerState(managerSnapshotBefore))return;renderLibrary();buildUniversalTutorialIndex();renderTutorialLibraryManager(panel,course?.id,version?.version);};
       const restoreManagerHistory=(fromKey,toKey)=>{const from=readStack(fromKey);if(!from.length)return;const target=from.pop(),current=JSON.stringify(softwareData),to=readStack(toKey);to.push(current);if(!writeStack(fromKey,from)||!writeStack(toKey,to))return;try{const parsed=JSON.parse(target);if(!Array.isArray(parsed))throw new Error("Invalid history snapshot");softwareData=normalizeLibrary(parsed);if(!saveTutorialLibraryLocally())throw new Error("Local save failed");renderLibrary();buildUniversalTutorialIndex();renderTutorialLibraryManager(panel,softwareData[0]?.id,"");}catch(error){setManagerStatus("History restore failed: "+error.message,true);}};
       panel.querySelector("[data-manager-undo]")?.addEventListener("click",()=>restoreManagerHistory(managerHistoryKey,managerRedoKey));
