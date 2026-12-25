@@ -4156,8 +4156,10 @@ const $ = id => document.getElementById(id);
               const canonicalKey=previous?previous.identity:identity;
               record.identity=canonicalKey;
               if(!previous||record.historyAt>previous.historyAt||(record.historyAt===previous.historyAt&&record.order>previous.order)){
-                if(previous)uniqueHistory.delete(canonicalKey);
+                matched.forEach(key=>uniqueHistory.delete(key));
                 uniqueHistory.set(canonicalKey,record);
+              }else{
+                matched.forEach(key=>{if(key!==canonicalKey)uniqueHistory.delete(key);});
               }
               aliases.forEach(alias=>historyAliases.set(alias,canonicalKey));
             });
