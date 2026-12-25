@@ -2135,56 +2135,6 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 .tutorial-playlist-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 .tutorial-playlist-info{padding:10px 12px 12px!important}
 </style>
-<style id="tutorial-playlist-card-consistent-layout">
-/* Keep playlist cards identical whether a thumbnail exists or not. */
-.tutorial-overlay .tutorial-playlist-groups{
- display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
- align-items:stretch!important;gap:12px!important;max-height:min(62vh,620px)!important;
- overflow-y:auto!important;overflow-x:hidden!important;padding:2px 3px 10px!important;
-}
-.tutorial-overlay .tutorial-playlist-group{
- position:relative!important;display:flex!important;flex-direction:column!important;
- align-items:stretch!important;justify-content:flex-start!important;gap:0!important;
- width:100%!important;min-width:0!important;min-height:0!important;height:100%!important;
- padding:0!important;overflow:hidden!important;border:1px solid var(--md-outline)!important;
- border-radius:15px!important;background:var(--md-surface2)!important;text-align:left!important;
-}
-.tutorial-overlay .tutorial-playlist-group.active{
- border:1.5px solid #c5a5ff!important;
- background:linear-gradient(145deg,rgba(190,158,255,.12),transparent 70%),var(--md-surface2)!important;
- box-shadow:0 0 0 2px rgba(190,158,255,.08)!important;
-}
-.tutorial-overlay .tutorial-playlist-art{
- position:relative!important;display:grid!important;place-items:center!important;
- width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important;
- overflow:hidden!important;background:linear-gradient(135deg,#292333,#17141e)!important;
-}
-.tutorial-overlay .tutorial-playlist-thumbnail{
- position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
- object-fit:cover!important;object-position:center!important;
-}
-.tutorial-overlay .tutorial-playlist-art-label{
- position:absolute!important;left:10px!important;bottom:8px!important;z-index:2!important;
- padding:3px 6px!important;border-radius:5px!important;background:rgba(12,10,17,.72)!important;
- color:#eee5ff!important;font-size:8px!important;letter-spacing:.09em!important;
-}
-.tutorial-overlay .tutorial-playlist-mark{
- position:relative!important;left:auto!important;top:auto!important;transform:none!important;
- display:grid!important;place-items:center!important;width:48px!important;height:48px!important;
- border-radius:15px!important;background:#c5a5ff!important;color:#281a40!important;
- font-size:21px!important;box-shadow:0 5px 18px rgba(0,0,0,.24)!important;
-}
-.tutorial-overlay .tutorial-playlist-info{
- position:relative!important;display:flex!important;flex:1 0 auto!important;flex-direction:column!important;
- gap:7px!important;min-width:0!important;min-height:76px!important;padding:13px 38px 14px 13px!important;
- background:var(--md-surface2)!important;
-}
-.tutorial-overlay .tutorial-playlist-info b{display:block!important;font-size:13px!important;line-height:1.4!important;overflow-wrap:anywhere!important}
-.tutorial-overlay .tutorial-playlist-info small{font-size:11px!important;color:var(--md-muted)!important}
-.tutorial-overlay .tutorial-playlist-open{position:absolute!important;right:13px!important;bottom:15px!important;font-size:21px!important;color:#c5a5ff!important}
-@media(max-width:540px){.tutorial-overlay .tutorial-playlist-groups{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.tutorial-overlay .tutorial-playlist-info{min-height:68px!important;padding:10px 30px 11px 10px!important}.tutorial-overlay .tutorial-playlist-info b{font-size:11px!important}.tutorial-overlay .tutorial-playlist-art-label{font-size:7px!important}}
-@media(max-width:350px){.tutorial-overlay .tutorial-playlist-groups{grid-template-columns:minmax(0,1fr)!important}}
-</style>
 <style id="tutorial-downloads-resources-layout-fix">
 /* Downloads & Resources: keep every control and resource inside the left workspace. */
 .tutorial-layout.tutorial-rail-page .tutorial-library-page:has(.tutorial-download-list){
