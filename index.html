@@ -3053,6 +3053,8 @@ const $ = id => document.getElementById(id);
       $t(".tutorial-save").setAttribute("aria-pressed",String(!exists));
       updateProgress();
       if(activeDetail==="bookmarks")renderDetail("bookmarks");
+      const globalBookmarksTab=tutorialOverlay.querySelector('[data-rail="bookmarks"]');
+      if(globalBookmarksTab?.classList.contains("active"))renderRailPage("bookmarks");
     };
     $t(".tutorial-share").onclick=async()=>{const url=entries[currentIndex]?.url||location.href;try{if(navigator.share){await navigator.share({title:titleOf(entries[currentIndex]),url});}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);$t(".tutorial-share").textContent="✓ Copied";}else{window.prompt("Copy this tutorial link:",url);}}catch(error){if(error?.name!=="AbortError"){try{window.prompt("Copy this tutorial link:",url);}catch{}$t(".tutorial-share").textContent="Copy link";}}};
     $t(".tutorial-youtube").onclick=()=>{const url=entries[currentIndex]?.url;if(url)window.open(url,"_blank","noopener,noreferrer");};
