@@ -3634,7 +3634,10 @@ const $ = id => document.getElementById(id);
         const seconds=youtubePlayer?.getCurrentTime?.();if(!Number.isFinite(seconds)||seconds<0)return;
         let duration=0;try{duration=youtubePlayer?.getDuration?.()||0;}catch{}
         const previous=watchProgress[currentIndex]||{};if(previous.ended)return;
-        watchProgress[currentIndex]={time:seconds,duration:duration||previous.duration||parseDuration(entries[currentIndex]?.duration),updatedAt:Date.now(),ended:false};
+        const savedAt=Date.now();watchProgress[currentIndex]={time:seconds,duration:duration||previous.duration||parseDuration(entries[currentIndex]?.duration),updatedAt:savedAt,ended:false};
+        const activeLesson=entries[currentIndex]||{},activeVideoId=youtubeId(activeLesson.url||""),activeTitle=String(activeLesson.title||"").trim().toLowerCase().replace(/\\s+/g," ");
+        const activeIdentity=activeVideoId?"youtube:"+activeVideoId:(String(activeLesson.url||"").trim().toLowerCase()||"");
+        if(activeIdentity||activeTitle){const globalHistory=JSON.parse(localStorage.getItem("stitchdesk-global-watch-history")||"{}");[activeIdentity,activeTitle?"title:"+activeTitle:""].filter(Boolean).forEach(key=>globalHistory[key]={updatedAt:savedAt,softwareId:String(software.id),version:String(version.version)});localStorage.setItem("stitchdesk-global-watch-history",JSON.stringify(globalHistory));}
         localStorage.setItem(watchProgressKey,JSON.stringify(watchProgress));
         localStorage.setItem(watchKey,JSON.stringify({index:currentIndex,time:seconds,duration:watchProgress[currentIndex].duration,updatedAt:Date.now()}));
         updateWatchProgressUI(currentIndex,seconds,watchProgress[currentIndex].duration);
@@ -3680,7 +3683,7 @@ const $ = id => document.getElementById(id);
     function selectVideo(index,shouldAutoplay=true){
       if(index<0||index>=entries.length)return;
       if(index===currentIndex)return;saveWatchPosition();isVideoPlaying=false;youtubePlayer=null;if(watchSaveTimer){clearInterval(watchSaveTimer);watchSaveTimer=null;}
-      currentIndex=index;historyItems=historyItems.filter(x=>Number(x)!==index);historyItems.push(index);const historyStamp=Date.now();const item=entries[index],id=youtubeId(item.url||"");const historyIdentity=id?"youtube:"+id:(String(item.url||"").trim().toLowerCase()||String(item.title||"").trim().toLowerCase());watchProgress[index]={...(watchProgress[index]||{}),updatedAt:historyStamp};try{localStorage.setItem(historyKey,JSON.stringify(historyItems));localStorage.setItem(watchProgressKey,JSON.stringify(watchProgress));if(historyIdentity){const globalHistory=JSON.parse(localStorage.getItem("stitchdesk-global-watch-history")||"{}");globalHistory[historyIdentity]={updatedAt:historyStamp,softwareId:String(software.id),version:String(version.version)};localStorage.setItem("stitchdesk-global-watch-history",JSON.stringify(globalHistory));}}catch{}
+      currentIndex=index;historyItems=historyItems.filter(x=>Number(x)!==index);historyItems.push(index);const historyStamp=Date.now();const item=entries[index],id=youtubeId(item.url||"");const historyTitle=String(item.title||"").trim().toLowerCase().replace(/\\s+/g," ");const historyIdentity=id?"youtube:"+id:(String(item.url||"").trim().toLowerCase()||"title:"+historyTitle);watchProgress[index]={...(watchProgress[index]||{}),updatedAt:historyStamp};try{localStorage.setItem(historyKey,JSON.stringify(historyItems));localStorage.setItem(watchProgressKey,JSON.stringify(watchProgress));const globalHistory=JSON.parse(localStorage.getItem("stitchdesk-global-watch-history")||"{}");[historyIdentity,historyTitle?"title:"+historyTitle:""].filter(Boolean).forEach(key=>globalHistory[key]={updatedAt:historyStamp,softwareId:String(software.id),version:String(version.version)});localStorage.setItem("stitchdesk-global-watch-history",JSON.stringify(globalHistory));}catch{}
       $t(".tutorial-number").textContent=String(index+1).padStart(2,"0");
       $t(".tutorial-save").textContent=bookmarks.includes(index)?"★ Saved":"☆ Save";$t(".tutorial-save").setAttribute("aria-pressed",String(bookmarks.includes(index)));
       $t(".tutorial-prev").disabled=index<=0;$t(".tutorial-next").disabled=index>=entries.length-1;
@@ -4118,7 +4121,7 @@ const $ = id => document.getElementById(id);
               return {s:sw,v:ver,item,index:Number(record.index),bookmarkNumber:Number(record.bookmarkNumber),savedAt:Number(record.savedAt)||0,key:courseKey(sw,ver),order,watch:readTutorialData(courseKey(sw,ver)+"-watch-progress",{})[Number(record.index)]||{}};
             });
           }
-          const uniqueHistory=new Map();
+          const uniqueHistory=new Map(),historyAliases=new Map();
           allCourseItems.forEach(item=>{
             const ids=readTutorialData(item.key+"-history",[]),watch=readTutorialData(item.key+"-watch-progress",{});
             (Array.isArray(ids)?ids:[]).forEach((rawIndex,order)=>{
@@ -4144,9 +4147,19 @@ const $ = id => document.getElementById(id);
               const titleIdentity=String(lesson && lesson.title || "").trim().toLowerCase().replace(/\s+/g," ");
               const identity=videoId?"youtube:"+videoId:(canonicalUrl?"url:"+canonicalUrl:(titleIdentity?"title:"+titleIdentity:""));
               if(!identity)return;
-              const progress=watch[index]||{};let globalHistory={};try{globalHistory=JSON.parse(localStorage.getItem("stitchdesk-global-watch-history")||"{}")||{};}catch{}const globalStamp=Number(globalHistory[identity]?.updatedAt)||0;const record={...item,index,order,watch:progress,historyAt:Math.max(globalStamp,Number(progress.updatedAt)||0)};
-              const previous=uniqueHistory.get(identity);
-              if(!previous||record.historyAt>previous.historyAt||(record.historyAt===previous.historyAt&&record.order>previous.order))uniqueHistory.set(identity,record);
+              const aliases=[identity,titleIdentity?"title:"+titleIdentity:""].filter(Boolean);
+              const progress=watch[index]||{};let globalHistory={};try{globalHistory=JSON.parse(localStorage.getItem("stitchdesk-global-watch-history")||"{}")||{};}catch{}
+              const globalStamp=Math.max(0,...aliases.map(alias=>Number(globalHistory[alias]?.updatedAt)||0));
+              const record={...item,index,order,watch:progress,historyAt:Math.max(globalStamp,Number(progress.updatedAt)||0)};
+              const matched=[...new Set(aliases.map(alias=>historyAliases.get(alias)).filter(Boolean))];
+              const previous=matched.map(key=>uniqueHistory.get(key)).filter(Boolean).sort((a,b)=>b.historyAt-a.historyAt)[0];
+              const canonicalKey=previous?previous.identity:identity;
+              record.identity=canonicalKey;
+              if(!previous||record.historyAt>previous.historyAt||(record.historyAt===previous.historyAt&&record.order>previous.order)){
+                if(previous)uniqueHistory.delete(canonicalKey);
+                uniqueHistory.set(canonicalKey,record);
+              }
+              aliases.forEach(alias=>historyAliases.set(alias,canonicalKey));
             });
           });
           return [...uniqueHistory.values()];
