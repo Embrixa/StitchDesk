@@ -3435,12 +3435,52 @@ const $ = id => document.getElementById(id);
         if(saveTutorialLibraryLocally()){renderLibrary();buildUniversalTutorialIndex();renderTutorialLibraryManager(panel,course.id,name);}
       });
       const addVideo=panel.querySelector("[data-add-video]");
+      let editingVideoIndex=null;
+      const videoFields={title:panel.querySelector("[data-video-title]"),url:panel.querySelector("[data-video-url]"),thumbnail:panel.querySelector("[data-video-thumbnail]"),duration:panel.querySelector("[data-video-duration]"),description:panel.querySelector("[data-video-description]"),channel:panel.querySelector("[data-video-channel]"),difficulty:panel.querySelector("[data-video-difficulty]"),chapters:panel.querySelector("[data-video-chapters]")};
+      const parseChapters=value=>value.split(/\\r?\\n/).map(line=>line.trim()).filter(Boolean).map(line=>{const match=line.match(/^(\\d{1,2}:\\d{2}(?::\\d{2})?)\\s+(.+)$/);return match?{timestamp:match[1],title:match[2]}:{timestamp:"",title:line};});
+      const buildVideo=()=>({title:videoFields.title.value.trim(),url:videoFields.url.value.trim(),thumbnail:videoFields.thumbnail.value.trim(),duration:videoFields.duration.value.trim(),description:videoFields.description.value.trim(),channel:videoFields.channel.value.trim(),difficulty:videoFields.difficulty.value,lessonType:"Video lesson",chapters:parseChapters(videoFields.chapters.value)});
       if(addVideo)addVideo.addEventListener("click",()=>{
-        const title=panel.querySelector("[data-video-title]").value.trim(),url=panel.querySelector("[data-video-url]").value.trim();
-        if(!title||!url){alert("Video title aur URL dono required hain.");return;}
-        try{const parsed=new URL(url);if(!["http:","https:"].includes(parsed.protocol))throw new Error();}catch{alert("Valid http/https video URL enter karo.");return;}
-        const newVideo={title,url,thumbnail:panel.querySelector("[data-video-thumbnail]").value.trim(),duration:panel.querySelector("[data-video-duration]").value.trim(),description:panel.querySelector("[data-video-description]").value.trim(),channel:panel.querySelector("[data-video-channel]").value.trim(),difficulty:panel.querySelector("[data-video-difficulty]").value,lessonType:"Video lesson",chapters:panel.querySelector("[data-video-chapters]").value.split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map(line=>{const match=line.match(/^(\d{1,2}:\d{2}(?::\d{2})?)\s+(.+)$/);return match?{timestamp:match[1],title:match[2]}:{timestamp:"",title:line};})});rerender(;if(typeof editingVideoIndex!=="undefined"&&editingVideoIndex!==null){version.tutorials[editingVideoIndex]=newVideo;editingVideoIndex=null;}else version.tutorials.push(newVideo);rerender();;
+        const video=buildVideo();if(!video.title||!video.url){alert("Video title aur URL dono required hain.");return;}
+        try{const parsed=new URL(video.url);if(!["http:","https:"].includes(parsed.protocol))throw new Error();}catch{alert("Valid http/https video URL enter karo.");return;}
+        if(editingVideoIndex!==null){version.tutorials[editingVideoIndex]=video;editingVideoIndex=null;addVideo.textContent="＋ Add video to playlist";}
+        else version.tutorials.push(video);
+        rerender();
       });
+      panel.querySelectorAll("[data-edit-video]").forEach(button=>button.addEventListener("click",()=>{
+        editingVideoIndex=Number(button.dataset.editVideo);const item=version.tutorials[editingVideoIndex];if(!item)return;
+        Object.keys(videoFields).forEach(key=>{const value=key==="chapters"?(item.chapters||[]).map(ch=>typeof ch==="string"?ch:((ch.timestamp?ch.timestamp+" ":"")+(ch.title||""))).join("\\n"):(item[key]||"");videoFields[key].value=value;});
+        addVideo.textContent="Save video changes";addVideo.scrollIntoView({behavior:"smooth",block:"center"});
+      }));
+      const swap=(items,index,delta)=>{const next=index+delta;if(next<0||next>=items.length)return;[items[index],items[next]]=[items[next],items[index]];rerender();};
+      panel.querySelectorAll("[data-video-up]").forEach(b=>b.addEventListener("click",()=>swap(version.tutorials,Number(b.dataset.videoUp),-1)));
+      panel.querySelectorAll("[data-video-down]").forEach(b=>b.addEventListener("click",()=>swap(version.tutorials,Number(b.dataset.videoDown),1)));
+      panel.querySelectorAll("[data-resource-up]").forEach(b=>b.addEventListener("click",()=>swap(version.resources,Number(b.dataset.resourceUp),-1)));
+      panel.querySelectorAll("[data-resource-down]").forEach(b=>b.addEventListener("click",()=>swap(version.resources,Number(b.dataset.resourceDown),1)));
+      panel.querySelectorAll("[data-edit-resource]").forEach(b=>b.addEventListener("click",()=>{
+        const index=Number(b.dataset.editResource),item=version.resources[index];if(!item)return;
+        const name=prompt("Resource name:",item.name);if(name===null)return;
+        const url=prompt("Resource URL:",item.url);if(url===null)return;
+        if(!name.trim()||!url.trim()){alert("Resource name aur URL required hain.");return;}
+        try{const parsed=new URL(url.trim());if(!["http:","https:"].includes(parsed.protocol))throw new Error();}catch{alert("Valid http/https URL enter karo.");return;}
+        item.name=name.trim();item.url=url.trim();rerender();
+      }));
+      const editCourse=panel.querySelector("[data-edit-course]");
+      if(editCourse)editCourse.addEventListener("click",()=>{
+        const name=prompt("Course name:",course.name);if(name===null)return;if(!name.trim()){alert("Course name required hai.");return;}
+        const description=prompt("Course description:",course.description||"");if(description===null)return;
+        const thumbnail=prompt("Course cover image URL (blank to remove):",course.thumbnail||"");if(thumbnail===null)return;
+        course.name=name.trim();course.description=description.trim();course.thumbnail=thumbnail.trim();rerender();
+      });
+      const editPlaylist=panel.querySelector("[data-edit-playlist]");
+      if(editPlaylist)editPlaylist.addEventListener("click",()=>{
+        const name=prompt("Playlist name:",version.version);if(name===null)return;if(!name.trim()){alert("Playlist name required hai.");return;}
+        if(versions.some(v=>v!==version&&v.version.toLowerCase()===name.trim().toLowerCase())){alert("Ye playlist name pehle se hai.");return;}
+        const thumbnail=prompt("Playlist cover image URL (blank to remove):",version.thumbnail||"");if(thumbnail===null)return;
+        version.version=name.trim();version.thumbnail=thumbnail.trim();rerender();
+      });
+      const playlistUp=panel.querySelector("[data-playlist-up]"),playlistDown=panel.querySelector("[data-playlist-down]");
+      if(playlistUp)playlistUp.addEventListener("click",()=>swap(course.versions,course.versions.indexOf(version),-1));
+      if(playlistDown)playlistDown.addEventListener("click",()=>swap(course.versions,course.versions.indexOf(version),1));
       const notesButton=panel.querySelector("[data-save-course-notes]");
       if(notesButton)notesButton.addEventListener("click",()=>{version.courseNotes=panel.querySelector("[data-course-notes]").value;rerender();alert("Course notes saved in this browser.");});
       const resourceButton=panel.querySelector("[data-add-resource]");
