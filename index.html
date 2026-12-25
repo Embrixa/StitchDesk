@@ -2376,6 +2376,16 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
  .tlm-row{align-items:flex-start}
  .tlm-row button{flex:0 0 auto}
 }
+
+.tlm-secondary{min-height:36px;padding:7px 10px;border:1px solid var(--border,#555);border-radius:9px;background:rgba(190,160,255,.08);color:var(--text,#eee);font-size:12px;font-weight:800;cursor:pointer}
+.tlm-secondary:disabled{opacity:.3;cursor:not-allowed}
+.tlm-content-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tlm-row-index{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:8px;background:rgba(190,160,255,.12);color:var(--accent,#c7a7ff);font-size:11px;font-weight:850}
+.tlm-row-main{display:grid;gap:4px;flex:1 1 180px;min-width:0}
+.tlm-row-main small{overflow-wrap:anywhere}
+.tlm-row-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.tlm-current .tlm-row-actions{max-width:100%}
+@media(max-width:620px){.tlm-content-row{align-items:flex-start}.tlm-row-actions{width:100%;justify-content:flex-start}.tlm-row-index{flex-basis:26px;height:26px}}
 </style>
 
 
