@@ -2652,22 +2652,29 @@ const $ = id => document.getElementById(id);
  const categoryLabel=c=>({digitizing:"Digitizing",graphics:"Graphics",viewer:"Viewer",utility:"Utilities"}[c]||"Other");
  function normalizeLibrary(data){
    if(!Array.isArray(data))throw new Error("JSON file ka root array hona chahiye.");
-   const normalizeTutorials=items=>Array.isArray(items)?items.map(item=>({title:String(item.title||"Untitled tutorial"),url:String(item.url||""),thumbnail:String(item.thumbnail||""),duration:String(item.duration||""),description:String(item.description||"")})):[];
+   const normalizeTutorials=items=>Array.isArray(items)?items.map(item=>({
+     title:String(item.title||"Untitled tutorial"),url:String(item.url||""),thumbnail:String(item.thumbnail||""),
+     duration:String(item.duration||""),description:String(item.description||""),channel:String(item.channel||""),
+     lessonType:String(item.lessonType||""),difficulty:String(item.difficulty||""),
+     chapters:Array.isArray(item.chapters)?item.chapters.map(ch=>typeof ch==="string"?ch:{title:String(ch.title||""),timestamp:String(ch.timestamp||ch.time||"")}):[]
+   })):[];
    const normalizeFiles=files=>Array.isArray(files)?files.map(f=>({
      name:String(f.name||"Unnamed file"),type:String(f.type||"Other"),format:String(f.format||""),size:String(f.size||""),
      downloadUrl:String(f.downloadUrl||""),mirrorUrl:String(f.mirrorUrl||""),notes:String(f.notes||"")
    })):[];
+   const normalizeResources=items=>Array.isArray(items)?items.map(item=>({name:String(item.name||"Resource"),url:String(item.url||item.downloadUrl||""),type:String(item.type||"Link"),description:String(item.description||"")})):[];
    return data.map((s,i)=>({
      id:String(s.id||("software-"+i)),name:String(s.name||"Unnamed software"),category:String(s.category||"other").toLowerCase(),
      icon:String(s.icon||""),description:String(s.description||""),
      tutorials:normalizeTutorials(s.tutorials),
      versions:Array.isArray(s.versions)?s.versions.map((v,j)=>({
        version:String(v.version||("Version "+(j+1))),platform:String(v.platform||""),architecture:String(v.architecture||""),releaseDate:String(v.releaseDate||""),
+       courseNotes:String(v.courseNotes||""),resources:normalizeResources(v.resources),
        tutorials:normalizeTutorials(v.tutorials),files:normalizeFiles(v.files),shortcutFiles:normalizeFiles(v.shortcutFiles)
      })):[]
    }));
  }
- function renderLibrary(){
+  function renderLibrary(){
   const q=(search.value||"").trim().toLowerCase();
   const filtered=softwareData.filter(s=>{
     const hay=[s.name,s.description,s.category,...s.versions.flatMap(v=>[
@@ -3051,9 +3058,9 @@ const $ = id => document.getElementById(id);
       panel.hidden=isLibraryTab;
       if(isVideos)renderPlaylist();
       tutorialOverlay.querySelectorAll("[data-rail]").forEach(b=>b.classList.toggle("active",b.dataset.rail===(tab==="history"?"history":"tutorials")&&["playlist","videos","notes","resources","history"].includes(tab)));
-      if(tab==="notes"){let saved="";try{saved=localStorage.getItem(noteKey)||"";}catch{}panel.innerHTML='<label class="tutorial-notes-label">Your course notes for this software version</label><textarea class="tutorial-notes" placeholder="Write notes for this software course...">'+esc(saved)+'</textarea><small class="tutorial-notes-status">Notes are saved in this browser.</small>';panel.querySelector("textarea").addEventListener("input",e=>{try{localStorage.setItem(noteKey,e.target.value);}catch{}});}
+      if(tab==="notes"){let saved="";try{saved=localStorage.getItem(noteKey);if(saved===null)saved=version.courseNotes||"";}catch{saved=version.courseNotes||"";}panel.innerHTML='<label class="tutorial-notes-label">Your course notes for this software version</label><textarea class="tutorial-notes" placeholder="Write notes for this software course...">'+esc(saved)+'</textarea><small class="tutorial-notes-status">Notes are saved in this browser.</small>';panel.querySelector("textarea").addEventListener("input",e=>{try{localStorage.setItem(noteKey,e.target.value);}catch{}});}
       if(tab==="history"){const recent=historyItems.map(index=>({item:entries[index],index})).filter(x=>x.item).reverse();panel.innerHTML=recent.length?recent.map(({item,index})=>'<button type="button" class="tutorial-side-chapter" data-history-video="'+index+'"><b>'+esc(titleOf(item))+'</b><small>'+esc(item.duration||"Video lesson")+'</small></button>').join(""):'<div class="tutorial-empty"><b>No watch history yet</b>Lessons you open will appear here.</div>';panel.querySelectorAll("[data-history-video]").forEach(button=>button.addEventListener("click",()=>selectVideo(Number(button.dataset.historyVideo))));}
-      if(tab==="resources"){const files=[...(version.files||[]),...(version.shortcutFiles||[])];panel.innerHTML=files.length?files.map(file=>{const url=file.downloadUrl||file.mirrorUrl;return '<div class="tutorial-resource"><span>↓ '+esc(file.name)+'</span>'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open ↗</a>':'<small>Unavailable</small>')+'</div>';}).join(""):'<div class="tutorial-empty"><b>No resources added</b>Resources for this software version will appear here.</div>';}
+      if(tab==="resources"){const files=[...(version.files||[]),...(version.shortcutFiles||[])],custom=version.resources||[],all=[...files.map(file=>({name:file.name,url:file.downloadUrl||file.mirrorUrl})),...custom];panel.innerHTML=all.length?all.map(file=>'<div class="tutorial-resource"><span>↓ '+esc(file.name)+'</span>'+(file.url?'<a href="'+esc(file.url)+'" target="_blank" rel="noopener noreferrer">Open ↗</a>':'<small>Unavailable</small>')+'</div>').join(""):'<div class="tutorial-empty"><b>No resources added</b>Resources for this software version will appear here.</div>';}
     }
     function renderDetail(tab){
       activeDetail=tab;
@@ -3228,7 +3235,7 @@ const $ = id => document.getElementById(id);
     };
     function renderRailPage(target){
       const panel=$t(".tutorial-side-content");[".tutorial-side-tabs",".tutorial-playlist-groups",".tutorial-search-row",".tutorial-course-summary",".tutorial-filter-panel",".tutorial-items",".tutorial-course-overview"].forEach(q=>{const el=$t(q);if(el)el.hidden=true;});$t(".tutorial-player").hidden=false;$t(".tutorial-layout").classList.add("tutorial-rail-page");$t(".tutorial-progress").hidden=false;$t(".tutorial-actions").querySelectorAll(".tutorial-action").forEach(b=>b.hidden=false);$t(".tutorial-heading").textContent=software.name;$t(".tutorial-subheading").textContent=version.version+" · Step by Step Video Lessons";panel.hidden=false;
-      const list=(Array.isArray(softwareData)?softwareData:[]).filter(s=>["wilcom-embroiderystudio","wingsxp","emcad"].includes(String(s.id)));
+      const list=Array.isArray(softwareData)?softwareData:[];
       const lessonCount=s=>(s.versions||[]).filter(v=>!String(v.version||"").toLowerCase().includes("related")).reduce((n,v)=>n+(s.tutorials||[]).length+(v.tutorials||[]).length,0);const primaryVersion=s=>(s.versions||[]).find(v=>(v.tutorials||[]).length)|| (s.versions||[]).find(v=>!String(v.version).toLowerCase().includes("related")) || (s.versions||[])[0];const courseCard=s=>{const versions=(s.versions||[]).filter(v=>!String(v.version||"").toLowerCase().includes("related")),items=allCourseItems.filter(x=>x.s.id===s.id),completed=items.filter(x=>(readTutorialData(x.key,[])||[]).includes(x.index)).length,p=items.length?Math.round(completed/items.length*100):0,first=primaryVersion(s);return '<button type="button" class="tutorial-home-course" data-open-software="'+esc(s.id)+'"'+(first?' data-open-version="'+esc(first.version)+'"':'')+'><span class="tutorial-home-course-icon">'+esc((s.name||s.title||"S").trim().charAt(0).toUpperCase())+'</span><span class="tutorial-home-course-main"><b>'+esc(s.name||s.title||"Software")+'</b><small>'+lessonCount(s)+' lessons · '+versions.length+' versions</small><span class="tutorial-home-course-track"><i style="width:'+p+'%"></i></span></span><strong>'+p+'%</strong></button>';};
       const readTutorialData=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key)||"null");return value==null?fallback:value;}catch{return fallback;}};
       const lessonItems=(s,v)=>[...(s.tutorials||[]),...(v.tutorials||[])];
@@ -3396,6 +3403,7 @@ const $ = id => document.getElementById(id);
      if(!response.ok)throw new Error("HTTP "+response.status);
      const parsed=JSON.parse(await response.text());
      softwareData=normalizeLibrary(parsed);
+     try{const localRaw=localStorage.getItem("stitchdesk-tutorial-library-v1");if(localRaw){const localParsed=JSON.parse(localRaw);softwareData=normalizeLibrary(Array.isArray(localParsed)?localParsed:localParsed.software);}}catch(error){console.warn("Local tutorial library could not be loaded; using published library.",error);}
      renderLibrary();
      buildUniversalTutorialIndex();
      if(!window.__stitchdeskRestoredTutorial){
