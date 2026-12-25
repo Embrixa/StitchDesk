@@ -3163,6 +3163,7 @@ const $ = id => document.getElementById(id);
             const nextCourseItems=courseItems.filter(value=>Number(value)!==lessonIndex);
             // Write only the selected course and selected registry entry. Every other bookmark is retained.
             localStorage.setItem(courseBookmarkKey,JSON.stringify(nextCourseItems));
+            if(String(software.id)===softwareId&&String(version.version)===versionId){bookmarks=nextCourseItems;localStorage.setItem(bookmarkKey,JSON.stringify(bookmarks));if(currentIndex===lessonIndex){$t(".tutorial-save").textContent="☆ Save";$t(".tutorial-save").setAttribute("aria-pressed","false");}}
             if(rawRegistry!==null)localStorage.setItem(registryKey,JSON.stringify(nextRegistry));
           }catch(error){
             console.error("Could not safely remove the selected bookmark. Existing bookmarks were left unchanged.",error);
