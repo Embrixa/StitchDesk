@@ -3748,8 +3748,10 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
     const key="stitchdesk-tutorial-progress-"+software.id+"-"+version.version;
     const noteKey=key+"-notes",bookmarkKey=key+"-bookmarks",qaKey=key+"-qa",historyKey=key+"-history",watchKey=key+"-watch-state",watchProgressKey=key+"-watch-progress";
     let savedWatch={index:0,time:0};try{savedWatch=JSON.parse(localStorage.getItem(watchKey)||'{"index":0,"time":0}')||savedWatch;}catch{}
-    let watchProgress={};try{watchProgress=JSON.parse(localStorage.getItem(watchProgressKey)||"{}")||{};}catch{}if(savedWatch&&Number.isInteger(savedWatch.index)&&Number(savedWatch.time)>0&&!watchProgress[savedWatch.index])watchProgress[savedWatch.index]={time:Number(savedWatch.time),duration:0};
-    let currentIndex=-1,activeSide="playlist",activeDetail="about",completed=[],bookmarks=[],filterMode="all",sortAscending=true,qaItems=[],historyItems=[],youtubePlayer=null,watchSaveTimer=null,isVideoPlaying=false;try{qaItems=JSON.parse(localStorage.getItem(qaKey)||"[]");if(!Array.isArray(qaItems))qaItems=[];}catch{qaItems=[];}try{historyItems=JSON.parse(localStorage.getItem(historyKey)||"[]");if(!Array.isArray(historyItems))historyItems=[];}catch{historyItems=[];}
+    let watchProgress={};try{watchProgress=JSON.parse(localStorage.getItem(watchProgressKey)||"{}")||{};}catch{}if(savedWatch&&Number.isInteger(savedWatch.index)&&Number(savedWatch.time)>0&&!watchProgress[savedWatch.index])watchProgress[savedWatch.index]={time:Number(savedWatch.time),duration:Number(savedWatch.duration)||0};
+    // If the last selected lesson was never played, resume the most recently watched lesson instead.
+    if(!(Number(savedWatch.time)>0)){const recent=Object.entries(watchProgress).filter(([index,p])=>Number.isInteger(Number(index))&&Number(p?.time)>0&&!p?.ended).sort((a,b)=>(Number(b[1]?.updatedAt)||0)-(Number(a[1]?.updatedAt)||0))[0];if(recent){savedWatch={index:Number(recent[0]),time:Number(recent[1].time),duration:Number(recent[1].duration)||0};try{localStorage.setItem(watchKey,JSON.stringify({...savedWatch,updatedAt:Number(recent[1].updatedAt)||Date.now()}));}catch{}}}
+    let currentIndex=-1,activeSide="playlist",activeDetail="about",completed=[],bookmarks=[],filterMode="all",sortAscending=true,qaItems=[],historyItems=[],youtubePlayer=null,watchSaveTimer=null,isVideoPlaying=false,hasPlayedCurrentVideo=false;try{qaItems=JSON.parse(localStorage.getItem(qaKey)||"[]");if(!Array.isArray(qaItems))qaItems=[];}catch{qaItems=[];}try{historyItems=JSON.parse(localStorage.getItem(historyKey)||"[]");if(!Array.isArray(historyItems))historyItems=[];}catch{historyItems=[];}
     try{completed=JSON.parse(localStorage.getItem(key)||"[]");if(!Array.isArray(completed))completed=[];}catch{completed=[];}completed=[...new Set(completed.filter(index=>Number.isInteger(index)&&index>=0&&index<entries.length))];
     const $t=selector=>tutorialOverlay.querySelector(selector);
     function readOrMigrateBookmarkRegistry(){
@@ -3928,7 +3930,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
       try{
         const seconds=youtubePlayer?.getCurrentTime?.();if(!Number.isFinite(seconds)||seconds<0)return;
         let duration=0;try{duration=youtubePlayer?.getDuration?.()||0;}catch{}
-        const previous=watchProgress[currentIndex]||{};if(previous.ended)return;
+        const previous=watchProgress[currentIndex]||{};if(previous.ended||!hasPlayedCurrentVideo)return;
         // YouTube can briefly report 0 while a newly cued iframe is initializing. Never erase a valid resume point with that transient value.
         if(seconds<=0&&Number(previous.time)>0)return;
         const savedAt=Date.now();watchProgress[currentIndex]={time:seconds,duration:duration||previous.duration||parseDuration(entries[currentIndex]?.duration),updatedAt:savedAt,ended:false};
@@ -3962,7 +3964,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
         if(currentIndex!==index||!iframe.isConnected)return;
         youtubePlayer=new YT.Player(iframe,{events:{
           onReady:event=>{if(!shouldAutoplay){const videoId=youtubeId(entries[index]?.url||"");if(videoId)event.target.cueVideoById({videoId,startSeconds:resumeAt});}else if(resumeAt>0)event.target.seekTo(resumeAt,true);const duration=event.target.getDuration()||parseDuration(entries[index]?.duration);updateWatchProgressUI(index,resumeAt,duration);},
-          onStateChange:event=>{if(event.data===YT.PlayerState.PLAYING){isVideoPlaying=true;recordTutorialHistory(index);if(watchProgress[index]?.ended)watchProgress[index].ended=false;}if(event.data===YT.PlayerState.PAUSED||event.data===YT.PlayerState.ENDED){isVideoPlaying=false;saveWatchPosition();if(event.data===YT.PlayerState.ENDED){const total=event.target.getDuration()||parseDuration(entries[index]?.duration);watchProgress[index]={time:total,duration:total,updatedAt:Date.now(),ended:true};try{localStorage.setItem(watchProgressKey,JSON.stringify(watchProgress));}catch{}updateWatchProgressUI(index,total,total);}}}
+          onStateChange:event=>{if(event.data===YT.PlayerState.PLAYING){isVideoPlaying=true;hasPlayedCurrentVideo=true;recordTutorialHistory(index);if(watchProgress[index]?.ended)watchProgress[index].ended=false;}if(event.data===YT.PlayerState.PAUSED||event.data===YT.PlayerState.ENDED){isVideoPlaying=false;saveWatchPosition();if(event.data===YT.PlayerState.ENDED){const total=event.target.getDuration()||parseDuration(entries[index]?.duration);watchProgress[index]={time:total,duration:total,updatedAt:Date.now(),ended:true};try{localStorage.setItem(watchProgressKey,JSON.stringify(watchProgress));}catch{}updateWatchProgressUI(index,total,total);}}}
         }});
         if(watchSaveTimer)clearInterval(watchSaveTimer);
         watchSaveTimer=setInterval(()=>{if(isVideoPlaying)saveWatchPosition();},1000);
@@ -3980,7 +3982,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
     function selectVideo(index,shouldAutoplay=true){
       if(index<0||index>=entries.length)return;
       if(index===currentIndex){recordTutorialHistory(index);return;}
-      saveWatchPosition();isVideoPlaying=false;youtubePlayer=null;if(watchSaveTimer){clearInterval(watchSaveTimer);watchSaveTimer=null;}
+      saveWatchPosition();isVideoPlaying=false;hasPlayedCurrentVideo=false;youtubePlayer=null;if(watchSaveTimer){clearInterval(watchSaveTimer);watchSaveTimer=null;}
       currentIndex=index;const historyStamp=Date.now();const item=entries[index],id=youtubeId(item.url||"");recordTutorialHistory(index,historyStamp);
       $t(".tutorial-number").textContent=String(index+1).padStart(2,"0");
       $t(".tutorial-save").textContent=bookmarks.includes(index)?"★ Saved":"☆ Save";$t(".tutorial-save").setAttribute("aria-pressed",String(bookmarks.includes(index)));
