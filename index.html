@@ -2319,6 +2319,63 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 </style>
 <style id="tutorial-library-manager-system">
 .tlm-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}.tlm-heading h2{margin:5px 0;font-size:24px}.tlm-heading p,.tlm-footnote{color:var(--muted,#aaa);font-size:13px;line-height:1.5}.tlm-local-badge{padding:7px 10px;border:1px solid rgba(100,220,150,.3);border-radius:999px;color:#7ce0a2;font-size:11px;white-space:nowrap}.tlm-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}.tlm-toolbar button,.tlm-card button,.tlm-launch button{border:1px solid var(--border,#45434d);border-radius:9px;padding:9px 12px;background:var(--surface2,#24232b);color:var(--text,#eee);font-weight:750;cursor:pointer}.tlm-card{margin:14px 0;padding:16px;border:1px solid var(--border,#45434d);border-radius:14px;background:var(--surface2,rgba(35,34,42,.72))}.tlm-card h3{margin:0 0 13px;font-size:16px}.tlm-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}.tlm-form-grid label,.tlm-inline-form label{display:flex;flex-direction:column;gap:6px;min-width:0;color:var(--muted,#bbb);font-size:12px;font-weight:700}.tlm-form-grid input,.tlm-form-grid select,.tlm-form-grid textarea,.tlm-inline-form input,.tlm-card textarea{width:100%;min-width:0;box-sizing:border-box;padding:10px 11px;border:1px solid var(--border,#555);border-radius:9px;background:var(--surface,#17171c);color:var(--text,#eee);font:inherit;font-size:13px}.tlm-wide{grid-column:1/-1}.tlm-primary,.tlm-launch button{background:var(--accent,#c7a7ff)!important;color:#241737!important;border-color:transparent!important}.tlm-danger{color:#ff9aaa!important;border-color:rgba(255,110,140,.35)!important}.tlm-inline-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;margin:12px 0}.tlm-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--border,#444)}.tlm-row span{display:flex;flex-direction:column;gap:4px;min-width:0}.tlm-row b,.tlm-row small{overflow-wrap:anywhere}.tlm-row small,.tlm-empty{color:var(--muted,#aaa);font-size:12px}.tlm-list{display:grid;gap:2px;margin-top:10px}.tlm-launch{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:18px;padding:16px;border:1px solid var(--border,#45434d);border-radius:13px;background:var(--surface2,rgba(35,34,42,.72))}.tlm-launch>div{display:flex;flex-direction:column;gap:5px}.tlm-launch small{color:var(--muted,#aaa);line-height:1.45}@media(max-width:620px){.tlm-form-grid{grid-template-columns:minmax(0,1fr)}.tlm-wide{grid-column:auto}.tlm-inline-form{grid-template-columns:minmax(0,1fr)}.tlm-row{align-items:flex-start}.tlm-heading{display:block}.tlm-local-badge{display:inline-block;margin-top:8px}.tlm-launch{align-items:flex-start;flex-direction:column}}
+
+/* Guided manager layout */
+.tutorial-manager-page{max-width:980px;margin:0 auto;padding:clamp(16px,3vw,30px)}
+.tlm-heading{margin-bottom:22px;align-items:center}
+.tlm-heading h2{font-size:clamp(23px,3vw,30px);letter-spacing:-.025em}
+.tlm-heading p{max-width:620px;font-size:14px}
+.tlm-local-badge{background:rgba(80,210,140,.07);padding:9px 13px}
+.tlm-backup{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:15px 16px;margin:0 0 18px;border:1px solid var(--border,#45434d);border-radius:14px;background:linear-gradient(135deg,rgba(190,160,255,.09),rgba(35,34,42,.8))}
+.tlm-backup>div:first-child{display:grid;gap:5px}.tlm-backup>div:first-child b{font-size:14px}.tlm-backup small{color:var(--muted,#aaa);font-size:12px;line-height:1.45}
+.tlm-backup-actions{display:flex;gap:8px;flex-wrap:wrap}
+.tlm-backup-actions button{padding:9px 12px;border-radius:9px;border:1px solid var(--border,#555);background:var(--surface2,#24232b);color:var(--text,#eee);font-weight:750;cursor:pointer}
+.tlm-backup-actions button:first-child{border-color:rgba(190,160,255,.5);color:var(--accent,#c7a7ff)}
+.tlm-backup-actions .tlm-reset{color:#ff9aaa}
+.tlm-step{padding:clamp(16px,2.5vw,22px);margin:0 0 16px;background:var(--surface2,rgba(35,34,42,.72))}
+.tlm-step-title{display:flex;align-items:flex-start;gap:12px;margin-bottom:17px}
+.tlm-step-no{display:grid;place-items:center;flex:0 0 30px;height:30px;border-radius:9px;background:rgba(190,160,255,.16);color:var(--accent,#c7a7ff);font-size:14px;font-weight:850}
+.tlm-step-title h3{margin:0 0 4px;font-size:17px}.tlm-step-title p{margin:0;color:var(--muted,#aaa);font-size:12px;line-height:1.45}
+.tlm-form-grid{gap:14px;margin:0 0 14px}
+.tlm-form-grid label,.tlm-inline-form label,.tlm-block-label{gap:8px;color:var(--text,#ddd);font-size:13px;font-weight:750}
+.tlm-form-grid label em{font-style:normal;color:#ff9aaa;font-size:10px;text-transform:uppercase;letter-spacing:.04em}
+.tlm-form-grid label small{font-size:10px;color:var(--muted,#999);font-weight:500}
+.tlm-form-grid input,.tlm-form-grid select,.tlm-form-grid textarea,.tlm-inline-form input,.tlm-card textarea{min-height:44px;padding:12px 13px;border:1px solid #5b5965;border-radius:10px;background:#15151b;color:#f4f1fa;font-size:14px;line-height:1.45;outline:none}
+.tlm-form-grid textarea,.tlm-card textarea{min-height:92px;resize:vertical}
+.tlm-form-grid input:focus,.tlm-form-grid select:focus,.tlm-form-grid textarea:focus,.tlm-inline-form input:focus,.tlm-card textarea:focus{border-color:var(--accent,#c7a7ff);box-shadow:0 0 0 3px rgba(190,160,255,.13)}
+.tlm-form-grid input::placeholder,.tlm-form-grid textarea::placeholder,.tlm-inline-form input::placeholder,.tlm-card textarea::placeholder{color:#777582;opacity:1}
+.tlm-current{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid rgba(190,160,255,.28);border-radius:11px;background:rgba(190,160,255,.07);margin:2px 0 14px}
+.tlm-current>span{display:grid;gap:4px;min-width:0}.tlm-current b{font-size:14px;overflow-wrap:anywhere}.tlm-current small{font-size:11px;color:var(--muted,#aaa)}
+.tlm-add-course{margin-top:14px;border-top:1px solid var(--border,#444);padding-top:13px}
+.tlm-add-course summary{cursor:pointer;color:var(--accent,#c7a7ff);font-size:13px;font-weight:800;list-style:none}
+.tlm-add-course summary::-webkit-details-marker{display:none}
+.tlm-add-course[open] summary{margin-bottom:14px}
+.tlm-inline-form{grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;margin:14px 0 0}
+.tlm-inline-form label{grid-column:1}
+.tlm-inline-form button{grid-column:2;min-height:44px;white-space:nowrap}
+.tlm-primary{min-height:44px;padding:11px 16px!important;border-radius:10px!important;font-weight:850!important;background:var(--accent,#c7a7ff)!important;color:#241737!important}
+.tlm-danger{min-height:38px;padding:8px 12px!important;border-radius:9px!important;white-space:nowrap}
+.tlm-list-heading{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:20px;padding-top:14px;border-top:1px solid var(--border,#444);font-size:13px}
+.tlm-list-heading span{color:var(--muted,#aaa);font-size:11px}
+.tlm-row{padding:13px 0;gap:14px}.tlm-row b{font-size:13px;line-height:1.45}.tlm-row small{font-size:11px;line-height:1.5}
+.tlm-block-label{display:grid;margin-bottom:12px}
+.tlm-block-label textarea{margin-top:2px}
+.tlm-footnote{padding:4px 2px 18px;font-size:12px}
+@media(max-width:620px){
+ .tutorial-manager-page{padding:14px 12px}
+ .tlm-heading{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+ .tlm-backup{align-items:flex-start;flex-direction:column}
+ .tlm-backup-actions{width:100%}.tlm-backup-actions button{flex:1 1 auto}
+ .tlm-step{padding:15px;margin-bottom:13px}
+ .tlm-form-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .tlm-wide{grid-column:auto}
+ .tlm-inline-form{grid-template-columns:minmax(0,1fr)}
+ .tlm-inline-form label,.tlm-inline-form button{grid-column:1}
+ .tlm-inline-form button{width:100%}
+ .tlm-current{align-items:flex-start;flex-direction:column}
+ .tlm-row{align-items:flex-start}
+ .tlm-row button{flex:0 0 auto}
+}
 </style>
 
 
