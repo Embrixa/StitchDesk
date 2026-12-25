@@ -3436,7 +3436,7 @@ function stitchDeskSearchMatch(query,text){
     words.forEach((word,index)=>{
       if(used.has(index))return;
       const exact=word===token;
-      const typo=token.length>=5&&word.length>=5&&distance(token,word)<=1;
+      const typo=token.length>=6&&word.length>=6&&Math.abs(token.length-word.length)<=1&&distance(token,word)<=2||token.length>=5&&word.length>=5&&distance(token,word)<=1;
       const prefix=token.length>=5&&word.startsWith(token)&&word.length-token.length<=2;
       const score=exact?0:typo?1:prefix?2:99;
       if(score<bestScore){best=index;bestScore=score;}
