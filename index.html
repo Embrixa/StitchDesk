@@ -3991,9 +3991,21 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
           const name=creator.author_name||item?.channel||"YouTube tutorial";
           const channelUrl=creator.author_url||item?.channelUrl||item?.url||"#";
           const avatar=creator.channel_avatar||"";
-          const initials=String(name).trim().split(/\\s+/).slice(0,2).map(part=>part.charAt(0)).join("").toUpperCase()||"YT";
+          const initials=String(name).trim().split(/\s+/).slice(0,2).map(part=>part.charAt(0)).join("").toUpperCase()||"YT";
           const subLabel=creator.subscriber_count?esc(creator.subscriber_count)+" subscribers":"";
-          const avatarMarkup=avatar?'<img class="tutorial-channel-avatar" src="'+esc(avatar)+'" alt="'+esc(name)+' channel logo">':'<span class="tutorial-channel-avatar tutorial-channel-initials">'+esc(initials)+'</span>';panel.querySelector(".tutorial-channel").innerHTML=avatarMarkup+'<div class="tutorial-channel-info"><b>'+esc(name)+'</b><small>'+(subLabel||"YouTube creator")+'</small><a class="tutorial-avatar-credit" href="https://avatarsapi.com/" target="_blank" rel="noopener noreferrer">Avatar source: avatarsapi.com</a></div><a class="tutorial-subscribe" href="'+esc(channelUrl)+'" target="_blank" rel="noopener noreferrer">▶ Channel ↗</a>';const avatarImg=panel.querySelector(".tutorial-channel-avatar img");if(avatarImg)avatarImg.addEventListener("error",()=>{const fallback=document.createElement("span");fallback.className="tutorial-channel-avatar tutorial-channel-initials";fallback.textContent=initials;avatarImg.replaceWith(fallback);},{once:true});this.style.display=\'none\';this.insertAdjacentHTML(\'afterend\',\'<span class=\\\"tutorial-channel-avatar tutorial-channel-initials\\\">'+esc(initials)+'</span>\')">':'<span class="tutorial-channel-avatar tutorial-channel-initials">'+esc(initials)+'</span>')+'<div><b>'+esc(name)+'</b><small>'+(subLabel||"YouTube creator")+'</small><small><a href="https://avatarsapi.com/" target="_blank" rel="noopener noreferrer">Avatars by avatarsapi.com</a></small></div><a class="tutorial-subscribe" href="'+esc(channelUrl)+'" target="_blank" rel="noopener noreferrer">▶ Channel ↗</a>';
+          const avatarMarkup=avatar
+            ?'<img class="tutorial-channel-avatar" src="'+esc(avatar)+'" alt="'+esc(name)+' channel logo">'
+            :'<span class="tutorial-channel-avatar tutorial-channel-initials">'+esc(initials)+'</span>';
+          panel.querySelector(".tutorial-channel").innerHTML=avatarMarkup+
+            '<div class="tutorial-channel-info"><b>'+esc(name)+'</b><small>'+(subLabel||"YouTube creator")+'</small><a class="tutorial-avatar-credit" href="https://avatarsapi.com/" target="_blank" rel="noopener noreferrer">Avatar source: avatarsapi.com</a></div>'+
+            '<a class="tutorial-subscribe" href="'+esc(channelUrl)+'" target="_blank" rel="noopener noreferrer">▶ Channel ↗</a>';
+          const avatarImg=panel.querySelector(".tutorial-channel-avatar img");
+          if(avatarImg)avatarImg.addEventListener("error",()=>{
+            const fallback=document.createElement("span");
+            fallback.className="tutorial-channel-avatar tutorial-channel-initials";
+            fallback.textContent=initials;
+            avatarImg.replaceWith(fallback);
+          },{once:true});
         };
         panel.innerHTML='<div class="tutorial-about"><div class="tutorial-channel"><span class="tutorial-channel-avatar">▶</span><div><b>'+esc(creator.author_name)+'</b><small>Finding channel profile…</small></div><a class="tutorial-subscribe" href="'+esc(item?.url||"#")+'" target="_blank" rel="noopener noreferrer">▶ YouTube</a></div><p>'+esc(summary)+'</p></div>';
         renderCreator();
