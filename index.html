@@ -2806,22 +2806,22 @@ const $ = id => document.getElementById(id);
  const categoryLabel=c=>({digitizing:"Digitizing",graphics:"Graphics",viewer:"Viewer",utility:"Utilities"}[c]||"Other");
  function normalizeLibrary(data){
    if(!Array.isArray(data))throw new Error("JSON file ka root array hona chahiye.");
-   const normalizeTutorials=items=>Array.isArray(items)?items.map(item=>({
+   const normalizeTutorials=items=>Array.isArray(items)?items.map(item=>({ ...item,
      title:String(item.title||"Untitled tutorial"),url:String(item.url||""),thumbnail:String(item.thumbnail||""),
      duration:String(item.duration||""),description:String(item.description||""),channel:String(item.channel||""),
      lessonType:String(item.lessonType||""),difficulty:String(item.difficulty||""),
      chapters:Array.isArray(item.chapters)?item.chapters.map(ch=>typeof ch==="string"?ch:{title:String(ch.title||""),timestamp:String(ch.timestamp||ch.time||"")}):[]
    })):[];
-   const normalizeFiles=files=>Array.isArray(files)?files.map(f=>({
+   const normalizeFiles=files=>Array.isArray(files)?files.map(f=>({ ...f,
      name:String(f.name||"Unnamed file"),type:String(f.type||"Other"),format:String(f.format||""),size:String(f.size||""),
      downloadUrl:String(f.downloadUrl||""),mirrorUrl:String(f.mirrorUrl||""),notes:String(f.notes||"")
    })):[];
-   const normalizeResources=items=>Array.isArray(items)?items.map(item=>({name:String(item.name||"Resource"),url:String(item.url||item.downloadUrl||""),type:String(item.type||"Link"),description:String(item.description||"")})):[];
-   return data.map((s,i)=>({
+   const normalizeResources=items=>Array.isArray(items)?items.map(item=>({...item,name:String(item.name||"Resource"),url:String(item.url||item.downloadUrl||""),type:String(item.type||"Link"),description:String(item.description||"")})):[];
+   return data.map((s,i)=>({ ...s,
      id:String(s.id||("software-"+i)),name:String(s.name||"Unnamed software"),category:String(s.category||"other").toLowerCase(),
      icon:String(s.icon||""),thumbnail:String(s.thumbnail||s.image||""),description:String(s.description||""),
      tutorials:normalizeTutorials(s.tutorials),
-     versions:Array.isArray(s.versions)?s.versions.map((v,j)=>({
+     versions:Array.isArray(s.versions)?s.versions.map((v,j)=>({ ...v,
        version:String(v.version||("Version "+(j+1))),thumbnail:String(v.thumbnail||v.image||""),platform:String(v.platform||""),architecture:String(v.architecture||""),releaseDate:String(v.releaseDate||""),
        courseNotes:String(v.courseNotes||""),resources:normalizeResources(v.resources),
        tutorials:normalizeTutorials(v.tutorials),files:normalizeFiles(v.files),shortcutFiles:normalizeFiles(v.shortcutFiles)
