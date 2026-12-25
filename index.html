@@ -2408,6 +2408,24 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 .tlm-backup{margin-bottom:20px}
 .tlm-row-actions{justify-content:flex-end}
 @media(max-width:640px){.tutorial-manager-page{padding:14px 11px}.tlm-form-grid,.tlm-inline-form{grid-template-columns:minmax(0,1fr)}.tlm-wide{grid-column:auto}.tlm-inline-form button{grid-column:1;width:100%}.tlm-add-course{padding:13px}.tlm-current{align-items:flex-start}}
+
+/* Override the site's global input{display:none} rule inside this manager */
+.tutorial-manager-page .tlm-form-grid input,
+.tutorial-manager-page .tlm-inline-form input,
+.tutorial-manager-page .tlm-form-grid select,
+.tutorial-manager-page .tlm-form-grid textarea,
+.tutorial-manager-page .tlm-inline-form textarea{
+ display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;
+ width:100%!important;height:auto!important;min-height:48px!important;box-sizing:border-box!important;
+ margin:0!important;padding:13px 14px!important;
+ background:#121218!important;color:#f7f4ff!important;
+ border:1px solid #625d70!important;border-radius:11px!important;
+ font:inherit!important;font-size:14px!important;
+}
+.tutorial-manager-page .tlm-form-grid input::placeholder,
+.tutorial-manager-page .tlm-inline-form input::placeholder{color:#898493!important;opacity:1!important}
+.tutorial-manager-page .tlm-form-grid input:focus,
+.tutorial-manager-page .tlm-inline-form input:focus{outline:0!important;border-color:#c7a7ff!important;box-shadow:0 0 0 3px rgba(190,160,255,.15)!important}
 </style>
 
 
