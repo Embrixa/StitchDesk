@@ -2872,6 +2872,52 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
  .tutorial-side-content:not([hidden])>*,.tutorial-items:not([hidden])>*{animation:none!important}
 }
 
+
+/* Phase 5: lesson detail, chapters, bookmarks and resources motion */
+@keyframes sdPhase5ListEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sdPhase5DetailEnter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sdPhase5BookmarkPulse{0%{box-shadow:0 0 0 0 #c99aff30}100%{box-shadow:0 0 0 7px #c99aff00}}
+.tutorial-detail-panel:not([hidden]){animation:sdPhase5DetailEnter .22s ease both}
+.tutorial-chapter-row,.tutorial-side-chapter,.tutorial-bookmark-item,
+.tutorial-resource,.tutorial-qa-item{
+ transition:background-color .2s ease,border-color .2s ease,color .2s ease,
+ transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s ease!important
+}
+.tutorial-chapter-row,.tutorial-side-chapter,.tutorial-bookmark-item{
+ animation:sdPhase5ListEnter .22s ease both
+}
+.tutorial-chapter-row:nth-child(2),.tutorial-side-chapter:nth-child(2),.tutorial-bookmark-item:nth-child(2){animation-delay:.025s}
+.tutorial-chapter-row:nth-child(3),.tutorial-side-chapter:nth-child(3),.tutorial-bookmark-item:nth-child(3){animation-delay:.05s}
+.tutorial-chapter-row:nth-child(4),.tutorial-side-chapter:nth-child(4),.tutorial-bookmark-item:nth-child(4){animation-delay:.075s}
+.tutorial-chapter-row:nth-child(5),.tutorial-side-chapter:nth-child(5),.tutorial-bookmark-item:nth-child(5){animation-delay:.1s}
+.tutorial-chapter-row:hover,.tutorial-side-chapter:hover,.tutorial-bookmark-item:hover{
+ transform:translateX(3px);border-color:#a77bc9!important;
+ box-shadow:0 5px 16px #0003
+}
+.tutorial-chapter-row:active,.tutorial-side-chapter:active,.tutorial-bookmark-item:active{
+ transform:scale(.99)
+}
+.tutorial-resource{border-radius:9px}
+.tutorial-resource:hover{padding-left:16px;background:#c99aff0d;border-color:#8e6bae}
+.tutorial-resource a{transition:color .18s ease,text-shadow .18s ease}
+.tutorial-resource a:hover{color:#e4c8ff;text-shadow:0 0 12px #c99aff55}
+.tutorial-qa-item{border-radius:10px}
+.tutorial-qa-item:hover{transform:translateY(-2px);border-color:#80619e}
+.tutorial-qa-form input:focus{outline:none;border-color:#bd8cff!important;box-shadow:0 0 0 3px #bd8cff20}
+.tutorial-qa-form button,.tutorial-detail-panel button{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease!important}
+.tutorial-qa-form button:hover,.tutorial-detail-panel button:hover{filter:brightness(1.12);box-shadow:0 4px 14px #bd8cff20}
+.tutorial-qa-form button:active,.tutorial-detail-panel button:active{transform:scale(.97)}
+.tutorial-video{transition:border-color .22s ease,box-shadow .22s ease!important}
+.tutorial-video:focus-within{border-color:#a77bc9;box-shadow:0 0 0 3px #bd8cff17}
+.tutorial-complete{transition:background-color .2s ease,border-color .2s ease,transform .2s ease!important}
+.tutorial-complete:hover{transform:translateY(-1px);border-color:#c99aff}
+.tutorial-complete:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){
+ .tutorial-detail-panel:not([hidden]),.tutorial-chapter-row,.tutorial-side-chapter,
+ .tutorial-bookmark-item,.tutorial-resource,.tutorial-qa-item,.tutorial-qa-form button,
+ .tutorial-detail-panel button,.tutorial-video,.tutorial-complete{animation:none!important;transition:none!important;transform:none!important}
+}
+
 .tlm-engine-status{margin-top:7px;color:#b6e9a0;font-size:11px;font-weight:700}.tlm-engine-status.is-error{color:#ff9b9b}.tlm-live-search{display:block!important;width:100%;margin:10px 0;padding:10px 12px;border:1px solid var(--md-outline,#393943);border-radius:9px;background:var(--md-surface,#151519);color:var(--md-text,#eee);font:inherit;font-size:12px}.tlm-content-row[hidden]{display:none!important}.tlm-backup-actions button:disabled{opacity:.35;cursor:not-allowed}
 </style>
 
