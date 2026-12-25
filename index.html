@@ -2135,43 +2135,154 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 .tutorial-playlist-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 .tutorial-playlist-info{padding:10px 12px 12px!important}
 </style>
-<style id="tutorial-emcad-playlist-match-wings">
-/* EMCAD only: match the existing WingsXP placeholder artwork proportions. */
-.tutorial-overlay.tutorial-emcad-playlist-reference .tutorial-playlist-group{
-  display:flex!important;
-  flex-direction:column!important;
-  align-items:stretch!important;
+<style id="tutorial-universal-playlist-design">
+/* Universal playlist design. Same markup, sizing and visual rules for every course. */
+.tutorial-overlay .tutorial-playlist-groups{
+ display:grid!important;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr))!important;
+ align-items:stretch!important;
+ gap:14px!important;
+ max-height:min(48vh,460px)!important;
+ overflow-y:auto!important;
+ overflow-x:hidden!important;
+ padding:3px 4px 12px 2px!important;
+ margin:0 0 12px!important;
 }
-.tutorial-overlay.tutorial-emcad-playlist-reference .tutorial-playlist-art{
-  display:flex!important;
-  position:relative!important;
-  align-items:center!important;
-  justify-content:center!important;
-  flex:0 0 auto!important;
-  width:100%!important;
-  height:auto!important;
-  min-height:0!important;
-  aspect-ratio:16/9!important;
-  overflow:hidden!important;
+.tutorial-overlay .tutorial-playlist-group{
+ position:relative!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ justify-content:flex-start!important;
+ gap:0!important;
+ width:100%!important;
+ min-width:0!important;
+ min-height:0!important;
+ height:auto!important;
+ padding:0!important;
+ overflow:hidden!important;
+ box-sizing:border-box!important;
+ border:1px solid var(--md-outline)!important;
+ border-radius:16px!important;
+ background:var(--md-surface2)!important;
+ color:var(--md-text)!important;
+ text-align:left!important;
+ transition:border-color .18s,background .18s,transform .18s,box-shadow .18s!important;
 }
-.tutorial-overlay.tutorial-emcad-playlist-reference .tutorial-playlist-mark{
-  position:absolute!important;
-  left:50%!important;
-  top:50%!important;
-  transform:translate(-50%,-50%)!important;
+.tutorial-overlay .tutorial-playlist-group:hover{
+ transform:translateY(-2px)!important;
+ border-color:var(--md-primary)!important;
+ box-shadow:0 8px 22px rgba(0,0,0,.2)!important;
 }
-.tutorial-overlay.tutorial-emcad-playlist-reference .tutorial-playlist-art-label{
-  position:absolute!important;
-  left:9px!important;
-  bottom:7px!important;
-  top:auto!important;
+.tutorial-overlay .tutorial-playlist-group.active{
+ border:2px solid var(--md-primary)!important;
+ background:color-mix(in srgb,var(--md-primary) 10%,var(--md-surface2))!important;
+ box-shadow:0 0 0 1px color-mix(in srgb,var(--md-primary) 25%,transparent)!important;
 }
-.tutorial-overlay.tutorial-emcad-playlist-reference .tutorial-playlist-info{
-  display:flex!important;
-  flex:0 0 auto!important;
-  flex-direction:column!important;
-  gap:6px!important;
-  padding:10px 12px 12px!important;
+.tutorial-overlay .tutorial-playlist-art{
+ position:relative!important;
+ display:flex!important;
+ flex:0 0 auto!important;
+ align-items:center!important;
+ justify-content:center!important;
+ width:100%!important;
+ height:auto!important;
+ min-height:0!important;
+ aspect-ratio:16/9!important;
+ overflow:hidden!important;
+ box-sizing:border-box!important;
+ background:radial-gradient(circle at 78% 20%,color-mix(in srgb,var(--md-primary) 38%,transparent),transparent 44%),linear-gradient(145deg,var(--md-surface3),var(--md-surface))!important;
+}
+.tutorial-overlay .tutorial-playlist-thumbnail{
+ position:absolute!important;
+ inset:0!important;
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ object-fit:cover!important;
+ object-position:center!important;
+}
+.tutorial-overlay .tutorial-playlist-mark{
+ position:absolute!important;
+ left:50%!important;
+ top:50%!important;
+ transform:translate(-50%,-50%)!important;
+ display:grid!important;
+ place-items:center!important;
+ width:54px!important;
+ height:54px!important;
+ border-radius:17px!important;
+ background:var(--md-primary)!important;
+ color:var(--md-on-primary)!important;
+ font-size:24px!important;
+ box-shadow:0 6px 20px rgba(0,0,0,.28)!important;
+}
+.tutorial-overlay .tutorial-playlist-art-label{
+ position:absolute!important;
+ left:12px!important;
+ right:12px!important;
+ top:auto!important;
+ bottom:9px!important;
+ z-index:2!important;
+ width:max-content!important;
+ max-width:calc(100% - 24px)!important;
+ padding:4px 7px!important;
+ border-radius:5px!important;
+ background:rgba(12,10,18,.7)!important;
+ color:#eee5ff!important;
+ font-size:8px!important;
+ font-weight:850!important;
+ letter-spacing:1.2px!important;
+ line-height:1.2!important;
+ white-space:nowrap!important;
+ overflow:hidden!important;
+ text-overflow:ellipsis!important;
+}
+.tutorial-overlay .tutorial-playlist-info{
+ position:relative!important;
+ display:flex!important;
+ flex:1 0 auto!important;
+ flex-direction:column!important;
+ justify-content:center!important;
+ gap:7px!important;
+ min-width:0!important;
+ min-height:86px!important;
+ padding:13px 42px 14px 14px!important;
+ box-sizing:border-box!important;
+ background:var(--md-surface2)!important;
+}
+.tutorial-overlay .tutorial-playlist-info b{
+ display:block!important;
+ max-width:100%!important;
+ font-size:14px!important;
+ line-height:1.35!important;
+ overflow-wrap:anywhere!important;
+}
+.tutorial-overlay .tutorial-playlist-info small{
+ display:block!important;
+ color:var(--md-muted)!important;
+ font-size:12px!important;
+ line-height:1.35!important;
+}
+.tutorial-overlay .tutorial-playlist-open{
+ position:absolute!important;
+ right:15px!important;
+ bottom:17px!important;
+ color:var(--md-primary)!important;
+ font-size:24px!important;
+ line-height:1!important;
+}
+@media(max-width:900px){
+ .tutorial-overlay .tutorial-playlist-groups{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+}
+@media(max-width:480px){
+ .tutorial-overlay .tutorial-playlist-groups{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .tutorial-overlay .tutorial-playlist-mark{width:44px!important;height:44px!important;border-radius:14px!important;font-size:20px!important}
+ .tutorial-overlay .tutorial-playlist-info{min-height:72px!important;padding:10px 32px 11px 10px!important}
+ .tutorial-overlay .tutorial-playlist-info b{font-size:11px!important}
+ .tutorial-overlay .tutorial-playlist-info small{font-size:10px!important}
+ .tutorial-overlay .tutorial-playlist-art-label{left:8px!important;bottom:7px!important;font-size:7px!important}
+ .tutorial-overlay .tutorial-playlist-open{right:10px!important;bottom:12px!important;font-size:20px!important}
 }
 </style>
 <style id="tutorial-downloads-resources-layout-fix">
@@ -2930,7 +3041,7 @@ const $ = id => document.getElementById(id);
     try{const u=new URL(url);if(u.hostname.includes("youtu.be"))return u.pathname.slice(1).split("/")[0];return u.searchParams.get("v")||((u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)||[])[1]||"");}catch{return "";}
   }
   function openTutorials(software,version,initialIndex=null){
-    tutorialOverlay.classList.toggle("tutorial-emcad-playlist-reference",String(software.id)==="emcad");
+    
     const readTutorialSetting=(name,fallback)=>{try{const value=JSON.parse(localStorage.getItem("stitchdesk-tutorial-setting-"+name)||"null");return value==null?fallback:value;}catch{return fallback;}};
     try{const selection={softwareId:String(software.id),version:String(version.version),savedAt:Date.now()};localStorage.setItem("stitchdesk-current-course-selection",JSON.stringify(selection));localStorage.setItem("stitchdesk-last-tutorial-session",JSON.stringify(selection));localStorage.setItem("stitchdesk-last-tutorial-software",String(software.id));}catch{}
     const entries=[...(software.tutorials||[]),...(version.tutorials||[])];
