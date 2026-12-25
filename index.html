@@ -3015,6 +3015,12 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 }
 
 .tlm-engine-status{margin-top:7px;color:#b6e9a0;font-size:11px;font-weight:700}.tlm-engine-status.is-error{color:#ff9b9b}.tlm-live-search{display:block!important;width:100%;margin:10px 0;padding:10px 12px;border:1px solid var(--md-outline,#393943);border-radius:9px;background:var(--md-surface,#151519);color:var(--md-text,#eee);font:inherit;font-size:12px}.tlm-content-row[hidden]{display:none!important}.tlm-backup-actions button:disabled{opacity:.35;cursor:not-allowed}
+/* Make Backup & Restore easy to spot inside the course manager. */
+.tlm-backup{position:relative!important;isolation:isolate;border-color:rgba(199,167,255,.75)!important;box-shadow:0 0 0 1px rgba(199,167,255,.16),0 0 16px rgba(177,132,255,.18)!important}
+.tlm-backup::after{content:"";position:absolute;inset:-4px;border:2px solid rgba(199,167,255,.82);border-radius:17px;pointer-events:none;box-shadow:0 0 8px rgba(190,160,255,.58),0 0 19px rgba(160,115,255,.34);animation:backupBoundaryGlow 2.2s ease-in-out infinite}
+@keyframes backupBoundaryGlow{0%,100%{opacity:.55;box-shadow:0 0 5px rgba(190,160,255,.38),0 0 12px rgba(160,115,255,.2)}50%{opacity:1;box-shadow:0 0 10px rgba(210,185,255,.85),0 0 25px rgba(160,115,255,.55)}}
+@media(prefers-reduced-motion:reduce){.tlm-backup::after{animation:none;opacity:.9}}
+
 </style>
 
 
