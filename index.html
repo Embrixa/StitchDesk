@@ -3773,7 +3773,16 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
     const key="stitchdesk-tutorial-progress-"+software.id+"-"+version.version;
     const noteKey=key+"-notes",bookmarkKey=key+"-bookmarks",qaKey=key+"-qa",historyKey=key+"-history",watchKey=key+"-watch-state",watchProgressKey=key+"-watch-progress";
     let savedWatch={index:0,time:0};try{savedWatch=JSON.parse(localStorage.getItem(watchKey)||'{"index":0,"time":0}')||savedWatch;}catch{}
-    let watchProgress={};try{watchProgress=JSON.parse(localStorage.getItem(watchProgressKey)||"{}")||{};}catch{}if(savedWatch&&Number.isInteger(savedWatch.index)&&Number(savedWatch.time)>0&&!watchProgress[savedWatch.index])watchProgress[savedWatch.index]={time:Number(savedWatch.time),duration:Number(savedWatch.duration)||0};
+    let watchProgress={};try{watchProgress=JSON.parse(localStorage.getItem(watchProgressKey)||"{}")||{};}catch{}
+    // The newest matching global watch-history entry is the source of truth for the lesson to restore.
+    try{
+      const registry=JSON.parse(localStorage.getItem("stitchdesk-global-watch-history")||"{}")||{};
+      const latest=Object.values(registry).filter(item=>item&&String(item.softwareId)===String(software.id)&&String(item.version)===String(version.version)&&Number.isInteger(Number(item.index))&&Number(item.index)>=0&&Number(item.index)<entries.length).sort((a,b)=>(Number(b.updatedAt)||0)-(Number(a.updatedAt)||0))[0];
+      if(latest&&Number(latest.updatedAt)>=(Number(savedWatch.updatedAt)||0)){
+        savedWatch={index:Number(latest.index),time:Math.max(0,Number(latest.time)||0),duration:Math.max(0,Number(latest.duration)||0),updatedAt:Number(latest.updatedAt)||0};
+        localStorage.setItem(watchKey,JSON.stringify(savedWatch));
+      }
+    }catch{}if(savedWatch&&Number.isInteger(savedWatch.index)&&Number(savedWatch.time)>0&&!watchProgress[savedWatch.index])watchProgress[savedWatch.index]={time:Number(savedWatch.time),duration:Number(savedWatch.duration)||0};
     // If the last selected lesson was never played, resume the most recently watched lesson instead.
     if(!(Number(savedWatch.time)>0)){const recent=Object.entries(watchProgress).filter(([index,p])=>Number.isInteger(Number(index))&&Number(p?.time)>0&&!p?.ended).sort((a,b)=>(Number(b[1]?.updatedAt)||0)-(Number(a[1]?.updatedAt)||0))[0];if(recent){savedWatch={index:Number(recent[0]),time:Number(recent[1].time),duration:Number(recent[1].duration)||0};try{localStorage.setItem(watchKey,JSON.stringify({...savedWatch,updatedAt:Number(recent[1].updatedAt)||Date.now()}));}catch{}}}
     let currentIndex=-1,activeSide="playlist",activeDetail="about",completed=[],bookmarks=[],filterMode="all",sortAscending=true,qaItems=[],historyItems=[],youtubePlayer=null,watchSaveTimer=null,isVideoPlaying=false,hasPlayedCurrentVideo=false;try{qaItems=JSON.parse(localStorage.getItem(qaKey)||"[]");if(!Array.isArray(qaItems))qaItems=[];}catch{qaItems=[];}try{historyItems=JSON.parse(localStorage.getItem(historyKey)||"[]");if(!Array.isArray(historyItems))historyItems=[];}catch{historyItems=[];}
