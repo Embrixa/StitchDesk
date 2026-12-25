@@ -2112,6 +2112,63 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 
 /* Preserved source section: tutorial-tab-hidden-state-fix */
 
+
+/* Fix playlist gallery scroll boundary: the aside and gallery must share a bounded flex height */
+.tutorial-overlay:not([hidden]) .tutorial-layout{
+ min-height:0!important;
+}
+.tutorial-overlay:not([hidden]) .tutorial-playlist{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ min-height:0!important;
+ height:100%!important;
+ max-height:100%!important;
+ overflow:hidden!important;
+}
+.tutorial-overlay:not([hidden]) .tutorial-playlist>.tutorial-side-tabs{
+ flex:0 0 auto!important;
+ min-height:0!important;
+}
+.tutorial-overlay:not([hidden]) .tutorial-playlist>.tutorial-playlist-groups{
+ display:grid!important;
+ flex:1 1 0!important;
+ min-height:0!important;
+ height:auto!important;
+ max-height:none!important;
+ overflow-y:auto!important;
+ overflow-x:hidden!important;
+ overscroll-behavior:contain!important;
+ touch-action:pan-y!important;
+ align-content:start!important;
+ grid-auto-rows:max-content!important;
+ scrollbar-gutter:stable!important;
+}
+.tutorial-overlay:not([hidden]) .tutorial-playlist>.tutorial-playlist-groups[hidden]{
+ display:none!important;
+}
+.tutorial-overlay:not([hidden]) .tutorial-playlist>.tutorial-search-row,
+.tutorial-overlay:not([hidden]) .tutorial-playlist>.tutorial-course-summary,
+.tutorial-overlay:not([hidden]) .tutorial-playlist>.tutorial-filter-panel,
+.tutorial-overlay:not([hidden]) .tutorial-playlist>.tutorial-items,
+.tutorial-overlay:not([hidden]) .tutorial-playlist>.tutorial-course-overview,
+.tutorial-overlay:not([hidden]) .tutorial-playlist>.tutorial-side-content{
+ flex:0 0 auto!important;
+ min-height:0!important;
+}
+@media(max-width:760px){
+ .tutorial-overlay:not([hidden]) .tutorial-playlist{
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+ }
+ .tutorial-overlay:not([hidden]) .tutorial-playlist>.tutorial-playlist-groups{
+  flex:0 1 auto!important;
+  max-height:58vh!important;
+  min-height:100px!important;
+  overflow-y:auto!important;
+ }
+}
 /* Respect tab visibility even when component layout rules define display:flex/grid. */
 .tutorial-search-row[hidden],
 .tutorial-course-summary[hidden],
