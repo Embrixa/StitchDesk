@@ -2170,59 +2170,6 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 @media(max-width:480px){.tutorial-playlist-groups{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.tutorial-playlist-art{min-height:76px}}
 
 
-
-/* Stable playlist gallery: card dimensions must not depend on playlist count */
-.tutorial-overlay:not([hidden]) .tutorial-playlist-groups{
- display:grid!important;
- grid-template-columns:repeat(2,minmax(0,1fr))!important;
- align-items:stretch!important;
- align-content:start!important;
- grid-auto-flow:row!important;
- gap:12px!important;
- width:100%!important;
- min-width:0!important;
- max-height:min(58vh,560px)!important;
- overflow-y:auto!important;
- overflow-x:hidden!important;
-}
-.tutorial-overlay:not([hidden]) .tutorial-playlist-groups>.tutorial-playlist-group{
- display:flex!important;
- flex-direction:column!important;
- align-items:stretch!important;
- justify-content:flex-start!important;
- width:100%!important;
- min-width:0!important;
- min-height:0!important;
- height:auto!important;
- aspect-ratio:auto!important;
- padding:0!important;
- overflow:hidden!important;
-}
-.tutorial-overlay:not([hidden]) .tutorial-playlist-group .tutorial-playlist-art{
- display:block!important;
- position:relative!important;
- width:100%!important;
- height:auto!important;
- min-height:0!important;
- aspect-ratio:16/9!important;
- flex:0 0 auto!important;
- overflow:hidden!important;
-}
-.tutorial-overlay:not([hidden]) .tutorial-playlist-group .tutorial-playlist-art-label{z-index:2}
-.tutorial-overlay:not([hidden]) .tutorial-playlist-group .tutorial-playlist-mark{
- position:absolute!important;left:50%!important;top:50%!important;
- transform:translate(-50%,-50%)!important;
-}
-.tutorial-overlay:not([hidden]) .tutorial-playlist-group .tutorial-playlist-info{
- display:flex!important;flex:1 0 auto!important;min-width:0!important;
- padding:11px 34px 12px 12px!important;
-}
-.tutorial-overlay:not([hidden]) .tutorial-playlist-group .tutorial-playlist-open{
- position:absolute!important;right:12px!important;bottom:12px!important;
-}
-@media(max-width:520px){
- .tutorial-overlay:not([hidden]) .tutorial-playlist-groups{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
-}
 /* Preserved source section: tutorial-playlist-thumbnail-cards */
 
 .tutorial-playlist-art{position:relative!important;display:block!important;min-height:0!important;height:auto!important;aspect-ratio:16/9!important;background:linear-gradient(135deg,var(--md-surface3),var(--md-surface))!important}
