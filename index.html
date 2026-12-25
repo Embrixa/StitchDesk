@@ -3929,6 +3929,8 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
         const seconds=youtubePlayer?.getCurrentTime?.();if(!Number.isFinite(seconds)||seconds<0)return;
         let duration=0;try{duration=youtubePlayer?.getDuration?.()||0;}catch{}
         const previous=watchProgress[currentIndex]||{};if(previous.ended)return;
+        // YouTube can briefly report 0 while a newly cued iframe is initializing. Never erase a valid resume point with that transient value.
+        if(seconds<=0&&Number(previous.time)>0)return;
         const savedAt=Date.now();watchProgress[currentIndex]={time:seconds,duration:duration||previous.duration||parseDuration(entries[currentIndex]?.duration),updatedAt:savedAt,ended:false};
         const activeLesson=entries[currentIndex]||{},activeVideoId=youtubeId(activeLesson.url||""),activeTitle=String(activeLesson.title||"").trim().toLowerCase().replace(/\\s+/g," ");
         const activeIdentity=activeVideoId?"youtube:"+activeVideoId:(String(activeLesson.url||"").trim().toLowerCase()||"");
