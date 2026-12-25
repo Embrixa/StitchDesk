@@ -2135,6 +2135,59 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 .tutorial-playlist-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 .tutorial-playlist-info{padding:10px 12px 12px!important}
 </style>
+<style id="tutorial-playlist-card-layout-final">
+/* Consistent playlist gallery cards for every software and every thumbnail state. */
+.tutorial-overlay .tutorial-playlist-groups{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ align-items:stretch!important;gap:12px!important;max-height:min(48vh,440px)!important;
+ overflow-y:auto!important;overflow-x:hidden!important;padding:3px 4px 12px 2px!important;
+}
+.tutorial-overlay .tutorial-playlist-group{
+ position:relative!important;display:flex!important;flex-direction:column!important;
+ align-items:stretch!important;justify-content:flex-start!important;gap:0!important;
+ width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;
+ padding:0!important;overflow:hidden!important;box-sizing:border-box!important;
+ border:1px solid var(--md-outline)!important;border-radius:14px!important;
+ background:var(--md-surface2)!important;text-align:left!important;
+}
+.tutorial-overlay .tutorial-playlist-group.active{
+ border:1.5px solid var(--md-primary)!important;
+ background:color-mix(in srgb,var(--md-primary) 9%,var(--md-surface2))!important;
+}
+.tutorial-overlay .tutorial-playlist-art{
+ position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:16/9!important;
+ flex:0 0 auto!important;overflow:hidden!important;
+ background:radial-gradient(circle at 75% 15%,rgba(197,165,255,.2),transparent 45%),linear-gradient(135deg,#292333,#17141e)!important;
+}
+.tutorial-overlay .tutorial-playlist-thumbnail{
+ position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;object-position:center!important;
+}
+.tutorial-overlay .tutorial-playlist-mark{
+ position:relative!important;inset:auto!important;left:auto!important;top:auto!important;transform:none!important;
+ display:grid!important;place-items:center!important;width:48px!important;height:48px!important;
+ flex:0 0 48px!important;border-radius:15px!important;background:#c5a5ff!important;color:#281a40!important;
+ font-size:21px!important;box-shadow:0 5px 18px rgba(0,0,0,.24)!important;
+}
+.tutorial-overlay .tutorial-playlist-art-label{
+ position:absolute!important;left:10px!important;right:10px!important;bottom:8px!important;top:auto!important;
+ z-index:2!important;width:max-content!important;max-width:calc(100% - 20px)!important;
+ padding:4px 7px!important;border-radius:5px!important;background:rgba(12,10,17,.72)!important;
+ color:#eee5ff!important;font-size:8px!important;font-weight:850!important;letter-spacing:.09em!important;
+ line-height:1.2!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+.tutorial-overlay .tutorial-playlist-info{
+ position:relative!important;display:flex!important;flex:1 0 auto!important;flex-direction:column!important;
+ gap:6px!important;min-width:0!important;min-height:74px!important;padding:12px 36px 13px 13px!important;
+ background:var(--md-surface2)!important;box-sizing:border-box!important;
+}
+.tutorial-overlay .tutorial-playlist-info b{display:block!important;font-size:12px!important;line-height:1.4!important;overflow-wrap:anywhere!important}
+.tutorial-overlay .tutorial-playlist-info small{display:block!important;color:var(--md-muted)!important;font-size:10px!important;line-height:1.4!important}
+.tutorial-overlay .tutorial-playlist-open{position:absolute!important;right:12px!important;bottom:14px!important;top:auto!important;color:var(--md-primary)!important;font-size:21px!important;line-height:1!important}
+@media(max-width:480px){.tutorial-overlay .tutorial-playlist-groups{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.tutorial-overlay .tutorial-playlist-info{min-height:68px!important;padding:10px 30px 11px 10px!important}.tutorial-overlay .tutorial-playlist-info b{font-size:11px!important}.tutorial-overlay .tutorial-playlist-mark{width:42px!important;height:42px!important;flex-basis:42px!important}}
+@media(max-width:340px){.tutorial-overlay .tutorial-playlist-groups{grid-template-columns:minmax(0,1fr)!important}}
+</style>
 <style id="tutorial-downloads-resources-layout-fix">
 /* Downloads & Resources: keep every control and resource inside the left workspace. */
 .tutorial-layout.tutorial-rail-page .tutorial-library-page:has(.tutorial-download-list){
@@ -3000,7 +3053,7 @@ const $ = id => document.getElementById(id);
         const firstWithThumbnail=playlistVideos.find(item=>item.thumbnail)||playlistVideos[0];
         const thumbnail=firstWithThumbnail?.thumbnail||(firstWithThumbnail?.url&&youtubeId(firstWithThumbnail.url)?"https://img.youtube.com/vi/"+youtubeId(firstWithThumbnail.url)+"/hqdefault.jpg":"");
         const artwork=thumbnail?'<img class="tutorial-playlist-thumbnail" src="'+esc(thumbnail)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':'<span class="tutorial-playlist-mark">▶</span>';
-        return '<button type="button" class="tutorial-playlist-group '+(selected?"active":"")+'" data-playlist-version="'+esc(v.version)+'" aria-current="'+(selected?"true":"false")+'"><span class="tutorial-playlist-art">'+artwork+'<span class="tutorial-playlist-art-label">STITCHDESK · TUTORIALS</span></span><span class="tutorial-playlist-info"><b>'+esc(v.version)+' Tutorial Course</b><small>'+count+' '+(count===1?"video":"videos")+'</small></span><span class="tutorial-playlist-open">›</span></button>';
+        return '<button type="button" class="tutorial-playlist-group '+(selected?"active ":"")+(count?"has-videos":"is-empty")+'" data-playlist-version="'+esc(v.version)+'" aria-current="'+(selected?"true":"false")+'"><span class="tutorial-playlist-art">'+artwork+'<span class="tutorial-playlist-art-label">STITCHDESK · TUTORIALS</span></span><span class="tutorial-playlist-info"><b>'+esc(v.version)+' Tutorial Course</b><small>'+(count?count+' '+(count===1?"video":"videos"):"No videos added yet")+'</small></span><span class="tutorial-playlist-open">›</span></button>';
       }).join("");
       wrap.querySelectorAll("[data-playlist-version]").forEach(button=>button.addEventListener("click",()=>{
         const selectedVersion=availablePlaylists.find(v=>String(v.version)===button.dataset.playlistVersion);
