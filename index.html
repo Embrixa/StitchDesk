@@ -6363,5 +6363,66 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
  }
 }
 
+
+/* Mobile native page scrolling: one vertical scroll owner, no nested touch traps. */
+@media(max-width:760px){
+ html.tutorial-open,
+ html.tutorial-open body{
+   height:auto!important;min-height:100%!important;
+   overflow-x:hidden!important;overflow-y:auto!important;
+   overscroll-behavior-y:auto!important;
+   -webkit-overflow-scrolling:touch!important;
+   touch-action:pan-y pinch-zoom!important;
+ }
+ html.tutorial-open body{position:relative!important}
+ .tutorial-overlay:not([hidden]){
+   position:absolute!important;inset:0 0 auto 0!important;
+   display:block!important;width:100%!important;height:auto!important;
+   min-height:100dvh!important;max-height:none!important;
+   overflow:visible!important;overflow-x:clip!important;overflow-y:visible!important;
+   overscroll-behavior:auto!important;touch-action:pan-y pinch-zoom!important;
+   -webkit-overflow-scrolling:auto!important;
+ }
+ .tutorial-overlay:not([hidden]) .tutorial-shell{
+   width:100%!important;height:auto!important;min-height:100dvh!important;
+   max-height:none!important;overflow:visible!important;
+   overscroll-behavior:auto!important;touch-action:pan-y pinch-zoom!important;
+ }
+ .tutorial-overlay:not([hidden]) .tutorial-layout,
+ .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page),
+ .tutorial-overlay:not([hidden]) .tutorial-playlist,
+ .tutorial-overlay:not([hidden]) .tutorial-player,
+ .tutorial-overlay:not([hidden]) .tutorial-side-content,
+ .tutorial-overlay:not([hidden]) .tutorial-items,
+ .tutorial-overlay:not([hidden]) .tutorial-course-overview,
+ .tutorial-overlay:not([hidden]) .tutorial-detail-panel{
+   height:auto!important;min-height:0!important;max-height:none!important;
+   overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important;
+   overscroll-behavior:auto!important;touch-action:pan-y pinch-zoom!important;
+   -webkit-overflow-scrolling:auto!important;
+ }
+ /* Keep only horizontal navigation rows horizontally scrollable. */
+ .tutorial-overlay:not([hidden]) .tutorial-side-tabs,
+ .tutorial-overlay:not([hidden]) .tutorial-detail-tabs,
+ .tutorial-overlay:not([hidden]) .tutorial-actions,
+ .tutorial-overlay:not([hidden]) .tutorial-app-rail{
+   overflow-x:auto!important;overflow-y:hidden!important;
+   touch-action:pan-x!important;overscroll-behavior-x:contain!important;
+   -webkit-overflow-scrolling:touch!important;
+ }
+ /* Native vertical page scroll must pass through cards and empty spaces. */
+ .tutorial-overlay:not([hidden]) .tutorial-items,
+ .tutorial-overlay:not([hidden]) .tutorial-side-content{
+   touch-action:pan-y pinch-zoom!important;
+ }
+ .tutorial-overlay:not([hidden]) .tutorial-video{
+   position:sticky!important;top:0!important;z-index:40!important;
+   align-self:stretch!important;flex:0 0 auto!important;
+   touch-action:pan-y pinch-zoom!important;
+ }
+ #universal-tutorial-dock,#universal-tutorial-panel{touch-action:auto!important}
+ #universal-tutorial-fab{touch-action:none!important}
+}
+
 </style>
 </body></html>
