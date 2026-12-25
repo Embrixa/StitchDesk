@@ -2918,6 +2918,57 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
  .tutorial-detail-panel button,.tutorial-video,.tutorial-complete{animation:none!important;transition:none!important;transform:none!important}
 }
 
+
+/* Phase 6: player controls, floating tutorial dock and visual polish */
+@keyframes sdPhase6FabHalo{0%,100%{box-shadow:0 5px 18px #0009,0 0 0 0 #d5b8ff00}50%{box-shadow:0 5px 18px #0009,0 0 0 6px #d5b8ff22}}
+@keyframes sdPhase6FabIn{from{opacity:0;transform:scale(.82) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes sdPhase6ThumbIn{from{opacity:.8;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+#universal-tutorial-fab{transition:box-shadow .22s ease,filter .22s ease,background-color .22s ease!important;animation:sdPhase6FabHalo 3.2s ease-in-out infinite}
+#universal-tutorial-fab:hover{filter:brightness(1.12);box-shadow:0 7px 24px #000b,0 0 0 5px #d5b8ff24}
+#universal-tutorial-fab:active{transform:scale(.94)!important;animation:none}
+#universal-tutorial-panel:not([hidden]){animation:sdPhase6FabIn .22s cubic-bezier(.2,.75,.25,1) both}
+#universal-tutorial-hide{transition:transform .18s ease,background-color .18s ease}
+#universal-tutorial-hide:hover{background:#51435f;transform:rotate(90deg)}
+#universal-tutorial-tabs button{transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+#universal-tutorial-tabs button:active{transform:scale(.96)}
+.universal-tutorial-row{transition:transform .18s ease,border-color .18s ease,background-color .18s ease,box-shadow .18s ease!important}
+.universal-tutorial-row:hover{transform:translateY(-2px);box-shadow:0 7px 18px #0005}
+.universal-tutorial-thumb img{transition:transform .28s cubic-bezier(.2,.7,.2,1),filter .28s ease}
+.universal-tutorial-row:hover .universal-tutorial-thumb img{transform:scale(1.055);filter:brightness(1.08)}
+.tutorial-item{transition:transform .2s ease,border-color .2s ease,background-color .2s ease,box-shadow .2s ease!important}
+.tutorial-item:hover{transform:translateY(-2px);border-color:#9270b0;box-shadow:0 7px 18px #0004}
+.tutorial-item.active{box-shadow:inset 3px 0 0 #c99aff,0 5px 16px #bd68ec18}
+.tutorial-item img{transition:transform .28s ease,filter .28s ease}
+.tutorial-item:hover img{transform:scale(1.035);filter:brightness(1.08)}
+.tutorial-next-prev button,.tutorial-actions button,.tutorial-top button{
+ transition:transform .17s ease,background-color .17s ease,border-color .17s ease,box-shadow .17s ease!important
+}
+.tutorial-next-prev button:hover,.tutorial-actions button:hover,.tutorial-top button:hover{
+ transform:translateY(-2px);border-color:#a984c8!important;box-shadow:0 5px 14px #0004
+}
+.tutorial-next-prev button:active,.tutorial-actions button:active,.tutorial-top button:active{transform:scale(.96)}
+.tutorial-progress-track,.tutorial-watch-track{border-radius:999px;overflow:hidden}
+.tutorial-progress-track i,.tutorial-watch-track i{border-radius:inherit}
+.tutorial-overlay :is(.tutorial-items,.tutorial-side-content,.tutorial-player,#universal-tutorial-results){
+ scrollbar-width:thin;scrollbar-color:#685878 transparent
+}
+.tutorial-overlay :is(.tutorial-items,.tutorial-side-content,.tutorial-player,#universal-tutorial-results)::-webkit-scrollbar{width:7px;height:7px}
+.tutorial-overlay :is(.tutorial-items,.tutorial-side-content,.tutorial-player,#universal-tutorial-results)::-webkit-scrollbar-thumb{background:#685878;border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+.tutorial-overlay :is(.tutorial-items,.tutorial-side-content,.tutorial-player,#universal-tutorial-results)::-webkit-scrollbar-thumb:hover{background:#a984c8;background-clip:padding-box}
+@media(max-width:760px){
+ #universal-tutorial-fab{animation:none}
+ .tutorial-item:hover,.universal-tutorial-row:hover{transform:none}
+ .tutorial-next-prev button:hover,.tutorial-actions button:hover,.tutorial-top button:hover{transform:none;box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){
+ #universal-tutorial-fab,#universal-tutorial-panel:not([hidden]),
+ #universal-tutorial-hide,#universal-tutorial-tabs button,.universal-tutorial-row,
+ .universal-tutorial-thumb img,.tutorial-item,.tutorial-item img,
+ .tutorial-next-prev button,.tutorial-actions button,.tutorial-top button{
+  animation:none!important;transition:none!important;transform:none!important
+ }
+}
+
 .tlm-engine-status{margin-top:7px;color:#b6e9a0;font-size:11px;font-weight:700}.tlm-engine-status.is-error{color:#ff9b9b}.tlm-live-search{display:block!important;width:100%;margin:10px 0;padding:10px 12px;border:1px solid var(--md-outline,#393943);border-radius:9px;background:var(--md-surface,#151519);color:var(--md-text,#eee);font:inherit;font-size:12px}.tlm-content-row[hidden]{display:none!important}.tlm-backup-actions button:disabled{opacity:.35;cursor:not-allowed}
 </style>
 
