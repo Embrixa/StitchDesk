@@ -2775,6 +2775,38 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
  .tutorial-side-tabs button,.tutorial-detail-tabs button{transition:none!important;transform:none!important}
 }
 
+
+/* Phase 3: modal, popup, loading skeleton, progress and feedback motion */
+@keyframes sdPhase3ModalIn{from{opacity:0;transform:translateY(12px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes sdPhase3Skeleton{0%{background-position:180% 0}100%{background-position:-180% 0}}
+@keyframes sdPhase3Success{0%{transform:scale(.88)}55%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes sdPhase3Error{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes sdPhase3ProgressGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.28)}}
+#productionPdfCustomizer{opacity:0;transition:opacity .22s ease!important}
+#productionPdfCustomizer.open{display:flex;opacity:1;backdrop-filter:blur(5px)}
+#productionPdfCustomizer.open .ppc-dialog{animation:sdPhase3ModalIn .24s cubic-bezier(.2,.75,.25,1) both}
+@starting-style{#productionPdfCustomizer.open{opacity:0}#productionPdfCustomizer.open .ppc-dialog{opacity:0;transform:translateY(12px) scale(.975)}}
+#productionPdfCustomizer .ppc-dialog{transition:box-shadow .2s ease,border-color .2s ease}
+#productionPdfCustomizer button{transition:transform .16s ease,background-color .16s ease,border-color .16s ease,box-shadow .16s ease}
+#productionPdfCustomizer button:active{transform:scale(.97)}
+#productionPdfCustomizer .ppc-primary:hover{box-shadow:0 5px 18px #baff3630}
+.tutorial-video{position:relative;overflow:hidden}
+.tutorial-video.is-loading:before{content:"";position:absolute;z-index:4;inset:0;pointer-events:none;background:linear-gradient(105deg,#111116 25%,#24212b 40%,#34303c 50%,#24212b 60%,#111116 75%);background-size:220% 100%;animation:sdPhase3Skeleton 1.35s linear infinite}
+.tutorial-video.is-loading:after{content:"Loading video…";position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);padding:9px 14px;border:1px solid #74628b;border-radius:999px;background:#17141dcc;color:#eee;font-size:13px;font-weight:700;pointer-events:none;white-space:nowrap}
+.tutorial-video iframe{position:relative;z-index:2}
+.tutorial-progress-track{overflow:hidden}
+.tutorial-progress-track i,.tutorial-watch-track i{will-change:width;transition:width .45s cubic-bezier(.22,.75,.25,1),filter .25s ease!important}
+.tutorial-complete.is-feedback{animation:sdPhase3Success .32s ease}
+#stitchdeskManagerToast{will-change:opacity,transform}
+#stitchdeskManagerToast.is-visible{animation:sdTutorialToastIn .24s cubic-bezier(.2,.75,.25,1) both}
+#stitchdeskManagerToast.is-error{animation:sdPhase3Error .28s ease}
+#stitchdeskManagerToast:not(.is-error){border-color:rgba(186,255,54,.5);background:#202b18;color:#efffd4}
+@media(prefers-reduced-motion:reduce){
+ #productionPdfCustomizer,#productionPdfCustomizer .ppc-dialog,#productionPdfCustomizer button,
+ .tutorial-video.is-loading:before,.tutorial-progress-track i,.tutorial-watch-track i,
+ .tutorial-complete.is-feedback,#stitchdeskManagerToast{animation:none!important;transition:none!important}
+}
+
 .tlm-engine-status{margin-top:7px;color:#b6e9a0;font-size:11px;font-weight:700}.tlm-engine-status.is-error{color:#ff9b9b}.tlm-live-search{display:block!important;width:100%;margin:10px 0;padding:10px 12px;border:1px solid var(--md-outline,#393943);border-radius:9px;background:var(--md-surface,#151519);color:var(--md-text,#eee);font:inherit;font-size:12px}.tlm-content-row[hidden]{display:none!important}.tlm-backup-actions button:disabled{opacity:.35;cursor:not-allowed}
 </style>
 
@@ -3714,8 +3746,9 @@ const $ = id => document.getElementById(id);
       let resumeAt=0;if(readTutorialSetting("autoresume",true)!==false){try{const saved=watchProgress[index];if(saved&&!saved.ended)resumeAt=Math.max(0,Number(saved.time)||0);}catch{}}
       $t(".tutorial-duration").textContent="Duration: "+formatTime(watchProgress[index]?.duration||parseDuration(item.duration));
       shouldAutoplay=shouldAutoplay&&readTutorialSetting("autoplay",true)!==false;
+      frame.classList.add("is-loading");
       frame.innerHTML=id?'<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay='+(shouldAutoplay?1:0)+'&playsinline=1&controls=1&enablejsapi=1&origin='+encodeURIComponent(location.origin)+'" title="'+esc(titleOf(item))+'" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>':'<div class="tutorial-placeholder"><div><strong>Video link unavailable</strong>Add a valid YouTube URL to this tutorial entry.</div></div>';
-      const trackedFrame=frame.querySelector("iframe");if(trackedFrame)attachTrackedPlayer(trackedFrame,index,resumeAt,shouldAutoplay);
+      const trackedFrame=frame.querySelector("iframe");if(trackedFrame){trackedFrame.addEventListener("load",()=>frame.classList.remove("is-loading"),{once:true});attachTrackedPlayer(trackedFrame,index,resumeAt,shouldAutoplay);}else frame.classList.remove("is-loading");
       renderPlaylist();renderDetail(activeDetail);updateProgress();
     }
     searchBox.oninput=()=>{try{localStorage.setItem(searchStorageKey,searchBox.value);}catch(error){console.warn("Could not save tutorial search:",error);}renderPlaylist();};
@@ -3824,7 +3857,7 @@ const $ = id => document.getElementById(id);
     function showManagerToast(message,isError=false){
       let toast=document.getElementById("stitchdeskManagerToast");
       if(!toast){toast=document.createElement("div");toast.id="stitchdeskManagerToast";toast.setAttribute("role","status");toast.setAttribute("aria-live","polite");document.body.appendChild(toast);}
-      toast.textContent=message;toast.classList.toggle("is-error",isError);toast.classList.add("is-visible");
+      toast.textContent=message;toast.classList.toggle("is-error",isError);toast.setAttribute("role",isError?"alert":"status");toast.setAttribute("aria-live",isError?"assertive":"polite");toast.classList.remove("is-visible");void toast.offsetWidth;toast.classList.add("is-visible");
       clearTimeout(window.__stitchdeskManagerToastTimer);
       window.__stitchdeskManagerToastTimer=setTimeout(()=>toast.classList.remove("is-visible"),3200);
     }
