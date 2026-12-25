@@ -3421,6 +3421,17 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 <script>
 const $ = id => document.getElementById(id);
 
+// Typo-tolerant search shared by the software library and tutorial index.
+function stitchDeskSearchMatch(query,text){
+  const q=String(query||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+  if(!q)return true;
+  const hay=String(text||"").toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+  if(hay.includes(q))return true;
+  const words=hay.split(/\\s+/).filter(Boolean),queries=q.split(/\\s+/).filter(Boolean);
+  const distance=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 3;let prev=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const row=[i];let min=i;for(let j=1;j<=b.length;j++){row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));min=Math.min(min,row[j]);}if(min>2)return 3;prev=row;}return prev[b.length];};
+  return queries.every(token=>words.some(word=>word.includes(token)||token.includes(word)||distance(token,word)<=(token.length>=8?2:token.length>=5?1:0)));
+}
+
 // Shared formatter for the universal tutorial index and home dashboard.
 function formatTime(value){const n=Math.max(0,Math.floor(Number(value)||0));const h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;return h?h+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"):m+":"+String(s).padStart(2,"0");}
 
@@ -3492,7 +3503,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
       ...v.files.flatMap(f=>[f.name,f.type,f.format,f.size,f.notes]),
       ...(v.shortcutFiles||[]).flatMap(f=>[f.name,f.type,f.format,f.size,f.notes])
     ])].join(" ").toLowerCase();
-    return (filter==="all"||s.category===filter)&&hay.includes(q);
+    return (filter==="all"||s.category===filter)&&stitchDeskSearchMatch(q,hay);
   });
   count.textContent=String(filtered.length).padStart(2,"0")+" SOFTWARE";
   if(!softwareData.length){
@@ -3670,7 +3681,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
       if(universalTab==="history"&&!x.visited)return false;
       if(universalTab==="progress"&&!x.watch.time&&!x.completed)return false;
       if(universalTab==="qa"&&!x.qa.length)return false;
-      return [x.lesson.title,x.software.name,x.version.version,x.lesson.description,x.note,x.qa.map(v=>v.question).join(" ")].join(" ").toLowerCase().includes(q);
+      return stitchDeskSearchMatch(q,[x.lesson.title,x.software.name,x.version.version,x.lesson.description,x.note,x.qa.map(v=>v.question).join(" ")].join(" "));
     });
     universalResults.innerHTML=tabItems.length?tabItems.map(x=>{
       const idx=universalItems.indexOf(x),time=Number(x.watch.time)||0,duration=Number(x.watch.duration)||parseDuration(x.lesson.duration),pct=duration?Math.min(100,time/duration*100):0;
