@@ -3428,8 +3428,22 @@ function stitchDeskSearchMatch(query,text){
   if(!q)return true;
   if(hay.includes(q))return true;
   const words=hay.split(/\s+/).filter(Boolean),queries=q.split(/\s+/).filter(Boolean);
-  const distance=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 3;let prev=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const row=[i];let min=i;for(let j=1;j<=b.length;j++){row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));min=Math.min(min,row[j]);}if(min>2)return 3;prev=row;}return prev[b.length];};
-  return queries.every(token=>words.some(word=>word.includes(token)||token.includes(word)||distance(token,word)<=(token.length>=6?2:token.length>=4?1:0)));
+  const distance=(a,b)=>{if(Math.abs(a.length-b.length)>1)return 2;let prev=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const row=[i];let min=i;for(let j=1;j<=b.length;j++){row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));min=Math.min(min,row[j]);}if(min>1)return 2;prev=row;}return prev[b.length];};
+  // Every query word must match a distinct real word closely. Avoid loose substring matches.
+  const used=new Set();
+  return queries.every(token=>{
+    let best=-1,bestScore=99;
+    words.forEach((word,index)=>{
+      if(used.has(index))return;
+      const exact=word===token;
+      const typo=token.length>=5&&word.length>=5&&distance(token,word)<=1;
+      const prefix=token.length>=5&&word.startsWith(token)&&word.length-token.length<=2;
+      const score=exact?0:typo?1:prefix?2:99;
+      if(score<bestScore){best=index;bestScore=score;}
+    });
+    if(best<0)return false;
+    used.add(best);return true;
+  });
 }
 
 // Shared formatter for the universal tutorial index and home dashboard.
