@@ -3024,7 +3024,36 @@ const $ = id => document.getElementById(id);
     $t(".tutorial-prev").onclick=()=>{if(currentIndex>0)selectVideo(currentIndex-1);};
     $t(".tutorial-next").onclick=()=>{if(currentIndex<entries.length-1)selectVideo(currentIndex+1);};
     $t(".tutorial-complete").onclick=()=>{if(completed.includes(currentIndex))completed=completed.filter(x=>x!==currentIndex);else completed.push(currentIndex);saveProgress();renderPlaylist();updateProgress();};
-    $t(".tutorial-save").onclick=()=>{if(!Number.isInteger(currentIndex)||currentIndex<0||currentIndex>=entries.length)return;const wasSaved=bookmarks.includes(currentIndex);bookmarks=wasSaved?bookmarks.filter(x=>x!==currentIndex):[...bookmarks,currentIndex];const registryKey="stitchdesk-tutorial-bookmarks";let registry=[];try{registry=JSON.parse(localStorage.getItem(registryKey)||"[]");if(!Array.isArray(registry))registry=[];}catch{registry=[];}const existingRecord=registry.find(x=>x.softwareId===software.id&&String(x.version)===String(version.version)&&Number(x.index)===currentIndex);const sequenceKey="stitchdesk-tutorial-bookmark-sequence";let sequence=0;try{sequence=Math.max(Number(localStorage.getItem(sequenceKey))||0,...registry.map(x=>Number(x.bookmarkNumber)||0));}catch{}const bookmarkNumber=Number(existingRecord?.bookmarkNumber)||sequence+1;if(!wasSaved){sequence=Math.max(sequence,bookmarkNumber);try{localStorage.setItem(sequenceKey,String(sequence));}catch{}}const record={softwareId:software.id,softwareName:software.name||software.title||"Software",version:String(version.version),playlistName:String(version.version||"Tutorials")+" Tutorial Course",index:currentIndex,bookmarkNumber,title:titleOf(entries[currentIndex]),url:entries[currentIndex]?.url||"",thumbnail:entries[currentIndex]?.thumbnail||"",savedAt:Date.now()};registry=registry.filter(x=>!(x.softwareId===record.softwareId&&String(x.version)===record.version&&Number(x.index)===record.index));if(!wasSaved)registry.push(record);try{localStorage.setItem(bookmarkKey,JSON.stringify(bookmarks));localStorage.setItem(registryKey,JSON.stringify(registry));}catch(error){console.warn("Could not save tutorial bookmark:",error);bookmarks=wasSaved?[...bookmarks,currentIndex]:bookmarks.filter(x=>x!==currentIndex);return;}$t(".tutorial-save").textContent=bookmarks.includes(currentIndex)?"★ Saved":"☆ Save";$t(".tutorial-save").setAttribute("aria-pressed",String(bookmarks.includes(currentIndex)));updateProgress();if(activeDetail==="bookmarks")renderDetail("bookmarks");};
+    $t(".tutorial-save").onclick=()=>{
+      if(!Number.isInteger(currentIndex)||currentIndex<0||currentIndex>=entries.length)return;
+      const registryKey="stitchdesk-tutorial-bookmarks";
+      const sequenceKey="stitchdesk-tutorial-bookmark-sequence";
+      const identity={softwareId:String(software.id),version:String(version.version),index:Number(currentIndex)};
+      let registry=[];
+      try{
+        const raw=localStorage.getItem(registryKey);
+        registry=raw?JSON.parse(raw):[];
+        if(!Array.isArray(registry))throw new Error("Bookmark registry is invalid.");
+      }catch(error){console.error("Bookmark save stopped. Existing data was not changed.",error);return;}
+      const exists=registry.some(record=>String(record?.softwareId)===identity.softwareId&&String(record?.version)===identity.version&&Number(record?.index)===identity.index);
+      let next=registry.filter(record=>!(String(record?.softwareId)===identity.softwareId&&String(record?.version)===identity.version&&Number(record?.index)===identity.index));
+      if(!exists){
+        let sequence=0;
+        try{sequence=Math.max(Number(localStorage.getItem(sequenceKey))||0,...registry.map(record=>Number(record?.bookmarkNumber)||0));}catch{}
+        const item=entries[currentIndex];
+        next.push({softwareId:identity.softwareId,softwareName:software.name||software.title||"Software",version:identity.version,playlistName:String(version.version||"Tutorials")+" Tutorial Course",index:identity.index,bookmarkNumber:sequence+1,title:titleOf(item),url:item?.url||"",thumbnail:item?.thumbnail||"",savedAt:Date.now()});
+        try{localStorage.setItem(sequenceKey,String(sequence+1));}catch{}
+      }
+      try{
+        localStorage.setItem(registryKey,JSON.stringify(next));
+        bookmarks=next.filter(record=>String(record.softwareId)===identity.softwareId&&String(record.version)===identity.version).map(record=>Number(record.index)).filter(Number.isInteger);
+        localStorage.setItem(bookmarkKey,JSON.stringify(bookmarks));
+      }catch(error){console.error("Could not update bookmark data.",error);return;}
+      $t(".tutorial-save").textContent=exists?"☆ Save":"★ Saved";
+      $t(".tutorial-save").setAttribute("aria-pressed",String(!exists));
+      updateProgress();
+      if(activeDetail==="bookmarks")renderDetail("bookmarks");
+    };
     $t(".tutorial-share").onclick=async()=>{const url=entries[currentIndex]?.url||location.href;try{if(navigator.share){await navigator.share({title:titleOf(entries[currentIndex]),url});}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);$t(".tutorial-share").textContent="✓ Copied";}else{window.prompt("Copy this tutorial link:",url);}}catch(error){if(error?.name!=="AbortError"){try{window.prompt("Copy this tutorial link:",url);}catch{}$t(".tutorial-share").textContent="Copy link";}}};
     $t(".tutorial-youtube").onclick=()=>{const url=entries[currentIndex]?.url;if(url)window.open(url,"_blank","noopener,noreferrer");};
     $t(".tutorial-downloader").onclick=()=>{
