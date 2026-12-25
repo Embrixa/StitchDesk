@@ -3662,13 +3662,13 @@ const $ = id => document.getElementById(id);
         const name=panel.querySelector("[data-new-course-name]").value.trim();if(!name){alert("Course name enter karo.");return;}
         let id=tutorialSlug(name);if(softwareData.some(s=>s.id===id)){let n=2;while(softwareData.some(s=>s.id===id+"-"+n))n++;id=id+"-"+n;}
         softwareData.push({id,name,category:panel.querySelector("[data-new-course-category]").value,icon:"",description:panel.querySelector("[data-new-course-description]").value.trim(),thumbnail:panel.querySelector("[data-new-course-thumbnail]")?.value.trim()||"",tutorials:[],versions:[]});
-        if(saveTutorialLibraryLocally()){renderLibrary();buildUniversalTutorialIndex();renderTutorialLibraryManager(panel,id,"");}
+        if(commitManagerState(managerSnapshotBefore)){renderLibrary();buildUniversalTutorialIndex();renderTutorialLibraryManager(panel,id,"");}
       });
       panel.querySelector("[data-add-playlist]").addEventListener("click",()=>{
         const name=panel.querySelector("[data-new-playlist]").value.trim();if(!course||!name){alert("Course select karo aur playlist name enter karo.");return;}
         if(course.versions.some(v=>v.version.toLowerCase()===name.toLowerCase())){alert("Ye playlist pehle se hai.");return;}
         course.versions.push({version:name,thumbnail:panel.querySelector("[data-new-playlist-thumbnail]")?.value.trim()||"",platform:"",architecture:"",releaseDate:"",courseNotes:"",resources:[],tutorials:[],files:[],shortcutFiles:[]});
-        if(saveTutorialLibraryLocally()){renderLibrary();buildUniversalTutorialIndex();renderTutorialLibraryManager(panel,course.id,name);}
+        if(commitManagerState(managerSnapshotBefore)){renderLibrary();buildUniversalTutorialIndex();renderTutorialLibraryManager(panel,course.id,name);}
       });
       const addVideo=panel.querySelector("[data-add-video]");
       let editingVideoIndex=null;
@@ -3742,11 +3742,11 @@ const $ = id => document.getElementById(id);
       }));
       const deletePlaylist=panel.querySelector("[data-delete-playlist]");
       if(deletePlaylist)deletePlaylist.addEventListener("click",()=>{
-        if(!confirm("Playlist aur uske video/resource records delete karne hain?"))return;course.versions=course.versions.filter(v=>v!==version);if(saveTutorialLibraryLocally()){renderLibrary();buildUniversalTutorialIndex();renderTutorialLibraryManager(panel,course.id,"");}
+        if(!confirm("Playlist aur uske video/resource records delete karne hain?"))return;course.versions=course.versions.filter(v=>v!==version);if(commitManagerState(managerSnapshotBefore)){renderLibrary();buildUniversalTutorialIndex();renderTutorialLibraryManager(panel,course.id,"");}
       });
       const deleteCourse=panel.querySelector("[data-delete-course]");
       if(deleteCourse)deleteCourse.addEventListener("click",()=>{
-        if(!confirm("Course aur uski sabhi playlists delete karni hain?"))return;softwareData=softwareData.filter(s=>s!==course);if(saveTutorialLibraryLocally()){renderLibrary();buildUniversalTutorialIndex();renderTutorialLibraryManager(panel,softwareData[0]?.id,"");}
+        if(!confirm("Course aur uski sabhi playlists delete karni hain?"))return;softwareData=softwareData.filter(s=>s!==course);if(commitManagerState(managerSnapshotBefore)){renderLibrary();buildUniversalTutorialIndex();renderTutorialLibraryManager(panel,softwareData[0]?.id,"");}
       });
       panel.querySelector("[data-library-export]").addEventListener("click",()=>{const learningData={};for(const key of Object.keys(localStorage)){if(key.startsWith("stitchdesk-tutorial-progress-")||key.startsWith("stitchdesk-course-playlist-")||key.startsWith("stitchdesk-tutorial-setting-")||["stitchdesk-user-selected-course","stitchdesk-current-course-selection","stitchdesk-last-tutorial-session","stitchdesk-last-tutorial-software","stitchdesk-tutorial-bookmarks","stitchdesk-tutorial-bookmark-sequence"].includes(key))learningData[key]=localStorage.getItem(key);}downloadTutorialJSON("stitchdesk-complete-tutorial-backup.json",{schema:"stitchdesk-tutorial-library",schemaVersion:1,exportedAt:new Date().toISOString(),software:softwareData,learningData});});
       const importButton=panel.querySelector("[data-library-import]"),fileInput=panel.querySelector("[data-library-file]");
