@@ -2724,7 +2724,13 @@ const $ = id => document.getElementById(id);
         const progressKey="stitchdesk-tutorial-progress-"+software.id+"-"+version.version;
         let completed=[],bookmarks=[],history=[],qa=[],watch={};
         try{completed=JSON.parse(localStorage.getItem(progressKey)||"[]")||[];}catch{}
-        try{bookmarks=JSON.parse(localStorage.getItem(progressKey+"-bookmarks")||"[]")||[];}catch{}
+        try{
+          const rawRegistry=localStorage.getItem("stitchdesk-tutorial-bookmarks");
+          if(rawRegistry!==null){
+            const registry=JSON.parse(rawRegistry);
+            bookmarks=Array.isArray(registry)?registry.filter(record=>String(record.softwareId)===String(software.id)&&String(record.version)===String(version.version)).map(record=>Number(record.index)).filter(Number.isInteger):[];
+          }else bookmarks=JSON.parse(localStorage.getItem(progressKey+"-bookmarks")||"[]")||[];
+        }catch{bookmarks=[];}
         try{history=JSON.parse(localStorage.getItem(progressKey+"-history")||"[]")||[];}catch{}
         try{qa=JSON.parse(localStorage.getItem(progressKey+"-qa")||"[]")||[];}catch{}
         try{watch=JSON.parse(localStorage.getItem(progressKey+"-watch-progress")||"{}")||{};}catch{}
@@ -3081,6 +3087,7 @@ const $ = id => document.getElementById(id);
       if(activeDetail==="bookmarks")renderDetail("bookmarks");
       const globalBookmarksTab=tutorialOverlay.querySelector('[data-rail="bookmarks"]');
       if(globalBookmarksTab?.classList.contains("active"))renderRailPage("bookmarks");
+      if(typeof buildUniversalTutorialIndex==="function")buildUniversalTutorialIndex();
     };
     $t(".tutorial-share").onclick=async()=>{const url=entries[currentIndex]?.url||location.href;try{if(navigator.share){await navigator.share({title:titleOf(entries[currentIndex]),url});}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);$t(".tutorial-share").textContent="✓ Copied";}else{window.prompt("Copy this tutorial link:",url);}}catch(error){if(error?.name!=="AbortError"){try{window.prompt("Copy this tutorial link:",url);}catch{}$t(".tutorial-share").textContent="Copy link";}}};
     $t(".tutorial-youtube").onclick=()=>{const url=entries[currentIndex]?.url;if(url)window.open(url,"_blank","noopener,noreferrer");};
