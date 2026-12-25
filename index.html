@@ -3619,7 +3619,7 @@ const $ = id => document.getElementById(id);
       '<details class="tlm-add-course"><summary>＋ Add a new software course</summary><div class="tlm-form-grid"><label>Course name<input data-new-course-name placeholder="Example: Tajima DG"></label><label>Category<select data-new-course-category><option value="digitizing">Digitizing</option><option value="graphics">Graphics</option><option value="viewer">Viewer</option><option value="utility">Utilities</option><option value="other">Other</option></select></label><label class="tlm-wide">Short description<textarea data-new-course-description rows="2" placeholder="What will this course teach?"></textarea></label><label class="tlm-wide">Course cover image URL <small>Optional</small><input data-new-course-thumbnail type="url" placeholder="https://..."></label></div><button type="button" data-add-course class="tlm-primary">Create course</button></details></section>'+
       '<section class="tlm-card tlm-step"><div class="tlm-step-title"><span class="tlm-step-no">2</span><div><h3>Playlist manage karo</h3><p>Har playlist ek software version ya course module ho sakti hai.</p></div></div>'+(course?'<div class="tlm-current tlm-current-playlist"><span><b>'+(version?esc(version.version):'No playlist selected')+'</b><small>'+(version?(version.tutorials||[]).length+' videos · '+(version.resources||[]).length+' resources':'Create your first playlist below')+'</small></span>'+(version?'<span class="tlm-row-actions"><button type="button" data-edit-playlist class="tlm-secondary">Rename</button><button type="button" data-duplicate-playlist class="tlm-secondary">Copy</button><button type="button" data-playlist-up class="tlm-secondary" '+(versions.indexOf(version)===0?"disabled":"")+' aria-label="Move playlist up">↑</button><button type="button" data-playlist-down class="tlm-secondary" '+(versions.indexOf(version)===versions.length-1?"disabled":"")+' aria-label="Move playlist down">↓</button><button type="button" data-delete-playlist class="tlm-danger">Delete playlist</button></span>':'')+'</div>':'<p class="tlm-empty">Playlist add karne se pehle course select karo.</p>')+
       '<div class="tlm-inline-form"><label>New playlist name<input data-new-playlist placeholder="Example: 2.5 or Beginner course"></label><label>Playlist cover image URL <small>Optional</small><input data-new-playlist-thumbnail type="url" placeholder="https://..."></label><button type="button" data-add-playlist class="tlm-primary">＋ Create playlist</button></div></section>'+
-      (course&&version?'<section class="tlm-card tlm-step"><div class="tlm-step-title"><span class="tlm-step-no">3</span><div><h3>Video lessons add karo</h3><p>Title aur video URL required hain. Baaki details optional hain.</p></div></div><div class="tlm-form-grid"><label class="tlm-wide">Video title <em>Required</em><input data-video-title placeholder="Example: Class 01 - Introduction"></label><label class="tlm-wide">YouTube / video URL <em>Required</em><input data-video-url type="url" placeholder="Paste full video link"></label><label>Thumbnail URL <small>Optional</small><input data-video-thumbnail type="url" placeholder="https://..."></label><label>Duration <small>Optional</small><input data-video-duration placeholder="10:25"></label><label class="tlm-wide">Lesson description <small>Optional</small><textarea data-video-description rows="2" placeholder="Is video mein kya sikhaya jayega?"></textarea></label><label>Instructor / channel <small>Optional</small><input data-video-channel placeholder="Instructor name"></label><label>Difficulty<select data-video-difficulty><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><label class="tlm-wide">Chapters / timestamps <small>Optional, one per line</small><textarea data-video-chapters rows="3" placeholder="00:00 Introduction&#10;02:15 Tools overview"></textarea></label></div><button type="button" data-add-video class="tlm-primary">＋ Add video to playlist</button><div class="tlm-list-heading"><b>Playlist videos</b><span>'+ (version.tutorials||[]).length +' total</span></div><input type="search" class="tlm-live-search" data-manager-video-search placeholder="Search this playlist..." aria-label="Search videos in this playlist"><div class="tlm-list" data-manager-video-list>'+(videoRows||'<p class="tlm-empty">Abhi koi video nahi. Upar details bharke add karo.</p>')+'</div></section>'+
+      (course&&version?'<section class="tlm-card tlm-step"><div class="tlm-step-title"><span class="tlm-step-no">3</span><div><h3>Video lessons add karo</h3><p>Title aur video URL required hain. Baaki details optional hain.</p></div></div><div class="tlm-form-grid"><label class="tlm-wide">Video title <small>Optional · YouTube link se auto-fill hoga</small><input data-video-title placeholder="Blank chhodo, YouTube title automatically aa jayega"></label><label class="tlm-wide">YouTube / video URL <em>Required</em><input data-video-url type="url" placeholder="Paste full video link"></label><label>Thumbnail URL <small>Optional</small><input data-video-thumbnail type="url" placeholder="https://..."></label><label>Duration <small>Optional</small><input data-video-duration placeholder="10:25"></label><label class="tlm-wide">Lesson description <small>Optional</small><textarea data-video-description rows="2" placeholder="Is video mein kya sikhaya jayega?"></textarea></label><label>Instructor / channel <small>Optional</small><input data-video-channel placeholder="Instructor name"></label><label>Difficulty<select data-video-difficulty><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><label class="tlm-wide">Chapters / timestamps <small>Optional, one per line</small><textarea data-video-chapters rows="3" placeholder="00:00 Introduction&#10;02:15 Tools overview"></textarea></label></div><button type="button" data-add-video class="tlm-primary">＋ Add video to playlist</button><div class="tlm-list-heading"><b>Playlist videos</b><span>'+ (version.tutorials||[]).length +' total</span></div><input type="search" class="tlm-live-search" data-manager-video-search placeholder="Search this playlist..." aria-label="Search videos in this playlist"><div class="tlm-list" data-manager-video-list>'+(videoRows||'<p class="tlm-empty">Abhi koi video nahi. Upar details bharke add karo.</p>')+'</div></section>'+
       '<section class="tlm-card tlm-step"><div class="tlm-step-title"><span class="tlm-step-no">4</span><div><h3>Playlist notes</h3><p>Is playlist ke notes yahan save honge.</p></div></div><label class="tlm-block-label">Course notes<textarea data-course-notes rows="5" placeholder="Write your lesson or course notes here...">'+esc(version.courseNotes||"")+'</textarea></label><button type="button" data-save-course-notes class="tlm-primary">Save notes</button></section>'+
       '<section class="tlm-card tlm-step"><div class="tlm-step-title"><span class="tlm-step-no">5</span><div><h3>Resources & downloads</h3><p>PDF, files, reference links aur downloads add karo.</p></div></div><div class="tlm-inline-form"><label>Resource name<input data-resource-name placeholder="Example: Practice worksheet PDF"></label><label>Resource URL<input data-resource-url type="url" placeholder="Paste download or website link"></label><button type="button" data-add-resource class="tlm-primary">＋ Add resource</button></div><input type="search" class="tlm-live-search" data-manager-resource-search placeholder="Search resources..." aria-label="Search playlist resources"><div class="tlm-list" data-manager-resource-list>'+(resourceRows||'<p class="tlm-empty">Abhi koi extra resource add nahi hua.</p>')+'</div></section>':
       '<section class="tlm-card"><p class="tlm-empty">Step 1 mein course aur Step 2 mein playlist create/select karo. Uske baad video, notes aur resources ke options khul jayenge.</p></section>')+
@@ -3709,9 +3709,53 @@ const $ = id => document.getElementById(id);
       const videoFields={title:panel.querySelector("[data-video-title]"),url:panel.querySelector("[data-video-url]"),thumbnail:panel.querySelector("[data-video-thumbnail]"),duration:panel.querySelector("[data-video-duration]"),description:panel.querySelector("[data-video-description]"),channel:panel.querySelector("[data-video-channel]"),difficulty:panel.querySelector("[data-video-difficulty]"),chapters:panel.querySelector("[data-video-chapters]")};
       const parseChapters=value=>value.split(/\\r?\\n/).map(line=>line.trim()).filter(Boolean).map(line=>{const match=line.match(/^(\\d{1,2}:\\d{2}(?::\\d{2})?)\\s+(.+)$/);return match?{timestamp:match[1],title:match[2]}:{timestamp:"",title:line};});
       const buildVideo=()=>({title:videoFields.title.value.trim(),url:videoFields.url.value.trim(),thumbnail:videoFields.thumbnail.value.trim(),duration:videoFields.duration.value.trim(),description:videoFields.description.value.trim(),channel:videoFields.channel.value.trim(),difficulty:videoFields.difficulty.value,lessonType:"Video lesson",chapters:parseChapters(videoFields.chapters.value)});
-      if(addVideo)addVideo.addEventListener("click",()=>{
-        const video=buildVideo();if(!video.title||!video.url){alert("Video title aur URL dono required hain.");return;}
+      const fetchVideoMetadata=async url=>{
+        const parsed=new URL(url);
+        const isYouTube=/((^|\\.)youtube\\.com$|(^|\\.)youtu\\.be$)/i.test(parsed.hostname);
+        if(!isYouTube)return null;
+        const endpoints=[
+          "https://www.youtube.com/oembed?url="+encodeURIComponent(url)+"&format=json",
+          "https://noembed.com/embed?url="+encodeURIComponent(url)
+        ];
+        for(const endpoint of endpoints){
+          try{const response=await fetch(endpoint,{headers:{Accept:"application/json"}});if(!response.ok)continue;const data=await response.json();if(data&&data.title)return data;}catch(error){console.warn("Video title lookup failed:",error);}
+        }
+        return null;
+      };
+      let metadataLookupRunning=false;
+      const autoFillVideoMetadata=async()=>{
+        const url=videoFields.url.value.trim();
+        if(videoFields.title.value.trim()||!url||metadataLookupRunning)return;
+        try{const parsed=new URL(url);if(!["http:","https:"].includes(parsed.protocol))return;}catch{return;}
+        metadataLookupRunning=true;
+        try{
+          const metadata=await fetchVideoMetadata(url);
+          if(metadata){
+            if(!videoFields.title.value.trim())videoFields.title.value=metadata.title||"";
+            if(videoFields.channel&&!videoFields.channel.value.trim())videoFields.channel.value=metadata.author_name||"";
+            if(videoFields.thumbnail&&!videoFields.thumbnail.value.trim())videoFields.thumbnail.value=metadata.thumbnail_url||"";
+            showManagerToast("✓ YouTube video details auto-filled");
+          }
+        }finally{metadataLookupRunning=false;}
+      };
+      if(videoFields.url)videoFields.url.addEventListener("blur",autoFillVideoMetadata);
+      if(addVideo)addVideo.addEventListener("click",async()=>{
+        const video=buildVideo();
+        if(!video.url){alert("Video URL required hai.");return;}
         try{const parsed=new URL(video.url);if(!["http:","https:"].includes(parsed.protocol))throw new Error();}catch{alert("Valid http/https video URL enter karo.");return;}
+        if(!video.title){
+          addVideo.disabled=true;addVideo.textContent="Fetching YouTube title...";
+          try{
+            const metadata=await fetchVideoMetadata(video.url);
+            if(metadata){
+              video.title=metadata.title||"";
+              videoFields.title.value=video.title;
+              if(!video.channel&&metadata.author_name){video.channel=metadata.author_name;videoFields.channel.value=video.channel;}
+              if(!video.thumbnail&&metadata.thumbnail_url){video.thumbnail=metadata.thumbnail_url;videoFields.thumbnail.value=video.thumbnail;}
+            }
+          }finally{addVideo.disabled=false;addVideo.textContent=editingVideoIndex!==null?"Save video changes":"＋ Add video to playlist";}
+          if(!video.title){alert("YouTube title fetch nahi hua. Title manually enter karo ya video URL check karo.");return;}
+        }
         if(editingVideoIndex!==null){version.tutorials[editingVideoIndex]=video;editingVideoIndex=null;addVideo.textContent="＋ Add video to playlist";}
         else version.tutorials.push(video);
         rerender();
