@@ -3442,7 +3442,7 @@ const $ = id => document.getElementById(id);
       if(addVideo)addVideo.addEventListener("click",()=>{
         const video=buildVideo();if(!video.title||!video.url){alert("Video title aur URL dono required hain.");return;}
         try{const parsed=new URL(video.url);if(!["http:","https:"].includes(parsed.protocol))throw new Error();}catch{alert("Valid http/https video URL enter karo.");return;}
-        if(editingVideoIndex!==null){version.tutorials[editingVideoIndex]=video;editingVideoIndex=null;addVideo.textContent="＋ Add video to playlist";}
+        if(editingVideoIndex!==null){const destinationName=prompt("Save this lesson in which playlist?\\n"+versions.map(v=>v.version).join("\\n"),version.version);if(destinationName===null)return;const destination=versions.find(v=>String(v.version).toLowerCase()===destinationName.trim().toLowerCase());if(!destination){alert("Playlist name match nahi hua. Lesson current playlist mein hi rahega.");return;}if(destination!==version){version.tutorials.splice(editingVideoIndex,1);destination.tutorials=destination.tutorials||[];destination.tutorials.push(video);}else version.tutorials[editingVideoIndex]=video;editingVideoIndex=null;addVideo.textContent="＋ Add video to playlist";}
         else version.tutorials.push(video);
         rerender();
       });
