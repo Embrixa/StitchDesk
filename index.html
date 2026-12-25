@@ -2994,7 +2994,7 @@ const $ = id => document.getElementById(id);
   function youtubeId(url){
     try{const u=new URL(url);if(u.hostname.includes("youtu.be"))return u.pathname.slice(1).split("/")[0];return u.searchParams.get("v")||((u.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)||[])[1]||"");}catch{return "";}
   }
-  function openTutorials(software,version,initialIndex=null){
+  function openTutorials(software,version,initialIndex=null,restorePaused=false){
     const readTutorialSetting=(name,fallback)=>{try{const value=JSON.parse(localStorage.getItem("stitchdesk-tutorial-setting-"+name)||"null");return value==null?fallback:value;}catch{return fallback;}};
     try{const selection={softwareId:String(software.id),version:String(version.version),savedAt:Date.now()};localStorage.setItem("stitchdesk-current-course-selection",JSON.stringify(selection));localStorage.setItem("stitchdesk-last-tutorial-session",JSON.stringify(selection));localStorage.setItem("stitchdesk-last-tutorial-software",String(software.id));}catch{}
     const entries=[...(software.tutorials||[]),...(version.tutorials||[])];
@@ -3556,7 +3556,7 @@ const $ = id => document.getElementById(id);
     }
     tutorialOverlay.querySelectorAll("[data-rail]").forEach(button=>button.addEventListener("click",()=>{const target=button.dataset.rail;tutorialOverlay.querySelectorAll("[data-rail]").forEach(b=>b.classList.toggle("active",b===button));if(target==="tutorials"){renderSideTab("playlist");return;}if(target==="bookmarks"||target==="history"){renderRailPage(target);return;}renderRailPage(target);}));$t(".tutorial-view-details").onclick=()=>{const overview=$t(".tutorial-course-overview");overview.classList.toggle("is-expanded");$t(".tutorial-view-details").textContent=overview.classList.contains("is-expanded")?"Show Less ↑":"View Details ↗";overview.scrollIntoView({behavior:"smooth",block:"nearest"});};const startTab=readTutorialSetting("default-tab","videos");if(startTab==="videos")renderSideTab("videos");else if(startTab==="tutorials")renderSideTab("playlist");else{tutorialOverlay.querySelectorAll("[data-rail]").forEach(b=>b.classList.toggle("active",b.dataset.rail===startTab));renderRailPage(startTab);}renderPlaylist();renderDetail("about");
     fetchAutomaticYouTubeTitles();
-    if(entries.length){const startIndex=Number.isInteger(initialIndex)&&initialIndex>=0&&initialIndex<entries.length?initialIndex:(Number.isInteger(savedWatch.index)&&savedWatch.index>=0&&savedWatch.index<entries.length?savedWatch.index:0);selectVideo(startIndex,readTutorialSetting("autoplay",false)!==false);}else{updateProgress();$t(".tutorial-current-title").textContent="No tutorial videos added";[".tutorial-prev",".tutorial-next",".tutorial-complete",".tutorial-save",".tutorial-share",".tutorial-youtube",".tutorial-pip"].forEach(selector=>{$t(selector).disabled=true;});}
+    if(entries.length){const startIndex=Number.isInteger(initialIndex)&&initialIndex>=0&&initialIndex<entries.length?initialIndex:(Number.isInteger(savedWatch.index)&&savedWatch.index>=0&&savedWatch.index<entries.length?savedWatch.index:0);selectVideo(startIndex,!restorePaused&&readTutorialSetting("autoplay",false)!==false);}else{updateProgress();$t(".tutorial-current-title").textContent="No tutorial videos added";[".tutorial-prev",".tutorial-next",".tutorial-complete",".tutorial-save",".tutorial-share",".tutorial-youtube",".tutorial-pip"].forEach(selector=>{$t(selector).disabled=true;});}
   }
   tutorialOverlay.querySelector(".tutorial-close").addEventListener("click",()=>closeTutorialOverlay());
   tutorialOverlay.addEventListener("click",event=>{if(event.target===tutorialOverlay)closeTutorialOverlay();});
@@ -3619,7 +3619,7 @@ const $ = id => document.getElementById(id);
              const selectedVersion=selectedSoftware?.versions?.find(item=>String(item.version)===String(current?.version))
                ||selectedSoftware?.versions?.find(item=>!String(item.version||"").toLowerCase().includes("related"));
              if(!selectedSoftware||!selectedVersion)return;
-             openTutorials(selectedSoftware,selectedVersion);
+             openTutorials(selectedSoftware,selectedVersion,null,true);
              const card=grid.querySelector('.library-software[data-software-index="'+softwareData.indexOf(selectedSoftware)+'"]');
              if(card)card.open=true;
            };
