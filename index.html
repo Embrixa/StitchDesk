@@ -8437,7 +8437,9 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     courseButton.type="button";courseButton.className="sd-course-tile";
     courseButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg><span>Course</span>';
     courseButton.addEventListener("click",()=>layout.querySelector('[data-rail="courses"]')?.click());
-    sideTabs.insertBefore(courseButton,sideTabs.firstChild);
+    // Keep Course as a first-class tile in the course navigation row.
+    // It must not be inserted into the legacy side-tab nav, which is hidden on rail views.
+    courseNav.insertBefore(courseButton,sideTabs);
     state.courseButton=courseButton;
     markerMove(detailTabs,detailWrap,null,state.records);
     markerMove(detailPanel,detailWrap,null,state.records);
@@ -8913,6 +8915,23 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
  html body .tutorial-overlay:not([hidden]) .tutorial-item-copy small{color:#aaa4b3!important}
  html body .tutorial-overlay:not([hidden]) .sd-mobile-up-next{display:block!important;margin:12px!important;padding:13px!important;border:1px solid #55406a!important;border-radius:15px!important;background:#191620!important}
  html body .tutorial-overlay:not([hidden]) .sd-mobile-up-next-heading{font-size:15px!important;color:#fff!important}
+}
+</style>
+
+<style id="stitchdesk-mobile-course-tile-fix-v1">
+@media(max-width:760px){
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-course-nav{display:block!important}
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-course-nav>.sd-course-tile{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:7px!important;width:100%!important;height:72px!important;min-height:72px!important;
+  padding:6px 2px!important;border:1px solid #c58bfa!important;border-radius:13px!important;
+  background:linear-gradient(145deg,#d7a2ff,#ae72e9)!important;color:#21142b!important;
+  font-size:10px!important;font-weight:700!important;white-space:normal!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-course-nav>.sd-course-tile svg{display:block!important;width:22px!important;height:22px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important}
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-course-nav>.tutorial-side-tabs{display:contents!important}
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-course-nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:7px!important}
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-course-nav-heading{grid-column:1/-1!important}
 }
 </style>
 </body></html>
