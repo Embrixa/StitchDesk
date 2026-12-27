@@ -8292,6 +8292,7 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     const state=mobileState;
     state.viewObserver?.disconnect();
     state.listObserver?.disconnect();
+    if(state.sideTabClick)state.records.find(record=>record.node.classList?.contains("tutorial-side-tabs"))?.node.removeEventListener("click",state.sideTabClick);
     if(state.fabResize)window.removeEventListener("resize",state.fabResize);
     if(state.playerResize)window.removeEventListener("resize",state.playerResize);
     if(state.fullscreenChange)document.removeEventListener("fullscreenchange",state.fullscreenChange);
@@ -8447,11 +8448,12 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
       syncLessonMeta();
       const active=playlist.querySelector(".tutorial-item.active");
       const next=active?.nextElementSibling;
+      const selectedTab=sideTabs.querySelector("[data-side-tab].active")?.dataset.sideTab;
       const target=upNext.querySelector(".sd-mobile-up-next-card");
       const thumb=next?.querySelector(".tutorial-thumb");
       const image=thumb?.tagName==="IMG"?thumb.getAttribute("src"):"";
       const title=next?.querySelector(".tutorial-item-copy b")?.textContent?.trim()||"No next lesson";
-      upNext.hidden=!next||!next.matches(".tutorial-item");
+      upNext.hidden=player.hidden||selectedTab!=="videos"||!next||!next.matches(".tutorial-item");
       upNext.querySelector(".sd-mobile-up-next-copy b").textContent=title;
       upNext.querySelector(".sd-mobile-up-next-thumb").style.backgroundImage=image?'url("'+image.replace(/["\\]/g,"")+'")':"none";
       target.disabled=!next;
@@ -8663,6 +8665,9 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     const viewObserver=new MutationObserver(()=>{syncMobileSections();syncUpNext();});
     viewObserver.observe(player,{attributes:true,attributeFilter:["hidden"]});
     viewObserver.observe(sideTabs,{attributes:true,attributeFilter:["hidden"]});
+    const sideTabClick=()=>requestAnimationFrame(syncUpNext);
+    sideTabs.addEventListener("click",sideTabClick);
+    state.sideTabClick=sideTabClick;
     const listObserver=new MutationObserver(syncUpNext);
     listObserver.observe(playlist.querySelector(".tutorial-items"),{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
     state.viewObserver=viewObserver;
@@ -8803,6 +8808,11 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
   html body .tutorial-overlay:not([hidden]) .tutorial-meta-row>span{min-width:0!important;padding:11px!important;border:1px solid #4a3d56!important;border-radius:12px!important;background:#211d26!important;color:#f2e9fa!important;font-size:11px!important}
   html body .tutorial-overlay:not([hidden]) .tutorial-complete{grid-column:1/-1!important;width:100%!important;margin:0!important;padding:14px!important;border:0!important;border-radius:13px!important;background:#d2a0ff!important;color:#271634!important;font-size:13px!important}
   html body .tutorial-overlay:not([hidden]) .tutorial-layout{display:flex!important;flex-direction:column!important;overflow:visible!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-side-content:not([hidden]){display:block!important;width:100%!important;min-width:0!important;max-width:none!important;overflow:visible!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-side-content .tutorial-library-page{width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;overscroll-behavior:unset!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-side-content .tutorial-home-course-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-side-content .tutorial-home-course{width:100%!important;min-width:0!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-side-content .tutorial-home-page{overflow:visible!important;max-height:none!important}
   html body .tutorial-overlay:not([hidden]) .tutorial-playlist{padding:14px 13px!important;border:0!important;background:#0b0911!important}
   html body .tutorial-overlay:not([hidden]) .tutorial-search-row{gap:8px!important;margin:10px 0!important}
   html body .tutorial-overlay:not([hidden]) .tutorial-search{display:block!important;min-height:44px!important;padding:0 14px!important;border:1px solid #493d55!important;border-radius:24px!important;background:#1c1922!important;color:#fff!important;font-size:13px!important}
