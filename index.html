@@ -8087,7 +8087,7 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
   }
   html body .tutorial-overlay:not([hidden]) .sd-mobile-float-toggle{
     border:1px solid #a77bd4!important;background:#2a2038!important;color:#e0c5ff!important;
-    font:600 12px inherit!important;cursor:pointer!important;
+    font-family:inherit!important;font-size:12px!important;font-weight:600!important;cursor:pointer!important;
   }
   html body .tutorial-overlay:not([hidden]) .sd-mobile-float-toggle[aria-pressed="true"]{
     background:#c69aff!important;color:#21152f!important;border-color:#c69aff!important;
@@ -8466,8 +8466,8 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     resizeHandle.addEventListener("pointermove",event=>{
       if(!resize||!floating)return;
       const dx=event.clientX-resize.x,dy=event.clientY-resize.y;
-      const next=Math.max(resize.width+dx,resize.width+(dy*16/9));
-      applyWidth(next);clampPosition();
+      const delta=Math.abs(dx)>=Math.abs(dy*16/9)?dx:dy*16/9;
+      applyWidth(resize.width+delta);clampPosition();
     });
     const stopResize=()=>{if(resize){resize=null;persist();}};
     resizeHandle.addEventListener("pointerup",stopResize);
