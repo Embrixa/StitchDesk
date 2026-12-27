@@ -8937,5 +8937,37 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     display:flex!important;
   }
 }
+
+/* Keep the mobile primary navigation in one consistent bottom position on every page. */
+@media(max-width:760px){
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-app-rail,
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-app-rail{
+    display:flex!important;
+    position:fixed!important;
+    inset:auto 0 0 0!important;
+    top:auto!important;
+    z-index:10000!important;
+    width:100%!important;
+    height:calc(66px + env(safe-area-inset-bottom))!important;
+    min-height:66px!important;
+    max-height:calc(66px + env(safe-area-inset-bottom))!important;
+    flex:0 0 auto!important;
+    flex-direction:row!important;
+    align-items:center!important;
+    justify-content:space-around!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;
+    box-sizing:border-box!important;
+    background:#15141b!important;
+    border-top:1px solid #40364b!important;
+    border-right:0!important;
+    box-shadow:0 -8px 24px #0006!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page,
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page){
+    padding-bottom:calc(76px + env(safe-area-inset-bottom))!important;
+  }
+}
 </style>
 </body></html>
