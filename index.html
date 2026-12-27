@@ -9220,5 +9220,43 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     z-index:10020!important;
   }
 }
+
+/* Mobile: one shared scroll viewport for playlist and lesson details.
+   Player/details expand naturally like playlist content, never scroll internally. */
+@media screen and (max-width:760px){
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll{
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior-y:contain!important;
+    touch-action:pan-y!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-player,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-player:not([hidden]),
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-detail-panel,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-meta-row,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-detail-tabs{
+    position:relative!important;
+    flex:0 0 auto!important;
+    width:100%!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+    overscroll-behavior:auto!important;
+    contain:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-detail-tabs{
+    display:flex!important;
+    flex-direction:row!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    flex-wrap:nowrap!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-video{
+    flex:0 0 auto!important;
+    overflow:hidden!important;
+  }
+}
 </style>
 </body></html>
