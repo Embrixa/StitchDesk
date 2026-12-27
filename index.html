@@ -3980,6 +3980,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
     tutorialOverlay.classList.remove("tutorial-soft-hidden");
     tutorialOverlay.dataset.initialized="false";
     tutorialOverlay.querySelector(".tutorial-video").innerHTML="";
+    window.__stitchdeskMobileTutorialRestore?.();
     restoreMobileTutorialLayout();
     document.documentElement.classList.remove("tutorial-open");
     document.body.style.overflow="";
@@ -8269,5 +8270,527 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
 }
 
 </style>
+
+
+<style id="stitchdesk-mobile-redesign-v1">
+/* Mobile-only redesign. Desktop rules and markup remain unchanged. */
+@media (max-width:760px){
+  html body .tutorial-overlay:not([hidden]){
+    position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;
+    max-height:100dvh!important;padding:0!important;margin:0!important;display:flex!important;
+    align-items:stretch!important;justify-content:stretch!important;overflow:hidden!important;
+    overscroll-behavior:none!important;background:#0e0f14!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-shell{
+    display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+    width:100%!important;height:100%!important;max-width:none!important;max-height:100%!important;
+    min-width:0!important;min-height:0!important;margin:0!important;padding:0!important;
+    border:0!important;border-radius:0!important;overflow:hidden!important;background:#0e0f14!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-top{display:none!important}
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-header{
+    position:relative!important;z-index:4!important;display:flex!important;flex:0 0 52px!important;
+    align-items:center!important;justify-content:space-between!important;gap:8px!important;
+    min-height:52px!important;height:52px!important;padding:5px 12px!important;
+    background:#121219!important;border-bottom:1px solid #302a39!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-header .tutorial-brand{
+    display:flex!important;align-items:center!important;gap:9px!important;min-width:0!important;
+    padding:0!important;margin:0!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-header .tutorial-brand-icon{
+    width:34px!important;height:34px!important;min-width:34px!important;border-radius:10px!important;
+    display:grid!important;place-items:center!important;font-size:17px!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-header .tutorial-heading{
+    font-size:13px!important;line-height:1.2!important;white-space:nowrap!important;
+    overflow:hidden!important;text-overflow:ellipsis!important;margin:0!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-header .tutorial-subheading{
+    font-size:10px!important;line-height:1.2!important;white-space:nowrap!important;
+    overflow:hidden!important;text-overflow:ellipsis!important;margin:2px 0 0!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-header .tutorial-close{
+    flex:0 0 36px!important;width:36px!important;height:36px!important;padding:0!important;
+    border-radius:11px!important;font-size:0!important;display:grid!important;place-items:center!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-header .tutorial-close::after{
+    content:"×";font-size:24px!important;line-height:1!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage{
+    position:relative!important;display:block!important;flex:0 0 auto!important;
+    width:100%!important;height:auto!important;aspect-ratio:16/9!important;
+    max-height:36dvh!important;min-height:0!important;margin:0!important;padding:0!important;
+    overflow:hidden!important;border:0!important;border-radius:0!important;background:#050508!important;
+    touch-action:pan-y!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage .tutorial-video{
+    position:relative!important;display:block!important;width:100%!important;height:100%!important;
+    max-width:none!important;max-height:none!important;aspect-ratio:auto!important;
+    margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage .tutorial-video iframe{
+    display:block!important;width:100%!important;height:100%!important;border:0!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll{
+    position:relative!important;display:block!important;flex:1 1 0px!important;
+    width:100%!important;height:auto!important;min-width:0!important;min-height:0!important;
+    max-height:none!important;margin:0!important;padding:0 0 calc(18px + env(safe-area-inset-bottom))!important;
+    overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;
+    overscroll-behavior-y:contain!important;touch-action:pan-y!important;scroll-behavior:auto!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-lesson-head{
+    display:flex!important;align-items:center!important;gap:9px!important;
+    padding:12px 14px 8px!important;background:#0e0f14!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-lesson-head .tutorial-player-heading{
+    display:flex!important;align-items:flex-start!important;gap:8px!important;
+    width:100%!important;min-width:0!important;margin:0!important;padding:0!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-lesson-head .tutorial-number{
+    flex:0 0 auto!important;margin-top:2px!important;padding:4px 7px!important;
+    border-radius:7px!important;background:#2a2038!important;color:#d7b7ff!important;font-size:11px!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-lesson-head .tutorial-current-title{
+    flex:1 1 auto!important;min-width:0!important;margin:0!important;
+    color:#f5f2fa!important;font-size:16px!important;line-height:1.35!important;
+    font-weight:750!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;
+    -webkit-line-clamp:2!important;overflow:hidden!important;overflow-wrap:anywhere!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-lesson-head .tutorial-next-prev{
+    flex:0 0 auto!important;display:flex!important;gap:4px!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-lesson-head .tutorial-next-prev button{
+    width:32px!important;height:32px!important;padding:0!important;border-radius:9px!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-controls{
+    display:block!important;padding:5px 14px 12px!important;background:#0e0f14!important;
+    border-bottom:1px solid #292631!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-controls .tutorial-progress{
+    display:block!important;width:100%!important;margin:0 0 9px!important;padding:0!important;
+    background:transparent!important;border:0!important;box-shadow:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-progress>div:first-child{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    gap:8px!important;font-size:11px!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-progress-track{
+    height:4px!important;margin-top:6px!important;border-radius:99px!important;overflow:hidden!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-controls .tutorial-actions{
+    display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:7px!important;
+    width:100%!important;max-width:100%!important;padding:0 0 3px!important;margin:0!important;
+    overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-controls .tutorial-actions::-webkit-scrollbar{display:none!important}
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-controls .tutorial-action,
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-controls .sd-mobile-float-toggle{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    flex:0 0 auto!important;min-height:38px!important;height:38px!important;
+    padding:0 12px!important;border-radius:11px!important;white-space:nowrap!important;
+    font-size:12px!important;line-height:1!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-float-toggle{
+    border:1px solid #a77bd4!important;background:#2a2038!important;color:#e0c5ff!important;
+    font:600 12px inherit!important;cursor:pointer!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-float-toggle[aria-pressed="true"]{
+    background:#c69aff!important;color:#21152f!important;border-color:#c69aff!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-float-sizebar{
+    display:none!important;align-items:center!important;gap:6px!important;
+    overflow-x:auto!important;padding:8px 0 1px!important;scrollbar-width:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-float-sizebar:not([hidden]){display:flex!important}
+  html body .tutorial-overlay:not([hidden]) .sd-float-sizebar button{
+    flex:0 0 auto!important;min-width:48px!important;height:30px!important;padding:0 9px!important;
+    border-radius:8px!important;border:1px solid #484052!important;background:#1c1a23!important;
+    color:#e5d9f2!important;font-size:10px!important;font-weight:650!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-float-sizebar button[aria-pressed="true"]{
+    background:#39264f!important;border-color:#c69aff!important;color:#e1c6ff!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    gap:0!important;width:100%!important;min-height:0!important;height:auto!important;
+    max-height:none!important;overflow:visible!important;border:0!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-app-rail{display:none!important}
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-course-nav{
+    display:block!important;width:100%!important;min-width:0!important;
+    padding:11px 12px 8px!important;background:#111118!important;
+    border-top:1px solid #282531!important;border-bottom:1px solid #282531!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-course-nav:has(.tutorial-side-tabs[hidden]){display:none!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-side-tabs{
+    display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:7px!important;
+    width:100%!important;max-width:100%!important;padding:0!important;margin:0!important;
+    overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-side-tabs::-webkit-scrollbar{display:none!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-side-tabs button{
+    flex:0 0 auto!important;min-height:38px!important;padding:0 13px!important;
+    border-radius:10px!important;font-size:12px!important;white-space:nowrap!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-detail-wrap{
+    display:block!important;padding:10px 12px 12px!important;background:#0e0f14!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-detail-tabs{
+    display:flex!important;flex-wrap:nowrap!important;gap:6px!important;width:100%!important;
+    overflow-x:auto!important;overflow-y:hidden!important;padding:0 0 8px!important;margin:0!important;
+    scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-detail-tabs::-webkit-scrollbar{display:none!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-detail-tabs button{
+    flex:0 0 auto!important;min-height:35px!important;padding:0 11px!important;
+    border-radius:9px!important;font-size:11px!important;white-space:nowrap!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-detail-panel{
+    display:block!important;min-width:0!important;width:100%!important;
+    margin:0!important;padding:12px!important;border:1px solid #302b39!important;
+    border-radius:13px!important;background:#171720!important;overflow:visible!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-meta-row{
+    display:flex!important;flex-wrap:wrap!important;gap:8px!important;
+    padding:10px 2px 0!important;margin:0!important;font-size:11px!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-meta-row .tutorial-complete{
+    min-height:38px!important;border-radius:10px!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-playlist{
+    display:flex!important;flex-direction:column!important;order:4!important;
+    width:100%!important;min-width:0!important;max-height:none!important;min-height:0!important;
+    padding:12px!important;margin:0!important;overflow:visible!important;
+    border:0!important;border-top:1px solid #302b39!important;background:#111118!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-player{display:none!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-search-row{
+    display:flex!important;align-items:center!important;gap:7px!important;
+    width:100%!important;margin:0 0 9px!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-search{
+    min-width:0!important;flex:1 1 auto!important;height:42px!important;
+    border-radius:11px!important;font-size:13px!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-course-summary{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    gap:8px!important;padding:5px 1px 9px!important;font-size:12px!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-items{
+    display:grid!important;flex:none!important;max-height:none!important;min-height:0!important;
+    height:auto!important;overflow:visible!important;gap:7px!important;padding:0!important;
+    align-content:start!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-item{
+    display:grid!important;grid-template-columns:26px minmax(88px,112px) minmax(0,1fr)!important;
+    gap:9px!important;align-items:center!important;min-height:78px!important;
+    padding:8px 28px 8px 7px!important;border-radius:12px!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-thumb-wrap{
+    width:100%!important;min-width:0!important;aspect-ratio:16/9!important;border-radius:8px!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-item b{
+    display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:3!important;
+    overflow:hidden!important;font-size:12px!important;line-height:1.35!important;overflow-wrap:anywhere!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-item small{font-size:10px!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-side-content{
+    display:block!important;min-width:0!important;max-height:none!important;overflow:visible!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage.sd-is-floating{
+    position:fixed!important;z-index:2147483000!important;left:var(--sd-float-left,auto)!important;
+    top:var(--sd-float-top,auto)!important;right:auto!important;bottom:auto!important;
+    width:var(--sd-float-width,62vw)!important;max-width:calc(100vw - 20px)!important;
+    max-height:none!important;aspect-ratio:16/9!important;height:auto!important;
+    border:1px solid #c49af8!important;border-radius:12px!important;
+    box-shadow:0 12px 42px #000b,0 0 0 1px #c49af855!important;
+    overflow:hidden!important;touch-action:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-floating-toolbar{
+    display:none!important;position:absolute!important;z-index:5!important;
+    top:0!important;left:0!important;right:0!important;height:30px!important;
+    align-items:center!important;justify-content:space-between!important;gap:6px!important;
+    padding:3px 5px!important;background:linear-gradient(#09080ddd,#09080d66)!important;
+    color:#fff!important;touch-action:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-is-floating .sd-floating-toolbar{display:flex!important}
+  html body .tutorial-overlay:not([hidden]) .sd-float-dragbar{
+    flex:1 1 auto!important;min-width:0!important;height:25px!important;
+    display:flex!important;align-items:center!important;padding-left:7px!important;
+    color:#fff!important;font-size:10px!important;font-weight:700!important;touch-action:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-float-restore{
+    flex:0 0 25px!important;width:25px!important;height:25px!important;padding:0!important;
+    border:1px solid #ffffff55!important;border-radius:7px!important;
+    background:#211a2cdd!important;color:#fff!important;font-size:15px!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-float-resize{
+    display:none!important;position:absolute!important;z-index:6!important;
+    right:0!important;bottom:0!important;width:30px!important;height:30px!important;
+    border:0!important;background:linear-gradient(135deg,transparent 48%,#d8baff 50%,#d8baff 58%,#342343 60%)!important;
+    cursor:nwse-resize!important;touch-action:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-is-floating .sd-float-resize{display:block!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage.sd-is-floating .tutorial-video{
+    width:100%!important;height:100%!important;aspect-ratio:auto!important;
+  }
+}
+@media(max-width:390px){
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-lesson-head .tutorial-current-title{font-size:14px!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-item{grid-template-columns:24px minmax(78px,96px) minmax(0,1fr)!important;gap:7px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-header *,
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-controls *,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage{transition:none!important;animation:none!important}
+}
+</style>
+
+
+<script id="stitchdesk-mobile-redesign-v1-script">
+(function(){
+  "use strict";
+  const overlay=document.querySelector(".tutorial-overlay");
+  if(!overlay)return;
+  let mobileState=null;
+  const storageKey="stitchdesk-mobile-floating-player-v1";
+  const readSaved=()=>{try{return JSON.parse(localStorage.getItem(storageKey)||"{}")||{};}catch{return {};}};
+  const saveSaved=value=>{try{localStorage.setItem(storageKey,JSON.stringify(value));}catch{}};
+  const clamp=(value,min,max)=>Math.min(max,Math.max(min,value));
+  function markerMove(node,parent,before=null,records=[]){
+    if(!node||!node.parentNode)return;
+    const marker=document.createComment("sd-mobile-home");
+    node.parentNode.insertBefore(marker,node);
+    records.push({node,marker});
+    parent.insertBefore(node,before);
+  }
+  function restoreMobile(){
+    if(!mobileState)return;
+    const state=mobileState;
+    state.records.slice().reverse().forEach(record=>{
+      if(record.marker.parentNode){
+        record.marker.parentNode.insertBefore(record.node,record.marker);
+        record.marker.remove();
+      }
+    });
+    state.floatButton?.remove();
+    state.sizeBar?.remove();
+    state.toolbar?.remove();
+    state.resizeHandle?.remove();
+    state.mobileHeader?.remove();
+    state.lessonHead?.remove();
+    state.controls?.remove();
+    state.courseNav?.remove();
+    state.detailWrap?.remove();
+    state.stage?.classList.remove("sd-is-floating");
+    if(state.stage){
+      state.stage.style.removeProperty("--sd-float-width");
+      state.stage.style.removeProperty("--sd-float-left");
+      state.stage.style.removeProperty("--sd-float-top");
+    }
+    mobileState=null;
+  }
+  window.__stitchdeskMobileTutorialRestore=restoreMobile;
+
+  function setupMobile(){
+    if(!window.matchMedia("(max-width:760px)").matches||overlay.hidden||mobileState)return;
+    const shell=overlay.querySelector(".tutorial-shell");
+    const stage=shell?.querySelector(".tutorial-mobile-stage");
+    const scroll=shell?.querySelector(".tutorial-mobile-scroll");
+    const layout=shell?.querySelector(".tutorial-layout");
+    const top=shell?.querySelector(".tutorial-top");
+    if(!shell||!stage||!scroll||!layout||!top)return;
+    const brand=top.querySelector(".tutorial-brand");
+    const progress=top.querySelector(".tutorial-progress");
+    const actions=top.querySelector(".tutorial-actions");
+    const close=top.querySelector(".tutorial-close");
+    const playlist=layout.querySelector(".tutorial-playlist");
+    const player=layout.querySelector(".tutorial-player");
+    const heading=player?.querySelector(".tutorial-player-heading");
+    const sideTabs=playlist?.querySelector(".tutorial-side-tabs");
+    const detailTabs=player?.querySelector(".tutorial-detail-tabs");
+    const detailPanel=player?.querySelector(".tutorial-detail-panel");
+    const meta=player?.querySelector(".tutorial-meta-row");
+    if(!brand||!progress||!actions||!close||!playlist||!player||!heading||!sideTabs||!detailTabs||!detailPanel||!meta)return;
+
+    const state={records:[],stage,scroll};
+    mobileState=state;
+    const mobileHeader=document.createElement("header");
+    mobileHeader.className="sd-mobile-header";
+    shell.insertBefore(mobileHeader,stage);
+    state.mobileHeader=mobileHeader;
+    markerMove(brand,mobileHeader,null,state.records);
+    markerMove(close,mobileHeader,null,state.records);
+
+    const lessonHead=document.createElement("section");
+    lessonHead.className="sd-mobile-lesson-head";
+    const controls=document.createElement("section");
+    controls.className="sd-mobile-controls";
+    scroll.insertBefore(lessonHead,layout);
+    scroll.insertBefore(controls,layout);
+    state.lessonHead=lessonHead;state.controls=controls;
+    markerMove(heading,lessonHead,null,state.records);
+    markerMove(progress,controls,null,state.records);
+    markerMove(actions,controls,null,state.records);
+
+    const courseNav=document.createElement("div");
+    courseNav.className="sd-mobile-course-nav";
+    const detailWrap=document.createElement("section");
+    detailWrap.className="sd-mobile-detail-wrap";
+    layout.insertBefore(courseNav,playlist);
+    layout.insertBefore(detailWrap,playlist);
+    state.courseNav=courseNav;state.detailWrap=detailWrap;
+    markerMove(sideTabs,courseNav,null,state.records);
+    markerMove(detailTabs,detailWrap,null,state.records);
+    markerMove(detailPanel,detailWrap,null,state.records);
+    markerMove(meta,detailWrap,null,state.records);
+
+    const notesTab=sideTabs.querySelector('[data-side-tab="notes"]');
+    if(notesTab)notesTab.textContent="Notes";
+
+    const floatButton=document.createElement("button");
+    floatButton.type="button";
+    floatButton.className="sd-mobile-float-toggle";
+    floatButton.textContent="▣ Float";
+    floatButton.setAttribute("aria-label","Toggle floating video player");
+    floatButton.setAttribute("aria-pressed","false");
+    actions.appendChild(floatButton);
+    state.floatButton=floatButton;
+
+    const sizeBar=document.createElement("div");
+    sizeBar.className="sd-float-sizebar";
+    sizeBar.hidden=true;
+    [{size:25,label:"Mini"},{size:40,label:"Small"},{size:60,label:"Medium"},{size:80,label:"Large"},{size:100,label:"Full"}].forEach(preset=>{
+      const button=document.createElement("button");
+      button.type="button";button.dataset.floatSize=String(preset.size);
+      button.textContent=preset.label;
+      button.setAttribute("aria-label",preset.label+" floating player size");
+      sizeBar.appendChild(button);
+    });
+    controls.appendChild(sizeBar);
+    state.sizeBar=sizeBar;
+
+    const toolbar=document.createElement("div");
+    toolbar.className="sd-floating-toolbar";
+    const dragbar=document.createElement("div");
+    dragbar.className="sd-float-dragbar";
+    dragbar.textContent="STITCHDESK PLAYER · DRAG";
+    const restore=document.createElement("button");
+    restore.type="button";restore.className="sd-float-restore";
+    restore.textContent="↙";restore.title="Return player to normal position";
+    toolbar.append(dragbar,restore);
+    stage.appendChild(toolbar);
+    const resizeHandle=document.createElement("button");
+    resizeHandle.type="button";resizeHandle.className="sd-float-resize";
+    resizeHandle.title="Resize floating player";
+    resizeHandle.setAttribute("aria-label","Resize floating player");
+    stage.appendChild(resizeHandle);
+    state.toolbar=toolbar;state.resizeHandle=resizeHandle;
+
+    let floating=false;
+    const saved=readSaved();
+    let width=Number(saved.width)||Math.min(window.innerWidth*.62,360);
+    const maxWidth=()=>Math.max(150,Math.min(window.innerWidth-20,560));
+    const minWidth=()=>Math.min(150,maxWidth());
+    const applyWidth=value=>{
+      width=clamp(value,minWidth(),maxWidth());
+      stage.style.setProperty("--sd-float-width",width+"px");
+      sizeBar.querySelectorAll("button").forEach(button=>{
+        const active=Math.abs(Number(button.dataset.floatSize)-Math.round(width/window.innerWidth*100))<7;
+        button.setAttribute("aria-pressed",String(active));
+      });
+      return width;
+    };
+    const clampPosition=()=>{
+      const w=width,h=w*9/16;
+      const left=clamp(Number(stage.dataset.floatLeft)||window.innerWidth-w-12,8,Math.max(8,window.innerWidth-w-8));
+      const top=clamp(Number(stage.dataset.floatTop)||Math.max(64,window.innerHeight-h-90),58,Math.max(58,window.innerHeight-h-12));
+      stage.dataset.floatLeft=String(left);stage.dataset.floatTop=String(top);
+      stage.style.setProperty("--sd-float-left",left+"px");
+      stage.style.setProperty("--sd-float-top",top+"px");
+    };
+    const persist=()=>saveSaved({width,left:Number(stage.dataset.floatLeft)||0,top:Number(stage.dataset.floatTop)||0});
+    const setFloating=enabled=>{
+      floating=!!enabled;
+      stage.classList.toggle("sd-is-floating",floating);
+      floatButton.setAttribute("aria-pressed",String(floating));
+      floatButton.textContent=floating?"▣ Exit Float":"▣ Float";
+      sizeBar.hidden=!floating;
+      if(floating){
+        applyWidth(width);
+        if(saved.left!==undefined&&saved.top!==undefined){
+          stage.dataset.floatLeft=String(saved.left);stage.dataset.floatTop=String(saved.top);
+        }
+        clampPosition();
+        persist();
+      }else{
+        stage.dataset.floatLeft="";stage.dataset.floatTop="";
+        stage.style.removeProperty("--sd-float-left");
+        stage.style.removeProperty("--sd-float-top");
+      }
+    };
+    applyWidth(width);
+    floatButton.addEventListener("click",()=>setFloating(!floating));
+    restore.addEventListener("click",()=>setFloating(false));
+    sizeBar.addEventListener("click",event=>{
+      const button=event.target.closest("[data-float-size]");
+      if(!button)return;
+      applyWidth(window.innerWidth*Number(button.dataset.floatSize)/100);
+      if(floating){clampPosition();persist();}
+    });
+
+    let drag=null;
+    dragbar.addEventListener("pointerdown",event=>{
+      if(!floating||event.target.closest("button"))return;
+      const rect=stage.getBoundingClientRect();
+      drag={x:event.clientX,y:event.clientY,left:rect.left,top:rect.top};
+      dragbar.setPointerCapture?.(event.pointerId);
+      event.preventDefault();
+    });
+    dragbar.addEventListener("pointermove",event=>{
+      if(!drag||!floating)return;
+      const left=clamp(drag.left+event.clientX-drag.x,8,window.innerWidth-width-8);
+      const top=clamp(drag.top+event.clientY-drag.y,58,window.innerHeight-width*9/16-12);
+      stage.dataset.floatLeft=String(left);stage.dataset.floatTop=String(top);
+      stage.style.setProperty("--sd-float-left",left+"px");
+      stage.style.setProperty("--sd-float-top",top+"px");
+    });
+    const stopDrag=()=>{if(drag){drag=null;persist();}};
+    dragbar.addEventListener("pointerup",stopDrag);
+    dragbar.addEventListener("pointercancel",stopDrag);
+
+    let resize=null;
+    resizeHandle.addEventListener("pointerdown",event=>{
+      if(!floating)return;
+      resize={x:event.clientX,y:event.clientY,width:stage.getBoundingClientRect().width};
+      resizeHandle.setPointerCapture?.(event.pointerId);
+      event.preventDefault();event.stopPropagation();
+    });
+    resizeHandle.addEventListener("pointermove",event=>{
+      if(!resize||!floating)return;
+      const dx=event.clientX-resize.x,dy=event.clientY-resize.y;
+      const next=Math.max(resize.width+dx,resize.width+(dy*16/9));
+      applyWidth(next);clampPosition();
+    });
+    const stopResize=()=>{if(resize){resize=null;persist();}};
+    resizeHandle.addEventListener("pointerup",stopResize);
+    resizeHandle.addEventListener("pointercancel",stopResize);
+    window.addEventListener("resize",()=>{
+      if(!floating)return;
+      applyWidth(width);clampPosition();persist();
+    },{passive:true});
+    state.setFloating=setFloating;
+  }
+
+  const observer=new MutationObserver(()=>{
+    if(!overlay.hidden)setupMobile();
+  });
+  observer.observe(overlay,{attributes:true,attributeFilter:["hidden"]});
+  if(!overlay.hidden)setupMobile();
+})();
+</script>
 
 </body></html>
