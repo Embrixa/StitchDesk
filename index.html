@@ -7085,5 +7085,106 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
   }
 }
 
+
+/* Mobile scroll recovery: one real vertical scroller, no zero-height nested list.
+   Keep the video in its own top stage and let the complete lesson layout grow naturally. */
+@media screen and (max-width:760px){
+  html body .tutorial-overlay:not([hidden]){
+    position:fixed!important;inset:0!important;display:flex!important;
+    flex-direction:column!important;width:100%!important;
+    height:100vh!important;height:100dvh!important;max-height:100dvh!important;
+    min-height:0!important;padding:0!important;margin:0!important;
+    overflow:hidden!important;background:#101014!important;
+  }
+  html body .tutorial-overlay:not([hidden])>.tutorial-shell{
+    display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+    width:100%!important;height:100%!important;min-height:0!important;
+    max-height:none!important;margin:0!important;padding:0!important;
+    overflow:hidden!important;border:0!important;border-radius:0!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage{
+    display:block!important;position:relative!important;flex:0 0 auto!important;
+    width:100%!important;height:auto!important;aspect-ratio:16/9!important;
+    max-height:38dvh!important;min-height:0!important;overflow:hidden!important;
+    background:#000!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage .tutorial-video{
+    display:block!important;position:relative!important;width:100%!important;
+    height:100%!important;max-height:none!important;aspect-ratio:auto!important;
+    margin:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage iframe{
+    display:block!important;width:100%!important;height:100%!important;border:0!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll{
+    display:block!important;position:relative!important;
+    flex:1 1 0%!important;width:100%!important;height:0!important;
+    min-height:0!important;max-height:none!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;overscroll-behavior-y:contain!important;
+    touch-action:pan-y!important;scrollbar-width:none!important;
+    padding:0 0 calc(18px + env(safe-area-inset-bottom))!important;
+    margin:0!important;contain:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll::-webkit-scrollbar{
+    display:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-layout{
+    display:flex!important;flex:0 0 auto!important;flex-direction:column!important;
+    position:static!important;width:100%!important;height:auto!important;
+    min-height:0!important;max-height:none!important;overflow:visible!important;
+    margin:0!important;padding:0!important;transform:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-app-rail{
+    display:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-player{
+    display:contents!important;position:static!important;width:100%!important;
+    height:auto!important;min-height:0!important;max-height:none!important;
+    overflow:visible!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-player[hidden],
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll [hidden]{
+    display:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-player-heading,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-detail-tabs,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-detail-panel,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-meta-row{
+    position:relative!important;flex:0 0 auto!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-detail-tabs{
+    display:flex!important;flex-wrap:nowrap!important;max-width:100%!important;
+    overflow-x:auto!important;overflow-y:hidden!important;touch-action:pan-x!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-playlist{
+    display:flex!important;position:relative!important;flex:0 0 auto!important;
+    flex-direction:column!important;width:100%!important;height:auto!important;
+    min-height:0!important;max-height:none!important;overflow:visible!important;
+    padding:10px 12px 0!important;margin:0!important;
+    border-top:1px solid var(--md-outline,#303039)!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-side-tabs{
+    display:flex!important;flex:0 0 auto!important;max-width:100%!important;
+    overflow-x:auto!important;overflow-y:hidden!important;touch-action:pan-x!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-playlist-groups,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-side-content:not([hidden]){
+    display:grid!important;position:static!important;flex:0 0 auto!important;
+    width:100%!important;height:auto!important;min-height:0!important;
+    max-height:none!important;overflow:visible!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-items:not([hidden]){
+    display:grid!important;position:static!important;flex:0 0 auto!important;
+    grid-auto-rows:max-content!important;align-content:start!important;
+    width:100%!important;height:auto!important;min-height:0!important;
+    max-height:none!important;overflow:visible!important;
+    touch-action:pan-y!important;overscroll-behavior:auto!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-course-overview{
+    display:none!important;
+  }
+}
+
 </style>
 </body></html>
