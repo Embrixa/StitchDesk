@@ -8687,6 +8687,17 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     state.listObserver=listObserver;
   }
 
+  // Rebuild the mobile DOM only when crossing the mobile breakpoint.
+  // This keeps an open tutorial from retaining mobile-only moved nodes on desktop.
+  let mobileBreakpointState=window.matchMedia("(max-width:760px)").matches;
+  window.addEventListener("resize",()=>{
+    const isMobile=window.matchMedia("(max-width:760px)").matches;
+    if(isMobile===mobileBreakpointState)return;
+    mobileBreakpointState=isMobile;
+    if(isMobile){setupMobile();}
+    else{restoreMobile();}
+  },{passive:true});
+
   const observer=new MutationObserver(()=>{
     if(!overlay.hidden)setupMobile();
   });
