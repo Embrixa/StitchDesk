@@ -605,6 +605,70 @@ section#stitchInspection, details.technical, #previewNote,
     z-index:35!important;
   }
 }
+
+/* Definitive mobile tutorial scroll override.
+   Keep video and lesson content in normal document flow. */
+@media screen and (max-width:760px){
+ html body:has(.tutorial-overlay:not([hidden])){
+   height:100%!important;overflow:hidden!important;
+ }
+ html body .tutorial-overlay:not([hidden]){
+   position:fixed!important;inset:0!important;
+   display:block!important;width:100%!important;height:100dvh!important;
+   min-height:0!important;max-height:100dvh!important;
+   overflow-x:hidden!important;overflow-y:auto!important;
+   -webkit-overflow-scrolling:touch!important;
+   overscroll-behavior-y:auto!important;touch-action:pan-y!important;
+   padding:0 0 calc(82px + env(safe-area-inset-bottom))!important;
+   box-sizing:border-box!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-shell,
+ html body .tutorial-overlay:not([hidden]) .tutorial-layout,
+ html body .tutorial-overlay:not([hidden]) .tutorial-player,
+ html body .tutorial-overlay:not([hidden]) .tutorial-playlist,
+ html body .tutorial-overlay:not([hidden]) .tutorial-side-content,
+ html body .tutorial-overlay:not([hidden]) .tutorial-items,
+ html body .tutorial-overlay:not([hidden]) .tutorial-playlist-groups,
+ html body .tutorial-overlay:not([hidden]) .tutorial-course-overview{
+   position:static!important;inset:auto!important;
+   height:auto!important;min-height:0!important;max-height:none!important;
+   overflow:visible!important;overflow-y:visible!important;overflow-x:visible!important;
+   overscroll-behavior:auto!important;touch-action:pan-y!important;
+   transform:none!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-shell{
+   display:block!important;width:100%!important;max-width:none!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page){
+   display:flex!important;flex-direction:column!important;width:100%!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-player{
+   display:flex!important;flex-direction:column!important;width:100%!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-playlist{
+   display:flex!important;flex-direction:column!important;width:100%!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-items:not([hidden]){
+   display:grid!important;grid-auto-rows:min-content!important;align-content:start!important;
+   max-height:none!important;overflow:visible!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-playlist-groups:not([hidden]){
+   display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+   grid-auto-rows:max-content!important;max-height:none!important;overflow:visible!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-player>.tutorial-video,
+ html body .tutorial-overlay:not([hidden]) .tutorial-player .tutorial-video{
+   position:relative!important;top:auto!important;bottom:auto!important;
+   z-index:auto!important;display:block!important;
+   width:100%!important;max-width:100%!important;
+   margin:0!important;transform:none!important;
+   aspect-ratio:16/9!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-top{
+   position:relative!important;top:auto!important;
+ }
+}
+
 </style>
 
 <style id="stitchdesk-cleanup-v13">
