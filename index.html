@@ -4007,6 +4007,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
   }
   // Mobile watch-page layout: isolate the player from the single scrolling lesson area.
   let mobileTutorialStage=null,mobileTutorialScroll=null,mobileTutorialVideoHome=null,mobileTutorialVideoMarker=null,mobileTutorialLayoutHome=null;
+  let mobileTutorialActionsMarker=null;
   function prepareMobileTutorialLayout(){
     if(!window.matchMedia("(max-width:760px)").matches)return;
     const shell=tutorialOverlay.querySelector(".tutorial-shell");
@@ -4026,11 +4027,24 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
     shell.insertBefore(mobileTutorialScroll,layout);
     mobileTutorialStage.appendChild(video);
     mobileTutorialScroll.appendChild(layout);
+    const actions=tutorialOverlay.querySelector(".tutorial-actions");
+    const playerHeading=tutorialOverlay.querySelector(".tutorial-player-heading");
+    if(actions&&playerHeading&&actions.parentNode){
+      mobileTutorialActionsMarker=document.createComment("tutorial-actions-home");
+      actions.parentNode.insertBefore(mobileTutorialActionsMarker,actions);
+      playerHeading.parentNode.insertBefore(actions,playerHeading.nextSibling);
+    }
     ensureMobileFloatingPlayer();
   }
   function restoreMobileTutorialLayout(){
     if(!mobileTutorialStage)return;
     setMobilePlayerFloating(false);
+    const actions=tutorialOverlay.querySelector(".tutorial-actions");
+    if(actions&&mobileTutorialActionsMarker?.parentNode){
+      mobileTutorialActionsMarker.parentNode.insertBefore(actions,mobileTutorialActionsMarker.nextSibling);
+      mobileTutorialActionsMarker.remove();
+    }
+    mobileTutorialActionsMarker=null;
     const video=mobileTutorialStage.querySelector(".tutorial-video");
     if(video&&mobileTutorialVideoMarker?.parentNode){
       mobileTutorialVideoMarker.parentNode.insertBefore(video,mobileTutorialVideoMarker.nextSibling);
@@ -4166,7 +4180,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
     mobileFloatingPlayer.querySelectorAll("[data-float-size]").forEach(button=>button.addEventListener("click",()=>setMobileFloatPreset(button.dataset.floatSize)));
     const dragHandle=mobileFloatingPlayer.querySelector(".mobile-float-drag");
     dragHandle.addEventListener("pointerdown",event=>{
-      if(event.target.closest("button")&&event.target!==dragHandle)return;
+      if(event.target.closest("button")!==dragHandle)return;
       const rect=mobileFloatingPlayer.getBoundingClientRect();
       mobileFloatDrag={x:event.clientX,y:event.clientY,left:rect.left,top:rect.top};
       mobileFloatingPlayer.style.left=rect.left+"px";mobileFloatingPlayer.style.top=rect.top+"px";
@@ -8134,14 +8148,16 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
   html body .tutorial-overlay:not([hidden]) .tutorial-progress>div:first-child{
     font-size:10px!important;gap:8px!important;
   }
-  html body .tutorial-overlay:not([hidden]) .tutorial-actions{
+  html body .tutorial-overlay:not([hidden]) .tutorial-top .tutorial-actions{display:none!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-player>.tutorial-actions{
     display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
     gap:7px!important;width:100%!important;max-width:100%!important;
-    overflow-x:auto!important;overflow-y:hidden!important;padding:2px 0 4px!important;
+    overflow-x:auto!important;overflow-y:hidden!important;padding:2px 12px 8px!important;
     scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;
+    background:#101116!important;
   }
-  html body .tutorial-overlay:not([hidden]) .tutorial-actions::-webkit-scrollbar{display:none!important}
-  html body .tutorial-overlay:not([hidden]) .tutorial-actions .tutorial-action{
+  html body .tutorial-overlay:not([hidden]) .tutorial-player>.tutorial-actions::-webkit-scrollbar{display:none!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-player>.tutorial-actions .tutorial-action{
     flex:0 0 auto!important;min-height:36px!important;padding:7px 11px!important;
     border-radius:999px!important;font-size:11px!important;white-space:nowrap!important;
   }
