@@ -4026,9 +4026,11 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
     shell.insertBefore(mobileTutorialScroll,layout);
     mobileTutorialStage.appendChild(video);
     mobileTutorialScroll.appendChild(layout);
+    ensureMobileFloatingPlayer();
   }
   function restoreMobileTutorialLayout(){
     if(!mobileTutorialStage)return;
+    setMobilePlayerFloating(false);
     const video=mobileTutorialStage.querySelector(".tutorial-video");
     if(video&&mobileTutorialVideoMarker?.parentNode){
       mobileTutorialVideoMarker.parentNode.insertBefore(video,mobileTutorialVideoMarker.nextSibling);
@@ -4043,6 +4045,156 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
     mobileTutorialStage=null;mobileTutorialScroll=null;
     mobileTutorialVideoHome=null;mobileTutorialVideoMarker=null;mobileTutorialLayoutHome=null;
   }
+
+  // Mobile-only in-app floating player. Desktop keeps the original player layout.
+  let mobileFloatingPlayer=null,mobileFloatingHost=null,mobileFloatPlaceholder=null;
+  let mobilePlayerIsFloating=false,mobileFloatWidth=0,mobileFloatDrag=null,mobileFloatResize=null;
+  const mobileFloatStorageKey="stitchdesk-mobile-floating-player";
+  function readMobileFloatState(){
+    try{return JSON.parse(localStorage.getItem(mobileFloatStorageKey)||"{}")||{};}catch{return {};}
+  }
+  function saveMobileFloatState(){
+    if(!mobileFloatingPlayer)return;
+    const rect=mobileFloatingPlayer.getBoundingClientRect();
+    const state={width:Math.round(rect.width),left:Math.round(rect.left),top:Math.round(rect.top)};
+    try{localStorage.setItem(mobileFloatStorageKey,JSON.stringify(state));}catch{}
+  }
+  function clampMobileFloatPosition(){
+    if(!mobileFloatingPlayer)return;
+    const rect=mobileFloatingPlayer.getBoundingClientRect();
+    const width=rect.width,height=rect.height;
+    const left=Math.max(8,Math.min(window.innerWidth-width-8,rect.left));
+    const top=Math.max(8,Math.min(window.innerHeight-height-8,rect.top));
+    mobileFloatingPlayer.style.left=left+"px";
+    mobileFloatingPlayer.style.top=top+"px";
+    mobileFloatingPlayer.style.right="auto";
+    mobileFloatingPlayer.style.bottom="auto";
+  }
+  function applyMobileFloatWidth(width){
+    if(!mobileFloatingPlayer)return;
+    const max=Math.max(160,window.innerWidth-16);
+    mobileFloatWidth=Math.max(160,Math.min(max,Math.round(width)));
+    mobileFloatingPlayer.style.width=mobileFloatWidth+"px";
+    requestAnimationFrame(()=>{clampMobileFloatPosition();saveMobileFloatState();});
+  }
+  function setMobileFloatPreset(value){
+    const available=Math.max(160,window.innerWidth-16);
+    const ratio=Number(value)||.6;
+    applyMobileFloatWidth(ratio>=1?available:Math.max(160,available*ratio));
+    mobileFloatingPlayer?.querySelectorAll("[data-float-size]").forEach(button=>{
+      const active=Number(button.dataset.floatSize)===ratio;
+      button.classList.toggle("active",active);
+      button.setAttribute("aria-pressed",String(active));
+    });
+  }
+  function setMobilePlayerFloating(enabled){
+    if(!mobileTutorialStage||!mobileFloatingPlayer)return;
+    const video=mobileTutorialStage.querySelector(".tutorial-video")||mobileFloatingHost.querySelector(".tutorial-video");
+    if(!video)return;
+    mobilePlayerIsFloating=!!enabled;
+    if(enabled){
+      mobileFloatingHost.appendChild(video);
+      mobileTutorialStage.hidden=true;
+      mobileFloatingPlayer.hidden=false;
+      mobileFloatingPlayer.classList.add("is-active");
+      const saved=readMobileFloatState();
+      if(saved.width)applyMobileFloatWidth(saved.width);
+      else setMobileFloatPreset(.6);
+      if(Number.isFinite(saved.left)&&Number.isFinite(saved.top)){
+        mobileFloatingPlayer.style.left=Math.max(8,Math.min(window.innerWidth-mobileFloatWidth-8,saved.left))+"px";
+        mobileFloatingPlayer.style.top=Math.max(8,Math.min(window.innerHeight-150,saved.top))+"px";
+        mobileFloatingPlayer.style.right="auto";mobileFloatingPlayer.style.bottom="auto";
+      }else{
+        mobileFloatingPlayer.style.left="auto";mobileFloatingPlayer.style.top="auto";
+        mobileFloatingPlayer.style.right="12px";
+        mobileFloatingPlayer.style.bottom="calc(82px + env(safe-area-inset-bottom))";
+      }
+      mobileFloatingPlayer.querySelector(".mobile-float-toggle")?.setAttribute("aria-pressed","true");
+    }else{
+      mobileTutorialStage.hidden=false;
+      mobileTutorialStage.appendChild(video);
+      mobileFloatingPlayer.hidden=true;
+      mobileFloatingPlayer.classList.remove("is-active");
+      mobileFloatingPlayer.querySelector(".mobile-float-toggle")?.setAttribute("aria-pressed","false");
+    }
+    const toggle=tutorialOverlay.querySelector(".tutorial-float-toggle");
+    if(toggle){
+      toggle.classList.toggle("active",mobilePlayerIsFloating);
+      toggle.innerHTML=mobilePlayerIsFloating?'<span aria-hidden="true">▣</span> Exit Float':'<span aria-hidden="true">▣</span> Float';
+      toggle.setAttribute("aria-pressed",String(mobilePlayerIsFloating));
+    }
+  }
+  function ensureMobileFloatingPlayer(){
+    if(mobileFloatingPlayer)return;
+    const actions=tutorialOverlay.querySelector(".tutorial-actions");
+    if(actions&&!actions.querySelector(".tutorial-float-toggle")){
+      const toggle=document.createElement("button");
+      toggle.type="button";toggle.className="tutorial-action tutorial-float-toggle";
+      toggle.title="Open the resizable floating video player";
+      toggle.setAttribute("aria-label","Toggle floating video player");
+      toggle.innerHTML='<span aria-hidden="true">▣</span> Float';
+      toggle.addEventListener("click",()=>setMobilePlayerFloating(!mobilePlayerIsFloating));
+      const pip=actions.querySelector(".tutorial-pip");
+      actions.insertBefore(toggle,pip?pip.nextSibling:null);
+    }
+    mobileFloatingPlayer=document.createElement("section");
+    mobileFloatingPlayer.id="stitchdesk-mobile-floating-player";
+    mobileFloatingPlayer.hidden=true;
+    mobileFloatingPlayer.setAttribute("aria-label","Floating tutorial video player");
+    mobileFloatingPlayer.innerHTML=
+      '<header class="mobile-float-toolbar">'+
+        '<button type="button" class="mobile-float-drag" aria-label="Drag floating player"><span>⠿</span> StitchDesk Player</button>'+
+        '<button type="button" class="mobile-float-toggle" aria-label="Restore normal player" title="Restore player">↙</button>'+
+        '<button type="button" class="mobile-float-close" aria-label="Exit floating player" title="Exit floating player">×</button>'+
+      '</header>'+
+      '<div class="mobile-float-video-host"></div>'+
+      '<footer class="mobile-float-sizes" aria-label="Floating player size">'+
+        '<button type="button" data-float-size=".25" aria-label="Mini size">Mini</button>'+
+        '<button type="button" data-float-size=".4" aria-label="Small size">Small</button>'+
+        '<button type="button" data-float-size=".6" class="active" aria-label="Medium size">Medium</button>'+
+        '<button type="button" data-float-size=".8" aria-label="Large size">Large</button>'+
+        '<button type="button" data-float-size="1" aria-label="Full width size">Full</button>'+
+      '</footer>'+
+      '<button type="button" class="mobile-float-resize" aria-label="Resize floating player" title="Drag to resize">↘</button>';
+    document.body.appendChild(mobileFloatingPlayer);
+    mobileFloatingHost=mobileFloatingPlayer.querySelector(".mobile-float-video-host");
+    mobileFloatPlaceholder=document.createElement("div");
+    mobileFloatPlaceholder.className="mobile-float-placeholder";
+    mobileFloatPlaceholder.textContent="Video is playing in the floating player";
+    mobileFloatingPlayer.querySelector(".mobile-float-toggle").addEventListener("click",()=>setMobilePlayerFloating(false));
+    mobileFloatingPlayer.querySelector(".mobile-float-close").addEventListener("click",()=>setMobilePlayerFloating(false));
+    mobileFloatingPlayer.querySelectorAll("[data-float-size]").forEach(button=>button.addEventListener("click",()=>setMobileFloatPreset(button.dataset.floatSize)));
+    const dragHandle=mobileFloatingPlayer.querySelector(".mobile-float-drag");
+    dragHandle.addEventListener("pointerdown",event=>{
+      if(event.target.closest("button")&&event.target!==dragHandle)return;
+      const rect=mobileFloatingPlayer.getBoundingClientRect();
+      mobileFloatDrag={x:event.clientX,y:event.clientY,left:rect.left,top:rect.top};
+      mobileFloatingPlayer.style.left=rect.left+"px";mobileFloatingPlayer.style.top=rect.top+"px";
+      mobileFloatingPlayer.style.right="auto";mobileFloatingPlayer.style.bottom="auto";
+      dragHandle.setPointerCapture(event.pointerId);event.preventDefault();
+    });
+    dragHandle.addEventListener("pointermove",event=>{
+      if(!mobileFloatDrag)return;
+      mobileFloatingPlayer.style.left=Math.max(0,Math.min(window.innerWidth-mobileFloatingPlayer.offsetWidth,mobileFloatDrag.left+event.clientX-mobileFloatDrag.x))+"px";
+      mobileFloatingPlayer.style.top=Math.max(0,Math.min(window.innerHeight-mobileFloatingPlayer.offsetHeight,mobileFloatDrag.top+event.clientY-mobileFloatDrag.y))+"px";
+    });
+    const finishDrag=()=>{if(mobileFloatDrag){mobileFloatDrag=null;saveMobileFloatState();}};
+    dragHandle.addEventListener("pointerup",finishDrag);dragHandle.addEventListener("pointercancel",finishDrag);
+    const resizeHandle=mobileFloatingPlayer.querySelector(".mobile-float-resize");
+    resizeHandle.addEventListener("pointerdown",event=>{
+      const rect=mobileFloatingPlayer.getBoundingClientRect();
+      mobileFloatResize={x:event.clientX,width:rect.width};
+      resizeHandle.setPointerCapture(event.pointerId);event.preventDefault();event.stopPropagation();
+    });
+    resizeHandle.addEventListener("pointermove",event=>{
+      if(!mobileFloatResize)return;
+      applyMobileFloatWidth(mobileFloatResize.width+event.clientX-mobileFloatResize.x);
+    });
+    const finishResize=()=>{if(mobileFloatResize){mobileFloatResize=null;saveMobileFloatState();}};
+    resizeHandle.addEventListener("pointerup",finishResize);resizeHandle.addEventListener("pointercancel",finishResize);
+    window.addEventListener("resize",()=>{if(mobilePlayerIsFloating)clampMobileFloatPosition();});
+  }
+
   function openTutorials(software,version,initialIndex=null,restorePaused=false){
     const readTutorialSetting=(name,fallback)=>{try{const value=JSON.parse(localStorage.getItem("stitchdesk-tutorial-setting-"+name)||"null");return value==null?fallback:value;}catch{return fallback;}};
     try{const selection={softwareId:String(software.id),version:String(version.version),savedAt:Date.now()};localStorage.setItem("stitchdesk-current-course-selection",JSON.stringify(selection));localStorage.setItem("stitchdesk-last-tutorial-session",JSON.stringify(selection));localStorage.setItem("stitchdesk-last-tutorial-software",String(software.id));}catch{}
@@ -7957,6 +8109,147 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     overscroll-behavior-y:contain!important;touch-action:pan-y!important;
     scroll-behavior:auto!important;
   }
+}
+
+
+/* StitchDesk mobile redesign: compact watch page and resizable in-app floating player.
+   All rules are mobile-scoped so desktop layout and controls remain unchanged. */
+@media (max-width:760px){
+  html body .tutorial-overlay:not([hidden]) .tutorial-top{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    gap:8px!important;padding:10px 12px!important;
+    background:#14131a!important;border-bottom:1px solid #302b39!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-brand{min-width:0!important;gap:9px!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-brand-icon{
+    width:34px!important;height:34px!important;flex:0 0 34px!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-brand h2{
+    font-size:14px!important;line-height:1.25!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-brand p{font-size:10px!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-progress{
+    width:100%!important;min-width:0!important;margin:0!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-progress>div:first-child{
+    font-size:10px!important;gap:8px!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-actions{
+    display:flex!important;flex-wrap:nowrap!important;align-items:center!important;
+    gap:7px!important;width:100%!important;max-width:100%!important;
+    overflow-x:auto!important;overflow-y:hidden!important;padding:2px 0 4px!important;
+    scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-actions::-webkit-scrollbar{display:none!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-actions .tutorial-action{
+    flex:0 0 auto!important;min-height:36px!important;padding:7px 11px!important;
+    border-radius:999px!important;font-size:11px!important;white-space:nowrap!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-float-toggle{
+    border-color:#b98aff!important;background:#30213f!important;color:#e2caff!important;
+    font-weight:750!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-float-toggle.active{
+    background:#b98aff!important;color:#17111f!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage{
+    aspect-ratio:16/9!important;max-height:42dvh!important;
+    background:#000!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage[hidden]{display:none!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll{
+    flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;
+    overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-playlist{
+    padding:12px 12px 20px!important;border:0!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-playlist-head{
+    position:sticky!important;top:0!important;z-index:2!important;
+    padding:8px 0!important;background:#101116!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-items{
+    display:grid!important;gap:8px!important;max-height:none!important;
+    min-height:0!important;overflow:visible!important;padding:0!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-items .tutorial-item{
+    grid-template-columns:26px minmax(88px,112px) minmax(0,1fr)!important;
+    gap:8px!important;min-height:76px!important;padding:8px!important;
+    border-radius:12px!important;background:#191922!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-items .tutorial-item.active{
+    border:1px solid #b98aff!important;background:#282033!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-item-copy b{
+    display:-webkit-box!important;-webkit-box-orient:vertical!important;
+    -webkit-line-clamp:3!important;overflow:hidden!important;font-size:12px!important;
+    line-height:1.35!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-item-copy small{font-size:10px!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-player-heading{
+    padding:12px 14px 8px!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-current-title{
+    font-size:16px!important;line-height:1.35!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-detail-tabs{
+    padding:9px 12px 7px!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-detail-panel{padding:0 12px!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-meta-row{padding:10px 12px!important}
+  #stitchdesk-mobile-floating-player{
+    position:fixed!important;z-index:2147483646!important;
+    left:auto;right:12px;top:auto;bottom:calc(82px + env(safe-area-inset-bottom));
+    width:60vw;min-width:160px;max-width:calc(100vw - 16px);
+    display:flex;flex-direction:column;gap:0;
+    background:#111118;border:1px solid #b98aff;border-radius:13px;
+    box-shadow:0 12px 36px #000b;overflow:visible;
+    touch-action:pan-x pan-y;
+  }
+  #stitchdesk-mobile-floating-player[hidden]{display:none!important}
+  #stitchdesk-mobile-floating-player .mobile-float-toolbar{
+    display:flex;align-items:center;gap:5px;min-height:34px;padding:3px 5px;
+    background:#211a2b;border-radius:12px 12px 0 0;border-bottom:1px solid #463454;
+  }
+  #stitchdesk-mobile-floating-player .mobile-float-drag{
+    flex:1;min-width:0;display:flex;align-items:center;gap:6px;
+    border:0;background:transparent;color:#e6d7f7;text-align:left;
+    font-size:11px;font-weight:700;padding:5px;touch-action:none;
+  }
+  #stitchdesk-mobile-floating-player .mobile-float-toolbar>button:not(.mobile-float-drag){
+    width:28px;height:28px;flex:0 0 28px;border:1px solid #554366;
+    border-radius:8px;background:#30243b;color:#f4eaff;font-size:17px;
+  }
+  #stitchdesk-mobile-floating-player .mobile-float-video-host{
+    width:100%;aspect-ratio:16/9;min-height:0;background:#000;overflow:hidden;
+  }
+  #stitchdesk-mobile-floating-player .tutorial-video{
+    display:block!important;width:100%!important;height:100%!important;
+    aspect-ratio:16/9!important;border:0!important;border-radius:0!important;
+    margin:0!important;box-shadow:none!important;
+  }
+  #stitchdesk-mobile-floating-player .tutorial-video iframe{
+    display:block!important;width:100%!important;height:100%!important;border:0!important;
+  }
+  #stitchdesk-mobile-floating-player .mobile-float-sizes{
+    display:flex;gap:4px;padding:5px;background:#17151e;border-radius:0 0 12px 12px;
+  }
+  #stitchdesk-mobile-floating-player .mobile-float-sizes button{
+    flex:1;min-width:0;padding:5px 2px;border:1px solid #44384f;
+    border-radius:7px;background:#25212d;color:#cfc4dc;font-size:9px;
+  }
+  #stitchdesk-mobile-floating-player .mobile-float-sizes button.active{
+    background:#b98aff;border-color:#d7baff;color:#1b1225;font-weight:800;
+  }
+  #stitchdesk-mobile-floating-player .mobile-float-resize{
+    position:absolute;right:-2px;bottom:-2px;width:25px;height:25px;
+    border:1px solid #d5b6ff;border-radius:8px 0 12px 0;
+    background:#a96de8;color:#160e20;font-size:14px;font-weight:900;
+    touch-action:none;cursor:nwse-resize;
+  }
+}
+@media (min-width:761px){
+  .tutorial-float-toggle,#stitchdesk-mobile-floating-player{display:none!important}
 }
 
 </style>
