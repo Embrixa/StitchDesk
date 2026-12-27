@@ -6641,6 +6641,69 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
  }
 }
 
+
+/* Mobile final correction: remove nested scroll traps and sticky video.
+   The tutorial overlay is the only vertical scrolling surface on phones. */
+@media (max-width:760px){
+ html:has(.tutorial-overlay:not([hidden])),
+ body:has(.tutorial-overlay:not([hidden])){
+   height:100%!important;overflow:hidden!important;
+ }
+ .tutorial-overlay:not([hidden]){
+   position:fixed!important;inset:0!important;
+   display:block!important;width:100%!important;height:100dvh!important;
+   max-height:100dvh!important;min-height:0!important;
+   padding:0 0 calc(70px + env(safe-area-inset-bottom))!important;
+   margin:0!important;box-sizing:border-box!important;
+   overflow-x:hidden!important;overflow-y:auto!important;
+   overscroll-behavior-y:contain!important;
+   -webkit-overflow-scrolling:touch!important;
+   touch-action:pan-y!important;
+ }
+ .tutorial-overlay:not([hidden]) .tutorial-shell,
+ .tutorial-overlay:not([hidden]) .tutorial-layout,
+ .tutorial-overlay:not([hidden]) .tutorial-player,
+ .tutorial-overlay:not([hidden]) .tutorial-playlist,
+ .tutorial-overlay:not([hidden]) .tutorial-side-content,
+ .tutorial-overlay:not([hidden]) .tutorial-items,
+ .tutorial-overlay:not([hidden]) .tutorial-playlist-groups,
+ .tutorial-overlay:not([hidden]) .tutorial-course-overview{
+   display:block!important;
+   position:static!important;
+   width:100%!important;height:auto!important;
+   min-height:0!important;max-height:none!important;
+   flex:none!important;
+   overflow:visible!important;
+   overscroll-behavior:auto!important;
+   touch-action:pan-y!important;
+   transform:none!important;
+ }
+ .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page){
+   display:flex!important;flex-direction:column!important;
+ }
+ .tutorial-overlay:not([hidden]) .tutorial-player{
+   display:flex!important;flex-direction:column!important;
+ }
+ .tutorial-overlay:not([hidden]) .tutorial-playlist{
+   display:flex!important;flex-direction:column!important;
+ }
+ .tutorial-overlay:not([hidden]) .tutorial-items:not([hidden]){
+   display:grid!important;grid-auto-rows:min-content!important;align-content:start!important;
+ }
+ .tutorial-overlay:not([hidden]) .tutorial-playlist-groups:not([hidden]){
+   display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+   align-content:start!important;grid-auto-rows:max-content!important;
+ }
+ .tutorial-overlay:not([hidden]) .tutorial-player .tutorial-video{
+   position:relative!important;top:auto!important;z-index:auto!important;
+   width:100%!important;max-width:100%!important;
+   margin:0!important;aspect-ratio:16/9!important;
+ }
+ .tutorial-overlay:not([hidden]) .tutorial-top{
+   position:relative!important;top:auto!important;
+ }
+}
+
 /* Fix mobile: browser hidden state must win over broad flex display rules. */
 @media(max-width:760px){
  .tutorial-overlay:not([hidden]) .tutorial-filter-panel[hidden],
