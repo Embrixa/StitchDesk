@@ -8969,5 +8969,39 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     padding-bottom:calc(76px + env(safe-area-inset-bottom))!important;
   }
 }
+
+/* Mobile usability: preserve the floating T position, make rail items scrollable,
+   and leave enough room below the final lesson card. */
+@media(max-width:760px){
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-app-rail,
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-app-rail{
+    justify-content:flex-start!important;
+    gap:4px!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    scroll-snap-type:x proximity!important;
+    -webkit-overflow-scrolling:touch!important;
+    padding-left:8px!important;
+    padding-right:92px!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout>.tutorial-app-rail .tutorial-rail-item{
+    flex:0 0 68px!important;
+    width:68px!important;
+    min-width:68px!important;
+    max-width:68px!important;
+    scroll-snap-align:start!important;
+    overflow:visible!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-playlist,
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-items,
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-playlist{
+    padding-bottom:calc(150px + env(safe-area-inset-bottom))!important;
+    scroll-padding-bottom:calc(150px + env(safe-area-inset-bottom))!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page) .tutorial-items{
+    padding-bottom:calc(150px + env(safe-area-inset-bottom))!important;
+    scroll-padding-bottom:calc(150px + env(safe-area-inset-bottom))!important;
+  }
+}
 </style>
 </body></html>
