@@ -8240,6 +8240,22 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
   html body .tutorial-overlay:not([hidden]) .sd-mobile-controls *,
   html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage{transition:none!important;animation:none!important}
 }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-header .sd-mobile-back,
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-header .sd-mobile-search{
+    display:grid!important;place-items:center!important;flex:0 0 34px!important;
+    width:34px!important;height:34px!important;padding:0!important;
+    border:1px solid #383342!important;border-radius:10px!important;
+    background:#1d1a24!important;color:#e8d8fa!important;font-size:24px!important;
+    line-height:1!important;cursor:pointer!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-header .sd-mobile-search{
+    font-size:25px!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-course-nav-heading{
+    display:flex!important;align-items:center!important;gap:8px!important;
+    margin:0 0 8px!important;color:#eee8f5!important;font-size:12px!important;
+    font-weight:800!important;letter-spacing:.01em!important;
+  }
 </style>
 
 
@@ -8318,6 +8334,19 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     state.mobileHeader=mobileHeader;
     markerMove(brand,mobileHeader,null,state.records);
     markerMove(close,mobileHeader,null,state.records);
+    const backButton=document.createElement("button");
+    backButton.type="button";backButton.className="sd-mobile-back";
+    backButton.textContent="‹";backButton.setAttribute("aria-label","Back to tutorial library");
+    backButton.addEventListener("click",()=>close.click());
+    mobileHeader.insertBefore(backButton,brand);
+    const searchButton=document.createElement("button");
+    searchButton.type="button";searchButton.className="sd-mobile-search";
+    searchButton.textContent="⌕";searchButton.setAttribute("aria-label","Search lessons");
+    searchButton.addEventListener("click",()=>{
+      sideTabs.querySelector('[data-side-tab="playlist"]')?.click();
+      requestAnimationFrame(()=>{const input=playlist.querySelector(".tutorial-search");input?.focus();input?.scrollIntoView({block:"nearest",behavior:"smooth"});});
+    });
+    mobileHeader.insertBefore(searchButton,close);
 
     const lessonHead=document.createElement("section");
     lessonHead.className="sd-mobile-lesson-head";
@@ -8332,6 +8361,10 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
 
     const courseNav=document.createElement("div");
     courseNav.className="sd-mobile-course-nav";
+    const courseNavHeading=document.createElement("div");
+    courseNavHeading.className="sd-mobile-course-nav-heading";
+    courseNavHeading.textContent="Course Navigation";
+    courseNav.appendChild(courseNavHeading);
     const detailWrap=document.createElement("section");
     detailWrap.className="sd-mobile-detail-wrap";
     layout.insertBefore(courseNav,playlist);
