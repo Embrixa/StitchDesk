@@ -9100,5 +9100,48 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     contain:none!important;
   }
 }
+
+/* Final mobile geometry correction: make the tutorial shell fill the viewport,
+   then give the single scroll area all space between the player and bottom rail. */
+@media screen and (max-width:760px){
+  html body .tutorial-overlay:not([hidden]){
+    position:fixed!important;inset:0!important;
+    width:100vw!important;height:100dvh!important;
+    min-height:100dvh!important;max-height:100dvh!important;
+    overflow:hidden!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-shell{
+    display:flex!important;flex-direction:column!important;
+    position:relative!important;width:100%!important;
+    height:100dvh!important;min-height:0!important;
+    max-height:100dvh!important;overflow:hidden!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage{
+    display:block!important;position:relative!important;
+    flex:0 0 auto!important;align-self:stretch!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll{
+    display:block!important;position:relative!important;
+    flex:1 1 0px!important;align-self:stretch!important;
+    width:100%!important;height:0!important;
+    min-height:0!important;max-height:none!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior-y:contain!important;
+    padding-bottom:calc(90px + env(safe-area-inset-bottom))!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll>.tutorial-layout{
+    display:flex!important;flex:0 0 auto!important;
+    flex-direction:column!important;width:100%!important;
+    height:auto!important;min-height:0!important;
+    max-height:none!important;overflow:visible!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-playlist,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-items:not([hidden]){
+    flex:0 0 auto!important;height:auto!important;
+    min-height:0!important;max-height:none!important;
+    overflow:visible!important;contain:none!important;
+  }
+}
 </style>
 </body></html>
