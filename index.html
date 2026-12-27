@@ -545,6 +545,66 @@ section#stitchInspection, details.technical, #previewNote,
 #stitchdeskManagerToast{position:fixed;z-index:999999;left:50%;bottom:28px;transform:translate(-50%,18px);max-width:min(92vw,520px);padding:13px 18px;border:1px solid rgba(135,220,160,.45);border-radius:12px;background:#17251d;color:#d9ffe3;box-shadow:0 12px 38px rgba(0,0,0,.48);font:700 14px/1.4 system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;text-align:center}
 #stitchdeskManagerToast.is-visible{opacity:1;transform:translate(-50%,0)}
 #stitchdeskManagerToast.is-error{background:#301a1a;border-color:#ff8c8c;color:#ffe1e1}
+
+/* Mobile tutorial scroll correction: the overlay is the only vertical scroller. */
+@media(max-width:760px){
+  html.tutorial-open,html.tutorial-open body{
+    overflow:hidden!important;
+    height:100%!important;
+    overscroll-behavior:none!important;
+  }
+  .tutorial-overlay:not([hidden]){
+    position:fixed!important;
+    inset:0!important;
+    width:100%!important;
+    height:100dvh!important;
+    max-height:100dvh!important;
+    padding:0!important;
+    display:block!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior-y:contain!important;
+    -webkit-overflow-scrolling:touch!important;
+    touch-action:pan-y!important;
+  }
+  .tutorial-overlay:not([hidden]) .tutorial-shell{
+    width:100%!important;
+    min-height:100dvh!important;
+    height:auto!important;
+    max-height:none!important;
+    margin:0!important;
+    overflow:visible!important;
+    border-radius:0!important;
+  }
+  .tutorial-overlay:not([hidden]) .tutorial-layout,
+  .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page){
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  .tutorial-overlay:not([hidden]) .tutorial-playlist,
+  .tutorial-overlay:not([hidden]) .tutorial-player{
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  .tutorial-overlay:not([hidden]) .tutorial-items,
+  .tutorial-overlay:not([hidden]) .tutorial-side-content:not([hidden]){
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+    overscroll-behavior:auto!important;
+    touch-action:pan-y!important;
+  }
+  .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-player>.tutorial-video{
+    position:sticky!important;
+    top:0!important;
+    z-index:35!important;
+  }
+}
 </style>
 
 <style id="stitchdesk-cleanup-v13">
