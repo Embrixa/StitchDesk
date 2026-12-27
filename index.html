@@ -7186,5 +7186,114 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
   }
 }
 
+
+/* YouTube-style mobile watch page: the overlay owns ALL vertical scrolling.
+   Player stage sticks to the top; playlist and details are normal document flow.
+   No inner list, playlist, or content panel is allowed to become a scroll box. */
+@media screen and (max-width:760px){
+  html.tutorial-open,html.tutorial-open body{
+    height:100%!important;overflow:hidden!important;overscroll-behavior:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]){
+    position:fixed!important;inset:0!important;z-index:2147483000!important;
+    display:block!important;width:100%!important;height:100vh!important;height:100dvh!important;
+    max-height:100dvh!important;min-height:0!important;
+    margin:0!important;padding:0!important;box-sizing:border-box!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior-y:contain!important;touch-action:pan-y!important;
+    background:#101014!important;
+  }
+  html body .tutorial-overlay:not([hidden])>.tutorial-shell{
+    display:block!important;position:relative!important;width:100%!important;
+    height:auto!important;min-height:100%!important;max-height:none!important;
+    margin:0!important;padding:0!important;overflow:visible!important;
+    border:0!important;border-radius:0!important;background:#101014!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage{
+    display:block!important;position:sticky!important;top:0!important;z-index:30!important;
+    width:100%!important;height:auto!important;aspect-ratio:16/9!important;
+    max-height:40dvh!important;min-height:0!important;margin:0!important;
+    overflow:hidden!important;background:#000!important;
+    isolation:isolate!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage .tutorial-video{
+    display:block!important;position:relative!important;inset:auto!important;
+    width:100%!important;height:100%!important;max-height:none!important;
+    aspect-ratio:auto!important;margin:0!important;padding:0!important;
+    border:0!important;border-radius:0!important;overflow:hidden!important;
+    background:#000!important;transform:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage iframe{
+    display:block!important;width:100%!important;height:100%!important;border:0!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll{
+    display:block!important;position:relative!important;width:100%!important;
+    height:auto!important;min-height:0!important;max-height:none!important;
+    margin:0!important;padding:0 0 calc(20px + env(safe-area-inset-bottom))!important;
+    overflow:visible!important;overscroll-behavior:auto!important;
+    touch-action:pan-y!important;contain:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-layout{
+    display:flex!important;position:relative!important;flex-direction:column!important;
+    width:100%!important;height:auto!important;min-height:0!important;
+    max-height:none!important;flex:none!important;margin:0!important;padding:0!important;
+    overflow:visible!important;transform:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-app-rail{
+    display:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-player{
+    display:flex!important;position:relative!important;flex:none!important;
+    flex-direction:column!important;width:100%!important;height:auto!important;
+    min-height:0!important;max-height:none!important;overflow:visible!important;
+    padding:0 0 12px!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-player[hidden],
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll [hidden]{
+    display:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-player-heading,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-detail-tabs,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-detail-panel,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-meta-row{
+    position:relative!important;flex:0 0 auto!important;min-height:0!important;
+    overflow:visible!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-detail-tabs{
+    display:flex!important;flex-wrap:nowrap!important;max-width:100%!important;
+    overflow-x:auto!important;overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch!important;touch-action:pan-x!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-playlist{
+    display:flex!important;position:relative!important;flex:none!important;
+    flex-direction:column!important;width:100%!important;height:auto!important;
+    min-height:0!important;max-height:none!important;margin:0!important;
+    padding:10px 12px 0!important;overflow:visible!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-side-tabs{
+    display:flex!important;flex:none!important;max-width:100%!important;
+    overflow-x:auto!important;overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch!important;touch-action:pan-x!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-search-row,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-course-summary,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-filter-panel{
+    flex:none!important;overflow:visible!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-items:not([hidden]),
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-playlist-groups:not([hidden]),
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-side-content:not([hidden]){
+    display:grid!important;position:relative!important;flex:none!important;
+    width:100%!important;height:auto!important;min-height:0!important;
+    max-height:none!important;margin:0!important;
+    overflow:visible!important;overscroll-behavior:auto!important;
+    touch-action:pan-y!important;align-content:start!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-course-overview{
+    display:none!important;
+  }
+}
+
 </style>
 </body></html>
