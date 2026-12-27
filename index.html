@@ -9142,5 +9142,87 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     overflow:visible!important;contain:none!important;
   }
 }
+
+/* StitchDesk mobile tutorial: deterministic three-row shell, one vertical scroller. */
+@media screen and (max-width:760px){
+  html body .tutorial-overlay:not([hidden]){
+    position:fixed!important;inset:0!important;
+    display:block!important;width:100vw!important;height:100dvh!important;
+    min-height:0!important;max-height:none!important;
+    margin:0!important;padding:0!important;overflow:hidden!important;
+    box-sizing:border-box!important;
+  }
+  html body .tutorial-overlay:not([hidden])>.tutorial-shell{
+    position:absolute!important;inset:0!important;
+    display:grid!important;
+    grid-template-rows:0px auto minmax(0,1fr)!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:0!important;width:100%!important;height:100%!important;
+    min-width:0!important;min-height:0!important;max-height:none!important;
+    margin:0!important;padding:0!important;overflow:hidden!important;
+    border:0!important;border-radius:0!important;box-sizing:border-box!important;
+  }
+  html body .tutorial-overlay:not([hidden])>.tutorial-shell>.tutorial-top{
+    display:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-header{
+    grid-row:2!important;min-width:0!important;width:100%!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage{
+    grid-row:2!important;display:block!important;position:relative!important;
+    width:100%!important;height:auto!important;min-height:0!important;
+    max-height:38dvh!important;aspect-ratio:16/9!important;
+    overflow:hidden!important;align-self:start!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-header{
+    position:relative!important;grid-row:1!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage{
+    grid-row:2!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll{
+    grid-row:3!important;position:relative!important;
+    display:block!important;width:100%!important;height:100%!important;
+    min-width:0!important;min-height:0!important;max-height:none!important;
+    margin:0!important;padding:0 0 calc(82px + env(safe-area-inset-bottom))!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior-y:contain!important;touch-action:pan-y!important;
+    box-sizing:border-box!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll>.tutorial-layout{
+    display:flex!important;flex-direction:column!important;
+    width:100%!important;height:auto!important;min-height:0!important;
+    max-height:none!important;overflow:visible!important;
+    flex:0 0 auto!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-playlist{
+    display:flex!important;flex-direction:column!important;
+    width:100%!important;height:auto!important;min-height:0!important;
+    max-height:none!important;overflow:visible!important;
+    flex:0 0 auto!important;padding-bottom:0!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-items,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-items:not([hidden]){
+    display:grid!important;grid-auto-rows:max-content!important;
+    width:100%!important;height:auto!important;min-height:0!important;
+    max-height:none!important;overflow:visible!important;
+    flex:0 0 auto!important;align-content:start!important;
+    padding-bottom:24px!important;contain:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-player,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-course-overview,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-side-content,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-playlist-groups{
+    height:auto!important;min-height:0!important;max-height:none!important;
+    overflow:visible!important;contain:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-item{
+    min-height:92px!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-float-toggle{
+    z-index:10020!important;
+  }
+}
 </style>
 </body></html>
