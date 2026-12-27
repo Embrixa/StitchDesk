@@ -8335,6 +8335,7 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     state.controls?.remove();
     state.courseNav?.remove();
     state.detailWrap?.remove();
+    state.mobileApp?.remove();
     state.stage?.classList.remove("sd-is-floating");
     if(state.stage){
       state.stage.style.removeProperty("--sd-float-width");
@@ -8357,12 +8358,12 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     const appPlayer=document.createElement("section");appPlayer.className="sd-mobile-app-player";
     const appContent=document.createElement("section");appContent.className="sd-mobile-app-content";
     mobileApp.append(appHeader,appPlayer,appContent);
-    if(shell)shell.insertBefore(mobileApp,shell.firstChild);
     const stage=shell?.querySelector(".tutorial-mobile-stage");
     const scroll=shell?.querySelector(".tutorial-mobile-scroll");
     const layout=shell?.querySelector(".tutorial-layout");
     const top=shell?.querySelector(".tutorial-top");
     if(!shell||!stage||!scroll||!layout||!top)return;
+    shell.insertBefore(mobileApp,shell.firstChild);
     const brand=top.querySelector(".tutorial-brand");
     const progress=top.querySelector(".tutorial-progress");
     const actions=top.querySelector(".tutorial-actions");
