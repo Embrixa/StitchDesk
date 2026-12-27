@@ -8930,5 +8930,12 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     padding-bottom:calc(78px + env(safe-area-inset-bottom))!important;
   }
 }
+
+/* Specificity override: the normal mobile tutorial layout previously hid this rail. */
+@media(max-width:760px){
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-app-rail{
+    display:flex!important;
+  }
+}
 </style>
 </body></html>
