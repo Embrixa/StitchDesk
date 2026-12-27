@@ -6930,5 +6930,120 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
   html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll [hidden]{display:none!important}
 }
 
+
+/* StitchDesk mobile tutorial final layout correction.
+   The player stays pinned. The lesson list owns its own touch scroll.
+   The overlay covers the full phone viewport so the page below cannot peek through. */
+@media screen and (max-width:760px){
+  html.tutorial-open,html.tutorial-open body{
+    width:100%!important;height:100%!important;overflow:hidden!important;
+    overscroll-behavior:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]){
+    position:fixed!important;inset:0!important;z-index:2147483000!important;
+    display:block!important;width:100%!important;height:100vh!important;height:100dvh!important;
+    max-height:100dvh!important;min-height:0!important;
+    margin:0!important;padding:0!important;box-sizing:border-box!important;
+    overflow:hidden!important;overscroll-behavior:none!important;
+    background:#101014!important;touch-action:auto!important;
+  }
+  html body .tutorial-overlay:not([hidden])>.tutorial-shell{
+    display:flex!important;flex-direction:column!important;
+    position:relative!important;width:100%!important;height:100%!important;
+    min-height:0!important;max-height:none!important;margin:0!important;
+    padding:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;
+    background:#101014!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage{
+    display:block!important;position:relative!important;z-index:4!important;
+    flex:0 0 auto!important;width:100%!important;height:auto!important;
+    aspect-ratio:16/9!important;max-height:38dvh!important;min-height:0!important;
+    overflow:hidden!important;background:#000!important;contain:layout paint!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage .tutorial-video{
+    display:block!important;position:relative!important;inset:auto!important;
+    width:100%!important;height:100%!important;max-height:none!important;
+    aspect-ratio:auto!important;margin:0!important;padding:0!important;
+    border:0!important;border-radius:0!important;overflow:hidden!important;
+    background:#000!important;transform:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage iframe{
+    display:block!important;width:100%!important;height:100%!important;border:0!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll{
+    display:block!important;position:relative!important;flex:1 1 0%!important;
+    width:100%!important;height:0!important;min-height:0!important;max-height:none!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;overscroll-behavior-y:contain!important;
+    touch-action:pan-y!important;scrollbar-width:thin!important;
+    padding:0 0 calc(18px + env(safe-area-inset-bottom))!important;
+    margin:0!important;contain:layout style!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-layout{
+    display:flex!important;flex:0 0 auto!important;flex-direction:column!important;
+    position:static!important;width:100%!important;height:auto!important;
+    min-height:0!important;max-height:none!important;overflow:visible!important;
+    margin:0!important;padding:0!important;transform:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-app-rail{
+    display:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-player{
+    display:contents!important;position:static!important;width:100%!important;
+    height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-player[hidden]{
+    display:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-player-heading{
+    order:1!important;position:relative!important;flex:0 0 auto!important;
+    width:100%!important;margin:0!important;padding:12px 14px!important;
+    background:#101014!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-detail-tabs{
+    order:2!important;position:relative!important;display:flex!important;
+    flex:0 0 auto!important;flex-wrap:nowrap!important;width:100%!important;
+    overflow-x:auto!important;overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch!important;margin:0!important;padding:8px 10px!important;
+    touch-action:pan-x!important;background:#101014!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-detail-panel{
+    order:3!important;position:relative!important;flex:0 0 auto!important;
+    min-height:0!important;width:100%!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-meta-row{
+    order:4!important;position:relative!important;flex:0 0 auto!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-playlist{
+    order:5!important;position:relative!important;display:flex!important;
+    flex:0 0 auto!important;flex-direction:column!important;
+    width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+    margin:0!important;padding:10px 12px 0!important;
+    border:0!important;border-top:1px solid var(--md-outline,#303039)!important;
+    overflow:visible!important;background:#101014!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-items{
+    display:grid!important;position:relative!important;flex:0 1 auto!important;
+    width:100%!important;height:auto!important;min-height:0!important;
+    max-height:calc(100dvh - 300px)!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;overscroll-behavior-y:contain!important;
+    touch-action:pan-y!important;align-content:start!important;
+    padding-bottom:10px!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-playlist-groups,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-side-content:not([hidden]){
+    display:grid!important;position:static!important;width:100%!important;
+    height:auto!important;min-height:0!important;max-height:none!important;
+    overflow:visible!important;touch-action:pan-y!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-course-overview{
+    display:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll [hidden]{
+    display:none!important;
+  }
+}
+
 </style>
 </body></html>
