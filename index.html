@@ -8317,6 +8317,7 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     state.originalDetailTabMarkup?.forEach(([button,html])=>{if(button.isConnected)button.innerHTML=html;});
     state.originalActionMarkup?.forEach(([button,html])=>{if(button.isConnected)button.innerHTML=html;});
     state.upNext?.remove();
+    state.courseInfo?.remove();
     const restoredBrand=state.records.find(record=>record.node.classList?.contains("tutorial-brand"))?.node;
     if(restoredBrand){
       const icon=restoredBrand.querySelector(".tutorial-brand-icon"),heading=restoredBrand.querySelector(".tutorial-heading"),subheading=restoredBrand.querySelector(".tutorial-subheading");
