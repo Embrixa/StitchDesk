@@ -669,6 +669,45 @@ section#stitchInspection, details.technical, #previewNote,
  }
 }
 
+
+/* YouTube-mobile behavior: keep the lesson player pinned while the lesson list
+   and its surrounding content continue scrolling in the same page container. */
+@media screen and (max-width:760px){
+ html body .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page){
+   display:flex!important;flex-direction:column!important;
+   height:auto!important;min-height:0!important;overflow:visible!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-player{
+   display:contents!important;position:static!important;
+   height:auto!important;max-height:none!important;overflow:visible!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-player>.tutorial-video{
+   position:sticky!important;top:0!important;z-index:50!important;
+   display:block!important;align-self:stretch!important;
+   width:100vw!important;max-width:100vw!important;
+   margin-left:calc(50% - 50vw)!important;
+   margin-right:calc(50% - 50vw)!important;
+   aspect-ratio:16/9!important;height:auto!important;max-height:none!important;
+   background:#000!important;overflow:hidden!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-player>.tutorial-video iframe{
+   display:block!important;width:100%!important;height:100%!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-player>.tutorial-player-heading,
+ html body .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-player>.tutorial-detail-tabs,
+ html body .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-player>.tutorial-detail-panel,
+ html body .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-player>.tutorial-meta-row{
+   position:relative!important;z-index:1!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-playlist{
+   position:relative!important;z-index:1!important;
+   height:auto!important;max-height:none!important;overflow:visible!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-items:not([hidden]){
+   height:auto!important;max-height:none!important;overflow:visible!important;
+ }
+}
+
 </style>
 
 <style id="stitchdesk-cleanup-v13">
