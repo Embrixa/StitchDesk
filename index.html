@@ -750,17 +750,6 @@ section#stitchInspection, details.technical, #previewNote,
 }
 
 
-  html body .sd-mobile-tutorial-fab{
-    position:fixed!important;z-index:2147483647!important;display:grid!important;
-    place-items:center!important;width:46px!important;height:46px!important;
-    min-width:46px!important;min-height:46px!important;padding:0!important;
-    border:1px solid #d9b8ff!important;border-radius:15px!important;
-    background:linear-gradient(145deg,#6d4593,#39234f)!important;
-    color:#fff!important;box-shadow:0 8px 24px #0009,0 0 0 2px #b77ae733!important;
-    font:900 19px/1 system-ui,sans-serif!important;touch-action:none!important;
-    user-select:none!important;-webkit-user-select:none!important;cursor:grab!important;
-  }
-  html body .sd-mobile-tutorial-fab:active{cursor:grabbing!important}
   html body .tutorial-overlay:not([hidden]) .sd-floating-toolbar .sd-float-tool{
     display:grid!important;place-items:center!important;flex:0 0 25px!important;
     width:25px!important;height:25px!important;padding:0!important;
@@ -8312,7 +8301,6 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
       }
     });
     state.floatButton?.remove();
-    state.fab?.remove();
     state.sizeBar?.remove();
     state.toolbar?.remove();
     state.resizeHandle?.remove();
@@ -8413,56 +8401,9 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     actions.appendChild(floatButton);
     state.floatButton=floatButton;
 
-    const fab=document.createElement("button");
-    fab.type="button";fab.className="sd-mobile-tutorial-fab";
-    fab.textContent="T";fab.title="Show or hide StitchDesk Tutorials";
-    fab.setAttribute("aria-label","Show or hide StitchDesk Tutorials");
-    fab.setAttribute("aria-pressed","false");
-    document.body.appendChild(fab);
+    const fab=document.getElementById("universal-tutorial-fab");
+    if(!fab)throw new Error("Universal tutorial launcher is missing.");
     state.fab=fab;
-    const fabSaved=readSaved();
-    const fabPosition=()=>{
-      const rect=fab.getBoundingClientRect();
-      const left=clamp(Number(fab.dataset.left)||window.innerWidth-rect.width-14,8,window.innerWidth-rect.width-8);
-      const top=clamp(Number(fab.dataset.top)||window.innerHeight-rect.height-92,58,window.innerHeight-rect.height-12);
-      fab.dataset.left=String(left);fab.dataset.top=String(top);
-      fab.style.left=left+"px";fab.style.top=top+"px";
-      fab.style.right="auto";fab.style.bottom="auto";
-    };
-    if(Number.isFinite(Number(fabSaved.fabLeft))&&Number.isFinite(Number(fabSaved.fabTop))){
-      fab.dataset.left=String(fabSaved.fabLeft);fab.dataset.top=String(fabSaved.fabTop);
-    }
-    fabPosition();
-    let fabDrag=null,fabMoved=false;
-    fab.addEventListener("pointerdown",event=>{
-      const rect=fab.getBoundingClientRect();
-      fabDrag={x:event.clientX,y:event.clientY,left:rect.left,top:rect.top};
-      fabMoved=false;fab.setPointerCapture?.(event.pointerId);event.preventDefault();
-    });
-    fab.addEventListener("pointermove",event=>{
-      if(!fabDrag)return;
-      const dx=event.clientX-fabDrag.x,dy=event.clientY-fabDrag.y;
-      if(Math.abs(dx)+Math.abs(dy)>5)fabMoved=true;
-      const left=clamp(fabDrag.left+dx,8,window.innerWidth-fab.offsetWidth-8);
-      const top=clamp(fabDrag.top+dy,58,window.innerHeight-fab.offsetHeight-12);
-      fab.dataset.left=String(left);fab.dataset.top=String(top);
-      fab.style.left=left+"px";fab.style.top=top+"px";
-    });
-    const stopFabDrag=()=>{
-      if(!fabDrag)return;fabDrag=null;
-      const latest=readSaved();
-      saveSaved({...latest,fabLeft:Number(fab.dataset.left)||0,fabTop:Number(fab.dataset.top)||0});
-    };
-    fab.addEventListener("pointerup",stopFabDrag);
-    fab.addEventListener("pointercancel",stopFabDrag);
-    fab.addEventListener("click",()=>{
-      if(fabMoved){fabMoved=false;return;}
-      const hidden=overlay.classList.toggle("tutorial-soft-hidden");
-      fab.setAttribute("aria-pressed",String(hidden));
-      fab.title=hidden?"Show StitchDesk Tutorials":"Hide StitchDesk Tutorials";
-    });
-    state.fabResize=fabPosition;
-    window.addEventListener("resize",state.fabResize,{passive:true});
 
     const sizeBar=document.createElement("div");
     sizeBar.className="sd-float-sizebar";
@@ -8528,7 +8469,7 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
       stage.style.setProperty("--sd-float-left",left+"px");
       stage.style.setProperty("--sd-float-top",top+"px");
     };
-    const persist=()=>{const latest=readSaved();saveSaved({...latest,width,left:Number(stage.dataset.floatLeft)||0,top:Number(stage.dataset.floatTop)||0,fabLeft:Number(fab.dataset.left)||0,fabTop:Number(fab.dataset.top)||0});};
+    const persist=()=>{const latest=readSaved();saveSaved({...latest,width,left:Number(stage.dataset.floatLeft)||0,top:Number(stage.dataset.floatTop)||0});};
     const setFloating=enabled=>{
       floating=!!enabled;
       stage.classList.toggle("sd-is-floating",floating);
@@ -8595,7 +8536,6 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     resizeHandle.addEventListener("pointerup",stopResize);
     resizeHandle.addEventListener("pointercancel",stopResize);
     state.playerResize=()=>{
-      fabPosition();
       if(!floating)return;
       applyWidth(width);clampPosition();persist();
     };
@@ -8603,8 +8543,10 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     state.setFloating=setFloating;
     minimize.addEventListener("click",()=>{
       overlay.classList.add("tutorial-soft-hidden");
-      fab.setAttribute("aria-pressed","true");
-      fab.title="Show StitchDesk Tutorials";
+      document.documentElement.classList.add("tutorial-page-scroll");
+      document.documentElement.classList.remove("tutorial-open");
+      document.documentElement.style.setProperty("overflow-y","auto","important");
+      document.body.style.setProperty("overflow-y","auto","important");
     });
     closeFloat.addEventListener("click",()=>close.click());
     fullscreen.addEventListener("click",async()=>{
