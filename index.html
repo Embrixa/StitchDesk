@@ -8316,7 +8316,6 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     state.originalSideTabMarkup?.forEach(([button,html])=>{if(button.isConnected)button.innerHTML=html;});
     state.originalDetailTabMarkup?.forEach(([button,html])=>{if(button.isConnected)button.innerHTML=html;});
     state.originalActionMarkup?.forEach(([button,html])=>{if(button.isConnected)button.innerHTML=html;});
-    state.courseButton?.remove();
     state.upNext?.remove();
     const restoredBrand=state.records.find(record=>record.node.classList?.contains("tutorial-brand"))?.node;
     if(restoredBrand){
