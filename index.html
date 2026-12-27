@@ -8691,6 +8691,9 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
       courseInfo.hidden=railPage;
     };
     syncMobileSections();
+    // The approved mobile home opens on the Course overview tile.
+    // Existing saved lesson selection and playback state remain untouched.
+    if(courseButton&&!player.hidden)courseButton.click();
     const viewObserver=new MutationObserver(()=>{syncMobileSections();syncUpNext();});
     viewObserver.observe(player,{attributes:true,attributeFilter:["hidden"]});
     viewObserver.observe(sideTabs,{attributes:true,attributeFilter:["hidden"]});
