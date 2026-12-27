@@ -8291,6 +8291,7 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     if(!mobileState)return;
     const state=mobileState;
     state.viewObserver?.disconnect();
+    state.listObserver?.disconnect();
     if(state.fabResize)window.removeEventListener("resize",state.fabResize);
     if(state.playerResize)window.removeEventListener("resize",state.playerResize);
     if(state.fullscreenChange)document.removeEventListener("fullscreenchange",state.fullscreenChange);
@@ -8346,21 +8347,33 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     mobileHeader.className="sd-mobile-header";
     shell.insertBefore(mobileHeader,stage);
     state.mobileHeader=mobileHeader;
+    const menuButton=document.createElement("button");
+    menuButton.type="button";menuButton.className="sd-mobile-menu";
+    menuButton.setAttribute("aria-label","Open course navigation");
+    menuButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';
+    menuButton.addEventListener("click",()=>{sideTabs.querySelector('[data-side-tab="playlist"]')?.click();playlist.scrollIntoView({behavior:"smooth",block:"start"});});
+    mobileHeader.appendChild(menuButton);
     markerMove(brand,mobileHeader,null,state.records);
-    markerMove(close,mobileHeader,null,state.records);
-    const backButton=document.createElement("button");
-    backButton.type="button";backButton.className="sd-mobile-back";
-    backButton.textContent="‹";backButton.setAttribute("aria-label","Back to tutorial library");
-    backButton.addEventListener("click",()=>close.click());
-    mobileHeader.insertBefore(backButton,brand);
+    const headerActions=document.createElement("div");
+    headerActions.className="sd-mobile-header-actions";
     const searchButton=document.createElement("button");
-    searchButton.type="button";searchButton.className="sd-mobile-search";
-    searchButton.textContent="⌕";searchButton.setAttribute("aria-label","Search lessons");
+    searchButton.type="button";searchButton.className="sd-mobile-icon-button";
+    searchButton.setAttribute("aria-label","Search lessons");
+    searchButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
     searchButton.addEventListener("click",()=>{
       sideTabs.querySelector('[data-side-tab="playlist"]')?.click();
       requestAnimationFrame(()=>{const input=playlist.querySelector(".tutorial-search");input?.focus();input?.scrollIntoView({block:"nearest",behavior:"smooth"});});
     });
-    mobileHeader.insertBefore(searchButton,close);
+    const notification=document.createElement("span");
+    notification.className="sd-mobile-notification";
+    notification.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><i></i>';
+    notification.setAttribute("aria-label","Notifications");
+    const avatar=document.createElement("span");
+    avatar.className="sd-mobile-avatar";avatar.textContent="S";avatar.setAttribute("aria-label","StitchDesk profile");
+    headerActions.append(searchButton,notification,avatar);
+    mobileHeader.appendChild(headerActions);
+    markerMove(close,mobileHeader,null,state.records);
+    close.classList.add("sd-mobile-close");
 
     const lessonHead=document.createElement("section");
     lessonHead.className="sd-mobile-lesson-head";
@@ -8372,7 +8385,14 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     markerMove(heading,lessonHead,null,state.records);
     markerMove(progress,controls,null,state.records);
     markerMove(actions,controls,null,state.records);
-
+    const actionIcons={
+      ".tutorial-save":'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4z"/></svg><span>Save</span>',
+      ".tutorial-share":'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 7.4 6.6 4.4"/></svg><span>Share</span>',
+      ".tutorial-youtube":'<svg class="sd-youtube-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="5"/><path d="m10 8 6 4-6 4z"/></svg><span>YouTube</span>',
+      ".tutorial-downloader":'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span>Download</span>',
+      ".tutorial-pip":'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1"/></svg><span>PiP</span>'
+    };
+    Object.entries(actionIcons).forEach(([selector,markup])=>{const button=actions.querySelector(selector);if(button){button.innerHTML=markup;button.setAttribute("aria-label",button.textContent.trim()||selector);}});
     const courseNav=document.createElement("div");
     courseNav.className="sd-mobile-course-nav";
     const courseNavHeading=document.createElement("div");
@@ -8385,11 +8405,38 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     layout.insertBefore(detailWrap,playlist);
     state.courseNav=courseNav;state.detailWrap=detailWrap;
     markerMove(sideTabs,courseNav,null,state.records);
+    const courseButton=document.createElement("button");
+    courseButton.type="button";courseButton.className="sd-course-tile";
+    courseButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg><span>Course</span>';
+    courseButton.addEventListener("click",()=>layout.querySelector('[data-rail="courses"]')?.click());
+    sideTabs.insertBefore(courseButton,sideTabs.firstChild);
     markerMove(detailTabs,detailWrap,null,state.records);
     markerMove(detailPanel,detailWrap,null,state.records);
     markerMove(meta,detailWrap,null,state.records);
-
-    const notesTab=sideTabs.querySelector('[data-side-tab="notes"]');
+    const lessonMeta=document.createElement("div");
+    lessonMeta.className="sd-mobile-lesson-meta";
+    lessonMeta.textContent="e4.2 Course  ·  Lesson 01 / 76";
+    lessonHead.appendChild(lessonMeta);
+    const upNext=document.createElement("section");
+    upNext.className="sd-mobile-up-next";
+    upNext.innerHTML='<div class="sd-mobile-up-next-heading">Up Next</div><button type="button" class="sd-mobile-up-next-card"><span class="sd-mobile-up-next-thumb"></span><span class="sd-mobile-up-next-copy"><b></b><small>Next lesson</small></span><span class="sd-mobile-up-next-play">▶</span></button>';
+    layout.appendChild(upNext);
+    const syncUpNext=()=>{
+      const active=playlist.querySelector(".tutorial-item.active");
+      const next=active?.nextElementSibling;
+      const target=upNext.querySelector(".sd-mobile-up-next-card");
+      const thumb=next?.querySelector(".tutorial-thumb");
+      const image=thumb?.tagName==="IMG"?thumb.getAttribute("src"):"";
+      const title=next?.querySelector(".tutorial-item-copy b")?.textContent?.trim()||"No next lesson";
+      upNext.hidden=!next||!next.matches(".tutorial-item");
+      upNext.querySelector(".sd-mobile-up-next-copy b").textContent=title;
+      upNext.querySelector(".sd-mobile-up-next-thumb").style.backgroundImage=image?'url("'+image.replace(/["\\]/g,"")+'")':"none";
+      target.disabled=!next;
+      target.onclick=()=>next?.click();
+    };
+    syncUpNext();
+    state.syncUpNext=syncUpNext;
+    markerMove(meta,detailWrap,null,state.records);
     if(notesTab)notesTab.textContent="Notes";
 
     const floatButton=document.createElement("button");
@@ -8568,10 +8615,13 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
       courseNav.hidden=sideTabs.hidden;
     };
     syncMobileSections();
-    const viewObserver=new MutationObserver(syncMobileSections);
+    const viewObserver=new MutationObserver(()=>{syncMobileSections();syncUpNext();});
     viewObserver.observe(player,{attributes:true,attributeFilter:["hidden"]});
     viewObserver.observe(sideTabs,{attributes:true,attributeFilter:["hidden"]});
+    const listObserver=new MutationObserver(syncUpNext);
+    listObserver.observe(playlist.querySelector(".tutorial-items"),{childList:true,subtree:true,attributes:true,attributeFilter:["class"]});
     state.viewObserver=viewObserver;
+    state.listObserver=listObserver;
   }
 
   const observer=new MutationObserver(()=>{
@@ -8648,6 +8698,95 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
   }
   html body .tutorial-overlay:not([hidden]) .tutorial-detail-tabs::-webkit-scrollbar,
   html body .tutorial-overlay:not([hidden]) .tutorial-side-tabs::-webkit-scrollbar{display:none!important}
+}
+</style>
+
+<style id="stitchdesk-mobile-exact-design-v1">
+@media (max-width:760px){
+  html body .tutorial-overlay:not([hidden]){background:#0b0911!important;color:#f5f0fa!important;padding-bottom:env(safe-area-inset-bottom)!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-shell{background:#0b0911!important;color:#f5f0fa!important;font-family:Inter,Roboto,"Segoe UI",system-ui,sans-serif!important}
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-header{height:66px!important;min-height:66px!important;flex:0 0 66px!important;display:flex!important;align-items:center!important;gap:12px!important;padding:8px 15px!important;background:#100d17!important;border-bottom:1px solid #34283f!important}
+  .sd-mobile-menu,.sd-mobile-icon-button{width:36px!important;height:36px!important;min-width:36px!important;display:grid!important;place-items:center!important;padding:7px!important;border:0!important;background:transparent!important;color:#f5effb!important}
+  .sd-mobile-menu svg,.sd-mobile-icon-button svg,.sd-mobile-notification svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-header .tutorial-brand{flex:1 1 auto!important;min-width:0!important;gap:9px!important}
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-header .tutorial-brand-icon{width:38px!important;height:38px!important;min-width:38px!important;border-radius:12px!important;background:linear-gradient(145deg,#d69bff,#8c4bc3)!important;color:#251331!important;font-size:19px!important;font-weight:900!important}
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-header .tutorial-heading{font-size:15px!important;line-height:1.12!important;font-weight:800!important;color:#fff!important;white-space:nowrap!important}
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-header .tutorial-subheading{font-size:10px!important;color:#bcaacb!important;margin-top:3px!important}
+  .sd-mobile-header-actions{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+  .sd-mobile-notification{position:relative;width:28px;height:34px;display:grid;place-items:center;color:#eee5f7}
+  .sd-mobile-notification i{position:absolute;right:2px;top:3px;width:8px;height:8px;border-radius:50%;background:#d45aff;border:1px solid #100d17}
+  .sd-mobile-avatar{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#c78aff;color:#24142f;font-weight:800;font-size:14px}
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-header .tutorial-close{width:30px!important;height:30px!important;min-width:30px!important;flex:0 0 30px!important;border:0!important;background:transparent!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage{max-height:none!important;aspect-ratio:16/9!important;border:1px solid #c78aff!important;border-radius:17px!important;margin:7px 12px 0!important;width:calc(100% - 24px)!important;box-shadow:0 0 0 1px #c78aff33,0 8px 25px #0008!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage .tutorial-video{border-radius:15px!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll{padding:0 0 28px!important;background:#0b0911!important}
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-lesson-head{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:6px 10px!important;padding:14px 16px 9px!important;background:#0b0911!important}
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-lesson-head .tutorial-player-heading{display:contents!important}
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-lesson-head .tutorial-number{grid-row:1/span 2!important;width:43px!important;height:43px!important;border-radius:50%!important;background:#1d1925!important;border:1px solid #4b3c5b!important;color:#d5b5ff!important;font-size:14px!important}
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-lesson-head .tutorial-current-title{font-size:18px!important;line-height:1.32!important;font-weight:750!important;color:#fff!important}
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-lesson-head .tutorial-next-prev{grid-column:2!important;grid-row:1/span 2!important;display:flex!important;gap:8px!important}
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-lesson-head .tutorial-next-prev button{width:42px!important;height:42px!important;border-radius:50%!important;background:#191720!important;border:1px solid #39313f!important;color:#eee!important}
+  .sd-mobile-lesson-meta{grid-column:2!important;font-size:12px!important;color:#c8b9d7!important}
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-controls{padding:8px 13px 14px!important;background:#0b0911!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-actions{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:7px!important;width:100%!important;margin:0!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-actions .tutorial-action,
+  html body .tutorial-overlay:not([hidden]) .tutorial-actions .sd-mobile-float-toggle{min-width:0!important;min-height:70px!important;padding:9px 3px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;border:1px solid #57446a!important;border-radius:14px!important;background:linear-gradient(145deg,#211a2b,#15121b)!important;color:#f5effb!important;font-size:11px!important;font-weight:650!important;white-space:normal!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-actions .tutorial-action svg,
+  html body .tutorial-overlay:not([hidden]) .tutorial-actions .sd-mobile-float-toggle svg{width:23px!important;height:23px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-actions .tutorial-youtube svg{fill:#f13b51!important;stroke:#f13b51!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-actions .tutorial-youtube svg path{fill:#fff!important;stroke:none!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-actions .tutorial-close{display:none!important}
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-course-nav{padding:12px 13px 7px!important;background:#0b0911!important}
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-course-nav-heading{font-size:16px!important;font-weight:800!important;color:#f8f2ff!important;margin:0 0 10px!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-side-tabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important;padding:0!important;margin:0!important;overflow:visible!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-side-tabs button{min-width:0!important;min-height:72px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;padding:7px 2px!important;border:1px solid #4a3c59!important;border-radius:13px!important;background:linear-gradient(145deg,#211b29,#17131d)!important;color:#f4eafa!important;font-size:10px!important;font-weight:650!important;white-space:normal!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-side-tabs button.active{background:linear-gradient(145deg,#d8a2ff,#b36be7)!important;border-color:#e1bdff!important;color:#24152e!important;box-shadow:0 4px 15px #b36be744!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-side-tabs button svg{width:22px!important;height:22px!important;fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-detail-tabs{display:flex!important;flex-wrap:nowrap!important;gap:7px!important;padding:12px 12px 10px!important;margin:0!important;border:0!important;border-radius:0!important;overflow-x:auto!important;scrollbar-width:none!important;background:#0b0911!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-detail-tabs button{flex:0 0 auto!important;min-height:42px!important;padding:9px 14px!important;border:1px solid #493b56!important;border-radius:24px!important;background:#1b1821!important;color:#eee5f6!important;font-size:12px!important;font-weight:650!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-detail-tabs button.active{background:#d3a0ff!important;border-color:#d3a0ff!important;color:#24142f!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-detail-panel{margin:0 12px!important;padding:14px!important;border:1px solid #45384f!important;border-radius:16px!important;background:linear-gradient(145deg,#1b1721,#141119)!important;color:#f5eefb!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-about{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-channel{display:flex!important;align-items:center!important;gap:10px!important;flex-wrap:nowrap!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-channel-avatar{width:48px!important;height:48px!important;flex:0 0 48px!important;border-radius:50%!important;object-fit:cover!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-channel-info{min-width:0!important;flex:1!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-channel-info b{font-size:16px!important;color:#fff!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-channel-info small{font-size:12px!important;color:#b8a9c6!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-subscribe{padding:10px 13px!important;border-radius:24px!important;background:#d1a0ff!important;color:#271536!important;font-size:12px!important;white-space:nowrap!important;text-decoration:none!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-about p{border-top:1px solid #45384f!important;padding-top:10px!important;font-size:13px!important;line-height:1.5!important;color:#eee5f6!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-meta-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:12px 12px 0!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-meta-row>span{min-width:0!important;padding:11px!important;border:1px solid #4a3d56!important;border-radius:12px!important;background:#211d26!important;color:#f2e9fa!important;font-size:11px!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-complete{grid-column:1/-1!important;width:100%!important;margin:0!important;padding:14px!important;border:0!important;border-radius:13px!important;background:#d2a0ff!important;color:#271634!important;font-size:13px!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout{display:flex!important;flex-direction:column!important;overflow:visible!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-playlist{padding:14px 13px!important;border:0!important;background:#0b0911!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-search-row{gap:8px!important;margin:10px 0!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-search{display:block!important;min-height:44px!important;padding:0 14px!important;border:1px solid #493d55!important;border-radius:24px!important;background:#1c1922!important;color:#fff!important;font-size:13px!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-filter,
+  html body .tutorial-overlay:not([hidden]) .tutorial-sort{width:42px!important;min-width:42px!important;height:42px!important;border:1px solid #493d55!important;border-radius:50%!important;background:#1c1922!important;color:#eee!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-filter-panel{display:flex!important;gap:7px!important;padding:5px 0 10px!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-filter-panel[hidden]{display:none!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-filter-panel button{padding:7px 13px!important;border:1px solid #4a3b58!important;border-radius:20px!important;background:#211b29!important;color:#eee!important;font-size:11px!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-filter-panel button.active{background:#c88aff!important;color:#24152e!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-course-summary{padding:8px 2px!important;color:#e9ddf2!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-items{display:grid!important;gap:8px!important;overflow:visible!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-item{display:grid!important;grid-template-columns:24px 100px minmax(0,1fr) 16px!important;align-items:center!important;gap:8px!important;min-height:82px!important;padding:8px!important;border:1px solid #332a3b!important;border-radius:13px!important;background:#17141d!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-item.active{border-color:#c78aff!important;background:#251a31!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-thumb-wrap{width:100%!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-thumb{width:100%!important;height:62px!important;object-fit:cover!important;border-radius:8px!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-item-copy b{font-size:12px!important;line-height:1.3!important;color:#f6effb!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-item-copy small{font-size:10px!important;color:#b9a9c8!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-course-overview{display:none!important}
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-up-next{display:block!important;margin:14px 12px 20px!important;padding:12px!important;border:1px solid #44364e!important;border-radius:15px!important;background:#17131e!important}
+  .sd-mobile-up-next-heading{font-size:15px;font-weight:800;margin-bottom:9px;color:#fff}
+  .sd-mobile-up-next-card{display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;padding:0!important;background:transparent!important;color:#f4edf9!important;text-align:left!important}
+  .sd-mobile-up-next-thumb{width:88px;height:58px;flex:0 0 88px;border-radius:8px;background:#2a2132 center/cover no-repeat}
+  .sd-mobile-up-next-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+  .sd-mobile-up-next-copy b{font-size:12px;line-height:1.3}
+  .sd-mobile-up-next-copy small{font-size:10px;color:#bba9ca}
+  .sd-mobile-up-next-play{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#c78aff;color:#24142e}
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-up-next[hidden]{display:none!important}
+  html body .tutorial-overlay:not([hidden]) .sd-mobile-float-toggle{background:linear-gradient(145deg,#d5a1ff,#a95ee1)!important;color:#261532!important}
+  html body .tutorial-overlay:not([hidden]) .tutorial-items .tutorial-item{width:100%!important}
 }
 </style>
 </body></html>
