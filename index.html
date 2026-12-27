@@ -8431,13 +8431,20 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     markerMove(meta,detailWrap,null,state.records);
     const lessonMeta=document.createElement("div");
     lessonMeta.className="sd-mobile-lesson-meta";
-    lessonMeta.textContent="e4.2 Course  ·  Lesson 01 / 76";
+    const syncLessonMeta=()=>{
+      const courseName=playlist.querySelector(".tutorial-course-name")?.textContent?.trim()||"Course";
+      const lessonNumber=heading.querySelector(".tutorial-number")?.textContent?.trim()||"01";
+      const total=playlist.querySelector(".tutorial-stat-total")?.textContent?.trim()||"";
+      lessonMeta.textContent=courseName+"  ·  Lesson "+lessonNumber+(total?" / "+total:"");
+    };
+    syncLessonMeta();
     lessonHead.appendChild(lessonMeta);
     const upNext=document.createElement("section");
     upNext.className="sd-mobile-up-next";
     upNext.innerHTML='<div class="sd-mobile-up-next-heading">Up Next</div><button type="button" class="sd-mobile-up-next-card"><span class="sd-mobile-up-next-thumb"></span><span class="sd-mobile-up-next-copy"><b></b><small>Next lesson</small></span><span class="sd-mobile-up-next-play">▶</span></button>';
     layout.appendChild(upNext);
     const syncUpNext=()=>{
+      syncLessonMeta();
       const active=playlist.querySelector(".tutorial-item.active");
       const next=active?.nextElementSibling;
       const target=upNext.querySelector(".sd-mobile-up-next-card");
