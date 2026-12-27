@@ -8783,6 +8783,17 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
       applyWidth(width);clampPosition();persist();
     },{passive:true});
     state.setFloating=setFloating;
+    const syncMobileSections=()=>{
+      const railPage=player.hidden;
+      lessonHead.hidden=railPage;
+      detailWrap.hidden=railPage;
+      courseNav.hidden=sideTabs.hidden;
+    };
+    syncMobileSections();
+    const viewObserver=new MutationObserver(syncMobileSections);
+    viewObserver.observe(player,{attributes:true,attributeFilter:["hidden"]});
+    viewObserver.observe(sideTabs,{attributes:true,attributeFilter:["hidden"]});
+    state.viewObserver=viewObserver;
   }
 
   const observer=new MutationObserver(()=>{
