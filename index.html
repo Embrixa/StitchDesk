@@ -8720,6 +8720,8 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     // action elements are moved as live nodes so their existing event handlers survive.
     appHeader.appendChild(mobileHeader);
     appPlayer.appendChild(stage);
+    // Persistent five-destination mobile navigation, separate from the scrolling view.
+    appContent.insertBefore(courseNav,appContent.firstChild);
     appContent.appendChild(scroll);
     mobileApp.classList.add("is-mounted");
   }
@@ -9074,6 +9076,31 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
 }
 @media(min-width:761px){
  html body .tutorial-overlay:not([hidden]) .sd-mobile-app{display:contents!important}
+}
+</style>
+
+<style id="stitchdesk-mobile-app-navigation-v2">
+@media(max-width:760px){
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-app-content{display:flex!important;flex-direction:column!important;min-height:0!important;height:0!important;overflow:hidden!important}
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-app-content>.sd-mobile-course-nav{position:relative!important;z-index:5!important;flex:0 0 auto!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important;width:100%!important;margin:0!important;padding:9px 8px!important;background:#101016!important;border-top:1px solid #292530!important;border-bottom:1px solid #302a39!important}
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-app-content>.sd-mobile-course-nav .sd-mobile-course-nav-heading{display:none!important}
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-app-content>.sd-mobile-course-nav .tutorial-side-tabs{display:contents!important}
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-app-content>.sd-mobile-course-nav .sd-course-tile,
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-app-content>.sd-mobile-course-nav .tutorial-side-tabs button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-width:0!important;width:100%!important;height:57px!important;min-height:57px!important;margin:0!important;padding:5px 1px!important;border:1px solid transparent!important;border-radius:11px!important;background:transparent!important;color:#c9c3d0!important;font-size:9px!important;font-weight:650!important;line-height:1.1!important;white-space:nowrap!important}
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-app-content>.sd-mobile-course-nav .sd-course-tile.active,
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-app-content>.sd-mobile-course-nav .tutorial-side-tabs button.active{background:#c58bfa!important;border-color:#c58bfa!important;color:#21142b!important}
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-app-content>.sd-mobile-course-nav .sd-lucide{display:block!important;width:21px!important;height:21px!important;filter:invert(1)!important}
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-app-content>.sd-mobile-course-nav button.active .sd-lucide{filter:brightness(0)!important}
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-app-content>.tutorial-mobile-scroll{flex:1 1 auto!important;height:0!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-app-content .sd-mobile-course-info{margin:0!important;border-bottom:1px solid #302d37!important}
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-app-content .sd-mobile-course-overview{padding:17px!important;border:1px solid #37313e!important;border-radius:16px!important;background:linear-gradient(145deg,#211a2b,#14131a)!important}
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-app-content .sd-mobile-course-overview h2{font-size:21px!important;line-height:1.2!important}
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-app-content .tutorial-side-content .tutorial-resource{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:8px 0!important;padding:13px!important;border:1px solid #37323e!important;border-radius:12px!important;background:#1b1921!important}
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-app-content .tutorial-side-content .tutorial-resource>a{padding:8px 11px!important;border-radius:9px!important;background:#c58bfa!important;color:#21142b!important;text-decoration:none!important;font-size:11px!important}
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-app-content .tutorial-side-content .tutorial-notes{width:100%!important;min-height:42vh!important;padding:14px!important;border:1px solid #393440!important;border-radius:13px!important;background:#17161d!important;color:#fff!important;font:14px/1.55 inherit!important;resize:vertical!important}
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-app-content .tutorial-search-row{position:sticky!important;top:0!important;z-index:4!important;padding:8px 0!important;background:#090a0f!important}
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-app-content .tutorial-filter-panel{padding:10px!important;border:1px solid #302d37!important;border-radius:12px!important;background:#17161d!important}
+ html body .tutorial-overlay:not([hidden]) .sd-mobile-app-content .tutorial-detail-tabs{position:sticky!important;top:0!important;z-index:3!important;background:#08090e!important}
 }
 </style>
 </body></html>
