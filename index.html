@@ -8570,6 +8570,7 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
   function restoreMobile(){
     if(!mobileState)return;
     const state=mobileState;
+    state.viewObserver?.disconnect();
     state.records.slice().reverse().forEach(record=>{
       if(record.marker.parentNode){
         record.marker.parentNode.insertBefore(record.node,record.marker);
