@@ -2145,7 +2145,7 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 
 /* Independent rail pages only. Keep the regular playlist/player layout unchanged. */
 .tutorial-layout.tutorial-rail-page{display:block!important;width:100%!important;min-width:0!important;grid-template-columns:minmax(0,1fr)!important;overflow:visible!important}
-.tutorial-layout.tutorial-rail-page>.tutorial-playlist{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;flex:1 1 100%!important;flex-basis:100%!important;border-right:0!important;overflow:visible!important}
+.tutorial-layout>.tutorial-playlist{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;flex:1 1 100%!important;flex-basis:100%!important;border-right:0!important;overflow:visible!important}
 .tutorial-layout.tutorial-rail-page .tutorial-side-content{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important}
 .tutorial-layout.tutorial-rail-page .tutorial-side-tabs[hidden],
 .tutorial-layout.tutorial-rail-page .tutorial-search-row[hidden],
@@ -2193,8 +2193,8 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 /* Keep the navigation rail, but let every independent page use the remaining workspace width. */
 .tutorial-layout.tutorial-rail-page{display:grid!important;grid-template-columns:68px minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;width:100%!important;min-width:0!important;overflow:visible!important}
 .tutorial-layout.tutorial-rail-page>.tutorial-app-rail{display:flex!important;grid-column:1!important;grid-row:1!important}
-.tutorial-layout.tutorial-rail-page>.tutorial-playlist{display:flex!important;grid-column:2!important;grid-row:1!important;flex-direction:column!important;width:100%!important;max-width:none!important;min-width:0!important;min-height:0!important;box-sizing:border-box!important;border-right:0!important;overflow:visible!important}
-.tutorial-layout.tutorial-rail-page>.tutorial-playlist>.tutorial-side-content{display:block!important;grid-column:auto!important;width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important}
+.tutorial-layout>.tutorial-playlist{display:flex!important;grid-column:2!important;grid-row:1!important;flex-direction:column!important;width:100%!important;max-width:none!important;min-width:0!important;min-height:0!important;box-sizing:border-box!important;border-right:0!important;overflow:visible!important}
+.tutorial-layout>.tutorial-playlist>.tutorial-side-content{display:block!important;grid-column:auto!important;width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important}
 .tutorial-layout.tutorial-rail-page .tutorial-player[hidden],
 .tutorial-layout.tutorial-rail-page .tutorial-items[hidden],
 .tutorial-layout.tutorial-rail-page .tutorial-side-tabs[hidden],
@@ -2219,7 +2219,7 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 @media(max-width:760px){
  .tutorial-layout.tutorial-rail-page{display:flex!important;flex-direction:column!important}
  .tutorial-layout.tutorial-rail-page>.tutorial-app-rail{display:none!important}
- .tutorial-layout.tutorial-rail-page>.tutorial-playlist{width:100%!important}
+ .tutorial-layout>.tutorial-playlist{width:100%!important}
  .tutorial-layout.tutorial-rail-page .tutorial-library-page{padding:15px}
  .tutorial-layout.tutorial-rail-page .tutorial-library-filters{grid-template-columns:minmax(0,1fr)}
  .tutorial-layout.tutorial-rail-page .tutorial-library-lesson{grid-template-columns:minmax(0,1fr)!important}
@@ -2237,7 +2237,7 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
  .tutorial-overlay:not([hidden]) .tutorial-layout{display:grid!important;grid-template-columns:68px minmax(280px,34%) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;flex:1 1 auto!important;min-height:0!important;height:auto!important;overflow:hidden!important}
  .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page{display:grid!important;grid-template-columns:68px minmax(280px,34%) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr)!important;overflow:hidden!important}
  .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-app-rail{display:flex!important;grid-column:1!important;grid-row:1!important;min-height:0!important;overflow-y:auto!important}
- .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-playlist{display:flex!important;grid-column:2!important;grid-row:1!important;flex-direction:column!important;width:auto!important;max-width:none!important;min-width:0!important;min-height:0!important;height:100%!important;overflow:hidden!important;border-right:1px solid var(--md-outline)!important}
+ .tutorial-overlay:not([hidden]) .tutorial-layout>.tutorial-playlist{display:flex!important;grid-column:2!important;grid-row:1!important;flex-direction:column!important;width:auto!important;max-width:none!important;min-width:0!important;min-height:0!important;height:100%!important;overflow:hidden!important;border-right:1px solid var(--md-outline)!important}
  .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-side-content{display:block!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;touch-action:pan-y!important}
  .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-player{display:flex!important;grid-column:3!important;grid-row:1!important;width:auto!important;min-width:0!important;min-height:0!important;height:100%!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important}
  .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-player[hidden]{display:flex!important}
@@ -2247,7 +2247,7 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
  .tutorial-overlay:not([hidden]){overflow-y:auto!important;overflow-x:hidden!important}
  .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page{display:flex!important;flex-direction:column!important;height:auto!important;overflow:visible!important}
  .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-app-rail{display:none!important}
- .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-playlist{display:flex!important;width:100%!important;min-height:240px!important;overflow:visible!important}
+ .tutorial-overlay:not([hidden]) .tutorial-layout>.tutorial-playlist{display:flex!important;width:100%!important;min-height:240px!important;overflow:visible!important}
  .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-side-content{display:block!important;overflow:visible!important}
  .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-player{display:flex!important;width:100%!important;min-height:0!important;overflow:visible!important}
 }
@@ -2587,7 +2587,7 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 
 
 /* Preserved source section: tutorial-bookmark-layout-and-sequence-fix */
-/* Bookmark cards: force the content panel and each card to use the full available left-column width. */.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-playlist>.tutorial-side-content{width:100%!important;max-width:none!important;min-width:0!important;align-self:stretch!important;box-sizing:border-box!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-side-content>.tutorial-library-page{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:24px!important;box-sizing:border-box!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-page>.tutorial-library-lesson{position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) 76px!important;gap:12px!important;width:100%!important;max-width:none!important;min-width:0!important;margin:12px 0!important;align-items:center!important;justify-items:stretch!important;box-sizing:border-box!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-lesson>.tutorial-library-open{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;max-width:none!important;min-width:0!important;min-height:94px!important;gap:12px!important;padding:12px!important;box-sizing:border-box!important;overflow:hidden!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-lesson .tutorial-bookmark-number{flex:0 0 38px!important;width:38px!important;height:38px!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-lesson .tutorial-library-thumb{flex:0 0 128px!important;width:128px!important;min-width:128px!important;max-width:128px!important;height:72px!important;min-height:72px!important;max-height:72px!important;object-fit:cover!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-lesson .tutorial-library-copy{display:flex!important;flex:1 1 0!important;flex-direction:column!important;align-items:flex-start!important;width:auto!important;min-width:0!important;max-width:none!important;overflow:hidden!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-lesson .tutorial-library-copy b{display:block!important;width:100%!important;white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;line-height:1.35!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-lesson .tutorial-library-copy small{display:block!important;width:100%!important;white-space:normal!important;overflow-wrap:break-word!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-lesson>[data-remove-bookmark]{position:static!important;justify-self:stretch!important;align-self:center!important;width:76px!important;min-width:0!important;white-space:nowrap!important;margin:0!important}@media(max-width:760px){.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-page{padding:14px!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-page>.tutorial-library-lesson{grid-template-columns:minmax(0,1fr) 68px!important;gap:7px!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-lesson .tutorial-library-thumb{flex-basis:88px!important;width:88px!important;min-width:88px!important;max-width:88px!important;height:50px!important;min-height:50px!important;max-height:50px!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-lesson .tutorial-bookmark-number{flex-basis:28px!important;width:28px!important;height:28px!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-lesson>[data-remove-bookmark]{width:68px!important}}<style id="tutorial-bookmark-video-width-fix">
+/* Bookmark cards: force the content panel and each card to use the full available left-column width. */.tutorial-overlay:not([hidden]) .tutorial-layout>.tutorial-playlist>.tutorial-side-content{width:100%!important;max-width:none!important;min-width:0!important;align-self:stretch!important;box-sizing:border-box!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-side-content>.tutorial-library-page{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:24px!important;box-sizing:border-box!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-page>.tutorial-library-lesson{position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) 76px!important;gap:12px!important;width:100%!important;max-width:none!important;min-width:0!important;margin:12px 0!important;align-items:center!important;justify-items:stretch!important;box-sizing:border-box!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-lesson>.tutorial-library-open{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;max-width:none!important;min-width:0!important;min-height:94px!important;gap:12px!important;padding:12px!important;box-sizing:border-box!important;overflow:hidden!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-lesson .tutorial-bookmark-number{flex:0 0 38px!important;width:38px!important;height:38px!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-lesson .tutorial-library-thumb{flex:0 0 128px!important;width:128px!important;min-width:128px!important;max-width:128px!important;height:72px!important;min-height:72px!important;max-height:72px!important;object-fit:cover!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-lesson .tutorial-library-copy{display:flex!important;flex:1 1 0!important;flex-direction:column!important;align-items:flex-start!important;width:auto!important;min-width:0!important;max-width:none!important;overflow:hidden!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-lesson .tutorial-library-copy b{display:block!important;width:100%!important;white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important;line-height:1.35!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-lesson .tutorial-library-copy small{display:block!important;width:100%!important;white-space:normal!important;overflow-wrap:break-word!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-lesson>[data-remove-bookmark]{position:static!important;justify-self:stretch!important;align-self:center!important;width:76px!important;min-width:0!important;white-space:nowrap!important;margin:0!important}@media(max-width:760px){.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-page{padding:14px!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-page>.tutorial-library-lesson{grid-template-columns:minmax(0,1fr) 68px!important;gap:7px!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-lesson .tutorial-library-thumb{flex-basis:88px!important;width:88px!important;min-width:88px!important;max-width:88px!important;height:50px!important;min-height:50px!important;max-height:50px!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-lesson .tutorial-bookmark-number{flex-basis:28px!important;width:28px!important;height:28px!important}.tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-lesson>[data-remove-bookmark]{width:68px!important}}<style id="tutorial-bookmark-video-width-fix">
 /* Bookmark lesson cards use a fixed thumbnail column and a genuinely flexible title column. */
 .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-page{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important}
 .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-library-page>.tutorial-library-lesson{display:grid!important;grid-template-columns:minmax(0,1fr) 76px!important;width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important}
@@ -3042,7 +3042,7 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
  transform:scale(.96)!important
 }
 .tutorial-layout.tutorial-rail-page>.tutorial-player,
-.tutorial-layout.tutorial-rail-page>.tutorial-playlist{
+.tutorial-layout>.tutorial-playlist{
  animation:sdPhase4PageEnter .25s ease both
 }
 .tutorial-side-content:not([hidden])>*,
@@ -3073,7 +3073,7 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 }
 @media(max-width:760px){
  .tutorial-layout.tutorial-rail-page>.tutorial-player,
- .tutorial-layout.tutorial-rail-page>.tutorial-playlist{animation-duration:.2s}
+ .tutorial-layout>.tutorial-playlist{animation-duration:.2s}
  .tutorial-rail-item.active{animation:none}
  .tutorial-side-tabs,.tutorial-detail-tabs{scroll-behavior:smooth}
 }
@@ -3084,7 +3084,7 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
   transition:none!important;animation:none!important;transform:none!important
  }
  .tutorial-layout.tutorial-rail-page>.tutorial-player,
- .tutorial-layout.tutorial-rail-page>.tutorial-playlist,
+ .tutorial-layout>.tutorial-playlist,
  .tutorial-side-content:not([hidden])>*,.tutorial-items:not([hidden])>*{animation:none!important}
 }
 
@@ -6735,26 +6735,26 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
    overflow-y:hidden!important;flex-direction:row!important;
    border-bottom:1px solid var(--md-outline)!important;
  }
- .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-playlist{
+ .tutorial-overlay:not([hidden]) .tutorial-layout>.tutorial-playlist{
    display:flex!important;order:1!important;width:100%!important;
    min-height:0!important;height:auto!important;max-height:none!important;
    overflow:visible!important;border:0!important;padding:0!important;
  }
- .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-playlist>.tutorial-side-content:not([hidden]){
+ .tutorial-overlay:not([hidden]) .tutorial-layout>.tutorial-playlist>.tutorial-side-content:not([hidden]){
    display:block!important;width:100%!important;min-height:0!important;
    height:auto!important;max-height:none!important;overflow:visible!important;
  }
  .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-player[hidden],
- .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-playlist>[hidden]{
+ .tutorial-overlay:not([hidden]) .tutorial-layout>.tutorial-playlist>[hidden]{
    display:none!important;
  }
  .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-player{
    display:none!important;
  }
- .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-app-rail .tutorial-rail-item{
+ .tutorial-overlay:not([hidden]) .tutorial-layout>.tutorial-app-rail .tutorial-rail-item{
    flex:0 0 58px!important;width:58px!important;min-width:58px!important;
  }
- .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-app-rail .tutorial-rail-brand{
+ .tutorial-overlay:not([hidden]) .tutorial-layout>.tutorial-app-rail .tutorial-rail-brand{
    flex:0 0 34px!important;width:34px!important;min-width:34px!important;
  }
 }
@@ -6830,7 +6830,7 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
  .tutorial-overlay:not([hidden]) .tutorial-items:not([hidden]){
    display:grid!important;align-content:start!important;
  }
- .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-playlist>.tutorial-side-content:not([hidden]){
+ .tutorial-overlay:not([hidden]) .tutorial-layout>.tutorial-playlist>.tutorial-side-content:not([hidden]){
    display:block!important;overflow:visible!important;max-height:none!important;
  }
  .tutorial-overlay:not([hidden]) .tutorial-layout:not(.tutorial-rail-page)>.tutorial-player>.tutorial-video{
@@ -8861,14 +8861,16 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
 <style id="stitchdesk-mobile-rail-persistent-fix">
 /* Keep the primary section navigation available while a mobile rail page is open. */
 @media(max-width:760px){
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout{
+    padding-bottom:calc(68px + env(safe-area-inset-bottom))!important;
+    overflow:visible!important;
+  }
   html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page{
     display:flex!important;
     flex-direction:column!important;
     min-height:100%!important;
-    padding-bottom:calc(68px + env(safe-area-inset-bottom))!important;
-    overflow:visible!important;
   }
-  html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-app-rail{
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout>.tutorial-app-rail{
     display:flex!important;
     position:fixed!important;
     z-index:10000!important;
@@ -8893,14 +8895,14 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     border-right:0!important;
     box-shadow:0 -8px 24px #0006!important;
   }
-  html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-app-rail .tutorial-rail-brand,
-  html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-app-rail .tutorial-rail-avatar{
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout>.tutorial-app-rail .tutorial-rail-brand,
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout>.tutorial-app-rail .tutorial-rail-avatar{
     display:none!important;
   }
-  html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-app-rail .tutorial-rail-spacer{
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout>.tutorial-app-rail .tutorial-rail-spacer{
     display:none!important;
   }
-  html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-app-rail .tutorial-rail-item{
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout>.tutorial-app-rail .tutorial-rail-item{
     display:flex!important;
     flex:1 1 0!important;
     width:auto!important;
@@ -8914,17 +8916,17 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     color:#e9e3f0!important;
     gap:3px!important;
   }
-  html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-app-rail .tutorial-rail-item.active{
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout>.tutorial-app-rail .tutorial-rail-item.active{
     background:#30243b!important;
     color:#d8adff!important;
   }
-  html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-app-rail .tutorial-rail-item svg{
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout>.tutorial-app-rail .tutorial-rail-item svg{
     width:22px!important;height:22px!important;display:block!important;
   }
-  html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-app-rail .tutorial-rail-item small{
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout>.tutorial-app-rail .tutorial-rail-item small{
     display:block!important;font-size:10px!important;line-height:1.1!important;white-space:nowrap!important;
   }
-  html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page>.tutorial-playlist{
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout>.tutorial-playlist{
     padding-bottom:calc(78px + env(safe-area-inset-bottom))!important;
   }
 }
