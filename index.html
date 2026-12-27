@@ -7445,5 +7445,56 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
   }
 }
 
+
+/* Correct the real mobile DOM nodes used by renderSideTab().
+   Playlist, Videos, Course Notes and Resources all expand in the shared
+   .tutorial-mobile-scroll viewport. Do not leave a nested scroll box. */
+@media screen and (max-width:760px){
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll{
+    display:block!important;position:relative!important;
+    flex:1 1 0%!important;width:100%!important;height:0!important;
+    min-height:0!important;max-height:none!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior-y:contain!important;touch-action:pan-y!important;
+    contain:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll>.tutorial-layout{
+    display:flex!important;flex-direction:column!important;
+    flex:0 0 auto!important;width:100%!important;height:auto!important;
+    min-height:0!important;max-height:none!important;overflow:visible!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-playlist{
+    display:flex!important;flex-direction:column!important;
+    flex:0 0 auto!important;width:100%!important;height:auto!important;
+    min-height:0!important;max-height:none!important;overflow:visible!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-items:not([hidden]),
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-side-content:not([hidden]){
+    display:block!important;position:relative!important;
+    flex:0 0 auto!important;width:100%!important;height:auto!important;
+    min-height:0!important;max-height:none!important;
+    overflow:visible!important;overscroll-behavior:auto!important;
+    touch-action:pan-y!important;contain:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-items:not([hidden]){
+    display:grid!important;align-content:start!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-side-content:not([hidden])>*{
+    max-height:none!important;overflow:visible!important;
+    contain:none!important;touch-action:pan-y!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-side-content .tutorial-notes{
+    display:block!important;width:100%!important;min-height:220px!important;
+    height:38vh!important;max-height:none!important;overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-side-content .tutorial-resource{
+    display:flex!important;flex:0 0 auto!important;width:100%!important;
+    min-height:52px!important;height:auto!important;max-height:none!important;
+    overflow:visible!important;align-items:center!important;
+  }
+}
+
 </style>
 </body></html>
