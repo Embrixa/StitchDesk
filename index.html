@@ -7909,6 +7909,56 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     scroll-behavior:auto!important;transition:none!important;animation:none!important;
   }
 }
+
+/* MOBILE FLEX SCROLLER FINAL OVERRIDE
+   Keep the player outside the content scroller. Only the lesson content scrolls. */
+@media (max-width:760px){
+  html body .tutorial-overlay:not([hidden]){
+    position:fixed!important;inset:0!important;
+    display:flex!important;flex-direction:column!important;
+    width:100%!important;height:100dvh!important;
+    min-height:0!important;max-height:100dvh!important;
+    margin:0!important;padding:0!important;overflow:hidden!important;
+    overscroll-behavior:none!important;touch-action:pan-y!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-shell{
+    display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+    align-items:stretch!important;width:100%!important;height:100%!important;
+    min-width:0!important;min-height:0!important;max-height:100%!important;
+    margin:0!important;padding:0!important;overflow:hidden!important;
+    position:relative!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-top{
+    display:flex!important;position:relative!important;flex:0 0 auto!important;
+    width:100%!important;height:auto!important;min-height:0!important;
+    max-height:none!important;overflow:visible!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage{
+    display:block!important;position:relative!important;flex:0 0 auto!important;
+    align-self:stretch!important;width:100%!important;height:auto!important;
+    aspect-ratio:16/9!important;max-height:38dvh!important;min-height:0!important;
+    margin:0!important;padding:0!important;overflow:hidden!important;
+    touch-action:pan-y!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage .tutorial-video{
+    display:block!important;position:relative!important;width:100%!important;
+    height:100%!important;max-width:none!important;max-height:none!important;
+    aspect-ratio:auto!important;margin:0!important;padding:0!important;
+    border:0!important;border-radius:0!important;overflow:hidden!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll{
+    display:block!important;position:relative!important;
+    flex:1 1 0px!important;align-self:stretch!important;
+    width:100%!important;height:auto!important;min-width:0!important;
+    min-height:0!important;max-height:none!important;margin:0!important;
+    padding:0 0 calc(22px + env(safe-area-inset-bottom))!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior-y:contain!important;touch-action:pan-y!important;
+    scroll-behavior:auto!important;
+  }
+}
+
 </style>
 
 </body></html>
