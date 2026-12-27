@@ -8302,6 +8302,11 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
         record.marker.remove();
       }
     });
+    state.originalSideTabMarkup?.forEach(([button,html])=>{if(button.isConnected)button.innerHTML=html;});
+    state.originalDetailTabMarkup?.forEach(([button,html])=>{if(button.isConnected)button.innerHTML=html;});
+    state.originalActionMarkup?.forEach(([button,html])=>{if(button.isConnected)button.innerHTML=html;});
+    state.courseButton?.remove();
+    state.upNext?.remove();
     const restoredBrand=state.records.find(record=>record.node.classList?.contains("tutorial-brand"))?.node;
     if(restoredBrand){
       const icon=restoredBrand.querySelector(".tutorial-brand-icon"),heading=restoredBrand.querySelector(".tutorial-heading"),subheading=restoredBrand.querySelector(".tutorial-subheading");
@@ -8314,6 +8319,7 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     state.toolbar?.remove();
     state.resizeHandle?.remove();
     state.mobileHeader?.remove();
+    state.records.find(record=>record.node.classList?.contains("tutorial-close"))?.node.classList.remove("sd-mobile-close");
     state.lessonHead?.remove();
     state.controls?.remove();
     state.courseNav?.remove();
@@ -8351,6 +8357,11 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
 
     const state={records:[],stage,scroll};
     mobileState=state;
+    state.sideTabs=sideTabs;
+    state.detailTabs=detailTabs;
+    state.originalSideTabMarkup=Array.from(sideTabs.querySelectorAll("[data-side-tab]"),button=>[button,button.innerHTML]);
+    state.originalDetailTabMarkup=Array.from(detailTabs.querySelectorAll("[data-detail-tab]"),button=>[button,button.innerHTML]);
+    state.originalActionMarkup=Array.from(actions.querySelectorAll(".tutorial-action"),button=>[button,button.innerHTML]);
     state.originalBrandIcon=brand.querySelector(".tutorial-brand-icon")?.innerHTML||"W";
     state.originalHeading=brand.querySelector(".tutorial-heading")?.textContent||"";
     state.originalSubheading=brand.querySelector(".tutorial-subheading")?.textContent||"";
@@ -8427,6 +8438,7 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     courseButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg><span>Course</span>';
     courseButton.addEventListener("click",()=>layout.querySelector('[data-rail="courses"]')?.click());
     sideTabs.insertBefore(courseButton,sideTabs.firstChild);
+    state.courseButton=courseButton;
     markerMove(detailTabs,detailWrap,null,state.records);
     markerMove(detailPanel,detailWrap,null,state.records);
     markerMove(meta,detailWrap,null,state.records);
@@ -8444,6 +8456,7 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     upNext.className="sd-mobile-up-next";
     upNext.innerHTML='<div class="sd-mobile-up-next-heading">Up Next</div><button type="button" class="sd-mobile-up-next-card"><span class="sd-mobile-up-next-thumb"></span><span class="sd-mobile-up-next-copy"><b></b><small>Next lesson</small></span><span class="sd-mobile-up-next-play">▶</span></button>';
     layout.appendChild(upNext);
+    state.upNext=upNext;
     const syncUpNext=()=>{
       syncLessonMeta();
       const active=playlist.querySelector(".tutorial-item.active");
