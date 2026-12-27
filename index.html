@@ -8301,6 +8301,13 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
         record.marker.remove();
       }
     });
+    const restoredBrand=state.records.find(record=>record.node.classList?.contains("tutorial-brand"))?.node;
+    if(restoredBrand){
+      const icon=restoredBrand.querySelector(".tutorial-brand-icon"),heading=restoredBrand.querySelector(".tutorial-heading"),subheading=restoredBrand.querySelector(".tutorial-subheading");
+      if(icon)icon.innerHTML=state.originalBrandIcon;
+      if(heading)heading.textContent=state.originalHeading;
+      if(subheading)subheading.textContent=state.originalSubheading;
+    }
     state.floatButton?.remove();
     state.sizeBar?.remove();
     state.toolbar?.remove();
@@ -8343,6 +8350,9 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
 
     const state={records:[],stage,scroll};
     mobileState=state;
+    state.originalBrandIcon=brand.querySelector(".tutorial-brand-icon")?.innerHTML||"W";
+    state.originalHeading=brand.querySelector(".tutorial-heading")?.textContent||"";
+    state.originalSubheading=brand.querySelector(".tutorial-subheading")?.textContent||"";
     const mobileHeader=document.createElement("header");
     mobileHeader.className="sd-mobile-header";
     shell.insertBefore(mobileHeader,stage);
@@ -8354,6 +8364,12 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     menuButton.addEventListener("click",()=>{sideTabs.querySelector('[data-side-tab="playlist"]')?.click();playlist.scrollIntoView({behavior:"smooth",block:"start"});});
     mobileHeader.appendChild(menuButton);
     markerMove(brand,mobileHeader,null,state.records);
+    const brandIcon=brand.querySelector(".tutorial-brand-icon");
+    if(brandIcon)brandIcon.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+    const brandHeading=brand.querySelector(".tutorial-heading");
+    const brandSubheading=brand.querySelector(".tutorial-subheading");
+    if(brandHeading)brandHeading.textContent="StitchDesk Tutorials";
+    if(brandSubheading)brandSubheading.textContent="Embroidery Software Learning Hub";
     const headerActions=document.createElement("div");
     headerActions.className="sd-mobile-header-actions";
     const searchButton=document.createElement("button");
@@ -8436,13 +8452,35 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     };
     syncUpNext();
     state.syncUpNext=syncUpNext;
-    markerMove(meta,detailWrap,null,state.records);
-    if(notesTab)notesTab.textContent="Notes";
+    const sideIconMap={
+      playlist:['<path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/>',"Playlist"],
+      videos:['<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 8 6 4-6 4z"/>',"Videos"],
+      notes:['<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>',"Notes"],
+      resources:['<path d="M3 7h7l2 2h9v10H3z"/><path d="M3 7V5h7l2 2"/>',"Resources"]
+    };
+    Object.entries(sideIconMap).forEach(([key,[path,label]])=>{
+      const button=sideTabs.querySelector('[data-side-tab="'+key+'"]');
+      if(button)button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg><span>'+label+'</span>';
+    });
+    const detailIconMap={
+      about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>',
+      chapters:'<path d="M5 5h14M5 12h14M5 19h14"/><path d="M2 5h.01M2 12h.01M2 19h.01"/>',
+      notes:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7"/>',
+      downloads:'<path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/>',
+      qa:'<path d="M4 5h16v12H9l-5 4z"/><path d="M9 10a3 3 0 0 1 6 0c0 2-3 2-3 4m0 2h.01"/>',
+      bookmarks:'<path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v17l-6-4-6 4z"/>'
+    };
+    detailTabs.querySelectorAll("[data-detail-tab]").forEach(button=>{
+      const key=button.dataset.detailTab,count=button.querySelector(".tutorial-tab-count");
+      const label=({about:"About",chapters:"Chapters",notes:"Notes",downloads:"Downloads",qa:"Q&A",bookmarks:"Bookmarks"})[key]||key;
+      button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(detailIconMap[key]||"")+'</svg><span>'+label+'</span>';
+      if(count)button.appendChild(count);
+    });
 
     const floatButton=document.createElement("button");
     floatButton.type="button";
     floatButton.className="sd-mobile-float-toggle";
-    floatButton.textContent="▣ Float";
+    floatButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="11" y="11" width="8" height="6" rx="1"/></svg><span>Float</span>';
     floatButton.setAttribute("aria-label","Toggle floating video player");
     floatButton.setAttribute("aria-pressed","false");
     actions.appendChild(floatButton);
@@ -8521,7 +8559,7 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
       floating=!!enabled;
       stage.classList.toggle("sd-is-floating",floating);
       floatButton.setAttribute("aria-pressed",String(floating));
-      floatButton.textContent=floating?"▣ Exit Float":"▣ Float";
+      floatButton.innerHTML=floating?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m8 12 4 4 4-4"/></svg><span>Exit Float</span>':'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="11" y="11" width="8" height="6" rx="1"/></svg><span>Float</span>';
       sizeBar.hidden=!floating;
       if(floating){
         applyWidth(width);
