@@ -9003,5 +9003,40 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     scroll-padding-bottom:calc(150px + env(safe-area-inset-bottom))!important;
   }
 }
+
+/* Remove the leftover viewport-based cap on the lesson list.
+   The mobile scroll wrapper owns vertical scrolling; the list must grow to its final card. */
+@media screen and (max-width:760px){
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll{
+    flex:1 1 0%!important;
+    height:0!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    padding-bottom:calc(90px + env(safe-area-inset-bottom))!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-layout{
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-playlist{
+    flex:0 0 auto!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-items:not([hidden]){
+    flex:0 0 auto!important;
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+    padding-bottom:calc(90px + env(safe-area-inset-bottom))!important;
+  }
+}
 </style>
 </body></html>
