@@ -8643,7 +8643,10 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     viewObserver.observe(sideTabs,{attributes:true,attributeFilter:["hidden"]});
     const enforceSingleScroll=()=>{
       const set=(node,values)=>{if(!node)return;for(const [key,value] of Object.entries(values))node.style.setProperty(key,value,"important");};
-      set(scroll,{"overflow-y":"auto","overflow-x":"hidden","height":"0","min-height":"0","max-height":"none","flex":"1 1 0px","touch-action":"pan-y","-webkit-overflow-scrolling":"touch","contain":"none"});
+      set(overlay,{"display":"block","position":"fixed","inset":"0","height":"100dvh","max-height":"100dvh","overflow-x":"hidden","overflow-y":"auto","-webkit-overflow-scrolling":"touch","overscroll-behavior-y":"auto","touch-action":"pan-y","padding-bottom":"calc(76px + env(safe-area-inset-bottom))"});
+      set(shell,{"display":"block","height":"auto","min-height":"100dvh","max-height":"none","overflow":"visible"});
+      set(stage,{"position":"relative","top":"auto","flex":"0 0 auto"});
+      set(scroll,{"display":"block","position":"relative","overflow":"visible","overflow-y":"visible","overflow-x":"visible","height":"auto","min-height":"0","max-height":"none","flex":"0 0 auto","touch-action":"pan-y","-webkit-overflow-scrolling":"auto","overscroll-behavior-y":"auto","contain":"none"});
       set(layout,{"display":"flex","flex-direction":"column","height":"auto","min-height":"0","max-height":"none","overflow":"visible","flex":"0 0 auto"});
       set(playlist,{"display":"flex","flex-direction":"column","height":"auto","min-height":"0","max-height":"none","overflow":"visible","flex":"0 0 auto"});
       [playlist.querySelector(".tutorial-items"),playlist.querySelector(".tutorial-playlist-groups"),playlist.querySelector(".tutorial-side-content")].forEach(node=>set(node,{"display":"grid","height":"auto","min-height":"0","max-height":"none","overflow":"visible","overflow-y":"visible","overflow-x":"visible","flex":"0 0 auto","contain":"none","transform":"none"}));
@@ -9375,5 +9378,14 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     flex:0 0 auto!important;position:relative!important;
   }
 }
+<style id="stitchdesk-mobile-single-page-scroll-v3">
+@media screen and (max-width:760px){
+  html body .tutorial-overlay:not([hidden]){display:block!important;position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;max-height:none!important;overflow-x:hidden!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-y:auto!important;touch-action:pan-y!important;padding-bottom:calc(76px + env(safe-area-inset-bottom))!important;}
+  html body .tutorial-overlay:not([hidden])>.tutorial-shell{display:block!important;width:100%!important;height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important;}
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage{position:relative!important;top:auto!important;flex:none!important;}
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll{display:block!important;position:relative!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;flex:none!important;overflow:visible!important;overflow-y:visible!important;overscroll-behavior:auto!important;touch-action:pan-y!important;-webkit-overflow-scrolling:auto!important;contain:none!important;}
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-layout,html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-playlist,html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-player,html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-items,html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-items:not([hidden]){height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;overscroll-behavior:auto!important;}
+}
+</style>
 </style>
 </body></html>
