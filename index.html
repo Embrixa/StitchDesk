@@ -8255,6 +8255,7 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     state.viewObserver?.disconnect();
     state.listObserver?.disconnect();
     state.scrollRepairObserver?.disconnect();
+    state.touchHandoffCleanup?.();
     if(state.sideTabClick)state.records.find(record=>record.node.classList?.contains("tutorial-side-tabs"))?.node.removeEventListener("click",state.sideTabClick);
     if(state.fabResize)window.removeEventListener("resize",state.fabResize);
     if(state.playerResize)window.removeEventListener("resize",state.playerResize);
@@ -8654,6 +8655,43 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
       set(detailWrap,{"height":"auto","max-height":"none","overflow":"visible","flex":"0 0 auto"});
     };
     enforceSingleScroll();
+    /* Touch handoff: when a nested list reaches either edge, pass the remaining
+       finger movement to the outer tutorial page even if the finger stays over the list. */
+    let handoffY=null;
+    let handoffTarget=null;
+    const findVerticalScroller=(target)=>{
+      let node=target;
+      while(node&&node!==overlay){
+        if(node instanceof HTMLElement){
+          const style=getComputedStyle(node);
+          const canScroll=/auto|scroll|overlay/.test(style.overflowY)&&node.scrollHeight>node.clientHeight+1;
+          if(canScroll)return node;
+        }
+        node=node.parentElement;
+      }
+      return overlay;
+    };
+    const handoffStart=e=>{if(!e.touches?.length)return;handoffY=e.touches[0].clientY;handoffTarget=findVerticalScroller(e.target);};
+    const handoffMove=e=>{
+      if(handoffY===null||!e.touches?.length)return;
+      const y=e.touches[0].clientY,delta=handoffY-y;handoffY=y;
+      const node=handoffTarget||overlay;
+      if(node===overlay)return;
+      const atTop=node.scrollTop<=1;
+      const atBottom=node.scrollTop+node.clientHeight>=node.scrollHeight-1;
+      const handingUp=delta<0&&atBottom;
+      const handingDown=delta>0&&atTop;
+      if(handingUp||handingDown){
+        e.preventDefault();
+        overlay.scrollTop=Math.max(0,overlay.scrollTop+delta);
+      }
+    };
+    const handoffEnd=()=>{handoffY=null;handoffTarget=null;};
+    overlay.addEventListener("touchstart",handoffStart,{passive:true,capture:true});
+    overlay.addEventListener("touchmove",handoffMove,{passive:false,capture:true});
+    overlay.addEventListener("touchend",handoffEnd,{passive:true,capture:true});
+    overlay.addEventListener("touchcancel",handoffEnd,{passive:true,capture:true});
+    state.touchHandoffCleanup=()=>{overlay.removeEventListener("touchstart",handoffStart,true);overlay.removeEventListener("touchmove",handoffMove,true);overlay.removeEventListener("touchend",handoffEnd,true);overlay.removeEventListener("touchcancel",handoffEnd,true);};
     const scrollRepairObserver=new MutationObserver(enforceSingleScroll);
     scrollRepairObserver.observe(playlist,{subtree:true,childList:true,attributes:true,attributeFilter:["style","class","hidden"]});
     state.scrollRepairObserver=scrollRepairObserver;
