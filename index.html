@@ -8254,6 +8254,7 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     const state=mobileState;
     state.viewObserver?.disconnect();
     state.listObserver?.disconnect();
+    state.scrollRepairObserver?.disconnect();
     if(state.sideTabClick)state.records.find(record=>record.node.classList?.contains("tutorial-side-tabs"))?.node.removeEventListener("click",state.sideTabClick);
     if(state.fabResize)window.removeEventListener("resize",state.fabResize);
     if(state.playerResize)window.removeEventListener("resize",state.playerResize);
@@ -8640,7 +8641,20 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     const viewObserver=new MutationObserver(()=>{syncMobileSections();syncUpNext();});
     viewObserver.observe(player,{attributes:true,attributeFilter:["hidden"]});
     viewObserver.observe(sideTabs,{attributes:true,attributeFilter:["hidden"]});
-    const sideTabClick=()=>requestAnimationFrame(syncUpNext);
+    const enforceSingleScroll=()=>{
+      const set=(node,values)=>{if(!node)return;for(const [key,value] of Object.entries(values))node.style.setProperty(key,value,"important");};
+      set(scroll,{"overflow-y":"auto","overflow-x":"hidden","height":"0","min-height":"0","max-height":"none","flex":"1 1 0px","touch-action":"pan-y","-webkit-overflow-scrolling":"touch","contain":"none"});
+      set(layout,{"display":"flex","flex-direction":"column","height":"auto","min-height":"0","max-height":"none","overflow":"visible","flex":"0 0 auto"});
+      set(playlist,{"display":"flex","flex-direction":"column","height":"auto","min-height":"0","max-height":"none","overflow":"visible","flex":"0 0 auto"});
+      [playlist.querySelector(".tutorial-items"),playlist.querySelector(".tutorial-playlist-groups"),playlist.querySelector(".tutorial-side-content")].forEach(node=>set(node,{"display":"grid","height":"auto","min-height":"0","max-height":"none","overflow":"visible","overflow-y":"visible","overflow-x":"visible","flex":"0 0 auto","contain":"none","transform":"none"}));
+      set(courseNav,{"height":"auto","max-height":"none","overflow":"visible","flex":"0 0 auto"});
+      set(detailWrap,{"height":"auto","max-height":"none","overflow":"visible","flex":"0 0 auto"});
+    };
+    enforceSingleScroll();
+    const scrollRepairObserver=new MutationObserver(enforceSingleScroll);
+    scrollRepairObserver.observe(playlist,{subtree:true,childList:true,attributes:true,attributeFilter:["style","class","hidden"]});
+    state.scrollRepairObserver=scrollRepairObserver;
+    const sideTabClick=()=>{enforceSingleScroll();requestAnimationFrame(()=>{enforceSingleScroll();syncUpNext();});};
     sideTabs.addEventListener("click",sideTabClick);
     state.sideTabClick=sideTabClick;
     const listObserver=new MutationObserver(syncUpNext);
