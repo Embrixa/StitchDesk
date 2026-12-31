@@ -9258,5 +9258,60 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     overflow:hidden!important;
   }
 }
+
+/* Reference-style mobile watch layout:
+   video stays in the separate stage; every section below it shares one scroll owner. */
+@media screen and (max-width:760px){
+  html body .tutorial-overlay:not([hidden])>.tutorial-shell{
+    display:flex!important;flex-direction:column!important;
+    height:100%!important;min-height:0!important;max-height:100%!important;
+    overflow:hidden!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage{
+    position:relative!important;flex:0 0 auto!important;
+    width:100%!important;height:auto!important;aspect-ratio:16/9!important;
+    max-height:40dvh!important;min-height:0!important;overflow:hidden!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll{
+    position:relative!important;display:block!important;
+    flex:1 1 0!important;width:100%!important;height:0!important;
+    min-height:0!important;max-height:none!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior-y:contain!important;touch-action:pan-y!important;
+    padding-bottom:calc(88px + env(safe-area-inset-bottom))!important;
+    box-sizing:border-box!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll>.tutorial-layout,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-player,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-playlist,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-items,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-items:not([hidden]),
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-detail-panel,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-meta-row,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-playlist-groups,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-side-content,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-side-content:not([hidden]){
+    position:relative!important;
+    flex:0 0 auto!important;
+    width:100%!important;height:auto!important;
+    min-height:0!important;max-height:none!important;
+    overflow:visible!important;overscroll-behavior:auto!important;
+    contain:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll>.tutorial-layout{
+    display:flex!important;flex-direction:column!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-items,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-items:not([hidden]){
+    display:grid!important;grid-auto-rows:max-content!important;
+    align-content:start!important;padding-bottom:24px!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-detail-tabs,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-side-tabs{
+    max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;
+    overscroll-behavior-x:contain!important;
+  }
+}
 </style>
 </body></html>
