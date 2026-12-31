@@ -9313,5 +9313,53 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
     overscroll-behavior-x:contain!important;
   }
 }
+
+/* Fix: playlist cards must not own vertical scrolling. The full lesson content
+   (navigation, filters, cards, resources and notes) belongs to the parent scroller. */
+@media screen and (max-width:760px){
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll{
+    display:block!important;
+    height:0!important;min-height:0!important;max-height:none!important;
+    flex:1 1 0!important;
+    overflow-x:hidden!important;overflow-y:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior-y:contain!important;
+    touch-action:pan-y!important;
+    contain:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll>.tutorial-layout{
+    display:flex!important;flex-direction:column!important;
+    width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+    flex:0 0 auto!important;overflow:visible!important;contain:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-playlist{
+    display:flex!important;flex-direction:column!important;
+    width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+    flex:0 0 auto!important;overflow:visible!important;contain:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-items,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-items:not([hidden]),
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-side-content,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-side-content:not([hidden]),
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-playlist-groups{
+    display:grid!important;
+    width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+    flex:0 0 auto!important;
+    overflow:visible!important;overflow-y:visible!important;overflow-x:visible!important;
+    overscroll-behavior:auto!important;touch-action:pan-y!important;
+    contain:none!important;transform:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-side-tabs{
+    display:flex!important;position:relative!important;
+    width:100%!important;height:auto!important;min-height:42px!important;
+    flex:0 0 auto!important;overflow-x:auto!important;overflow-y:hidden!important;
+    touch-action:pan-x!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-filters,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-filter-row,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-search-row{
+    flex:0 0 auto!important;position:relative!important;
+  }
+}
 </style>
 </body></html>
