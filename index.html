@@ -3830,6 +3830,37 @@ html body .tutorial-overlay.tutorial-soft-hidden{display:none!important;visibili
  }
 }
 </style>
+
+<style id="embrova-chevron-draw-centered-v22">
+@media(max-width:760px){
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-accordion-toggle>.tutorial-mobile-accordion-chevron{
+   position:relative!important;
+   display:grid!important;
+   place-items:center!important;
+   padding:0!important;
+   font-size:0!important;
+   line-height:0!important;
+   color:transparent!important;
+   text-indent:-9999px!important;
+   overflow:hidden!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-accordion-toggle>.tutorial-mobile-accordion-chevron::before{
+   content:""!important;
+   display:block!important;
+   width:9px!important;
+   height:9px!important;
+   box-sizing:border-box!important;
+   border-top:2px solid #f5eaff!important;
+   border-left:2px solid #f5eaff!important;
+   transform:translateY(2px) rotate(45deg)!important;
+   transform-origin:center!important;
+   filter:drop-shadow(0 0 2px #fff6)!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-accordion-toggle[aria-expanded="false"]>.tutorial-mobile-accordion-chevron::before{
+   transform:translateY(-2px) rotate(225deg)!important;
+ }
+}
+</style>
 </head>
 <body>
 <header id="appHeader" class="app-header">
