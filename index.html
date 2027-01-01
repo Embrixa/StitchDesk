@@ -2874,6 +2874,33 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 }
 
 
+/* Course manager workbench: compact overview and clear section navigation */
+.tutorial-manager-page .tlm-workbench{display:flex;flex-direction:column;gap:12px;margin:12px 0 14px}
+.tutorial-manager-page .tlm-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tutorial-manager-page .tlm-overview-card{display:flex;align-items:center;gap:9px;min-width:0;padding:10px;border:1px solid rgba(190,160,235,.2);border-radius:12px;background:linear-gradient(145deg,#24212d,#19181f)}
+.tutorial-manager-page .tlm-overview-card>span:first-child{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border-radius:9px;background:rgba(191,155,255,.14);color:#d9bdff;font-size:16px}
+.tutorial-manager-page .tlm-overview-card>span:last-child{display:flex;flex-direction:column;min-width:0}
+.tutorial-manager-page .tlm-overview-card b{font-size:17px;line-height:1.1;color:#f4edff}
+.tutorial-manager-page .tlm-overview-card small{font-size:10px;color:#a7a2b0}
+.tutorial-manager-page .tlm-section-tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 2px 8px;scrollbar-width:thin;scroll-snap-type:x proximity}
+.tutorial-manager-page .tlm-section-tab{flex:1 0 auto;min-height:40px;padding:8px 13px;border:1px solid rgba(190,160,235,.2);border-radius:10px;background:#201e27;color:#c3bdca;font-size:12px;font-weight:700;white-space:nowrap;scroll-snap-align:start;cursor:pointer}
+.tutorial-manager-page .tlm-section-tab.is-active{background:linear-gradient(135deg,#9c69dc,#c39af5);border-color:#d5b6ff;color:#1b1424;box-shadow:0 4px 18px rgba(170,116,235,.2)}
+.tutorial-manager-page .tlm-accordion[hidden]{display:none!important}
+.tutorial-manager-page .tlm-accordion{margin-top:0!important}
+.tutorial-manager-page .tlm-accordion[open]>.tlm-accordion-summary{border-bottom:1px solid rgba(190,160,235,.13)}
+.tutorial-manager-page .tlm-step-title{align-items:center}
+.tutorial-manager-page .tlm-accordion-body{padding-top:13px}
+.tutorial-manager-page .tlm-list{display:flex;flex-direction:column;gap:7px}
+.tutorial-manager-page .tlm-content-row{padding:11px 12px;border:1px solid rgba(190,160,235,.14);border-radius:11px;background:rgba(255,255,255,.025)}
+.tutorial-manager-page .tlm-content-row .tlm-row-main{min-width:0}
+.tutorial-manager-page .tlm-content-row .tlm-row-main b{overflow-wrap:anywhere}
+.tutorial-manager-page .tlm-row-actions{display:flex;flex-wrap:wrap;gap:6px}
+.tutorial-manager-page .tlm-row-actions button{min-height:34px}
+.tutorial-manager-page .tlm-form-grid,.tutorial-manager-page .tlm-inline-form{gap:11px}
+.tutorial-manager-page input,.tutorial-manager-page select,.tutorial-manager-page textarea{min-height:42px}
+.tutorial-manager-page textarea{min-height:90px}
+@media(max-width:560px){.tutorial-manager-page .tlm-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.tutorial-manager-page .tlm-overview-card{padding:9px}.tutorial-manager-page .tlm-section-tabs{margin-right:-4px}.tutorial-manager-page .tlm-section-tab{min-height:39px;padding:8px 11px;font-size:11px}.tutorial-manager-page .tlm-content-row{display:flex;flex-wrap:wrap;gap:8px}.tutorial-manager-page .tlm-content-row .tlm-row-actions{width:100%}.tutorial-manager-page .tlm-content-row .tlm-row-actions button{flex:1 1 auto}}
+
 /* Course manager selector redesign: clear hierarchy and touch-friendly controls */
 .tutorial-manager-page .tlm-selection-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
 .tutorial-manager-page .tlm-selection-field{display:grid;grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:3px 9px;padding:12px;border:1px solid rgba(190,160,235,.22);border-radius:13px;background:linear-gradient(145deg,rgba(42,39,53,.88),rgba(27,26,33,.96));min-width:0}
@@ -5385,6 +5412,24 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
         accordion.append(summary,body);
         section.replaceWith(accordion);
       });
+      /* Unified course-manager workbench: section tabs + live overview. */
+      const workbench=document.createElement("div");
+      workbench.className="tlm-workbench";
+      const totals={courses:softwareData.length,playlists:versions.length,lessons:versions.reduce((n,v)=>n+(v.tutorials||[]).length,0),resources:versions.reduce((n,v)=>n+(v.resources||[]).length,0)};
+      const overview=document.createElement("div");overview.className="tlm-overview";
+      const overviewItems=[["Courses",totals.courses,"▣"],["Playlists",totals.playlists,"☷"],["Lessons",totals.lessons,"▶"],["Resources",totals.resources,"⇩"]];
+      overviewItems.forEach(([label,value,icon])=>{const card=document.createElement("div");card.className="tlm-overview-card";const mark=document.createElement("span");mark.textContent=icon;const meta=document.createElement("span");const number=document.createElement("b");number.textContent=String(value);const caption=document.createElement("small");caption.textContent=label;meta.append(number,caption);card.append(mark,meta);overview.append(card);});
+      const tabs=document.createElement("nav");tabs.className="tlm-section-tabs";tabs.setAttribute("aria-label","Course manager sections");
+      const tabNames=["Course Setup","Playlist Setup","Video Lessons","Playlist Notes","Resources"];
+      const stepNodes=[...panel.querySelectorAll(".tlm-accordion")];
+      const initialTab=Math.max(0,Math.min(4,Number(savedOpenStep??0)||0));
+      const activateTab=index=>{stepNodes.forEach((node,i)=>{node.hidden=i!==index;node.open=i===index;});tabs.querySelectorAll("button").forEach((button,i)=>{button.classList.toggle("is-active",i===index);button.setAttribute("aria-selected",i===index?"true":"false");});panel.dataset.managerOpenStep=String(index);};
+      tabNames.forEach((name,index)=>{const button=document.createElement("button");button.type="button";button.className="tlm-section-tab";button.textContent=name;button.setAttribute("role","tab");button.addEventListener("click",()=>activateTab(index));tabs.append(button);});
+      workbench.append(overview,tabs);
+      const firstStep=stepNodes[0];
+      if(firstStep)firstStep.parentNode.insertBefore(workbench,firstStep);
+      activateTab(initialTab);
+      tabs.querySelectorAll("button").forEach(button=>button.addEventListener("keydown",event=>{if(event.key!=="ArrowRight"&&event.key!=="ArrowLeft")return;event.preventDefault();const current=[...tabs.children].indexOf(button);activateTab((current+(event.key==="ArrowRight"?1:4))%5);tabs.children[(current+(event.key==="ArrowRight"?1:4))%5].focus();}));
       panel.querySelectorAll(".tlm-accordion").forEach(item=>{
         item.addEventListener("toggle",()=>{
           if(item.open)panel.querySelectorAll(".tlm-accordion").forEach(other=>{if(other!==item)other.open=false;});
