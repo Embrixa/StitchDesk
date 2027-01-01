@@ -15,7 +15,7 @@ import java.io.ByteArrayOutputStream
 class MainActivity : Activity() {
     private lateinit var web: WebView
     private var pending: Pair<String, String>? = null
-    private val site = "https://embrixa.github.io/StitchDesk/"
+    private val site = "https://embrova.github.io/StitchDesk/"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
