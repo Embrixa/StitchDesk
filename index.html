@@ -2884,7 +2884,7 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 .tutorial-manager-page .tlm-overview-card small{font-size:10px;color:#a7a2b0}
 .tutorial-manager-page .tlm-section-tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 2px 8px;scrollbar-width:thin;scroll-snap-type:x proximity}
 .tutorial-manager-page .tlm-section-tab{flex:1 0 auto;min-height:40px;padding:8px 13px;border:1px solid rgba(190,160,235,.2);border-radius:10px;background:#201e27;color:#c3bdca;font-size:12px;font-weight:700;white-space:nowrap;scroll-snap-align:start;cursor:pointer}
-.tutorial-manager-page .tlm-section-tab.is-active{background:linear-gradient(135deg,#9c69dc,#c39af5);border-color:#d5b6ff;color:#1b1424;box-shadow:0 4px 18px rgba(170,116,235,.2)}
+.tutorial-manager-page .tlm-section-tab.is-active{background:linear-gradient(135deg,#9c69dc,#c39af5);border-color:#d5b6ff;color:#1b1424;box-shadow:0 4px 18px rgba(170,116,235,.2)}.tutorial-manager-page .tlm-section-tab:disabled{opacity:.35;cursor:not-allowed}
 .tutorial-manager-page .tlm-accordion[hidden]{display:none!important}
 .tutorial-manager-page .tlm-accordion{margin-top:0!important}
 .tutorial-manager-page .tlm-accordion[open]>.tlm-accordion-summary{border-bottom:1px solid rgba(190,160,235,.13)}
@@ -5424,7 +5424,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
       const stepNodes=[...panel.querySelectorAll(".tlm-accordion")];
       const initialTab=Math.max(0,Math.min(4,Number(savedOpenStep??0)||0));
       const activateTab=index=>{stepNodes.forEach((node,i)=>{node.hidden=i!==index;node.open=i===index;});tabs.querySelectorAll("button").forEach((button,i)=>{button.classList.toggle("is-active",i===index);button.setAttribute("aria-selected",i===index?"true":"false");});panel.dataset.managerOpenStep=String(index);};
-      tabNames.forEach((name,index)=>{const button=document.createElement("button");button.type="button";button.className="tlm-section-tab";button.textContent=name;button.setAttribute("role","tab");button.addEventListener("click",()=>activateTab(index));tabs.append(button);});
+      tabNames.forEach((name,index)=>{const button=document.createElement("button");button.type="button";button.className="tlm-section-tab";button.textContent=name;button.setAttribute("role","tab");button.disabled=!stepNodes[index];if(button.disabled)button.title="Select a course and playlist first";button.addEventListener("click",()=>{if(!button.disabled)activateTab(index);});tabs.append(button);});
       workbench.append(overview,tabs);
       const firstStep=stepNodes[0];
       if(firstStep)firstStep.parentNode.insertBefore(workbench,firstStep);
