@@ -4541,7 +4541,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
    return data.map((s,i)=>({ ...s,
      id:String(s.id||("software-"+i)),name:String(s.name||"Unnamed software"),category:String(s.category||"other").toLowerCase(),
      status:String(s.status||"published"),visible:s.visible!==false,
-     icon:String(s.icon||s.thumbnail||s.image||""),thumbnail:String(s.thumbnail||s.image||s.icon||""),description:String(s.description||""),
+     icon:String(s.icon||s.thumbnail||s.logoUrl||s.logo||s.imageUrl||s.coverImage||s.image||""),thumbnail:String(s.thumbnail||s.icon||s.logoUrl||s.logo||s.imageUrl||s.coverImage||s.image||""),logoUrl:String(s.logoUrl||s.logo||s.imageUrl||s.coverImage||s.thumbnail||s.icon||s.image||""),description:String(s.description||""),
      tutorials:normalizeTutorials(s.tutorials),
      versions:Array.isArray(s.versions)?s.versions.map((v,j)=>({ ...v,
        id:stableId("playlist",v.id,j),status:String(v.status||"published"),visible:v.visible!==false,
@@ -4620,7 +4620,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
     return '<details class="library-software" data-software-index="'+originalIndex+'">'+
       '<summary class="library-software-head"><span class="library-software-icon"><span>'+
       esc((s.name.trim().charAt(0)||"S").toUpperCase())+'</span>'+
-      ((s.icon||s.thumbnail)?'<img src="'+esc(s.icon||s.thumbnail)+'" alt="'+esc(s.name)+' logo" loading="lazy" onerror="this.remove()">':"")+
+      ((s.logoUrl||s.icon||s.thumbnail||s.logo||s.imageUrl||s.coverImage)?'<img src="'+esc(s.logoUrl||s.icon||s.thumbnail||s.logo||s.imageUrl||s.coverImage)+'" alt="'+esc(s.name)+' logo" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">':"")+
       '</span><span class="library-software-title"><h3>'+esc(s.name)+'</h3><p>'+
       esc(s.description||categoryLabel(s.category))+'</p></span><span class="library-software-count">'+
       versionCount+' '+(versionCount===1?"VERSION":"VERSIONS")+' · '+fileCount+' FILES</span></summary>'+
@@ -5547,7 +5547,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
       softwareData.forEach(item=>{
         const card=document.createElement("article");card.className="tlm-course-catalog-card"+(item.id===course?.id?" is-selected":"");
         const logo=document.createElement("div");logo.className="tlm-course-catalog-logo";
-        const logoSource=String(item.thumbnail||item.icon||"").trim();
+        const logoSource=String(item.logoUrl||item.thumbnail||item.icon||item.logo||item.imageUrl||item.coverImage||"").trim();
         if(logoSource.startsWith("https://")||logoSource.startsWith("http://")){const img=document.createElement("img");img.src=logoSource;img.alt="";img.loading="lazy";img.onerror=()=>{img.remove();logo.textContent=(item.name||"S").trim().charAt(0).toUpperCase();};logo.append(img);}else{logo.textContent=(item.name||"S").trim().charAt(0).toUpperCase();}
         const main=document.createElement("div");main.className="tlm-course-catalog-main";
         const title=document.createElement("b");title.textContent=item.name||"Untitled course";
@@ -5760,10 +5760,10 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
         openManagerEditModal("Edit course",[
           {name:"name",label:"Course name",value:course.name,required:true},
           {name:"description",label:"Description",value:course.description||"",type:"textarea"},
-          {name:"thumbnail",label:"Course logo / cover image URL",value:course.thumbnail||course.icon||"",type:"url",placeholder:"https://..."},
+          {name:"thumbnail",label:"Course logo / cover image URL",value:course.logoUrl||course.thumbnail||course.icon||course.logo||course.imageUrl||course.coverImage||"",type:"url",placeholder:"https://..."},
           {name:"status",label:"Publication status",value:course.status||"published",type:"select",options:[{value:"published",label:"Published"},{value:"draft",label:"Draft"},{value:"hidden",label:"Hidden"}]}
         ],values=>{
-          course.name=values.name.trim();course.description=values.description.trim();course.thumbnail=values.thumbnail.trim();course.icon=values.thumbnail.trim();course.status=values.status;course.visible=values.status!=="hidden";rerender();
+          course.name=values.name.trim();course.description=values.description.trim();course.thumbnail=values.thumbnail.trim();course.icon=values.thumbnail.trim();course.logoUrl=values.thumbnail.trim();course.status=values.status;course.visible=values.status!=="hidden";rerender();
         });
       });
       panel.querySelectorAll("[data-course-up]").forEach(b=>b.addEventListener("click",()=>{const index=softwareData.indexOf(course);if(index>0){[softwareData[index-1],softwareData[index]]=[softwareData[index],softwareData[index-1]];rerender();}}));
