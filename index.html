@@ -4591,6 +4591,10 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
  let filter="all",softwareData=[];
  const tutorialLibraryStorageKey="stitchdesk-tutorial-library-v1";
  const tutorialVideoStorageKey="stitchdesk-video-library-v1";
+ const courseDbName="stitchdesk-course-db-v1",courseStoreName="library";
+ const openCourseDB=()=>new Promise((resolve,reject)=>{if(!window.indexedDB){reject(new Error("IndexedDB unavailable"));return;}const req=indexedDB.open(courseDbName,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(courseStoreName))req.result.createObjectStore(courseStoreName,{keyPath:"id"});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+ const readCourseDB=async()=>{const db=await openCourseDB();return new Promise((resolve,reject)=>{const tx=db.transaction(courseStoreName,"readonly"),req=tx.objectStore(courseStoreName).get("main");req.onsuccess=()=>resolve(req.result?.payload||null);req.onerror=()=>reject(req.error);tx.oncomplete=()=>db.close();});};
+ const writeCourseDB=async payload=>{const db=await openCourseDB();return new Promise((resolve,reject)=>{const tx=db.transaction(courseStoreName,"readwrite");tx.objectStore(courseStoreName).put({id:"main",payload});tx.oncomplete=()=>{db.close();resolve(true);};tx.onerror=()=>{db.close();reject(tx.error||new Error("IndexedDB write failed"));};tx.onabort=()=>{db.close();reject(tx.error||new Error("IndexedDB write aborted"));};});};
  function tutorialVideoMapKey(course,version,item){return [String(course||""),String(version||""),String(item?.title||"").trim().toLowerCase()].join("::");}
  function readTutorialVideoLibrary(){try{const value=JSON.parse(localStorage.getItem(tutorialVideoStorageKey)||"{}");return value&&typeof value==="object"&&!Array.isArray(value)?value:{};}catch{return{};}}
  function syncTutorialVideoLibrary(data){const links=readTutorialVideoLibrary();const visit=(course,version,items)=>{(items||[]).forEach(item=>{const key=tutorialVideoMapKey(course,version,item);if(item.url&&!links[key])links[key]=String(item.url);if(links[key])item.url=links[key];});};(data||[]).forEach(course=>{visit(course.id,"__course__",course.tutorials);(course.versions||[]).forEach(version=>visit(course.id,version.version,version.tutorials));});try{localStorage.setItem(tutorialVideoStorageKey,JSON.stringify(links));}catch(error){console.warn("Video link storage unavailable:",error);}return links;}
@@ -5536,8 +5540,9 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
 
     function saveTutorialLibraryLocally(){
       syncTutorialVideoLibrary(softwareData);const payload={schema:"stitchdesk-tutorial-library",schemaVersion:2,updatedAt:new Date().toISOString(),software:stripTutorialVideoUrls(softwareData)};
-      try{localStorage.setItem(tutorialLibraryStorageKey,JSON.stringify(payload));return true;}
-      catch(error){alert("Browser storage full or unavailable. JSON backup export karo. "+error.message);return false;}
+      try{localStorage.setItem(tutorialLibraryStorageKey,JSON.stringify(payload));}catch(error){console.warn("Legacy localStorage mirror unavailable; IndexedDB remains primary:",error);}
+      writeCourseDB(payload).catch(error=>{console.error("IndexedDB course save failed:",error);alert("Course database save failed. Export a JSON backup before continuing. "+error.message);});
+      return true;
     }
     function downloadTutorialJSON(filename,data){
       const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
@@ -6250,16 +6255,24 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
  document.querySelectorAll(".filter-chip").forEach(btn=>btn.addEventListener("click",()=>{filter=btn.dataset.filter;document.querySelectorAll(".filter-chip").forEach(x=>x.classList.toggle("active",x===btn));renderLibrary()}));
  // Start with an empty library. Published templates are loaded only after
  // the user explicitly selects and applies one from Backup & Template System.
- function loadPublishedLibrary(){
+ async function loadPublishedLibrary(){
    try{
-     const localRaw=localStorage.getItem(tutorialLibraryStorageKey);
-     if(localRaw){
-       const localParsed=JSON.parse(localRaw);
-       softwareData=normalizeLibrary(Array.isArray(localParsed)?localParsed:localParsed.software);
-       syncTutorialVideoLibrary(softwareData);
+     let saved=null;
+     try{saved=await readCourseDB();}catch(error){console.warn("IndexedDB read unavailable, checking legacy storage:",error);}
+     if(saved&&Array.isArray(saved.software)){
+       softwareData=normalizeLibrary(saved.software);
      }else{
-       softwareData=[];
+       const localRaw=localStorage.getItem(tutorialLibraryStorageKey);
+       if(localRaw){
+         const localParsed=JSON.parse(localRaw);
+         softwareData=normalizeLibrary(Array.isArray(localParsed)?localParsed:localParsed.software);
+         const migrated={schema:"stitchdesk-tutorial-library",schemaVersion:2,updatedAt:new Date().toISOString(),software:stripTutorialVideoUrls(softwareData)};
+         try{await writeCourseDB(migrated);console.info("Existing StitchDesk course library migrated to IndexedDB.");}catch(error){console.error("IndexedDB migration failed; legacy data remains intact:",error);}
+       }else{
+         softwareData=[];
+       }
      }
+     syncTutorialVideoLibrary(softwareData);
      renderLibrary();
      // Keep the page on its normal Library view after refresh.
      // A saved course selection must not auto-open the legacy tutorial overlay.
@@ -6326,10 +6339,10 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
   if(parsed&&typeof parsed==="object"&&!Array.isArray(parsed)&&parsed.learningData&&typeof parsed.learningData==="object")Object.entries(parsed.learningData).forEach(([k,v])=>{if(k.startsWith("stitchdesk-")&&!k.startsWith("stitchdesk-recovery-"))localStorage.setItem(k,String(v));});
   if(parsed&&typeof parsed==="object"&&!Array.isArray(parsed)&&parsed.managerData){const md=parsed.managerData;const read=(key)=>{try{const x=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(x)?x:[];}catch{return[];}};const undo=Array.isArray(md.undo)?md.undo:[],redo=Array.isArray(md.redo)?md.redo:[];localStorage.setItem("stitchdesk-manager-history-v1",JSON.stringify((merge?[...read("stitchdesk-manager-history-v1"),...undo]:undo).slice(-30)));localStorage.setItem("stitchdesk-manager-redo-v1",JSON.stringify((merge?[...read("stitchdesk-manager-redo-v1"),...redo]:redo).slice(-30)));}
   syncTutorialVideoLibrary(softwareData);
-  localStorage.setItem(tutorialLibraryStorageKey,JSON.stringify({schema:"stitchdesk-tutorial-library",schemaVersion:2,updatedAt:new Date().toISOString(),software:stripTutorialVideoUrls(softwareData)}));
+  const savedPayload={schema:"stitchdesk-tutorial-library",schemaVersion:2,updatedAt:new Date().toISOString(),software:stripTutorialVideoUrls(softwareData)};try{localStorage.setItem(tutorialLibraryStorageKey,JSON.stringify(savedPayload));}catch(error){console.warn("Legacy storage mirror skipped:",error);}await writeCourseDB(savedPayload);
   renderLibrary();window.buildUniversalTutorialIndex?.();
  };
- const restore=async id=>{const all=await list(),item=all.find(x=>x.id===Number(id));if(!item)throw new Error("Recovery point not found.");await snapshot("Before restoring previous data");softwareData=normalizeLibrary(item.software||[]);keys().forEach(k=>localStorage.removeItem(k));localStorage.setItem(tutorialVideoStorageKey,JSON.stringify(item.videoLibrary||{}));localStorage.setItem(tutorialLibraryStorageKey,JSON.stringify({schema:"stitchdesk-tutorial-library",schemaVersion:2,updatedAt:new Date().toISOString(),software:stripTutorialVideoUrls(softwareData)}));Object.entries(item.learningData||{}).forEach(([k,v])=>{if(k.startsWith("stitchdesk-")&&!k.startsWith("stitchdesk-recovery-"))localStorage.setItem(k,String(v));});if(item.managerData){localStorage.setItem("stitchdesk-manager-history-v1",JSON.stringify(Array.isArray(item.managerData.undo)?item.managerData.undo.slice(-30):[]));localStorage.setItem("stitchdesk-manager-redo-v1",JSON.stringify(Array.isArray(item.managerData.redo)?item.managerData.redo.slice(-30):[]));}syncTutorialVideoLibrary(softwareData);renderLibrary();window.buildUniversalTutorialIndex?.();};
+ const restore=async id=>{const all=await list(),item=all.find(x=>x.id===Number(id));if(!item)throw new Error("Recovery point not found.");await snapshot("Before restoring previous data");softwareData=normalizeLibrary(item.software||[]);keys().forEach(k=>localStorage.removeItem(k));localStorage.setItem(tutorialVideoStorageKey,JSON.stringify(item.videoLibrary||{}));const restoredPayload={schema:"stitchdesk-tutorial-library",schemaVersion:2,updatedAt:new Date().toISOString(),software:stripTutorialVideoUrls(softwareData)};try{localStorage.setItem(tutorialLibraryStorageKey,JSON.stringify(restoredPayload));}catch(error){console.warn("Legacy storage mirror skipped:",error);}await writeCourseDB(restoredPayload);Object.entries(item.learningData||{}).forEach(([k,v])=>{if(k.startsWith("stitchdesk-")&&!k.startsWith("stitchdesk-recovery-"))localStorage.setItem(k,String(v));});if(item.managerData){localStorage.setItem("stitchdesk-manager-history-v1",JSON.stringify(Array.isArray(item.managerData.undo)?item.managerData.undo.slice(-30):[]));localStorage.setItem("stitchdesk-manager-redo-v1",JSON.stringify(Array.isArray(item.managerData.redo)?item.managerData.redo.slice(-30):[]));}syncTutorialVideoLibrary(softwareData);renderLibrary();window.buildUniversalTutorialIndex?.();};
  const renderHistory=async p=>{const target=p.querySelector("[data-history]");try{const items=await list();target.innerHTML='<div class="sd-history-toolbar"><small>'+(items.length?items.length+" recovery points":"No recovery points yet")+'</small><button type="button" data-clear-history '+(items.length?"":"disabled")+'>Clear all</button></div>'+(items.length?items.map(x=>'<div class="sd-history-row"><span><b>'+escText(x.source)+'</b><small>'+new Date(x.createdAt).toLocaleString()+'</small></span><div class="sd-history-actions"><button type="button" data-restore="'+x.id+'">Restore</button><button type="button" class="sd-history-delete" data-delete="'+x.id+'" aria-label="Delete recovery point">Delete</button></div></div>').join(""):'<small class="sd-muted">No recovery points yet.</small>');
  target.querySelectorAll("[data-restore]").forEach(btn=>btn.onclick=async()=>{if(!await confirmAction({title:"Restore previous data?",body:"Current data ka recovery point bhi save hoga. Selected previous data restore hoga.",mode:"Recovery point"}))return;try{await restore(btn.dataset.restore);toast("Previous data restored.");close();}catch(e){toast("Restore failed: "+e.message,true);}});
  target.querySelectorAll("[data-delete]").forEach(btn=>btn.onclick=async()=>{if(!await confirmAction({title:"Delete this recovery point?",body:"Selected recovery point permanently delete hoga. Current website data change nahi hoga.",mode:"Delete recovery point"}))return;try{await dbAction("readwrite",store=>store.delete(Number(btn.dataset.delete)));await renderHistory(p);toast("Recovery point deleted.");}catch(e){toast("Delete failed: "+e.message,true);}});
