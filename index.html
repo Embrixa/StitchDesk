@@ -2874,6 +2874,30 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 }
 
 
+/* Fix course summary layout by available manager width, not device type. */
+.tutorial-manager-page{container-type:inline-size;container-name:course-manager}
+.tutorial-manager-page .tlm-selection-summary{width:100%;min-width:0;overflow:hidden}
+.tutorial-manager-page .tlm-selection-summary-top{display:grid!important;grid-template-columns:36px minmax(0,1fr) auto!important;align-items:center!important;gap:12px!important;width:100%!important}
+.tutorial-manager-page .tlm-selection-name{display:flex!important;min-width:0!important;width:100%!important;flex:initial!important}
+.tutorial-manager-page .tlm-selection-name b{display:block!important;max-width:100%!important;white-space:normal!important;word-break:normal!important;overflow-wrap:anywhere!important;line-height:1.35!important}
+.tutorial-manager-page .tlm-selection-counts{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:wrap!important;max-width:100%!important}
+.tutorial-manager-page .tlm-selection-summary>.tlm-row-actions{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:wrap!important;width:100%!important;max-width:none!important;gap:8px!important}
+.tutorial-manager-page .tlm-selection-summary>.tlm-row-actions button{flex:0 1 auto!important;width:auto!important;min-width:92px!important;min-height:38px!important;white-space:nowrap!important}
+@container course-manager (min-width:520px){
+ .tutorial-manager-page .tlm-selection-summary-top{grid-template-columns:42px minmax(180px,1fr) auto!important}
+ .tutorial-manager-page .tlm-selection-summary>.tlm-row-actions{flex-wrap:nowrap!important}
+ .tutorial-manager-page .tlm-selection-summary>.tlm-row-actions button{flex:1 1 0!important;min-width:0!important;padding-inline:10px!important}
+}
+@container course-manager (max-width:519px){
+ .tutorial-manager-page .tlm-selection-summary-top{grid-template-columns:34px minmax(0,1fr)!important}
+ .tutorial-manager-page .tlm-selection-counts{grid-column:2!important;justify-content:flex-start!important}
+ .tutorial-manager-page .tlm-selection-summary>.tlm-row-actions button{flex:1 1 calc(50% - 8px)!important}
+}
+@media(min-width:761px){
+ .tutorial-manager-page .tlm-current.tlm-selection-summary{align-items:stretch!important;flex-direction:column!important}
+ .tutorial-manager-page .tlm-selection-summary>.tlm-row-actions{max-width:none!important}
+}
+
 /* Course manager workbench: compact overview and clear section navigation */
 .tutorial-manager-page .tlm-workbench{display:flex;flex-direction:column;gap:12px;margin:12px 0 14px}
 .tutorial-manager-page .tlm-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
