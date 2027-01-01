@@ -3772,6 +3772,44 @@ html body .tutorial-overlay.tutorial-soft-hidden{display:none!important;visibili
  }
 }
 </style>
+
+<style id="embrova-accordion-chevron-refine-v20">
+@media(max-width:760px){
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-accordion-toggle>.tutorial-mobile-accordion-chevron{
+   position:relative!important;
+   display:grid!important;
+   place-items:center!important;
+   flex:0 0 36px!important;
+   width:36px!important;
+   min-width:36px!important;
+   height:36px!important;
+   margin:0 1px 0 10px!important;
+   padding:0 0 2px!important;
+   box-sizing:border-box!important;
+   border:1px solid #bd8cf2!important;
+   border-radius:50%!important;
+   background:linear-gradient(145deg,#593a78 0%,#33213f 58%,#24192f 100%)!important;
+   color:#f5eaff!important;
+   font-family:Arial,sans-serif!important;
+   font-size:23px!important;
+   font-weight:700!important;
+   line-height:1!important;
+   text-align:center!important;
+   text-shadow:0 1px 5px #0008!important;
+   box-shadow:0 0 0 3px #bd8cf21a,0 3px 10px #0008,inset 0 1px 0 #ffffff26!important;
+   transition:transform .25s ease,background .25s ease,border-color .25s ease,box-shadow .25s ease!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-accordion-toggle:active>.tutorial-mobile-accordion-chevron{
+   transform:scale(.9)!important;
+   box-shadow:0 0 0 4px #bd8cf233,inset 0 2px 5px #0006!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-accordion-toggle[aria-expanded="false"]>.tutorial-mobile-accordion-chevron{
+   transform:rotate(180deg)!important;
+   background:linear-gradient(145deg,#7c51a3 0%,#432b58 60%,#2b1d37 100%)!important;
+   border-color:#d2a8ff!important;
+ }
+}
+</style>
 </head>
 <body>
 <header id="appHeader" class="app-header">
