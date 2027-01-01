@@ -1,0 +1,110 @@
+package com.embrixa.stitchdesk
+
+import android.app.Activity
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import android.webkit.JavascriptInterface
+import android.webkit.WebChromeClient
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.Toast
+import android.util.Base64
+import java.io.ByteArrayOutputStream
+
+class MainActivity : Activity() {
+    private lateinit var web: WebView
+    private var pending: Pair<String, String>? = null
+    private val site = "https://embrixa.github.io/StitchDesk/"
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        web = WebView(this)
+        web.settings.javaScriptEnabled = true
+        web.settings.domStorageEnabled = true
+        web.settings.allowFileAccess = false
+        web.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView?, url: String?) {
+                super.onPageFinished(view, url)
+                web.evaluateJavascript(
+                    """window.StitchDeskAndroid = {
+                        openEmb: function(name, base64) {
+                          const raw = atob(base64), bytes = new Uint8Array(raw.length);
+                          for (let i=0;i<raw.length;i++) bytes[i]=raw.charCodeAt(i);
+                          const file = new File([bytes], name, {type:"application/octet-stream"});
+                          if (typeof window.openFile === "function") window.openFile(file);
+                          else {
+                            const input = document.getElementById("file");
+                            if (!input) throw new Error("EMB import control not found");
+                            const dt = new DataTransfer(); dt.items.add(file);
+                            input.files = dt.files; input.dispatchEvent(new Event("change",{bubbles:true}));
+                          }
+                        }
+                    };""", null
+                )
+                pending?.let { (name, data) -> sendToPage(name, data); pending = null }
+            }
+        }
+        web.webChromeClient = WebChromeClient()
+        setContentView(web)
+        web.loadUrl(site)
+        handleIncoming(intent)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleIncoming(intent)
+    }
+
+    private fun handleIncoming(intent: Intent?) {
+        if (intent == null) return
+        val uri = when (intent.action) {
+            Intent.ACTION_VIEW -> intent.data
+            Intent.ACTION_SEND -> intent.getParcelableExtra(Intent.EXTRA_STREAM)
+            else -> null
+        } ?: return
+        val name = displayName(uri) ?: "design.emb"
+        if (!name.endsWith(".emb", true)) {
+            Toast.makeText(this, "Please select a Wilcom .EMB file", Toast.LENGTH_LONG).show()
+            return
+        }
+        Thread {
+            try {
+                val bytes = contentResolver.openInputStream(uri)?.use { input ->
+                    val out = ByteArrayOutputStream()
+                    val buffer = ByteArray(64 * 1024)
+                    while (true) {
+                        val n = input.read(buffer)
+                        if (n < 0) break
+                        out.write(buffer, 0, n)
+                    }
+                    out.toByteArray()
+                } ?: throw IllegalStateException("Cannot read selected file")
+                if (bytes.size > 100 * 1024 * 1024) throw IllegalStateException("File is larger than 100 MB")
+                val encoded = Base64.encodeToString(bytes, Base64.NO_WRAP)
+                runOnUiThread {
+                    if (web.progress == 100 && web.url?.startsWith(site) == true) sendToPage(name, encoded)
+                    else pending = name to encoded
+                }
+            } catch (e: Exception) {
+                runOnUiThread { Toast.makeText(this, e.message ?: "Could not open file", Toast.LENGTH_LONG).show() }
+            }
+        }.start()
+    }
+
+    private fun sendToPage(name: String, base64: String) {
+        val safeName = org.json.JSONObject.quote(name)
+        val safeData = org.json.JSONObject.quote(base64)
+        web.evaluateJavascript("window.StitchDeskAndroid?.openEmb($safeName,$safeData)", null)
+    }
+
+    private fun displayName(uri: Uri): String? {
+        if (uri.scheme == "content") {
+            contentResolver.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
+                if (it.moveToFirst()) return it.getString(0)
+            }
+        }
+        return uri.lastPathSegment
+    }
+}
