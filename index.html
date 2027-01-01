@@ -4606,6 +4606,8 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
         '<div class="library-no-files">No versions have been added yet.</div>')+
       '</div></details>';
   }).join("");
+  // renderLibrary() also runs after Course Manager edits. Remove the previous generated tutorial layer before rebuilding it.
+  document.querySelectorAll("body > .tutorial-overlay").forEach(node=>node.remove());
   const tutorialOverlay=document.createElement("div");
   tutorialOverlay.className="tutorial-overlay";
   tutorialOverlay.hidden=true;
