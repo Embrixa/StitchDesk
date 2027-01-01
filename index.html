@@ -5022,6 +5022,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
       const button=tutorialOverlay.querySelector(selector);
       if(button)button.disabled=entries.length===0;
     });
+    if(typeof syncTutorialMobileActions==="function")syncTutorialMobileActions();
     const shareButton=tutorialOverlay.querySelector(".tutorial-share");
     if(shareButton)shareButton.textContent="↗ Share";
 
@@ -5335,7 +5336,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
       saveWatchPosition();isVideoPlaying=false;tutorialOverlay.querySelector(".tutorial-mobile-stage")?.classList.remove("is-playing");tutorialOverlay.querySelector(".tutorial-video")?.classList.remove("is-playing");hasPlayedCurrentVideo=false;youtubePlayer=null;if(watchSaveTimer){clearInterval(watchSaveTimer);watchSaveTimer=null;}
       currentIndex=index;const historyStamp=Date.now();const item=entries[index],id=youtubeId(item.url||"");try{const saved=watchProgress[index]||{};localStorage.setItem(selectedLessonKey,JSON.stringify({index,updatedAt:historyStamp}));localStorage.setItem(watchKey,JSON.stringify({index,time:Math.max(0,Number(saved.time)||0),duration:Math.max(0,Number(saved.duration)||parseDuration(item.duration)),updatedAt:historyStamp}));}catch{}recordTutorialHistory(index,historyStamp);
       $t(".tutorial-number").textContent=String(index+1).padStart(2,"0");
-      $t(".tutorial-save").textContent=bookmarks.includes(index)?"★ Saved":"☆ Save";$t(".tutorial-save").setAttribute("aria-pressed",String(bookmarks.includes(index)));
+      $t(".tutorial-save").textContent=bookmarks.includes(index)?"★ Saved":"☆ Save";$t(".tutorial-save").setAttribute("aria-pressed",String(bookmarks.includes(index)));if(typeof syncTutorialMobileActions==="function")syncTutorialMobileActions();
       $t(".tutorial-prev").disabled=index<=0;$t(".tutorial-next").disabled=index>=entries.length-1;
       $t(".tutorial-current-title").textContent=titleOf(item);
       $t(".tutorial-version-label").textContent=version.version;
