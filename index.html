@@ -5187,7 +5187,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
     }
     $t(".tutorial-heading").textContent=software.name+" · Tutorials";
     $t(".tutorial-subheading").textContent=version.version+" · Step by Step Video Lessons";
-    $t(".tutorial-course-name").textContent=version.version+" Tutorial Course";
+    $t(".tutorial-course-name").textContent=version.playlistName||version.version;
     $t(".tutorial-course-meta").textContent=entries.length+" "+(entries.length===1?"Video":"Videos");
     if(!tutorialHistoryStateActive){
       history.pushState({...history.state,stitchdeskTutorialOpen:true},"",location.href);
@@ -5222,7 +5222,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
         const firstWithThumbnail=playlistVideos.find(item=>item.thumbnail)||playlistVideos[0];
         const thumbnail=v.thumbnail||firstWithThumbnail?.thumbnail||(firstWithThumbnail?.url&&youtubeId(firstWithThumbnail.url)?"https://img.youtube.com/vi/"+youtubeId(firstWithThumbnail.url)+"/hqdefault.jpg":"");
         const artwork=thumbnail?'<img class="tutorial-playlist-thumbnail" src="'+esc(thumbnail)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':'<span class="tutorial-playlist-mark">▶</span>';
-        return '<button type="button" class="tutorial-playlist-group '+(selected?"active":"")+'" data-playlist-version="'+esc(v.version)+'" aria-current="'+(selected?"true":"false")+'"><span class="tutorial-playlist-art">'+artwork+'<span class="tutorial-playlist-art-label">STITCHDESK · TUTORIALS</span></span><span class="tutorial-playlist-info"><b>'+esc(v.version)+' Tutorial Course</b><small>'+count+' '+(count===1?"video":"videos")+'</small></span><span class="tutorial-playlist-open">›</span></button>';
+        return '<button type="button" class="tutorial-playlist-group '+(selected?"active":"")+'" data-playlist-version="'+esc(v.version)+'" aria-current="'+(selected?"true":"false")+'"><span class="tutorial-playlist-art">'+artwork+'<span class="tutorial-playlist-art-label">STITCHDESK · TUTORIALS</span></span><span class="tutorial-playlist-info"><b>'+esc(v.playlistName||v.version)</b><small>'+count+' '+(count===1?"video":"videos")+'</small></span><span class="tutorial-playlist-open">›</span></button>';
       }).join("");
       wrap.querySelectorAll("[data-playlist-version]").forEach(button=>button.addEventListener("click",()=>{
         const selectedVersion=availablePlaylists.find(v=>String(v.version)===button.dataset.playlistVersion);
