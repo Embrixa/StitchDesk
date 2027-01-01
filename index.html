@@ -3905,7 +3905,16 @@ html body .tutorial-overlay.tutorial-soft-hidden{display:none!important;visibili
 .sd-backup-head>div{display:grid;gap:4px}.sd-backup-head b{font-size:15px}.sd-backup-head small,.sd-backup-head span{font-size:11px;color:var(--md-muted,#b9b7c2)}.sd-backup-head span{color:var(--md-good,#a8d5bd)}
 .sd-backup-head [data-close]{width:32px;height:32px;padding:0;border-radius:50%;background:var(--md-surface2,#202127);color:var(--md-text,#f2f0f7);border:1px solid var(--md-outline,#44464f);font-size:20px}
 .sd-backup-part{padding:13px 4px;border-bottom:1px solid color-mix(in srgb,var(--md-outline,#44464f) 65%,transparent)}
-.sd-backup-part:last-child{border-bottom:0}.sd-backup-part h3{font-size:12px;letter-spacing:.04em;margin:0 0 4px;color:var(--md-primary,#d0bcff)}.sd-backup-part p{font-size:11px;color:var(--md-muted,#b9b7c2);margin:0 0 10px;line-height:1.5}
+.sd-backup-part:last-child{border-bottom:0}
+.sd-backup-accordion{padding:0 0 8px}
+.sd-backup-accordion>summary{display:flex;align-items:center;gap:10px;min-height:44px;list-style:none;cursor:pointer;user-select:none}
+.sd-backup-accordion>summary::-webkit-details-marker{display:none}
+.sd-backup-step{display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border-radius:9px;background:var(--md-surface3,#292a31);border:1px solid var(--md-outline,#44464f);color:var(--md-primary,#d0bcff);font-size:11px;font-weight:850}
+.sd-backup-accordion-title{flex:1;color:var(--md-primary,#d0bcff);font-size:12px;font-weight:800;letter-spacing:.02em}
+.sd-backup-chevron{font-size:19px;color:var(--md-muted,#b9b7c2);transition:transform .18s ease}
+.sd-backup-accordion[open]>.sd-backup-chevron,.sd-backup-accordion[open]>summary .sd-backup-chevron{transform:rotate(180deg)}
+.sd-backup-accordion>summary:focus-visible{outline:2px solid var(--md-primary,#d0bcff);outline-offset:3px;border-radius:9px}
+.sd-backup-part h3{font-size:12px;letter-spacing:.04em;margin:0 0 4px;color:var(--md-primary,#d0bcff)}.sd-backup-part p{font-size:11px;color:var(--md-muted,#b9b7c2);margin:0 0 10px;line-height:1.5}
 .sd-backup-part h4{font-size:11px;margin:12px 0 7px}.sd-backup-part .sd-primary,.sd-template-download{width:100%;min-height:40px;padding:10px 13px;border-radius:12px;background:var(--md-primary,#d0bcff);color:var(--md-on-primary,#381e72);font-size:12px;font-weight:800}
 .sd-backup-part button:disabled{opacity:.42;cursor:not-allowed}.sd-file{display:flex;align-items:center;justify-content:center;min-height:40px;padding:9px 12px;border:1px dashed var(--md-outline,#44464f);border-radius:11px;background:var(--md-surface2,#202127);font-size:12px;font-weight:750;cursor:pointer}.sd-file input{display:none!important}
 .sd-backup-part [data-file-name]{display:block;margin-top:6px;color:var(--md-muted,#b9b7c2);font-size:10px;overflow-wrap:anywhere}
@@ -5798,6 +5807,20 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
   '<section class="sd-backup-part"><h3>2. Import Backup</h3><p>Supported file: <b>.json</b></p><label class="sd-file">Choose JSON file<input type="file" accept=".json,application/json" data-file></label><small data-file-name>No file selected</small><h4>Import mode</h4><label class="sd-choice"><input type="radio" name="sd-import" value="overwrite" checked><span><b>Overwrite</b><small>Replace library data and import included learning data.</small></span></label><label class="sd-choice"><input type="radio" name="sd-import" value="clean"><span><b>Delete &amp; Import</b><small>Clear local StitchDesk data before importing.</small></span></label><button class="sd-primary" type="button" data-apply-import disabled>✓ Apply Imported Data</button></section>'+
   '<section class="sd-backup-part"><h3>3. Apply Template</h3><p>Choose a GitHub-hosted template and review its contents.</p><select data-template><option>Loading templates...</option></select><div class="sd-template-info" data-template-info>Select a template to view details.</div><button type="button" class="sd-template-download" data-download-template disabled>↓ Download selected template (.json)</button><h4>Apply mode</h4><label class="sd-choice"><input type="radio" name="sd-template-mode" value="overwrite" checked><span><b>Overwrite</b><small>Replace library data and import included learning data.</small></span></label><label class="sd-choice"><input type="radio" name="sd-template-mode" value="clean"><span><b>Delete &amp; Import</b><small>Clear local StitchDesk data before applying.</small></span></label><button class="sd-primary" type="button" data-apply-template disabled>✓ Apply Template</button></section>'+
   '<section class="sd-backup-part"><h3>Recovery protection</h3><p>A local recovery point is saved before every import or template change.</p><div data-history><small class="sd-muted">Checking recovery storage...</small></div></section>';
+  // Convert the four backup areas into compact numbered accordions.
+  p.querySelectorAll(".sd-backup-part").forEach((section,index)=>{
+    const heading=section.querySelector("h3");
+    const label=(heading?.textContent||"").replace(/^\\s*\\d+\\.\\s*/,"").trim();
+    heading?.remove();
+    const details=document.createElement("details");
+    details.className="sd-backup-part sd-backup-accordion";
+    details.open=index===0;
+    const summary=document.createElement("summary");
+    summary.innerHTML='<span class="sd-backup-step">'+(index+1)+'</span><span class="sd-backup-accordion-title">'+escText(label)+'</span><span class="sd-backup-chevron" aria-hidden="true">⌄</span>';
+    details.appendChild(summary);
+    while(section.firstChild)details.appendChild(section.firstChild);
+    section.replaceWith(details);
+  });
   document.body.appendChild(p);trigger.setAttribute("aria-expanded","true");p.querySelector("[data-close]").onclick=close;
   p.querySelector("[data-export]").onclick=()=>{try{download("stitchdesk-complete-backup.json",payload());toast("Backup JSON downloaded.");}catch(e){toast("Export failed: "+e.message,true);}};
   const file=p.querySelector("[data-file]"),fileName=p.querySelector("[data-file-name]"),applyImport=p.querySelector("[data-apply-import]");let imported=null;
