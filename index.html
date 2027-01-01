@@ -5187,7 +5187,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
     }
     $t(".tutorial-heading").textContent=software.name+" · Tutorials";
     $t(".tutorial-subheading").textContent=version.version+" · Step by Step Video Lessons";
-    $t(".tutorial-course-name").textContent=version.version+" Tutorial Course";
+    $t(".tutorial-course-name").textContent=version.playlistName||version.version;
     $t(".tutorial-course-meta").textContent=entries.length+" "+(entries.length===1?"Video":"Videos");
     if(!tutorialHistoryStateActive){
       history.pushState({...history.state,stitchdeskTutorialOpen:true},"",location.href);
