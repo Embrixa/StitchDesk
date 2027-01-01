@@ -4065,6 +4065,8 @@ html body .tutorial-overlay.tutorial-soft-hidden{display:none!important;visibili
 .tlm-course-catalog-logo{width:44px;height:44px;display:grid;place-items:center;overflow:hidden;border-radius:11px;background:linear-gradient(140deg,#a744e9,#5234a3);color:#fff;font-size:20px;font-weight:850}.tlm-course-catalog-logo img{width:100%;height:100%;object-fit:contain;background:#fff}
 .tlm-course-catalog-main{display:grid;gap:3px;min-width:0}.tlm-course-catalog-main>b{overflow-wrap:anywhere;font-size:13px;color:#f6efff}.tlm-course-catalog-main>small{font-size:10px;color:#aaa0b6}.tlm-course-catalog-links{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.tlm-course-version-link{padding:4px 8px;border:1px solid #654481;border-radius:7px;background:#251a32;color:#d9b9ff;font-size:10px;cursor:pointer}.tlm-course-version-link:hover{border-color:#c184ff;background:#44245c}.tlm-course-catalog-edit{padding:7px 11px;border:1px solid #8153a3;border-radius:8px;background:#282032;color:#f4eaff;font-size:11px;font-weight:750;cursor:pointer}
 @media(max-width:520px){.tlm-course-catalog{padding:10px}.tlm-course-catalog-card{grid-template-columns:38px minmax(0,1fr);gap:8px}.tlm-course-catalog-logo{width:38px;height:38px}.tlm-course-catalog-edit{grid-column:2;justify-self:start}.tlm-course-catalog-links{gap:4px}}
+</style><style id="tlm-manager-scroll-lock-style">
+html.manager-scroll-locked,body.manager-scroll-locked{overflow:hidden!important;overscroll-behavior:none!important}
 </style></head>
 <body>
 <header id="appHeader" class="app-header">
@@ -6012,11 +6014,40 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
         bar.append(brand,heading,close);
         const body=document.createElement("main");body.className="tlm-manager-body";body.dataset.managerStandalone="true";
         windowEl.append(bar,body);overlay.append(windowEl);document.body.append(overlay);overlay.showModal();
-        const previousOverflow=document.body.style.overflow;
-        const closeManager=()=>{overlay.remove();document.body.style.overflow=previousOverflow;document.removeEventListener("keydown",onManagerKey);};
+        const scrollTargets=[document.documentElement,document.body];
+        const previousScrollStyles=scrollTargets.map(node=>({
+          overflow:node.style.getPropertyValue("overflow"),
+          overflowPriority:node.style.getPropertyPriority("overflow"),
+          overflowY:node.style.getPropertyValue("overflow-y"),
+          overflowYPriority:node.style.getPropertyPriority("overflow-y"),
+          position:node.style.getPropertyValue("position"),
+          positionPriority:node.style.getPropertyPriority("position"),
+          top:node.style.getPropertyValue("top"),
+          topPriority:node.style.getPropertyPriority("top"),
+          width:node.style.getPropertyValue("width"),
+          widthPriority:node.style.getPropertyPriority("width"),
+          touchAction:node.style.getPropertyValue("touch-action"),
+          touchActionPriority:node.style.getPropertyPriority("touch-action")
+        }));
+        let managerClosed=false;
+        const closeManager=()=>{
+          if(managerClosed)return;managerClosed=true;
+          try{if(overlay.open)overlay.close();}catch{}
+          overlay.remove();
+          scrollTargets.forEach((node,index)=>{
+            const saved=previousScrollStyles[index];
+            [["overflow",saved.overflow,saved.overflowPriority],["overflow-y",saved.overflowY,saved.overflowYPriority],["position",saved.position,saved.positionPriority],["top",saved.top,saved.topPriority],["width",saved.width,saved.widthPriority],["touch-action",saved.touchAction,saved.touchActionPriority]].forEach(([property,value,priority])=>{
+              if(value)node.style.setProperty(property,value,priority);else node.style.removeProperty(property);
+            });
+          });
+          document.documentElement.classList.remove("manager-scroll-locked");
+          document.body.classList.remove("manager-scroll-locked");
+          document.removeEventListener("keydown",onManagerKey);
+        };
         const onManagerKey=e=>{if(e.key==="Escape")closeManager();};
         close.addEventListener("click",closeManager);overlay.addEventListener("click",e=>{if(e.target===overlay)closeManager();});document.addEventListener("keydown",onManagerKey);
-        document.body.style.overflow="hidden";
+        document.documentElement.classList.add("manager-scroll-locked");document.body.classList.add("manager-scroll-locked");
+        document.body.style.setProperty("overflow","hidden","important");
         try{renderTutorialLibraryManager(body,softwareData[0]?.id,"");if(!body.querySelector(".tutorial-manager-page"))throw new Error("Manager content did not render");}
         catch(error){console.error("StitchDesk Course Manager failed to open:",error);body.innerHTML='<div class="tlm-manager-open-error"><b>Course Manager could not load</b><p>'+esc(error?.message||"Unknown error")+'</p><button type="button" data-manager-retry>Retry</button></div>';body.querySelector("[data-manager-retry]").addEventListener("click",()=>{try{renderTutorialLibraryManager(body,softwareData[0]?.id,"");}catch(next){console.error(next);}});}
         close.focus();
