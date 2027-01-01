@@ -5898,6 +5898,45 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
           @media(max-width:850px){dialog.tlm-manager-overlay .tlm-manager-topbar{flex-basis:60px!important;padding:0 12px!important;gap:10px!important}dialog.tlm-manager-overlay .tlm-manager-window-title{display:none!important}dialog.tlm-manager-overlay .tlm-manager-body{padding:12px!important}dialog.tlm-manager-overlay .tlm-manager-app-shell{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}dialog.tlm-manager-overlay .tlm-manager-sidebar{position:sticky!important;top:0!important;z-index:5!important;min-height:0!important;flex-direction:row!important;overflow-x:auto!important;padding:7px!important;background:#1a1424f5!important}dialog.tlm-manager-overlay .tlm-sidebar-label,dialog.tlm-manager-overlay .tlm-sidebar-tip{display:none!important}dialog.tlm-manager-overlay .tlm-sidebar-link{flex:0 0 auto!important;width:auto!important;min-height:38px!important;font-size:11px!important;white-space:nowrap!important}dialog.tlm-manager-overlay .tlm-manager-body .tlm-overview{grid-template-columns:repeat(2,minmax(0,1fr))!important}dialog.tlm-manager-overlay .tlm-section-tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}dialog.tlm-manager-overlay .tlm-section-tab{min-width:0!important;flex:auto!important} }
           @media(max-width:430px){dialog.tlm-manager-overlay .tlm-quick-select{grid-template-columns:minmax(0,1fr)!important}dialog.tlm-manager-overlay .tlm-quick-title,dialog.tlm-manager-overlay .tlm-quick-course-card,dialog.tlm-manager-overlay .tlm-quick-actions{grid-column:1!important}}
         `;
+
+        const managerLayoutFix=document.createElement("style");managerLayoutFix.textContent=`
+          dialog.tlm-manager-overlay>.tlm-manager-window{width:100vw!important;max-width:none!important;align-self:stretch!important}
+          dialog.tlm-manager-overlay .tlm-manager-topbar{width:100%!important;max-width:none!important;align-self:stretch!important;box-sizing:border-box!important;justify-content:space-between!important}
+          dialog.tlm-manager-overlay .tlm-manager-body{width:100%!important;max-width:none!important;box-sizing:border-box!important}
+          dialog.tlm-manager-overlay .tlm-manager-app-shell{display:grid!important;width:100%!important;max-width:1760px!important;min-width:0!important;grid-template-columns:230px minmax(0,1fr)!important;gap:22px!important;align-items:start!important;justify-content:stretch!important;box-sizing:border-box!important}
+          dialog.tlm-manager-overlay .tlm-manager-main,dialog.tlm-manager-overlay .tlm-manager-content{display:block!important;width:100%!important;min-width:0!important;max-width:none!important}
+          dialog.tlm-manager-overlay .tutorial-manager-page{width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important}
+          dialog.tlm-manager-overlay .tutorial-manager-page .tlm-section-tabs{display:none!important}
+          dialog.tlm-manager-overlay .tlm-heading{width:100%!important;max-width:none!important}
+          dialog.tlm-manager-overlay .tlm-overview{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+          dialog.tlm-manager-overlay .tlm-quick-select{width:100%!important;box-sizing:border-box!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:end!important}
+          dialog.tlm-manager-overlay .tlm-quick-title,dialog.tlm-manager-overlay .tlm-quick-course-card,dialog.tlm-manager-overlay .tlm-quick-actions{grid-column:1/-1!important}
+          dialog.tlm-manager-overlay .tlm-quick-course-card{min-width:0!important}
+          dialog.tlm-manager-overlay .tlm-quick-course-card b,dialog.tlm-manager-overlay .tlm-quick-course-card small{overflow-wrap:anywhere!important}
+          dialog.tlm-manager-overlay .tlm-manager-sidebar{width:100%!important;box-sizing:border-box!important}
+          dialog.tlm-manager-overlay .tlm-accordion{width:100%!important;box-sizing:border-box!important}
+          @media(max-width:900px){
+            dialog.tlm-manager-overlay .tlm-manager-body{padding:12px!important}
+            dialog.tlm-manager-overlay .tlm-manager-app-shell{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+            dialog.tlm-manager-overlay .tlm-manager-sidebar{position:sticky!important;top:0!important;z-index:10!important;display:flex!important;flex-direction:row!important;align-items:center!important;min-height:0!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important}
+            dialog.tlm-manager-overlay .tlm-manager-sidebar .tlm-sidebar-link{flex:0 0 auto!important;width:auto!important}
+            dialog.tlm-manager-overlay .tlm-manager-sidebar .tlm-sidebar-label,dialog.tlm-manager-overlay .tlm-manager-sidebar .tlm-sidebar-tip{display:none!important}
+            dialog.tlm-manager-overlay .tlm-overview{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+            dialog.tlm-manager-overlay .tlm-quick-select{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+          }
+          @media(max-width:480px){
+            dialog.tlm-manager-overlay .tlm-manager-topbar{flex-basis:56px!important;height:56px!important;padding:0 10px!important}
+            dialog.tlm-manager-overlay .tlm-manager-brand{min-width:0!important}
+            dialog.tlm-manager-overlay .tlm-manager-brand-mark{flex:0 0 32px!important}
+            dialog.tlm-manager-overlay .tlm-manager-body{padding:9px!important}
+            dialog.tlm-manager-overlay .tlm-quick-select{grid-template-columns:minmax(0,1fr)!important;gap:9px!important;padding:12px!important}
+            dialog.tlm-manager-overlay .tlm-quick-title,dialog.tlm-manager-overlay .tlm-quick-course-card,dialog.tlm-manager-overlay .tlm-quick-actions{grid-column:1!important}
+            dialog.tlm-manager-overlay .tlm-quick-actions button{flex:1 1 110px!important}
+            dialog.tlm-manager-overlay .tlm-overview{gap:7px!important}
+            dialog.tlm-manager-overlay .tlm-overview-card{min-width:0!important;padding:9px!important}
+          }
+        `;
+        overlay.append(managerLayoutFix);
         overlay.append(managerSkin);
         const windowEl=document.createElement("section");windowEl.className="tlm-manager-window";windowEl.setAttribute("role","dialog");windowEl.setAttribute("aria-modal","true");windowEl.setAttribute("aria-label","StitchDesk Course Manager");
         const bar=document.createElement("header");bar.className="tlm-manager-topbar";
