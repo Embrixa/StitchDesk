@@ -5739,7 +5739,6 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
        softwareData=[];
      }
      renderLibrary();
-     buildUniversalTutorialIndex();
      if(softwareData.length&&!window.__stitchdeskRestoredTutorial){
        window.__stitchdeskRestoredTutorial=true;
        try{
@@ -5769,7 +5768,6 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
      console.warn("Saved tutorial library could not be loaded:",error);
      softwareData=[];
      renderLibrary();
-     buildUniversalTutorialIndex();
    }
  }
  renderLibrary();
