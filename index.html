@@ -3477,6 +3477,20 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
   }
 }
 </style>
+<style id="stitchdesk-hide-tutorial-accordion-on-library-pages-v6">
+/* The mobile course-content accordion belongs only to the Tutorials rail.
+   Library rail pages reuse the same layout node, so hide the entire wrapper. */
+@media(max-width:760px){
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-mobile-playlist-accordion{
+    display:none!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-mobile-lesson-accordion{
+    display:none!important;
+  }
+}
+</style>
 </head>
 <body>
 <header id="appHeader" class="app-header">
