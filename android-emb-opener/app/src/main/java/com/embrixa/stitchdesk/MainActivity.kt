@@ -28,17 +28,21 @@ class MainActivity : Activity() {
                 super.onPageFinished(view, url)
                 web.evaluateJavascript(
                     """window.StitchDeskAndroid = {
-                        openEmb: function(name, base64) {
+                        openFile: function(name, base64) {
+                          const ext = (name.split(".").pop() || "").toLowerCase();
+                          const target = ext === "emb" ? "emb" : ext === "dst" ? "dst" : null;
+                          if (!target) throw new Error("Only .EMB and .DST files are supported");
+                          const inputId = target === "emb" ? "file" : "dstFile";
+                          const nav = document.querySelector('[data-target="' + target + '"]');
+                          if (nav) nav.click();
+                          const input = document.getElementById(inputId);
+                          if (!input) throw new Error(target.toUpperCase() + " import control not found");
                           const raw = atob(base64), bytes = new Uint8Array(raw.length);
                           for (let i=0;i<raw.length;i++) bytes[i]=raw.charCodeAt(i);
                           const file = new File([bytes], name, {type:"application/octet-stream"});
-                          if (typeof window.openFile === "function") window.openFile(file);
-                          else {
-                            const input = document.getElementById("file");
-                            if (!input) throw new Error("EMB import control not found");
-                            const dt = new DataTransfer(); dt.items.add(file);
-                            input.files = dt.files; input.dispatchEvent(new Event("change",{bubbles:true}));
-                          }
+                          const dt = new DataTransfer(); dt.items.add(file);
+                          input.files = dt.files;
+                          input.dispatchEvent(new Event("change",{bubbles:true}));
                         }
                     };""", null
                 )
@@ -96,7 +100,7 @@ class MainActivity : Activity() {
     private fun sendToPage(name: String, base64: String) {
         val safeName = org.json.JSONObject.quote(name)
         val safeData = org.json.JSONObject.quote(base64)
-        web.evaluateJavascript("window.StitchDeskAndroid?.openEmb($safeName,$safeData)", null)
+        web.evaluateJavascript("window.StitchDeskAndroid?.openFile($safeName,$safeData)", null)
     }
 
     private fun displayName(uri: Uri): String? {
