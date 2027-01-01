@@ -3382,6 +3382,40 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 @media(prefers-reduced-motion:reduce){html body .tutorial-overlay:not([hidden]) .tutorial-mobile-lesson-accordion,html body .tutorial-overlay:not([hidden]) .tutorial-mobile-playlist-accordion,html body .tutorial-overlay:not([hidden]) .tutorial-mobile-lesson-accordion::before,html body .tutorial-overlay:not([hidden]) .tutorial-mobile-playlist-accordion::before{animation:none!important}}
 </style>
 
+
+<style id="stitchdesk-mobile-accordion-alignment-v3">
+@media(max-width:760px){
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage,
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll{width:100%;min-width:0;box-sizing:border-box}
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-lesson-accordion,
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-playlist-accordion{
+   box-sizing:border-box!important;width:calc(100% - 28px)!important;max-width:none!important;
+   margin:12px 14px 16px!important;clear:both!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-accordion-toggle{
+   box-sizing:border-box!important;width:100%!important;min-width:0!important;
+   min-height:62px!important;padding:11px 13px!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-accordion-label{flex:1 1 auto!important;min-width:0!important}
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-accordion-label b{
+   max-width:100%!important;overflow-wrap:anywhere!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-accordion-body{box-sizing:border-box!important;width:100%!important;min-width:0!important}
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-back-top{
+   position:fixed!important;z-index:10050!important;right:76px!important;bottom:86px!important;
+   display:grid!important;place-items:center!important;width:43px!important;height:43px!important;
+   padding:0!important;border:1px solid #d8b5ff!important;border-radius:50%!important;
+   background:linear-gradient(145deg,#d7a7ff,#9b63d8)!important;color:#21122e!important;
+   font-size:25px!important;font-weight:900!important;line-height:1!important;
+   box-shadow:0 4px 16px #0008,0 0 12px #bd8cff55!important;
+   opacity:0!important;visibility:hidden!important;transform:translateY(8px) scale(.92)!important;
+   transition:opacity .2s ease,transform .2s ease,visibility .2s ease!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-back-top.is-visible{
+   opacity:1!important;visibility:visible!important;transform:translateY(0) scale(1)!important;
+ }
+}
+</style>
 </head>
 <body>
 <header id="appHeader" class="app-header">
@@ -4143,7 +4177,12 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
         toggle.type="button";
         toggle.className="tutorial-mobile-accordion-toggle";
         toggle.setAttribute("aria-expanded","true");
-        toggle.innerHTML='<span class="tutorial-mobile-accordion-label"><small>COURSE CONTENT</small><b>Playlist &amp; videos</b></span><span class="tutorial-mobile-accordion-chevron" aria-hidden="true">⌃</span>';
+        toggle.innerHTML='<span class="tutorial-mobile-accordion-label"><small>COURSE CONTENT</small><b>Playlist</b></span><span class="tutorial-mobile-accordion-chevron" aria-hidden="true">⌄</span>';
+        const activeSideTab=()=>playlist.querySelector(".tutorial-side-tabs button.active")||playlist.querySelector(".tutorial-side-tabs [aria-selected='true']");
+        const syncAccordionTitle=()=>{const active=activeSideTab();const label=toggle.querySelector("b");if(active&&label){const name=(active.textContent||active.getAttribute("aria-label")||"Course content").trim().replace(/\s+/g," ");label.textContent=name;}};
+        syncAccordionTitle();
+        playlist.querySelector(".tutorial-side-tabs")?.addEventListener("click",()=>requestAnimationFrame(syncAccordionTitle));
+        if(window.MutationObserver){const tabObserver=new MutationObserver(syncAccordionTitle);const tabBar=playlist.querySelector(".tutorial-side-tabs");if(tabBar)tabObserver.observe(tabBar,{subtree:true,attributes:true,attributeFilter:["class","aria-selected"]});}
         const body=document.createElement("div");
         body.className="tutorial-mobile-accordion-body";
         nodes.forEach(node=>body.appendChild(node));
@@ -4155,6 +4194,30 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
           body.hidden=expanded;
         });
       }
+    }
+
+    // One always-available return-to-top control for the mobile tutorial page.
+    if(!shell.querySelector(".tutorial-mobile-back-top")){
+      const backTop=document.createElement("button");
+      backTop.type="button";
+      backTop.className="tutorial-mobile-back-top";
+      backTop.setAttribute("aria-label","Back to top");
+      backTop.title="Back to top";
+      backTop.innerHTML='<span aria-hidden="true">↑</span>';
+      shell.appendChild(backTop);
+      const updateBackTop=()=>{
+        const y=Math.max(window.scrollY||0,mobileTutorialScroll?.scrollTop||0);
+        backTop.classList.toggle("is-visible",y>360);
+      };
+      window.addEventListener("scroll",updateBackTop,{passive:true});
+      mobileTutorialScroll?.addEventListener("scroll",updateBackTop,{passive:true});
+      backTop.addEventListener("click",()=>{
+        window.scrollTo({top:0,behavior:"smooth"});
+        mobileTutorialScroll?.scrollTo({top:0,behavior:"smooth"});
+        const pageScroller=tutorialOverlay.querySelector(".tutorial-mobile-scroll");
+        pageScroller?.scrollTo({top:0,behavior:"smooth"});
+      });
+      updateBackTop();
     }
   }
   function restoreMobileTutorialLayout(){
