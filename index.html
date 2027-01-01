@@ -4039,6 +4039,56 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
     shell.insertBefore(mobileTutorialScroll,layout);
     mobileTutorialStage.appendChild(video);
     mobileTutorialScroll.appendChild(layout);
+
+    // Mobile-only accordion groups. Keep the existing lesson controls and playlist nodes intact.
+    const playerHeading=player.querySelector(".tutorial-player-heading");
+    const detailTabs=player.querySelector(".tutorial-detail-tabs");
+    const detailPanel=player.querySelector(".tutorial-detail-panel");
+    const metaRow=player.querySelector(".tutorial-meta-row");
+    if(playerHeading&&detailTabs&&detailPanel&&metaRow&&!player.querySelector(".tutorial-mobile-lesson-accordion")){
+      const lessonAccordion=document.createElement("section");
+      lessonAccordion.className="tutorial-mobile-lesson-accordion";
+      const lessonToggle=document.createElement("button");
+      lessonToggle.type="button";
+      lessonToggle.className="tutorial-mobile-accordion-toggle";
+      lessonToggle.setAttribute("aria-expanded","true");
+      lessonToggle.innerHTML='<span class="tutorial-mobile-accordion-label"><small>NOW PLAYING</small><b>Lesson details</b></span><span class="tutorial-mobile-accordion-chevron" aria-hidden="true">⌃</span>';
+      const lessonBody=document.createElement("div");
+      lessonBody.className="tutorial-mobile-accordion-body";
+      lessonBody.append(playerHeading,detailTabs,detailPanel,metaRow);
+      lessonAccordion.append(lessonToggle,lessonBody);
+      player.appendChild(lessonAccordion);
+      lessonToggle.addEventListener("click",()=>{
+        const expanded=lessonToggle.getAttribute("aria-expanded")==="true";
+        lessonToggle.setAttribute("aria-expanded",String(!expanded));
+        lessonBody.hidden=expanded;
+      });
+    }
+
+    const playlist=layout.querySelector(".tutorial-playlist");
+    if(playlist&&!playlist.querySelector(".tutorial-mobile-playlist-accordion")){
+      const nodes=[".tutorial-side-tabs",".tutorial-playlist-groups",".tutorial-search-row",".tutorial-course-summary",".tutorial-filter-panel",".tutorial-items",".tutorial-course-overview",".tutorial-side-content"]
+        .map(selector=>playlist.querySelector(selector)).filter(Boolean);
+      if(nodes.length){
+        const accordion=document.createElement("section");
+        accordion.className="tutorial-mobile-playlist-accordion";
+        const toggle=document.createElement("button");
+        toggle.type="button";
+        toggle.className="tutorial-mobile-accordion-toggle";
+        toggle.setAttribute("aria-expanded","true");
+        toggle.innerHTML='<span class="tutorial-mobile-accordion-label"><small>COURSE CONTENT</small><b>Playlist &amp; videos</b></span><span class="tutorial-mobile-accordion-chevron" aria-hidden="true">⌃</span>';
+        const body=document.createElement("div");
+        body.className="tutorial-mobile-accordion-body";
+        nodes.forEach(node=>body.appendChild(node));
+        accordion.append(toggle,body);
+        playlist.appendChild(accordion);
+        toggle.addEventListener("click",()=>{
+          const expanded=toggle.getAttribute("aria-expanded")==="true";
+          toggle.setAttribute("aria-expanded",String(!expanded));
+          body.hidden=expanded;
+        });
+      }
+    }
   }
   function restoreMobileTutorialLayout(){
     if(!mobileTutorialStage)return;
