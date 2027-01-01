@@ -27,3 +27,7 @@ This is the Android companion for opening Wilcom .EMB files from the Android Fil
 - The browser page must be reachable online.
 - Very large files require available device memory because the current bridge passes file bytes to the WebView as Base64.
 - This is source code, not a signed release APK. A built APK and real-device test are still required before calling it production-ready.
+
+
+## Current website endpoint
+The Android opener loads the active GitHub Pages project URL: https://embrixa.github.io/StitchDesk/ . The GitHub repository owner was renamed to Embrova, but the existing Pages site is still published on the original embrixa.github.io hostname.
