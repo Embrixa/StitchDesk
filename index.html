@@ -3569,6 +3569,33 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
  }
 }
 </style>
+
+<style id="stitchdesk-mobile-accordion-rail-content-fix-v11">
+@media(max-width:760px){
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-playlist-accordion>.tutorial-mobile-accordion-body[hidden],
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-lesson-accordion>.tutorial-mobile-accordion-body[hidden]{
+   display:none!important;height:0!important;min-height:0!important;max-height:0!important;
+   overflow:hidden!important;padding:0!important;margin:0!important;border:0!important;
+   visibility:hidden!important;pointer-events:none!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-playlist-accordion>.tutorial-mobile-accordion-body:not([hidden]),
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-lesson-accordion>.tutorial-mobile-accordion-body:not([hidden]){
+   display:block!important;height:auto!important;min-height:0!important;max-height:none!important;
+   overflow:visible!important;visibility:visible!important;pointer-events:auto!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-playlist-accordion .tutorial-side-content{
+   display:block!important;height:auto!important;min-height:0!important;max-height:none!important;
+   overflow:visible!important;overscroll-behavior:auto!important;padding:4px 2px!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll{
+   overflow-x:hidden!important;overflow-y:auto!important;min-height:0!important;max-height:none!important;
+   padding-bottom:calc(96px + env(safe-area-inset-bottom))!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page{
+   min-height:0!important;height:auto!important;overflow:visible!important;
+ }
+}
+</style>
 </head>
 <body>
 <header id="appHeader" class="app-header">
@@ -4339,6 +4366,8 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
         const expanded=lessonToggle.getAttribute("aria-expanded")==="true";
         lessonToggle.setAttribute("aria-expanded",String(!expanded));
         lessonBody.hidden=expanded;
+        if(expanded){lessonBody.style.setProperty("display","none","important");}
+        else{lessonBody.style.removeProperty("display");}
       });
     }
 
@@ -4370,6 +4399,8 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
           const expanded=toggle.getAttribute("aria-expanded")==="true";
           toggle.setAttribute("aria-expanded",String(!expanded));
           body.hidden=expanded;
+          if(expanded){body.style.setProperty("display","none","important");}
+          else{body.style.removeProperty("display");}
         });
       }
     }
