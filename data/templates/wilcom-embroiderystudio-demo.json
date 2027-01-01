@@ -1,0 +1,4084 @@
+[
+  {
+    "id": "demo-wilcom-embroidery-studio",
+    "name": "Wilcom EmbroideryStudio · Complete Demo Course",
+    "category": "digitizing",
+    "icon": "",
+    "thumbnail": "",
+    "logoUrl": "",
+    "description": "A complete sample course library for Wilcom EmbroideryStudio. Includes 10 playlists, 104 structured lesson records, chapter markers, descriptions, difficulty levels, playlist notes, downloadable-file examples, shortcut files and external resources. This is a standalone demo template and does not replace the published StitchDesk software library.",
+    "status": "published",
+    "visible": true,
+    "tutorials": [],
+    "versions": [
+      {
+        "id": "demo-wilcom-playlist-1",
+        "version": "01 · Getting Started & Interface",
+        "status": "published",
+        "visible": true,
+        "thumbnail": "",
+        "platform": "Windows",
+        "architecture": "64-bit",
+        "releaseDate": "Demo content",
+        "courseNotes": "Interface, workspace setup, panels, tools and navigation.\n\nLearning outcomes:\n• Understand the purpose of this module.\n• Follow the demonstrated workflow in Wilcom EmbroideryStudio.\n• Practise each step on a sample design.\n• Review stitch quality before production.\n\nTrainer notes: This is sample content. Replace these notes with your own course instructions.",
+        "notesUpdatedAt": "2027-01-02T00:00:00.000Z",
+        "tutorials": [
+          {
+            "id": "demo-wilcom-p1-v1",
+            "title": "Lesson 01 · Interface tour",
+            "url": "https://www.youtube.com/watch?v=BQZ6C5g9Yj0",
+            "thumbnail": "",
+            "duration": "08:42",
+            "description": "Demo lesson for 01 · Getting Started & Interface. Interface, workspace setup, panels, tools and navigation. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p1-v2",
+            "title": "Lesson 02 · Workspace layout",
+            "url": "https://www.youtube.com/watch?v=MGTSVmX3slo",
+            "thumbnail": "",
+            "duration": "12:18",
+            "description": "Demo lesson for 01 · Getting Started & Interface. Interface, workspace setup, panels, tools and navigation. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p1-v3",
+            "title": "Lesson 03 · Toolbars and panels",
+            "url": "https://www.youtube.com/watch?v=hUUa4mg8S2A",
+            "thumbnail": "",
+            "duration": "15:06",
+            "description": "Demo lesson for 01 · Getting Started & Interface. Interface, workspace setup, panels, tools and navigation. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p1-v4",
+            "title": "Lesson 04 · Design window",
+            "url": "https://www.youtube.com/watch?v=qA3yrCrTXCA",
+            "thumbnail": "",
+            "duration": "09:35",
+            "description": "Demo lesson for 01 · Getting Started & Interface. Interface, workspace setup, panels, tools and navigation. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p1-v5",
+            "title": "Lesson 05 · View controls",
+            "url": "https://www.youtube.com/watch?v=ESSfcrYdmk0",
+            "thumbnail": "",
+            "duration": "18:22",
+            "description": "Demo lesson for 01 · Getting Started & Interface. Interface, workspace setup, panels, tools and navigation. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p1-v6",
+            "title": "Lesson 06 · Selection tools",
+            "url": "https://www.youtube.com/watch?v=j2S6tjHVgDw",
+            "thumbnail": "",
+            "duration": "11:47",
+            "description": "Demo lesson for 01 · Getting Started & Interface. Interface, workspace setup, panels, tools and navigation. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p1-v7",
+            "title": "Lesson 07 · Object properties",
+            "url": "https://www.youtube.com/watch?v=BRhrI5nkgR8",
+            "thumbnail": "",
+            "duration": "08:42",
+            "description": "Demo lesson for 01 · Getting Started & Interface. Interface, workspace setup, panels, tools and navigation. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p1-v8",
+            "title": "Lesson 08 · Color palette",
+            "url": "https://www.youtube.com/watch?v=me1vi3traMU",
+            "thumbnail": "",
+            "duration": "12:18",
+            "description": "Demo lesson for 01 · Getting Started & Interface. Interface, workspace setup, panels, tools and navigation. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p1-v9",
+            "title": "Lesson 09 · Zoom and navigation",
+            "url": "https://www.youtube.com/watch?v=48E95eHAqQY",
+            "thumbnail": "",
+            "duration": "15:06",
+            "description": "Demo lesson for 01 · Getting Started & Interface. Interface, workspace setup, panels, tools and navigation. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p1-v10",
+            "title": "Lesson 10 · Workspace customization",
+            "url": "https://www.youtube.com/watch?v=HHox6g__AtI",
+            "thumbnail": "",
+            "duration": "09:35",
+            "description": "Demo lesson for 01 · Getting Started & Interface. Interface, workspace setup, panels, tools and navigation. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p1-v11",
+            "title": "Lesson 11 · File management",
+            "url": "https://www.youtube.com/watch?v=VMVfHJT5Jbo",
+            "thumbnail": "",
+            "duration": "18:22",
+            "description": "Demo lesson for 01 · Getting Started & Interface. Interface, workspace setup, panels, tools and navigation. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p1-v12",
+            "title": "Lesson 12 · Design settings",
+            "url": "https://www.youtube.com/watch?v=uUia9LJ_6Lw",
+            "thumbnail": "",
+            "duration": "11:47",
+            "description": "Demo lesson for 01 · Getting Started & Interface. Interface, workspace setup, panels, tools and navigation. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p1-v13",
+            "title": "Lesson 13 · Measurement units",
+            "url": "https://www.youtube.com/watch?v=O4GC0RhaNMY",
+            "thumbnail": "",
+            "duration": "08:42",
+            "description": "Demo lesson for 01 · Getting Started & Interface. Interface, workspace setup, panels, tools and navigation. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p1-v14",
+            "title": "Lesson 14 · Grid and guides",
+            "url": "https://www.youtube.com/watch?v=Vn7zywowrws",
+            "thumbnail": "",
+            "duration": "12:18",
+            "description": "Demo lesson for 01 · Getting Started & Interface. Interface, workspace setup, panels, tools and navigation. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p1-v15",
+            "title": "Lesson 15 · Rulers and alignment",
+            "url": "https://www.youtube.com/watch?v=DTiXKJHbGd0",
+            "thumbnail": "",
+            "duration": "15:06",
+            "description": "Demo lesson for 01 · Getting Started & Interface. Interface, workspace setup, panels, tools and navigation. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p1-v16",
+            "title": "Lesson 16 · Shortcut workflow",
+            "url": "https://www.youtube.com/watch?v=ed_O2QKdaEE",
+            "thumbnail": "",
+            "duration": "09:35",
+            "description": "Demo lesson for 01 · Getting Started & Interface. Interface, workspace setup, panels, tools and navigation. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p1-v17",
+            "title": "Lesson 17 · Opening existing designs",
+            "url": "https://www.youtube.com/watch?v=PcYRGo5LHDM",
+            "thumbnail": "",
+            "duration": "18:22",
+            "description": "Demo lesson for 01 · Getting Started & Interface. Interface, workspace setup, panels, tools and navigation. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p1-v18",
+            "title": "Lesson 18 · Saving project files",
+            "url": "https://www.youtube.com/watch?v=US7XZyo9mJc",
+            "thumbnail": "",
+            "duration": "11:47",
+            "description": "Demo lesson for 01 · Getting Started & Interface. Interface, workspace setup, panels, tools and navigation. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p1-v19",
+            "title": "Lesson 19 · Basic object selection",
+            "url": "https://www.youtube.com/watch?v=qJAPIm1XFJo",
+            "thumbnail": "",
+            "duration": "08:42",
+            "description": "Demo lesson for 01 · Getting Started & Interface. Interface, workspace setup, panels, tools and navigation. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p1-v20",
+            "title": "Lesson 20 · First practice design",
+            "url": "https://www.youtube.com/watch?v=TXAUh0I1yvk",
+            "thumbnail": "",
+            "duration": "12:18",
+            "description": "Demo lesson for 01 · Getting Started & Interface. Interface, workspace setup, panels, tools and navigation. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          }
+        ],
+        "files": [
+          {
+            "id": "demo-p1-guide",
+            "name": "01 · Getting Started & Interface · Lesson guide.pdf",
+            "type": "PDF guide",
+            "format": "PDF",
+            "size": "1.2 MB",
+            "downloadUrl": "https://example.com/demo/lesson-guide.pdf",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link. Replace with your real PDF."
+          },
+          {
+            "id": "demo-p1-practice",
+            "name": "01 · Getting Started & Interface · Practice artwork.zip",
+            "type": "Practice file",
+            "format": "ZIP",
+            "size": "2.4 MB",
+            "downloadUrl": "https://example.com/demo/practice-artwork.zip",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link. Replace with your own practice files."
+          }
+        ],
+        "shortcutFiles": [
+          {
+            "id": "demo-p1-shortcut-default",
+            "name": "Default keyboard shortcuts",
+            "type": "Shortcut file",
+            "format": "PDF",
+            "size": "450 KB",
+            "downloadUrl": "https://example.com/demo/wilcom-shortcuts.pdf",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link."
+          }
+        ],
+        "resources": [
+          {
+            "id": "demo-p1-resource-1",
+            "name": "Wilcom official learning resources",
+            "url": "https://www.wilcom.com/",
+            "type": "Official website",
+            "description": "Official product and learning information.",
+            "visible": true
+          },
+          {
+            "id": "demo-p1-resource-2",
+            "name": "Embroidery digitizing reference",
+            "url": "https://en.wikipedia.org/wiki/Embroidery",
+            "type": "Reference",
+            "description": "General embroidery background reference.",
+            "visible": true
+          },
+          {
+            "id": "demo-p1-resource-3",
+            "name": "Demo practice checklist",
+            "url": "https://example.com/demo/practice-checklist.pdf",
+            "type": "PDF",
+            "description": "Replace this placeholder with your checklist.",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "id": "demo-wilcom-playlist-2",
+        "version": "02 · Artwork Import & Preparation",
+        "status": "published",
+        "visible": true,
+        "thumbnail": "",
+        "platform": "Windows",
+        "architecture": "64-bit",
+        "releaseDate": "Demo content",
+        "courseNotes": "Import artwork, prepare images, clean shapes and set design dimensions.\n\nLearning outcomes:\n• Understand the purpose of this module.\n• Follow the demonstrated workflow in Wilcom EmbroideryStudio.\n• Practise each step on a sample design.\n• Review stitch quality before production.\n\nTrainer notes: This is sample content. Replace these notes with your own course instructions.",
+        "notesUpdatedAt": "2027-01-02T00:00:00.000Z",
+        "tutorials": [
+          {
+            "id": "demo-wilcom-p2-v1",
+            "title": "Lesson 01 · Import artwork",
+            "url": "https://www.youtube.com/watch?v=aBZRCgEH1Yg",
+            "thumbnail": "",
+            "duration": "08:42",
+            "description": "Demo lesson for 02 · Artwork Import & Preparation. Import artwork, prepare images, clean shapes and set design dimensions. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p2-v2",
+            "title": "Lesson 02 · Supported image formats",
+            "url": "https://www.youtube.com/watch?v=aTpwF3lCwlo",
+            "thumbnail": "",
+            "duration": "12:18",
+            "description": "Demo lesson for 02 · Artwork Import & Preparation. Import artwork, prepare images, clean shapes and set design dimensions. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p2-v3",
+            "title": "Lesson 03 · Bitmap preparation",
+            "url": "https://www.youtube.com/watch?v=KtK0J5VkDxc",
+            "thumbnail": "",
+            "duration": "15:06",
+            "description": "Demo lesson for 02 · Artwork Import & Preparation. Import artwork, prepare images, clean shapes and set design dimensions. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p2-v4",
+            "title": "Lesson 04 · Vector artwork import",
+            "url": "https://www.youtube.com/watch?v=JeCRBVtX6s8",
+            "thumbnail": "",
+            "duration": "09:35",
+            "description": "Demo lesson for 02 · Artwork Import & Preparation. Import artwork, prepare images, clean shapes and set design dimensions. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p2-v5",
+            "title": "Lesson 05 · Image positioning",
+            "url": "https://www.youtube.com/watch?v=OCxet5y6Enw",
+            "thumbnail": "",
+            "duration": "18:22",
+            "description": "Demo lesson for 02 · Artwork Import & Preparation. Import artwork, prepare images, clean shapes and set design dimensions. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p2-v6",
+            "title": "Lesson 06 · Background cleanup",
+            "url": "https://www.youtube.com/watch?v=OfXT6fUMVik",
+            "thumbnail": "",
+            "duration": "11:47",
+            "description": "Demo lesson for 02 · Artwork Import & Preparation. Import artwork, prepare images, clean shapes and set design dimensions. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p2-v7",
+            "title": "Lesson 07 · Crop and resize",
+            "url": "https://www.youtube.com/watch?v=CTr4P2b8ue4",
+            "thumbnail": "",
+            "duration": "08:42",
+            "description": "Demo lesson for 02 · Artwork Import & Preparation. Import artwork, prepare images, clean shapes and set design dimensions. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p2-v8",
+            "title": "Lesson 08 · Contrast adjustment",
+            "url": "https://www.youtube.com/watch?v=rUnXFN47kcg",
+            "thumbnail": "",
+            "duration": "12:18",
+            "description": "Demo lesson for 02 · Artwork Import & Preparation. Import artwork, prepare images, clean shapes and set design dimensions. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p2-v9",
+            "title": "Lesson 09 · Color reduction",
+            "url": "https://www.youtube.com/watch?v=be0q4GFKnHo",
+            "thumbnail": "",
+            "duration": "15:06",
+            "description": "Demo lesson for 02 · Artwork Import & Preparation. Import artwork, prepare images, clean shapes and set design dimensions. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p2-v10",
+            "title": "Lesson 10 · Trace clean outlines",
+            "url": "https://www.youtube.com/watch?v=jHZ2xTHQKJ4",
+            "thumbnail": "",
+            "duration": "09:35",
+            "description": "Demo lesson for 02 · Artwork Import & Preparation. Import artwork, prepare images, clean shapes and set design dimensions. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p2-v11",
+            "title": "Lesson 11 · Shape simplification",
+            "url": "https://www.youtube.com/watch?v=PM-17IQA3f4",
+            "thumbnail": "",
+            "duration": "18:22",
+            "description": "Demo lesson for 02 · Artwork Import & Preparation. Import artwork, prepare images, clean shapes and set design dimensions. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p2-v12",
+            "title": "Lesson 12 · Artwork scaling",
+            "url": "https://www.youtube.com/watch?v=vKCvDJdRkMg",
+            "thumbnail": "",
+            "duration": "11:47",
+            "description": "Demo lesson for 02 · Artwork Import & Preparation. Import artwork, prepare images, clean shapes and set design dimensions. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p2-v13",
+            "title": "Lesson 13 · Design dimensions",
+            "url": "https://www.youtube.com/watch?v=U2ao_-F-Ibw",
+            "thumbnail": "",
+            "duration": "08:42",
+            "description": "Demo lesson for 02 · Artwork Import & Preparation. Import artwork, prepare images, clean shapes and set design dimensions. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p2-v14",
+            "title": "Lesson 14 · Center artwork",
+            "url": "https://www.youtube.com/watch?v=yOxG9pvWI1Y",
+            "thumbnail": "",
+            "duration": "12:18",
+            "description": "Demo lesson for 02 · Artwork Import & Preparation. Import artwork, prepare images, clean shapes and set design dimensions. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p2-v15",
+            "title": "Lesson 15 · Align objects",
+            "url": "https://www.youtube.com/watch?v=Mw6aFpaUrHM",
+            "thumbnail": "",
+            "duration": "15:06",
+            "description": "Demo lesson for 02 · Artwork Import & Preparation. Import artwork, prepare images, clean shapes and set design dimensions. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p2-v16",
+            "title": "Lesson 16 · Remove artifacts",
+            "url": "https://www.youtube.com/watch?v=LmYgllaTjyA",
+            "thumbnail": "",
+            "duration": "09:35",
+            "description": "Demo lesson for 02 · Artwork Import & Preparation. Import artwork, prepare images, clean shapes and set design dimensions. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p2-v17",
+            "title": "Lesson 17 · Prepare line art",
+            "url": "https://www.youtube.com/watch?v=OcaEtxGjIkQ",
+            "thumbnail": "",
+            "duration": "18:22",
+            "description": "Demo lesson for 02 · Artwork Import & Preparation. Import artwork, prepare images, clean shapes and set design dimensions. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p2-v18",
+            "title": "Lesson 18 · Layer organization",
+            "url": "https://www.youtube.com/watch?v=wSoZyIYGygo",
+            "thumbnail": "",
+            "duration": "11:47",
+            "description": "Demo lesson for 02 · Artwork Import & Preparation. Import artwork, prepare images, clean shapes and set design dimensions. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p2-v19",
+            "title": "Lesson 19 · Reference image setup",
+            "url": "https://www.youtube.com/watch?v=gCDzaM5JJno",
+            "thumbnail": "",
+            "duration": "08:42",
+            "description": "Demo lesson for 02 · Artwork Import & Preparation. Import artwork, prepare images, clean shapes and set design dimensions. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p2-v20",
+            "title": "Lesson 20 · Artwork checklist",
+            "url": "https://www.youtube.com/watch?v=J9yx8Bvhhwo",
+            "thumbnail": "",
+            "duration": "12:18",
+            "description": "Demo lesson for 02 · Artwork Import & Preparation. Import artwork, prepare images, clean shapes and set design dimensions. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Beginner",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          }
+        ],
+        "files": [
+          {
+            "id": "demo-p2-guide",
+            "name": "02 · Artwork Import & Preparation · Lesson guide.pdf",
+            "type": "PDF guide",
+            "format": "PDF",
+            "size": "1.2 MB",
+            "downloadUrl": "https://example.com/demo/lesson-guide.pdf",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link. Replace with your real PDF."
+          },
+          {
+            "id": "demo-p2-practice",
+            "name": "02 · Artwork Import & Preparation · Practice artwork.zip",
+            "type": "Practice file",
+            "format": "ZIP",
+            "size": "2.4 MB",
+            "downloadUrl": "https://example.com/demo/practice-artwork.zip",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link. Replace with your own practice files."
+          }
+        ],
+        "shortcutFiles": [
+          {
+            "id": "demo-p2-shortcut-default",
+            "name": "Default keyboard shortcuts",
+            "type": "Shortcut file",
+            "format": "PDF",
+            "size": "450 KB",
+            "downloadUrl": "https://example.com/demo/wilcom-shortcuts.pdf",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link."
+          }
+        ],
+        "resources": [
+          {
+            "id": "demo-p2-resource-1",
+            "name": "Wilcom official learning resources",
+            "url": "https://www.wilcom.com/",
+            "type": "Official website",
+            "description": "Official product and learning information.",
+            "visible": true
+          },
+          {
+            "id": "demo-p2-resource-2",
+            "name": "Embroidery digitizing reference",
+            "url": "https://en.wikipedia.org/wiki/Embroidery",
+            "type": "Reference",
+            "description": "General embroidery background reference.",
+            "visible": true
+          },
+          {
+            "id": "demo-p2-resource-3",
+            "name": "Demo practice checklist",
+            "url": "https://example.com/demo/practice-checklist.pdf",
+            "type": "PDF",
+            "description": "Replace this placeholder with your checklist.",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "id": "demo-wilcom-playlist-3",
+        "version": "03 · Digitizing Foundations",
+        "status": "published",
+        "visible": true,
+        "thumbnail": "",
+        "platform": "Windows",
+        "architecture": "64-bit",
+        "releaseDate": "Demo content",
+        "courseNotes": "Create embroidery objects, choose stitch types and build clean stitch sequences.\n\nLearning outcomes:\n• Understand the purpose of this module.\n• Follow the demonstrated workflow in Wilcom EmbroideryStudio.\n• Practise each step on a sample design.\n• Review stitch quality before production.\n\nTrainer notes: This is sample content. Replace these notes with your own course instructions.",
+        "notesUpdatedAt": "2027-01-02T00:00:00.000Z",
+        "tutorials": [
+          {
+            "id": "demo-wilcom-p3-v1",
+            "title": "Lesson 01 · Digitizing workflow",
+            "url": "https://www.youtube.com/watch?v=gyFZEHxrX0A",
+            "thumbnail": "",
+            "duration": "08:42",
+            "description": "Demo lesson for 03 · Digitizing Foundations. Create embroidery objects, choose stitch types and build clean stitch sequences. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p3-v2",
+            "title": "Lesson 02 · Run stitch basics",
+            "url": "https://www.youtube.com/watch?v=AEOuR3mIGwk",
+            "thumbnail": "",
+            "duration": "12:18",
+            "description": "Demo lesson for 03 · Digitizing Foundations. Create embroidery objects, choose stitch types and build clean stitch sequences. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p3-v3",
+            "title": "Lesson 03 · Satin stitch basics",
+            "url": "https://www.youtube.com/watch?v=QFQ5ik5LAL8",
+            "thumbnail": "",
+            "duration": "15:06",
+            "description": "Demo lesson for 03 · Digitizing Foundations. Create embroidery objects, choose stitch types and build clean stitch sequences. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p3-v4",
+            "title": "Lesson 04 · Tatami fill basics",
+            "url": "https://www.youtube.com/watch?v=OeYmugTwFFM",
+            "thumbnail": "",
+            "duration": "09:35",
+            "description": "Demo lesson for 03 · Digitizing Foundations. Create embroidery objects, choose stitch types and build clean stitch sequences. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p3-v5",
+            "title": "Lesson 05 · Closed shapes",
+            "url": "https://www.youtube.com/watch?v=sPqnv1ZJUuI",
+            "thumbnail": "",
+            "duration": "18:22",
+            "description": "Demo lesson for 03 · Digitizing Foundations. Create embroidery objects, choose stitch types and build clean stitch sequences. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p3-v6",
+            "title": "Lesson 06 · Open shapes",
+            "url": "https://www.youtube.com/watch?v=0VqZLwZL-6A",
+            "thumbnail": "",
+            "duration": "11:47",
+            "description": "Demo lesson for 03 · Digitizing Foundations. Create embroidery objects, choose stitch types and build clean stitch sequences. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p3-v7",
+            "title": "Lesson 07 · Column creation",
+            "url": "https://www.youtube.com/watch?v=CEvm18DFUz0",
+            "thumbnail": "",
+            "duration": "08:42",
+            "description": "Demo lesson for 03 · Digitizing Foundations. Create embroidery objects, choose stitch types and build clean stitch sequences. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p3-v8",
+            "title": "Lesson 08 · Complex fills",
+            "url": "https://www.youtube.com/watch?v=Zv-HZyTnRcA",
+            "thumbnail": "",
+            "duration": "12:18",
+            "description": "Demo lesson for 03 · Digitizing Foundations. Create embroidery objects, choose stitch types and build clean stitch sequences. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p3-v9",
+            "title": "Lesson 09 · Object properties",
+            "url": "https://www.youtube.com/watch?v=UXkLxrLt13A",
+            "thumbnail": "",
+            "duration": "15:06",
+            "description": "Demo lesson for 03 · Digitizing Foundations. Create embroidery objects, choose stitch types and build clean stitch sequences. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p3-v10",
+            "title": "Lesson 10 · Stitch angle",
+            "url": "https://www.youtube.com/watch?v=1xE743c12Pg",
+            "thumbnail": "",
+            "duration": "09:35",
+            "description": "Demo lesson for 03 · Digitizing Foundations. Create embroidery objects, choose stitch types and build clean stitch sequences. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p3-v11",
+            "title": "Lesson 11 · Stitch spacing",
+            "url": "https://www.youtube.com/watch?v=tLUp25Dc5uc",
+            "thumbnail": "",
+            "duration": "18:22",
+            "description": "Demo lesson for 03 · Digitizing Foundations. Create embroidery objects, choose stitch types and build clean stitch sequences. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p3-v12",
+            "title": "Lesson 12 · Underlay introduction",
+            "url": "https://www.youtube.com/watch?v=Sfvb7nn4QRo",
+            "thumbnail": "",
+            "duration": "11:47",
+            "description": "Demo lesson for 03 · Digitizing Foundations. Create embroidery objects, choose stitch types and build clean stitch sequences. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p3-v13",
+            "title": "Lesson 13 · Outline digitizing",
+            "url": "https://www.youtube.com/watch?v=hS0TquapQDM",
+            "thumbnail": "",
+            "duration": "08:42",
+            "description": "Demo lesson for 03 · Digitizing Foundations. Create embroidery objects, choose stitch types and build clean stitch sequences. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p3-v14",
+            "title": "Lesson 14 · Small detail control",
+            "url": "https://www.youtube.com/watch?v=nwWGdUjrYjI",
+            "thumbnail": "",
+            "duration": "12:18",
+            "description": "Demo lesson for 03 · Digitizing Foundations. Create embroidery objects, choose stitch types and build clean stitch sequences. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p3-v15",
+            "title": "Lesson 15 · Sequence planning",
+            "url": "https://www.youtube.com/watch?v=jsYDOnbELOc",
+            "thumbnail": "",
+            "duration": "15:06",
+            "description": "Demo lesson for 03 · Digitizing Foundations. Create embroidery objects, choose stitch types and build clean stitch sequences. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p3-v16",
+            "title": "Lesson 16 · Color sequence",
+            "url": "https://www.youtube.com/watch?v=j5NgXAbVl_E",
+            "thumbnail": "",
+            "duration": "09:35",
+            "description": "Demo lesson for 03 · Digitizing Foundations. Create embroidery objects, choose stitch types and build clean stitch sequences. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p3-v17",
+            "title": "Lesson 17 · Entry and exit points",
+            "url": "https://www.youtube.com/watch?v=LBO4-5lfTl8",
+            "thumbnail": "",
+            "duration": "18:22",
+            "description": "Demo lesson for 03 · Digitizing Foundations. Create embroidery objects, choose stitch types and build clean stitch sequences. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p3-v18",
+            "title": "Lesson 18 · Tie-in and tie-off",
+            "url": "https://www.youtube.com/watch?v=bFmwrmijDkw",
+            "thumbnail": "",
+            "duration": "11:47",
+            "description": "Demo lesson for 03 · Digitizing Foundations. Create embroidery objects, choose stitch types and build clean stitch sequences. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p3-v19",
+            "title": "Lesson 19 · Object editing",
+            "url": "https://www.youtube.com/watch?v=xdIrITvsvj0",
+            "thumbnail": "",
+            "duration": "08:42",
+            "description": "Demo lesson for 03 · Digitizing Foundations. Create embroidery objects, choose stitch types and build clean stitch sequences. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p3-v20",
+            "title": "Lesson 20 · Foundation project",
+            "url": "https://www.youtube.com/watch?v=aRNaTiro8EM",
+            "thumbnail": "",
+            "duration": "12:18",
+            "description": "Demo lesson for 03 · Digitizing Foundations. Create embroidery objects, choose stitch types and build clean stitch sequences. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          }
+        ],
+        "files": [
+          {
+            "id": "demo-p3-guide",
+            "name": "03 · Digitizing Foundations · Lesson guide.pdf",
+            "type": "PDF guide",
+            "format": "PDF",
+            "size": "1.2 MB",
+            "downloadUrl": "https://example.com/demo/lesson-guide.pdf",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link. Replace with your real PDF."
+          },
+          {
+            "id": "demo-p3-practice",
+            "name": "03 · Digitizing Foundations · Practice artwork.zip",
+            "type": "Practice file",
+            "format": "ZIP",
+            "size": "2.4 MB",
+            "downloadUrl": "https://example.com/demo/practice-artwork.zip",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link. Replace with your own practice files."
+          }
+        ],
+        "shortcutFiles": [
+          {
+            "id": "demo-p3-shortcut-default",
+            "name": "Default keyboard shortcuts",
+            "type": "Shortcut file",
+            "format": "PDF",
+            "size": "450 KB",
+            "downloadUrl": "https://example.com/demo/wilcom-shortcuts.pdf",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link."
+          }
+        ],
+        "resources": [
+          {
+            "id": "demo-p3-resource-1",
+            "name": "Wilcom official learning resources",
+            "url": "https://www.wilcom.com/",
+            "type": "Official website",
+            "description": "Official product and learning information.",
+            "visible": true
+          },
+          {
+            "id": "demo-p3-resource-2",
+            "name": "Embroidery digitizing reference",
+            "url": "https://en.wikipedia.org/wiki/Embroidery",
+            "type": "Reference",
+            "description": "General embroidery background reference.",
+            "visible": true
+          },
+          {
+            "id": "demo-p3-resource-3",
+            "name": "Demo practice checklist",
+            "url": "https://example.com/demo/practice-checklist.pdf",
+            "type": "PDF",
+            "description": "Replace this placeholder with your checklist.",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "id": "demo-wilcom-playlist-4",
+        "version": "04 · Advanced Stitch Control",
+        "status": "published",
+        "visible": true,
+        "thumbnail": "",
+        "platform": "Windows",
+        "architecture": "64-bit",
+        "releaseDate": "Demo content",
+        "courseNotes": "Refine stitch direction, density, underlay, pull compensation and production output.\n\nLearning outcomes:\n• Understand the purpose of this module.\n• Follow the demonstrated workflow in Wilcom EmbroideryStudio.\n• Practise each step on a sample design.\n• Review stitch quality before production.\n\nTrainer notes: This is sample content. Replace these notes with your own course instructions.",
+        "notesUpdatedAt": "2027-01-02T00:00:00.000Z",
+        "tutorials": [
+          {
+            "id": "demo-wilcom-p4-v1",
+            "title": "Lesson 01 · Stitch direction",
+            "url": "https://www.youtube.com/watch?v=IFd30o_S2xo",
+            "thumbnail": "",
+            "duration": "08:42",
+            "description": "Demo lesson for 04 · Advanced Stitch Control. Refine stitch direction, density, underlay, pull compensation and production output. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p4-v2",
+            "title": "Lesson 02 · Density engineering",
+            "url": "https://www.youtube.com/watch?v=mK1I_gk6L4o",
+            "thumbnail": "",
+            "duration": "12:18",
+            "description": "Demo lesson for 04 · Advanced Stitch Control. Refine stitch direction, density, underlay, pull compensation and production output. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p4-v3",
+            "title": "Lesson 03 · Underlay planning",
+            "url": "https://www.youtube.com/watch?v=RdZA2Ej7Zik",
+            "thumbnail": "",
+            "duration": "15:06",
+            "description": "Demo lesson for 04 · Advanced Stitch Control. Refine stitch direction, density, underlay, pull compensation and production output. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p4-v4",
+            "title": "Lesson 04 · Pull compensation",
+            "url": "https://www.youtube.com/watch?v=4bXGNnJLXeQ",
+            "thumbnail": "",
+            "duration": "09:35",
+            "description": "Demo lesson for 04 · Advanced Stitch Control. Refine stitch direction, density, underlay, pull compensation and production output. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p4-v5",
+            "title": "Lesson 05 · Push compensation",
+            "url": "https://www.youtube.com/watch?v=Wu4w_K0dMGg",
+            "thumbnail": "",
+            "duration": "18:22",
+            "description": "Demo lesson for 04 · Advanced Stitch Control. Refine stitch direction, density, underlay, pull compensation and production output. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p4-v6",
+            "title": "Lesson 06 · Stitch length",
+            "url": "https://www.youtube.com/watch?v=Ec8u1R2KEXY",
+            "thumbnail": "",
+            "duration": "11:47",
+            "description": "Demo lesson for 04 · Advanced Stitch Control. Refine stitch direction, density, underlay, pull compensation and production output. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p4-v7",
+            "title": "Lesson 07 · Short stitches",
+            "url": "https://www.youtube.com/watch?v=KPLqrovjp6k",
+            "thumbnail": "",
+            "duration": "08:42",
+            "description": "Demo lesson for 04 · Advanced Stitch Control. Refine stitch direction, density, underlay, pull compensation and production output. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p4-v8",
+            "title": "Lesson 08 · Corner handling",
+            "url": "https://www.youtube.com/watch?v=nWiHNHWGRuY",
+            "thumbnail": "",
+            "duration": "12:18",
+            "description": "Demo lesson for 04 · Advanced Stitch Control. Refine stitch direction, density, underlay, pull compensation and production output. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p4-v9",
+            "title": "Lesson 09 · Curved columns",
+            "url": "https://www.youtube.com/watch?v=m7Fiw7dSA_Y",
+            "thumbnail": "",
+            "duration": "15:06",
+            "description": "Demo lesson for 04 · Advanced Stitch Control. Refine stitch direction, density, underlay, pull compensation and production output. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p4-v10",
+            "title": "Lesson 10 · Complex shapes",
+            "url": "https://www.youtube.com/watch?v=V2w4NL_3NkY",
+            "thumbnail": "",
+            "duration": "09:35",
+            "description": "Demo lesson for 04 · Advanced Stitch Control. Refine stitch direction, density, underlay, pull compensation and production output. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p4-v11",
+            "title": "Lesson 11 · Travel runs",
+            "url": "https://www.youtube.com/watch?v=MWNAz5Yd7xw",
+            "thumbnail": "",
+            "duration": "18:22",
+            "description": "Demo lesson for 04 · Advanced Stitch Control. Refine stitch direction, density, underlay, pull compensation and production output. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p4-v12",
+            "title": "Lesson 12 · Trim planning",
+            "url": "https://www.youtube.com/watch?v=ZL-neLfb3z4",
+            "thumbnail": "",
+            "duration": "11:47",
+            "description": "Demo lesson for 04 · Advanced Stitch Control. Refine stitch direction, density, underlay, pull compensation and production output. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p4-v13",
+            "title": "Lesson 13 · Jump control",
+            "url": "https://www.youtube.com/watch?v=HwTNwpbeT1w",
+            "thumbnail": "",
+            "duration": "08:42",
+            "description": "Demo lesson for 04 · Advanced Stitch Control. Refine stitch direction, density, underlay, pull compensation and production output. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p4-v14",
+            "title": "Lesson 14 · Sequence optimization",
+            "url": "https://www.youtube.com/watch?v=_3gUQIXLZSQ",
+            "thumbnail": "",
+            "duration": "12:18",
+            "description": "Demo lesson for 04 · Advanced Stitch Control. Refine stitch direction, density, underlay, pull compensation and production output. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p4-v15",
+            "title": "Lesson 15 · Needle penetration",
+            "url": "https://www.youtube.com/watch?v=iFRdTSb9ics",
+            "thumbnail": "",
+            "duration": "15:06",
+            "description": "Demo lesson for 04 · Advanced Stitch Control. Refine stitch direction, density, underlay, pull compensation and production output. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p4-v16",
+            "title": "Lesson 16 · Fabric behavior",
+            "url": "https://www.youtube.com/watch?v=oa7-Jpz1n2A",
+            "thumbnail": "",
+            "duration": "09:35",
+            "description": "Demo lesson for 04 · Advanced Stitch Control. Refine stitch direction, density, underlay, pull compensation and production output. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p4-v17",
+            "title": "Lesson 17 · Stabilizer planning",
+            "url": "https://www.youtube.com/watch?v=BQZ6C5g9Yj0",
+            "thumbnail": "",
+            "duration": "18:22",
+            "description": "Demo lesson for 04 · Advanced Stitch Control. Refine stitch direction, density, underlay, pull compensation and production output. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p4-v18",
+            "title": "Lesson 18 · Production preview",
+            "url": "https://www.youtube.com/watch?v=MGTSVmX3slo",
+            "thumbnail": "",
+            "duration": "11:47",
+            "description": "Demo lesson for 04 · Advanced Stitch Control. Refine stitch direction, density, underlay, pull compensation and production output. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p4-v19",
+            "title": "Lesson 19 · Quality inspection",
+            "url": "https://www.youtube.com/watch?v=hUUa4mg8S2A",
+            "thumbnail": "",
+            "duration": "08:42",
+            "description": "Demo lesson for 04 · Advanced Stitch Control. Refine stitch direction, density, underlay, pull compensation and production output. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p4-v20",
+            "title": "Lesson 20 · Advanced project",
+            "url": "https://www.youtube.com/watch?v=qA3yrCrTXCA",
+            "thumbnail": "",
+            "duration": "12:18",
+            "description": "Demo lesson for 04 · Advanced Stitch Control. Refine stitch direction, density, underlay, pull compensation and production output. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          }
+        ],
+        "files": [
+          {
+            "id": "demo-p4-guide",
+            "name": "04 · Advanced Stitch Control · Lesson guide.pdf",
+            "type": "PDF guide",
+            "format": "PDF",
+            "size": "1.2 MB",
+            "downloadUrl": "https://example.com/demo/lesson-guide.pdf",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link. Replace with your real PDF."
+          },
+          {
+            "id": "demo-p4-practice",
+            "name": "04 · Advanced Stitch Control · Practice artwork.zip",
+            "type": "Practice file",
+            "format": "ZIP",
+            "size": "2.4 MB",
+            "downloadUrl": "https://example.com/demo/practice-artwork.zip",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link. Replace with your own practice files."
+          }
+        ],
+        "shortcutFiles": [
+          {
+            "id": "demo-p4-shortcut-default",
+            "name": "Default keyboard shortcuts",
+            "type": "Shortcut file",
+            "format": "PDF",
+            "size": "450 KB",
+            "downloadUrl": "https://example.com/demo/wilcom-shortcuts.pdf",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link."
+          }
+        ],
+        "resources": [
+          {
+            "id": "demo-p4-resource-1",
+            "name": "Wilcom official learning resources",
+            "url": "https://www.wilcom.com/",
+            "type": "Official website",
+            "description": "Official product and learning information.",
+            "visible": true
+          },
+          {
+            "id": "demo-p4-resource-2",
+            "name": "Embroidery digitizing reference",
+            "url": "https://en.wikipedia.org/wiki/Embroidery",
+            "type": "Reference",
+            "description": "General embroidery background reference.",
+            "visible": true
+          },
+          {
+            "id": "demo-p4-resource-3",
+            "name": "Demo practice checklist",
+            "url": "https://example.com/demo/practice-checklist.pdf",
+            "type": "PDF",
+            "description": "Replace this placeholder with your checklist.",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "id": "demo-wilcom-playlist-5",
+        "version": "05 · Lettering & Monograms",
+        "status": "published",
+        "visible": true,
+        "thumbnail": "",
+        "platform": "Windows",
+        "architecture": "64-bit",
+        "releaseDate": "Demo content",
+        "courseNotes": "Create readable lettering, monograms and text layouts.\n\nLearning outcomes:\n• Understand the purpose of this module.\n• Follow the demonstrated workflow in Wilcom EmbroideryStudio.\n• Practise each step on a sample design.\n• Review stitch quality before production.\n\nTrainer notes: This is sample content. Replace these notes with your own course instructions.",
+        "notesUpdatedAt": "2027-01-02T00:00:00.000Z",
+        "tutorials": [
+          {
+            "id": "demo-wilcom-p5-v1",
+            "title": "Lettering & Monograms · Part 1",
+            "url": "https://www.youtube.com/watch?v=ESSfcrYdmk0",
+            "thumbnail": "",
+            "duration": "08:42",
+            "description": "Demo lesson for 05 · Lettering & Monograms. Create readable lettering, monograms and text layouts. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p5-v2",
+            "title": "Lettering & Monograms · Part 2",
+            "url": "https://www.youtube.com/watch?v=j2S6tjHVgDw",
+            "thumbnail": "",
+            "duration": "12:18",
+            "description": "Demo lesson for 05 · Lettering & Monograms. Create readable lettering, monograms and text layouts. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p5-v3",
+            "title": "Lettering & Monograms · Part 3",
+            "url": "https://www.youtube.com/watch?v=BRhrI5nkgR8",
+            "thumbnail": "",
+            "duration": "15:06",
+            "description": "Demo lesson for 05 · Lettering & Monograms. Create readable lettering, monograms and text layouts. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p5-v4",
+            "title": "Lettering & Monograms · Part 4",
+            "url": "https://www.youtube.com/watch?v=me1vi3traMU",
+            "thumbnail": "",
+            "duration": "09:35",
+            "description": "Demo lesson for 05 · Lettering & Monograms. Create readable lettering, monograms and text layouts. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          }
+        ],
+        "files": [
+          {
+            "id": "demo-p5-guide",
+            "name": "05 · Lettering & Monograms · Lesson guide.pdf",
+            "type": "PDF guide",
+            "format": "PDF",
+            "size": "1.2 MB",
+            "downloadUrl": "https://example.com/demo/lesson-guide.pdf",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link. Replace with your real PDF."
+          },
+          {
+            "id": "demo-p5-practice",
+            "name": "05 · Lettering & Monograms · Practice artwork.zip",
+            "type": "Practice file",
+            "format": "ZIP",
+            "size": "2.4 MB",
+            "downloadUrl": "https://example.com/demo/practice-artwork.zip",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link. Replace with your own practice files."
+          }
+        ],
+        "shortcutFiles": [
+          {
+            "id": "demo-p5-shortcut-default",
+            "name": "Default keyboard shortcuts",
+            "type": "Shortcut file",
+            "format": "PDF",
+            "size": "450 KB",
+            "downloadUrl": "https://example.com/demo/wilcom-shortcuts.pdf",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link."
+          }
+        ],
+        "resources": [
+          {
+            "id": "demo-p5-resource-1",
+            "name": "Wilcom official learning resources",
+            "url": "https://www.wilcom.com/",
+            "type": "Official website",
+            "description": "Official product and learning information.",
+            "visible": true
+          },
+          {
+            "id": "demo-p5-resource-2",
+            "name": "Embroidery digitizing reference",
+            "url": "https://en.wikipedia.org/wiki/Embroidery",
+            "type": "Reference",
+            "description": "General embroidery background reference.",
+            "visible": true
+          },
+          {
+            "id": "demo-p5-resource-3",
+            "name": "Demo practice checklist",
+            "url": "https://example.com/demo/practice-checklist.pdf",
+            "type": "PDF",
+            "description": "Replace this placeholder with your checklist.",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "id": "demo-wilcom-playlist-6",
+        "version": "06 · Appliqué & Special Effects",
+        "status": "published",
+        "visible": true,
+        "thumbnail": "",
+        "platform": "Windows",
+        "architecture": "64-bit",
+        "releaseDate": "Demo content",
+        "courseNotes": "Build appliqué layers and explore special embroidery effects.\n\nLearning outcomes:\n• Understand the purpose of this module.\n• Follow the demonstrated workflow in Wilcom EmbroideryStudio.\n• Practise each step on a sample design.\n• Review stitch quality before production.\n\nTrainer notes: This is sample content. Replace these notes with your own course instructions.",
+        "notesUpdatedAt": "2027-01-02T00:00:00.000Z",
+        "tutorials": [
+          {
+            "id": "demo-wilcom-p6-v1",
+            "title": "Appliqué & Special Effects · Part 1",
+            "url": "https://www.youtube.com/watch?v=OCxet5y6Enw",
+            "thumbnail": "",
+            "duration": "08:42",
+            "description": "Demo lesson for 06 · Appliqué & Special Effects. Build appliqué layers and explore special embroidery effects. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p6-v2",
+            "title": "Appliqué & Special Effects · Part 2",
+            "url": "https://www.youtube.com/watch?v=OfXT6fUMVik",
+            "thumbnail": "",
+            "duration": "12:18",
+            "description": "Demo lesson for 06 · Appliqué & Special Effects. Build appliqué layers and explore special embroidery effects. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p6-v3",
+            "title": "Appliqué & Special Effects · Part 3",
+            "url": "https://www.youtube.com/watch?v=CTr4P2b8ue4",
+            "thumbnail": "",
+            "duration": "15:06",
+            "description": "Demo lesson for 06 · Appliqué & Special Effects. Build appliqué layers and explore special embroidery effects. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p6-v4",
+            "title": "Appliqué & Special Effects · Part 4",
+            "url": "https://www.youtube.com/watch?v=rUnXFN47kcg",
+            "thumbnail": "",
+            "duration": "09:35",
+            "description": "Demo lesson for 06 · Appliqué & Special Effects. Build appliqué layers and explore special embroidery effects. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          }
+        ],
+        "files": [
+          {
+            "id": "demo-p6-guide",
+            "name": "06 · Appliqué & Special Effects · Lesson guide.pdf",
+            "type": "PDF guide",
+            "format": "PDF",
+            "size": "1.2 MB",
+            "downloadUrl": "https://example.com/demo/lesson-guide.pdf",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link. Replace with your real PDF."
+          },
+          {
+            "id": "demo-p6-practice",
+            "name": "06 · Appliqué & Special Effects · Practice artwork.zip",
+            "type": "Practice file",
+            "format": "ZIP",
+            "size": "2.4 MB",
+            "downloadUrl": "https://example.com/demo/practice-artwork.zip",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link. Replace with your own practice files."
+          }
+        ],
+        "shortcutFiles": [
+          {
+            "id": "demo-p6-shortcut-default",
+            "name": "Default keyboard shortcuts",
+            "type": "Shortcut file",
+            "format": "PDF",
+            "size": "450 KB",
+            "downloadUrl": "https://example.com/demo/wilcom-shortcuts.pdf",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link."
+          }
+        ],
+        "resources": [
+          {
+            "id": "demo-p6-resource-1",
+            "name": "Wilcom official learning resources",
+            "url": "https://www.wilcom.com/",
+            "type": "Official website",
+            "description": "Official product and learning information.",
+            "visible": true
+          },
+          {
+            "id": "demo-p6-resource-2",
+            "name": "Embroidery digitizing reference",
+            "url": "https://en.wikipedia.org/wiki/Embroidery",
+            "type": "Reference",
+            "description": "General embroidery background reference.",
+            "visible": true
+          },
+          {
+            "id": "demo-p6-resource-3",
+            "name": "Demo practice checklist",
+            "url": "https://example.com/demo/practice-checklist.pdf",
+            "type": "PDF",
+            "description": "Replace this placeholder with your checklist.",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "id": "demo-wilcom-playlist-7",
+        "version": "07 · Editing & Design Cleanup",
+        "status": "published",
+        "visible": true,
+        "thumbnail": "",
+        "platform": "Windows",
+        "architecture": "64-bit",
+        "releaseDate": "Demo content",
+        "courseNotes": "Edit objects, reshape outlines and repair stitch issues.\n\nLearning outcomes:\n• Understand the purpose of this module.\n• Follow the demonstrated workflow in Wilcom EmbroideryStudio.\n• Practise each step on a sample design.\n• Review stitch quality before production.\n\nTrainer notes: This is sample content. Replace these notes with your own course instructions.",
+        "notesUpdatedAt": "2027-01-02T00:00:00.000Z",
+        "tutorials": [
+          {
+            "id": "demo-wilcom-p7-v1",
+            "title": "Editing & Design Cleanup · Part 1",
+            "url": "https://www.youtube.com/watch?v=sPqnv1ZJUuI",
+            "thumbnail": "",
+            "duration": "08:42",
+            "description": "Demo lesson for 07 · Editing & Design Cleanup. Edit objects, reshape outlines and repair stitch issues. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p7-v2",
+            "title": "Editing & Design Cleanup · Part 2",
+            "url": "https://www.youtube.com/watch?v=0VqZLwZL-6A",
+            "thumbnail": "",
+            "duration": "12:18",
+            "description": "Demo lesson for 07 · Editing & Design Cleanup. Edit objects, reshape outlines and repair stitch issues. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p7-v3",
+            "title": "Editing & Design Cleanup · Part 3",
+            "url": "https://www.youtube.com/watch?v=CEvm18DFUz0",
+            "thumbnail": "",
+            "duration": "15:06",
+            "description": "Demo lesson for 07 · Editing & Design Cleanup. Edit objects, reshape outlines and repair stitch issues. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p7-v4",
+            "title": "Editing & Design Cleanup · Part 4",
+            "url": "https://www.youtube.com/watch?v=Zv-HZyTnRcA",
+            "thumbnail": "",
+            "duration": "09:35",
+            "description": "Demo lesson for 07 · Editing & Design Cleanup. Edit objects, reshape outlines and repair stitch issues. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          }
+        ],
+        "files": [
+          {
+            "id": "demo-p7-guide",
+            "name": "07 · Editing & Design Cleanup · Lesson guide.pdf",
+            "type": "PDF guide",
+            "format": "PDF",
+            "size": "1.2 MB",
+            "downloadUrl": "https://example.com/demo/lesson-guide.pdf",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link. Replace with your real PDF."
+          },
+          {
+            "id": "demo-p7-practice",
+            "name": "07 · Editing & Design Cleanup · Practice artwork.zip",
+            "type": "Practice file",
+            "format": "ZIP",
+            "size": "2.4 MB",
+            "downloadUrl": "https://example.com/demo/practice-artwork.zip",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link. Replace with your own practice files."
+          }
+        ],
+        "shortcutFiles": [
+          {
+            "id": "demo-p7-shortcut-default",
+            "name": "Default keyboard shortcuts",
+            "type": "Shortcut file",
+            "format": "PDF",
+            "size": "450 KB",
+            "downloadUrl": "https://example.com/demo/wilcom-shortcuts.pdf",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link."
+          }
+        ],
+        "resources": [
+          {
+            "id": "demo-p7-resource-1",
+            "name": "Wilcom official learning resources",
+            "url": "https://www.wilcom.com/",
+            "type": "Official website",
+            "description": "Official product and learning information.",
+            "visible": true
+          },
+          {
+            "id": "demo-p7-resource-2",
+            "name": "Embroidery digitizing reference",
+            "url": "https://en.wikipedia.org/wiki/Embroidery",
+            "type": "Reference",
+            "description": "General embroidery background reference.",
+            "visible": true
+          },
+          {
+            "id": "demo-p7-resource-3",
+            "name": "Demo practice checklist",
+            "url": "https://example.com/demo/practice-checklist.pdf",
+            "type": "PDF",
+            "description": "Replace this placeholder with your checklist.",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "id": "demo-wilcom-playlist-8",
+        "version": "08 · Hooping & Machine Setup",
+        "status": "published",
+        "visible": true,
+        "thumbnail": "",
+        "platform": "Windows",
+        "architecture": "64-bit",
+        "releaseDate": "Demo content",
+        "courseNotes": "Set hoops, machine settings and prepare designs for production.\n\nLearning outcomes:\n• Understand the purpose of this module.\n• Follow the demonstrated workflow in Wilcom EmbroideryStudio.\n• Practise each step on a sample design.\n• Review stitch quality before production.\n\nTrainer notes: This is sample content. Replace these notes with your own course instructions.",
+        "notesUpdatedAt": "2027-01-02T00:00:00.000Z",
+        "tutorials": [
+          {
+            "id": "demo-wilcom-p8-v1",
+            "title": "Hooping & Machine Setup · Part 1",
+            "url": "https://www.youtube.com/watch?v=Wu4w_K0dMGg",
+            "thumbnail": "",
+            "duration": "08:42",
+            "description": "Demo lesson for 08 · Hooping & Machine Setup. Set hoops, machine settings and prepare designs for production. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p8-v2",
+            "title": "Hooping & Machine Setup · Part 2",
+            "url": "https://www.youtube.com/watch?v=Ec8u1R2KEXY",
+            "thumbnail": "",
+            "duration": "12:18",
+            "description": "Demo lesson for 08 · Hooping & Machine Setup. Set hoops, machine settings and prepare designs for production. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p8-v3",
+            "title": "Hooping & Machine Setup · Part 3",
+            "url": "https://www.youtube.com/watch?v=KPLqrovjp6k",
+            "thumbnail": "",
+            "duration": "15:06",
+            "description": "Demo lesson for 08 · Hooping & Machine Setup. Set hoops, machine settings and prepare designs for production. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p8-v4",
+            "title": "Hooping & Machine Setup · Part 4",
+            "url": "https://www.youtube.com/watch?v=nWiHNHWGRuY",
+            "thumbnail": "",
+            "duration": "09:35",
+            "description": "Demo lesson for 08 · Hooping & Machine Setup. Set hoops, machine settings and prepare designs for production. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Intermediate",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          }
+        ],
+        "files": [
+          {
+            "id": "demo-p8-guide",
+            "name": "08 · Hooping & Machine Setup · Lesson guide.pdf",
+            "type": "PDF guide",
+            "format": "PDF",
+            "size": "1.2 MB",
+            "downloadUrl": "https://example.com/demo/lesson-guide.pdf",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link. Replace with your real PDF."
+          },
+          {
+            "id": "demo-p8-practice",
+            "name": "08 · Hooping & Machine Setup · Practice artwork.zip",
+            "type": "Practice file",
+            "format": "ZIP",
+            "size": "2.4 MB",
+            "downloadUrl": "https://example.com/demo/practice-artwork.zip",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link. Replace with your own practice files."
+          }
+        ],
+        "shortcutFiles": [
+          {
+            "id": "demo-p8-shortcut-default",
+            "name": "Default keyboard shortcuts",
+            "type": "Shortcut file",
+            "format": "PDF",
+            "size": "450 KB",
+            "downloadUrl": "https://example.com/demo/wilcom-shortcuts.pdf",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link."
+          }
+        ],
+        "resources": [
+          {
+            "id": "demo-p8-resource-1",
+            "name": "Wilcom official learning resources",
+            "url": "https://www.wilcom.com/",
+            "type": "Official website",
+            "description": "Official product and learning information.",
+            "visible": true
+          },
+          {
+            "id": "demo-p8-resource-2",
+            "name": "Embroidery digitizing reference",
+            "url": "https://en.wikipedia.org/wiki/Embroidery",
+            "type": "Reference",
+            "description": "General embroidery background reference.",
+            "visible": true
+          },
+          {
+            "id": "demo-p8-resource-3",
+            "name": "Demo practice checklist",
+            "url": "https://example.com/demo/practice-checklist.pdf",
+            "type": "PDF",
+            "description": "Replace this placeholder with your checklist.",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "id": "demo-wilcom-playlist-9",
+        "version": "09 · Production & Export",
+        "status": "published",
+        "visible": true,
+        "thumbnail": "",
+        "platform": "Windows",
+        "architecture": "64-bit",
+        "releaseDate": "Demo content",
+        "courseNotes": "Review stitch data and export production-ready machine files.\n\nLearning outcomes:\n• Understand the purpose of this module.\n• Follow the demonstrated workflow in Wilcom EmbroideryStudio.\n• Practise each step on a sample design.\n• Review stitch quality before production.\n\nTrainer notes: This is sample content. Replace these notes with your own course instructions.",
+        "notesUpdatedAt": "2027-01-02T00:00:00.000Z",
+        "tutorials": [
+          {
+            "id": "demo-wilcom-p9-v1",
+            "title": "Production & Export · Part 1",
+            "url": "https://www.youtube.com/watch?v=48E95eHAqQY",
+            "thumbnail": "",
+            "duration": "08:42",
+            "description": "Demo lesson for 09 · Production & Export. Review stitch data and export production-ready machine files. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p9-v2",
+            "title": "Production & Export · Part 2",
+            "url": "https://www.youtube.com/watch?v=HHox6g__AtI",
+            "thumbnail": "",
+            "duration": "12:18",
+            "description": "Demo lesson for 09 · Production & Export. Review stitch data and export production-ready machine files. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p9-v3",
+            "title": "Production & Export · Part 3",
+            "url": "https://www.youtube.com/watch?v=VMVfHJT5Jbo",
+            "thumbnail": "",
+            "duration": "15:06",
+            "description": "Demo lesson for 09 · Production & Export. Review stitch data and export production-ready machine files. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p9-v4",
+            "title": "Production & Export · Part 4",
+            "url": "https://www.youtube.com/watch?v=uUia9LJ_6Lw",
+            "thumbnail": "",
+            "duration": "09:35",
+            "description": "Demo lesson for 09 · Production & Export. Review stitch data and export production-ready machine files. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "Advanced",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          }
+        ],
+        "files": [
+          {
+            "id": "demo-p9-guide",
+            "name": "09 · Production & Export · Lesson guide.pdf",
+            "type": "PDF guide",
+            "format": "PDF",
+            "size": "1.2 MB",
+            "downloadUrl": "https://example.com/demo/lesson-guide.pdf",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link. Replace with your real PDF."
+          },
+          {
+            "id": "demo-p9-practice",
+            "name": "09 · Production & Export · Practice artwork.zip",
+            "type": "Practice file",
+            "format": "ZIP",
+            "size": "2.4 MB",
+            "downloadUrl": "https://example.com/demo/practice-artwork.zip",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link. Replace with your own practice files."
+          }
+        ],
+        "shortcutFiles": [
+          {
+            "id": "demo-p9-shortcut-default",
+            "name": "Default keyboard shortcuts",
+            "type": "Shortcut file",
+            "format": "PDF",
+            "size": "450 KB",
+            "downloadUrl": "https://example.com/demo/wilcom-shortcuts.pdf",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link."
+          }
+        ],
+        "resources": [
+          {
+            "id": "demo-p9-resource-1",
+            "name": "Wilcom official learning resources",
+            "url": "https://www.wilcom.com/",
+            "type": "Official website",
+            "description": "Official product and learning information.",
+            "visible": true
+          },
+          {
+            "id": "demo-p9-resource-2",
+            "name": "Embroidery digitizing reference",
+            "url": "https://en.wikipedia.org/wiki/Embroidery",
+            "type": "Reference",
+            "description": "General embroidery background reference.",
+            "visible": true
+          },
+          {
+            "id": "demo-p9-resource-3",
+            "name": "Demo practice checklist",
+            "url": "https://example.com/demo/practice-checklist.pdf",
+            "type": "PDF",
+            "description": "Replace this placeholder with your checklist.",
+            "visible": true
+          }
+        ]
+      },
+      {
+        "id": "demo-wilcom-playlist-10",
+        "version": "10 · Troubleshooting & Practice",
+        "status": "published",
+        "visible": true,
+        "thumbnail": "",
+        "platform": "Windows",
+        "architecture": "64-bit",
+        "releaseDate": "Demo content",
+        "courseNotes": "Troubleshoot common issues and complete guided practice projects.\n\nLearning outcomes:\n• Understand the purpose of this module.\n• Follow the demonstrated workflow in Wilcom EmbroideryStudio.\n• Practise each step on a sample design.\n• Review stitch quality before production.\n\nTrainer notes: This is sample content. Replace these notes with your own course instructions.",
+        "notesUpdatedAt": "2027-01-02T00:00:00.000Z",
+        "tutorials": [
+          {
+            "id": "demo-wilcom-p10-v1",
+            "title": "Troubleshooting & Practice · Part 1",
+            "url": "https://www.youtube.com/watch?v=be0q4GFKnHo",
+            "thumbnail": "",
+            "duration": "08:42",
+            "description": "Demo lesson for 10 · Troubleshooting & Practice. Troubleshoot common issues and complete guided practice projects. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "All levels",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p10-v2",
+            "title": "Troubleshooting & Practice · Part 2",
+            "url": "https://www.youtube.com/watch?v=jHZ2xTHQKJ4",
+            "thumbnail": "",
+            "duration": "12:18",
+            "description": "Demo lesson for 10 · Troubleshooting & Practice. Troubleshoot common issues and complete guided practice projects. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "All levels",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p10-v3",
+            "title": "Troubleshooting & Practice · Part 3",
+            "url": "https://www.youtube.com/watch?v=PM-17IQA3f4",
+            "thumbnail": "",
+            "duration": "15:06",
+            "description": "Demo lesson for 10 · Troubleshooting & Practice. Troubleshoot common issues and complete guided practice projects. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "All levels",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          },
+          {
+            "id": "demo-wilcom-p10-v4",
+            "title": "Troubleshooting & Practice · Part 4",
+            "url": "https://www.youtube.com/watch?v=vKCvDJdRkMg",
+            "thumbnail": "",
+            "duration": "09:35",
+            "description": "Demo lesson for 10 · Troubleshooting & Practice. Troubleshoot common issues and complete guided practice projects. This entry demonstrates lesson descriptions, metadata and structured chapters. Replace or edit this content in Course Manager when using your own training library.",
+            "channel": "StitchDesk Demo Academy",
+            "channelUrl": "https://www.youtube.com/",
+            "lessonType": "Video lesson",
+            "difficulty": "All levels",
+            "status": "published",
+            "visible": true,
+            "chapters": [
+              {
+                "title": "Introduction and learning goal",
+                "timestamp": "00:00"
+              },
+              {
+                "title": "Main demonstration",
+                "timestamp": "02:15"
+              },
+              {
+                "title": "Practical workflow",
+                "timestamp": "05:40"
+              },
+              {
+                "title": "Review and next steps",
+                "timestamp": "08:10"
+              }
+            ]
+          }
+        ],
+        "files": [
+          {
+            "id": "demo-p10-guide",
+            "name": "10 · Troubleshooting & Practice · Lesson guide.pdf",
+            "type": "PDF guide",
+            "format": "PDF",
+            "size": "1.2 MB",
+            "downloadUrl": "https://example.com/demo/lesson-guide.pdf",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link. Replace with your real PDF."
+          },
+          {
+            "id": "demo-p10-practice",
+            "name": "10 · Troubleshooting & Practice · Practice artwork.zip",
+            "type": "Practice file",
+            "format": "ZIP",
+            "size": "2.4 MB",
+            "downloadUrl": "https://example.com/demo/practice-artwork.zip",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link. Replace with your own practice files."
+          }
+        ],
+        "shortcutFiles": [
+          {
+            "id": "demo-p10-shortcut-default",
+            "name": "Default keyboard shortcuts",
+            "type": "Shortcut file",
+            "format": "PDF",
+            "size": "450 KB",
+            "downloadUrl": "https://example.com/demo/wilcom-shortcuts.pdf",
+            "mirrorUrl": "",
+            "notes": "Demo placeholder link."
+          }
+        ],
+        "resources": [
+          {
+            "id": "demo-p10-resource-1",
+            "name": "Wilcom official learning resources",
+            "url": "https://www.wilcom.com/",
+            "type": "Official website",
+            "description": "Official product and learning information.",
+            "visible": true
+          },
+          {
+            "id": "demo-p10-resource-2",
+            "name": "Embroidery digitizing reference",
+            "url": "https://en.wikipedia.org/wiki/Embroidery",
+            "type": "Reference",
+            "description": "General embroidery background reference.",
+            "visible": true
+          },
+          {
+            "id": "demo-p10-resource-3",
+            "name": "Demo practice checklist",
+            "url": "https://example.com/demo/practice-checklist.pdf",
+            "type": "PDF",
+            "description": "Replace this placeholder with your checklist.",
+            "visible": true
+          }
+        ]
+      }
+    ]
+  }
+]
