@@ -3609,6 +3609,25 @@ html body .tutorial-overlay.tutorial-soft-hidden{
 <style id="stitchdesk-mobile-tutorial-toggle-state-v13">
 html body .tutorial-overlay.tutorial-soft-hidden{display:none!important;visibility:hidden!important;pointer-events:none!important}
 </style>
+
+<style id="stitchdesk-mobile-accordion-and-fab-visibility-fix-v14">
+@media(max-width:760px){
+ /* The rail-page rule previously forced accordion bodies to display:block,
+    even when the accordion button had set hidden=true. Match that selector
+    and explicitly give the hidden state priority. */
+ html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-mobile-playlist-accordion>.tutorial-mobile-accordion-body[hidden],
+ html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-mobile-lesson-accordion>.tutorial-mobile-accordion-body[hidden]{
+   display:none!important;visibility:hidden!important;pointer-events:none!important;
+   height:0!important;min-height:0!important;max-height:0!important;
+   overflow:hidden!important;padding:0!important;margin:0!important;border:0!important;
+ }
+ /* T hides the complete tutorial overlay, including children whose normal
+    accordion styles explicitly set visibility:visible. */
+ html body .tutorial-overlay.tutorial-soft-hidden:not([hidden]){
+   display:none!important;visibility:hidden!important;pointer-events:none!important;
+ }
+}
+</style>
 </head>
 <body>
 <header id="appHeader" class="app-header">
