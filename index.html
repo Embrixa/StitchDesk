@@ -10173,6 +10173,7 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
   html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-layout,html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-playlist,html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-player,html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-items,html body .tutorial-overlay:not([hidden]) .tutorial-mobile-scroll .tutorial-items:not([hidden]){height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;overscroll-behavior:auto!important;}
 }
 </style>
+<style id="tlm-final-layout-correction">
 /* Final desktop/tablet manager layout correction: content must never collapse into narrow columns. */
 .tutorial-manager-page .tlm-overview{grid-template-columns:repeat(auto-fit,minmax(138px,1fr))!important;align-items:stretch!important}
 .tutorial-manager-page .tlm-overview-card{display:grid!important;grid-template-columns:38px minmax(0,1fr)!important;align-items:center!important;justify-content:stretch!important;min-width:0!important;overflow:hidden!important}
@@ -10249,5 +10250,7 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
 dialog.tlm-manager-overlay{position:fixed!important;inset:0!important;z-index:2147483647!important;display:flex!important;align-items:stretch!important;justify-content:stretch!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important;background:rgba(5,4,12,.9)!important;color:inherit!important;box-sizing:border-box!important}
 dialog.tlm-manager-overlay::backdrop{background:rgba(5,4,12,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 dialog.tlm-manager-overlay>.tlm-manager-window{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important}
+
 </style>
+
 </body></html>
