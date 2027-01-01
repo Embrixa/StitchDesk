@@ -3596,6 +3596,15 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
  }
 }
 </style>
+
+<style id="stitchdesk-mobile-tutorial-minimize-display-fix-v12">
+/* Minimize must remove the tutorial workspace from rendering, not merely make it transparent. */
+html body .tutorial-overlay.tutorial-soft-hidden{
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+</style>
 </head>
 <body>
 <header id="appHeader" class="app-header">
