@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "templateId": "adobe-photoshop-complete-course",
   "name": "Adobe Photoshop · Complete Learning Course",
-  "description": "Standalone Photoshop course with 10 playlists, 46 timestamped YouTube lesson entries, chapter markers, detailed playlist notes, practice tasks and resources.",
+  "description": "Standalone Photoshop course with 10 playlists, 47 timestamped YouTube lesson entries, chapter markers, detailed playlist notes, practice tasks and resources.",
   "createdAt": "2027-01-02",
   "software": [
     {
@@ -310,7 +310,7 @@
             {
               "id": "ps-3-3",
               "title": "Selection tools and subject selection",
-              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=12206",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=11050",
               "description": "Refine automatic selections with add/subtract modes.",
               "notes": "Practice task: Refine automatic selections with add/subtract modes. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
               "lessonType": "Video lesson",
@@ -320,14 +320,14 @@
               "chapters": [
                 {
                   "title": "Selection tools and subject selection",
-                  "timestamp": "12206s"
+                  "timestamp": "11050s"
                 }
               ]
             },
             {
               "id": "ps-3-4",
               "title": "Color Range and automatic selections",
-              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=7260",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=12206",
               "description": "Select similar colors and inspect the preview.",
               "notes": "Practice task: Select similar colors and inspect the preview. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
               "lessonType": "Video lesson",
@@ -337,7 +337,7 @@
               "chapters": [
                 {
                   "title": "Color Range and automatic selections",
-                  "timestamp": "7260s"
+                  "timestamp": "12206s"
                 }
               ]
             },
@@ -430,7 +430,7 @@
             {
               "id": "ps-4-3",
               "title": "Edit masks with brush and gradient",
-              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=10614",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=10494",
               "description": "Create soft transitions with brush and gradient.",
               "notes": "Practice task: Create soft transitions with brush and gradient. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
               "lessonType": "Video lesson",
@@ -440,7 +440,7 @@
               "chapters": [
                 {
                   "title": "Edit masks with brush and gradient",
-                  "timestamp": "10614s"
+                  "timestamp": "10494s"
                 }
               ]
             },
@@ -704,7 +704,7 @@
             {
               "id": "ps-6-5",
               "title": "Clipping masks",
-              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs&t=6730",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs&t=6747",
               "description": "Limit a layer effect to the layer beneath it.",
               "notes": "Practice task: Limit a layer effect to the layer beneath it. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
               "lessonType": "Video lesson",
@@ -714,7 +714,7 @@
               "chapters": [
                 {
                   "title": "Clipping masks",
-                  "timestamp": "6730s"
+                  "timestamp": "6747s"
                 }
               ]
             }
@@ -1082,7 +1082,7 @@
             {
               "id": "ps-10-1",
               "title": "Crop, canvas size and image size",
-              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs&t=5048",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs&t=5086",
               "description": "Understand crop and resize differences.",
               "notes": "Practice task: Understand crop and resize differences. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
               "lessonType": "Video lesson",
@@ -1092,7 +1092,7 @@
               "chapters": [
                 {
                   "title": "Crop, canvas size and image size",
-                  "timestamp": "5048s"
+                  "timestamp": "5086s"
                 }
               ]
             },
