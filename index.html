@@ -5532,7 +5532,9 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
         const name=prompt("Course name:",course.name);if(name===null)return;if(!name.trim()){alert("Course name required hai.");return;}
         const description=prompt("Course description:",course.description||"");if(description===null)return;
         const thumbnail=prompt("Course cover image URL (blank to remove):",course.thumbnail||"");if(thumbnail===null)return;
-        course.name=name.trim();course.description=description.trim();course.thumbnail=thumbnail.trim();rerender();
+        const status=prompt("Publication status: published, draft, hidden",course.status||"published");if(status===null)return;
+        const normalizedStatus=status.trim().toLowerCase();if(!["published","draft","hidden"].includes(normalizedStatus)){alert("Status published, draft ya hidden hona chahiye.");return;}
+        course.name=name.trim();course.description=description.trim();course.thumbnail=thumbnail.trim();course.status=normalizedStatus;course.visible=normalizedStatus!=="hidden";rerender();
       });
       panel.querySelectorAll("[data-course-up]").forEach(b=>b.addEventListener("click",()=>{const index=softwareData.indexOf(course);if(index>0){[softwareData[index-1],softwareData[index]]=[softwareData[index],softwareData[index-1]];rerender();}}));
       panel.querySelectorAll("[data-course-down]").forEach(b=>b.addEventListener("click",()=>{const index=softwareData.indexOf(course);if(index>=0&&index<softwareData.length-1){[softwareData[index+1],softwareData[index]]=[softwareData[index],softwareData[index+1]];rerender();}}));
@@ -5545,13 +5547,15 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
         const name=prompt("Playlist name:",version.version);if(name===null)return;if(!name.trim()){alert("Playlist name required hai.");return;}
         if(versions.some(v=>v!==version&&v.version.toLowerCase()===name.trim().toLowerCase())){alert("Ye playlist name pehle se hai.");return;}
         const thumbnail=prompt("Playlist cover image URL (blank to remove):",version.thumbnail||"");if(thumbnail===null)return;
-        version.version=name.trim();version.thumbnail=thumbnail.trim();rerender();
+        const status=prompt("Publication status: published, draft, hidden",version.status||"published");if(status===null)return;
+        const normalizedStatus=status.trim().toLowerCase();if(!["published","draft","hidden"].includes(normalizedStatus)){alert("Status published, draft ya hidden hona chahiye.");return;}
+        version.version=name.trim();version.thumbnail=thumbnail.trim();version.status=normalizedStatus;version.visible=normalizedStatus!=="hidden";rerender();
       });
       const playlistUp=panel.querySelector("[data-playlist-up]"),playlistDown=panel.querySelector("[data-playlist-down]");
       if(playlistUp)playlistUp.addEventListener("click",()=>swap(course.versions,course.versions.indexOf(version),-1));
       if(playlistDown)playlistDown.addEventListener("click",()=>swap(course.versions,course.versions.indexOf(version),1));
       const notesButton=panel.querySelector("[data-save-course-notes]");
-      if(notesButton)notesButton.addEventListener("click",()=>{version.courseNotes=panel.querySelector("[data-course-notes]").value;rerender();alert("Course notes saved in this browser.");});
+      if(notesButton)notesButton.addEventListener("click",()=>{version.courseNotes=panel.querySelector("[data-course-notes]").value;version.notesUpdatedAt=new Date().toISOString();rerender();showManagerToast("✓ Playlist notes saved");});
       const resourceButton=panel.querySelector("[data-add-resource]");
       if(resourceButton)resourceButton.addEventListener("click",()=>{
         const name=panel.querySelector("[data-resource-name]").value.trim(),url=panel.querySelector("[data-resource-url]").value.trim();
