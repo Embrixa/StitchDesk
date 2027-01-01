@@ -3491,6 +3491,30 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
   }
 }
 </style>
+<style id="stitchdesk-restore-library-panel-mobile-v7">
+/* Library pages render their panel inside the mobile course accordion body.
+   Keep that body visible, but remove the Tutorials-only accordion heading. */
+@media(max-width:760px){
+ html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-mobile-playlist-accordion{
+   display:block!important;visibility:visible!important;pointer-events:auto!important;
+   width:100%!important;max-width:100%!important;margin:0!important;
+   padding:0!important;border:0!important;background:transparent!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-mobile-playlist-accordion>.tutorial-mobile-accordion-toggle{
+   display:none!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-mobile-playlist-accordion>.tutorial-mobile-accordion-body{
+   display:block!important;visibility:visible!important;
+   width:100%!important;height:auto!important;max-height:none!important;
+   overflow:visible!important;padding:0!important;margin:0!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-side-content:not([hidden]){
+   display:block!important;visibility:visible!important;
+   width:100%!important;height:auto!important;max-height:none!important;
+   min-height:0!important;overflow:visible!important;
+ }
+}
+</style>
 </head>
 <body>
 <header id="appHeader" class="app-header">
