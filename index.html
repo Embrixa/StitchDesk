@@ -2094,6 +2094,17 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
 #universal-tutorial-dock{position:fixed!important;right:20px!important;bottom:20px!important;left:auto;top:auto;z-index:2147483647!important;isolation:isolate;transform:none!important;filter:none!important;contain:none!important;font-family:inherit;pointer-events:none}#universal-tutorial-fab{pointer-events:auto!important;position:relative!important;z-index:2147483647!important}
 #universal-tutorial-fab{width:38px;height:38px;border:1px solid rgba(220,195,255,.7);border-radius:50%;background:#d5b8ff;color:#24143d;box-shadow:0 5px 18px #0009;font-size:18px;font-weight:900;cursor:grab;touch-action:none;display:grid;place-items:center;padding:0}
 #universal-tutorial-fab:active{cursor:grabbing}
+@media(min-width:761px){
+ html body .tutorial-overlay:not([hidden]) .tutorial-video{
+   border:1px solid #ef5350!important;
+   box-shadow:0 0 5px 1px #ef535088,0 0 16px 3px #e5393555,inset 0 0 8px #ef535022!important;
+   transition:border-color .22s ease,box-shadow .22s ease!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-video.is-playing{
+   border-color:#39e879!important;
+   box-shadow:0 0 5px 1px #39e879aa,0 0 18px 4px #20c96877,inset 0 0 9px #39e87922!important;
+ }
+}
 #universal-tutorial-fab{border:1px solid #ef5350!important;box-shadow:0 0 0 1px #ef535055,0 0 13px #ef535077,0 5px 18px #0009!important}
 #universal-tutorial-fab.sd-tutorial-open{border:1px solid #4ade80!important;box-shadow:0 0 0 1px #4ade8055,0 0 16px #4ade8090,0 5px 18px #0009!important}
 .tutorial-overlay:not([hidden]) .tutorial-shell{border:1px solid #60a5fa!important;box-shadow:0 0 0 1px #60a5fa66,0 0 22px #3b82f688,0 24px 80px #0009!important}
@@ -5125,7 +5136,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
         if(currentIndex!==index||!iframe.isConnected)return;
         youtubePlayer=new YT.Player(iframe,{events:{
           onReady:event=>{if(!shouldAutoplay){const videoId=youtubeId(entries[index]?.url||"");if(videoId)event.target.cueVideoById({videoId,startSeconds:resumeAt});}else if(resumeAt>0)event.target.seekTo(resumeAt,true);const duration=event.target.getDuration()||parseDuration(entries[index]?.duration);updateWatchProgressUI(index,resumeAt,duration);},
-          onStateChange:event=>{if(event.data===YT.PlayerState.PLAYING){if(index!==currentIndex||event.target!==youtubePlayer)return;isVideoPlaying=true;hasPlayedCurrentVideo=true;document.querySelector(".tutorial-mobile-stage")?.classList.add("is-playing");recordTutorialHistory(index);if(watchProgress[index]?.ended)watchProgress[index].ended=false;}if(event.data===YT.PlayerState.PAUSED||event.data===YT.PlayerState.ENDED){if(index===currentIndex&&event.target===youtubePlayer)isVideoPlaying=false;document.querySelector(".tutorial-mobile-stage")?.classList.remove("is-playing");saveWatchPosition(index,event.target);if(event.data===YT.PlayerState.ENDED){const total=event.target.getDuration()||parseDuration(entries[index]?.duration);watchProgress[index]={time:total,duration:total,updatedAt:Date.now(),ended:true};try{localStorage.setItem(watchProgressKey,JSON.stringify(watchProgress));}catch{}updateWatchProgressUI(index,total,total);}}}
+          onStateChange:event=>{if(event.data===YT.PlayerState.PLAYING){if(index!==currentIndex||event.target!==youtubePlayer)return;isVideoPlaying=true;hasPlayedCurrentVideo=true;tutorialOverlay.querySelector(".tutorial-mobile-stage")?.classList.add("is-playing");tutorialOverlay.querySelector(".tutorial-video")?.classList.add("is-playing");recordTutorialHistory(index);if(watchProgress[index]?.ended)watchProgress[index].ended=false;}if(event.data===YT.PlayerState.PAUSED||event.data===YT.PlayerState.ENDED){if(index===currentIndex&&event.target===youtubePlayer)isVideoPlaying=false;tutorialOverlay.querySelector(".tutorial-mobile-stage")?.classList.remove("is-playing");tutorialOverlay.querySelector(".tutorial-video")?.classList.remove("is-playing");saveWatchPosition(index,event.target);if(event.data===YT.PlayerState.ENDED){const total=event.target.getDuration()||parseDuration(entries[index]?.duration);watchProgress[index]={time:total,duration:total,updatedAt:Date.now(),ended:true};try{localStorage.setItem(watchProgressKey,JSON.stringify(watchProgress));}catch{}updateWatchProgressUI(index,total,total);}}}
         }});
         if(watchSaveTimer)clearInterval(watchSaveTimer);
         watchSaveTimer=setInterval(()=>{if(isVideoPlaying)saveWatchPosition();},1000);
@@ -5143,7 +5154,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
     function selectVideo(index,shouldAutoplay=true){
       if(index<0||index>=entries.length)return;
       if(index===currentIndex){recordTutorialHistory(index);return;}
-      saveWatchPosition();isVideoPlaying=false;document.querySelector(".tutorial-mobile-stage")?.classList.remove("is-playing");hasPlayedCurrentVideo=false;youtubePlayer=null;if(watchSaveTimer){clearInterval(watchSaveTimer);watchSaveTimer=null;}
+      saveWatchPosition();isVideoPlaying=false;tutorialOverlay.querySelector(".tutorial-mobile-stage")?.classList.remove("is-playing");tutorialOverlay.querySelector(".tutorial-video")?.classList.remove("is-playing");hasPlayedCurrentVideo=false;youtubePlayer=null;if(watchSaveTimer){clearInterval(watchSaveTimer);watchSaveTimer=null;}
       currentIndex=index;const historyStamp=Date.now();const item=entries[index],id=youtubeId(item.url||"");try{const saved=watchProgress[index]||{};localStorage.setItem(selectedLessonKey,JSON.stringify({index,updatedAt:historyStamp}));localStorage.setItem(watchKey,JSON.stringify({index,time:Math.max(0,Number(saved.time)||0),duration:Math.max(0,Number(saved.duration)||parseDuration(item.duration)),updatedAt:historyStamp}));}catch{}recordTutorialHistory(index,historyStamp);
       $t(".tutorial-number").textContent=String(index+1).padStart(2,"0");
       $t(".tutorial-save").textContent=bookmarks.includes(index)?"★ Saved":"☆ Save";$t(".tutorial-save").setAttribute("aria-pressed",String(bookmarks.includes(index)));
