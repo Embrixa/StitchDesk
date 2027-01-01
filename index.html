@@ -3605,6 +3605,10 @@ html body .tutorial-overlay.tutorial-soft-hidden{
   pointer-events:none!important;
 }
 </style>
+
+<style id="stitchdesk-mobile-tutorial-toggle-state-v13">
+html body .tutorial-overlay.tutorial-soft-hidden{display:none!important;visibility:hidden!important;pointer-events:none!important}
+</style>
 </head>
 <body>
 <header id="appHeader" class="app-header">
@@ -4190,7 +4194,36 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
   });
   universalFab.addEventListener("pointerup",event=>{if(universalDrag&&event.pointerId===universalDrag.pointerId)universalDrag=null;});
   universalFab.addEventListener("pointercancel",()=>{universalDrag=null;});
-  universalFab.addEventListener("click",()=>{if(universalMoved){universalMoved=false;return;}universalPanel.hidden=true;if(tutorialOverlay.hidden||tutorialOverlay.dataset.initialized!=="true"){let saved=null;try{saved=JSON.parse(localStorage.getItem("stitchdesk-user-selected-course")||"null")||JSON.parse(localStorage.getItem("stitchdesk-current-course-selection")||"null")||JSON.parse(localStorage.getItem("stitchdesk-last-tutorial-session")||"null");}catch{}const selected=softwareData.find(item=>String(item.id)===String(saved?.softwareId||localStorage.getItem("stitchdesk-last-tutorial-software")||""));const selectedVersion=selected?.versions?.find(item=>String(item.version)===String(saved?.version))||selected?.versions?.find(item=>!String(item.version||"").toLowerCase().includes("related"));const first=selected&&selectedVersion?selected:softwareData.find(software=>software.versions?.some(version=>[...(software.tutorials||[]),...(version.tutorials||[])].length));if(!first){universalPanel.hidden=false;renderUniversalTutorials();return;}const version=selected===first&&selectedVersion?selectedVersion:first.versions.find(version=>[...(first.tutorials||[]),...(version.tutorials||[])].length)||first.versions.find(version=>!String(version.version||"").toLowerCase().includes("related"));if(!version){universalPanel.hidden=false;renderUniversalTutorials();return;}openTutorials(first,version);return;}const isSoftHidden=tutorialOverlay.classList.contains("tutorial-soft-hidden");if(isSoftHidden){tutorialOverlay.classList.remove("tutorial-soft-hidden");document.documentElement.classList.remove("tutorial-page-scroll");document.documentElement.style.removeProperty("overflow-y");document.body.style.removeProperty("overflow-y");document.documentElement.style.removeProperty("overscroll-behavior");document.body.style.removeProperty("overscroll-behavior");document.documentElement.classList.add("tutorial-open");}else{tutorialOverlay.classList.add("tutorial-soft-hidden");document.documentElement.classList.add("tutorial-page-scroll");document.documentElement.classList.remove("tutorial-open");document.documentElement.style.setProperty("overflow-y","auto","important");document.body.style.setProperty("overflow-y","auto","important");document.documentElement.style.setProperty("overscroll-behavior","auto","important");document.body.style.setProperty("overscroll-behavior","auto","important");}});
+  universalFab.addEventListener("click",()=>{
+    if(universalMoved){universalMoved=false;return;}
+    universalPanel.hidden=true;
+    // Visibility is the source of truth. The initialized flag can be stale after
+    // mobile rail navigation, so it must never override a visible workspace.
+    if(!tutorialOverlay.hidden){
+      const isSoftHidden=tutorialOverlay.classList.contains("tutorial-soft-hidden");
+      if(isSoftHidden){
+        tutorialOverlay.classList.remove("tutorial-soft-hidden");
+        document.documentElement.classList.remove("tutorial-page-scroll");
+        document.documentElement.style.removeProperty("overflow-y");
+        document.body.style.removeProperty("overflow-y");
+        document.documentElement.style.removeProperty("overscroll-behavior");
+        document.body.style.removeProperty("overscroll-behavior");
+        document.documentElement.classList.add("tutorial-open");
+      }else{
+        tutorialOverlay.classList.add("tutorial-soft-hidden");
+        document.documentElement.classList.add("tutorial-page-scroll");
+        document.documentElement.classList.remove("tutorial-open");
+        document.documentElement.style.setProperty("overflow-y","auto","important");
+        document.body.style.setProperty("overflow-y","auto","important");
+        document.documentElement.style.setProperty("overscroll-behavior","auto","important");
+        document.body.style.setProperty("overscroll-behavior","auto","important");
+      }
+      return;
+    }
+    if(tutorialOverlay.dataset.initialized!=="true"){
+let saved=null;try{saved=JSON.parse(localStorage.getItem("stitchdesk-user-selected-course")||"null")||JSON.parse(localStorage.getItem("stitchdesk-current-course-selection")||"null")||JSON.parse(localStorage.getItem("stitchdesk-last-tutorial-session")||"null");}catch{}const selected=softwareData.find(item=>String(item.id)===String(saved?.softwareId||localStorage.getItem("stitchdesk-last-tutorial-software")||""));const selectedVersion=selected?.versions?.find(item=>String(item.version)===String(saved?.version))||selected?.versions?.find(item=>!String(item.version||"").toLowerCase().includes("related"));const first=selected&&selectedVersion?selected:softwareData.find(software=>software.versions?.some(version=>[...(software.tutorials||[]),...(version.tutorials||[])].length));if(!first){universalPanel.hidden=false;renderUniversalTutorials();return;}const version=selected===first&&selectedVersion?selectedVersion:first.versions.find(version=>[...(first.tutorials||[]),...(version.tutorials||[])].length)||first.versions.find(version=>!String(version.version||"").toLowerCase().includes("related"));if(!version){universalPanel.hidden=false;renderUniversalTutorials();return;}openTutorials(first,version);return;}      return;
+    }
+  });
   universalWrap.querySelector("#universal-tutorial-hide").addEventListener("click",()=>{universalPanel.hidden=true;});
   $("headerBackup").addEventListener("click",()=>{
     let saved=null;
