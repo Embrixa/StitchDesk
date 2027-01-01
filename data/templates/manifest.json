@@ -1,0 +1,20 @@
+{
+  "schema": "stitchdesk-template-manifest",
+  "schemaVersion": 1,
+  "templates": [
+    {
+      "id": "template-1",
+      "name": "StitchDesk Default Library",
+      "purpose": "Restore the published StitchDesk embroidery software library.",
+      "description": "This template loads the existing published software library, including its software courses, versions, downloads and resources.",
+      "contents": [
+        "Published software library",
+        "Software courses and versions",
+        "Download links and related resources"
+      ],
+      "version": "1.0.0",
+      "file": "../software-library.json",
+      "updatedAt": "2027-01-01"
+    }
+  ]
+}
