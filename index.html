@@ -3515,6 +3515,32 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
  }
 }
 </style>
+<style id="stitchdesk-dynamic-mobile-section-accordion-v8">
+@media(max-width:760px){
+ html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-mobile-playlist-accordion{
+   display:block!important;visibility:visible!important;pointer-events:auto!important;
+   width:100%!important;max-width:100%!important;margin:10px 12px!important;
+   padding:1.5px!important;box-sizing:border-box!important;
+   border:1px solid var(--md-outline)!important;border-radius:16px!important;
+   background:var(--md-surface)!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-mobile-playlist-accordion>.tutorial-mobile-accordion-toggle{
+   display:flex!important;visibility:visible!important;width:100%!important;
+   min-height:54px!important;margin:0!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-mobile-playlist-accordion>.tutorial-mobile-accordion-body{
+   display:block!important;visibility:visible!important;width:100%!important;
+   height:auto!important;max-height:none!important;overflow:visible!important;
+   padding:0!important;margin:0!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-mobile-playlist-accordion .tutorial-side-tabs[hidden]{
+   display:none!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-layout.tutorial-rail-page .tutorial-mobile-playlist-accordion .tutorial-side-tabs:not([hidden]){
+   display:flex!important;
+ }
+}
+</style>
 </head>
 <body>
 <header id="appHeader" class="app-header">
@@ -4220,6 +4246,28 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
   }
   // Mobile watch-page layout: isolate the player from the single scrolling lesson area.
   let mobileTutorialStage=null,mobileTutorialScroll=null,mobileTutorialVideoHome=null,mobileTutorialVideoMarker=null,mobileTutorialLayoutHome=null;
+  function syncMobileSectionAccordion(target){
+    if(!window.matchMedia("(max-width:760px)").matches)return;
+    const accordion=tutorialOverlay.querySelector(".tutorial-mobile-playlist-accordion");
+    if(!accordion)return;
+    const toggle=accordion.querySelector(":scope > .tutorial-mobile-accordion-toggle");
+    const body=accordion.querySelector(":scope > .tutorial-mobile-accordion-body");
+    const tabs=accordion.querySelector(".tutorial-side-tabs");
+    const names={home:"Home",tutorials:"Tutorials",courses:"Courses",downloads:"Downloads",bookmarks:"Bookmarks",history:"History",progress:"Progress",settings:"Settings"};
+    const key=String(target||"tutorials").toLowerCase();
+    const label=toggle?.querySelector("b");
+    if(label)label.textContent=names[key]||"Tutorials";
+    const isTutorials=key==="tutorials";
+    if(tabs)tabs.hidden=!isTutorials;
+    if(toggle){
+      toggle.hidden=false;
+      toggle.setAttribute("aria-label",names[key]||"Tutorials");
+    }
+    if(body){
+      body.hidden=false;
+      body.style.display="block";
+    }
+  }
   function prepareMobileTutorialLayout(){
     if(!window.matchMedia("(max-width:760px)").matches)return;
     const shell=tutorialOverlay.querySelector(".tutorial-shell");
@@ -5231,7 +5279,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
       if(target==="profile"){const remembered=localStorage.getItem("stitchdesk-last-tutorial-software")||software.id;panel.innerHTML='<div class="tutorial-library-page"><h2>Software Profile</h2><p>Current workspace: '+esc(software.name||software.title||"Software")+' · '+esc(version.version)+'</p><p>Switch software to view its available course versions.</p>'+list.map(s=>'<button class="tutorial-side-chapter '+(s.id===remembered?"active":"")+'" type="button" data-profile-software="'+esc(s.id)+'"><b>'+esc(s.name||s.title||"Software")+'</b><small>'+(s.versions||[]).filter(v=>!String(v.version||"").toLowerCase().includes("related")).length+' available versions'+(s.id===remembered?" · Selected":"")+'</small></button>').join("")+'</div>';panel.querySelectorAll("[data-profile-software]").forEach(b=>b.addEventListener("click",()=>{const sw=list.find(x=>String(x.id)===b.dataset.profileSoftware),savedVersion=sw&&(()=>{try{const saved=JSON.parse(localStorage.getItem("stitchdesk-course-playlist-"+sw.id)||"null");return (sw.versions||[]).find(item=>String(item.version)===String(saved?.version));}catch{return null;}})(),ver=sw&&(savedVersion||primaryVersion(sw));if(sw&&ver){try{const selection={softwareId:String(sw.id),version:String(ver.version),savedAt:Date.now()};localStorage.setItem("stitchdesk-user-selected-course",JSON.stringify(selection));localStorage.setItem("stitchdesk-last-tutorial-software",String(sw.id));}catch{}openTutorials(sw,ver);}}));}
       panel.querySelectorAll("[data-open-software]").forEach(b=>b.addEventListener("click",()=>{const s=softwareData.find(x=>String(x.id)===b.dataset.openSoftware),savedVersion=s&&(()=>{try{const saved=JSON.parse(localStorage.getItem("stitchdesk-course-playlist-"+s.id)||"null");return (s.versions||[]).find(item=>String(item.version)===String(saved?.version));}catch{return null;}})(),v=s&&(savedVersion||(b.dataset.openVersion?(s.versions||[]).find(x=>String(x.version)===b.dataset.openVersion):primaryVersion(s)));if(s&&v){try{const selection={softwareId:String(s.id),version:String(v.version),savedAt:Date.now()};localStorage.setItem("stitchdesk-user-selected-course",JSON.stringify(selection));localStorage.setItem("stitchdesk-last-tutorial-software",String(s.id));}catch{}openTutorials(s,v,Number.isInteger(Number(b.dataset.openIndex))?Number(b.dataset.openIndex):null,true);}}));
     }
-    tutorialOverlay.querySelectorAll("[data-rail]").forEach(button=>button.addEventListener("click",()=>{const target=button.dataset.rail;tutorialOverlay.querySelectorAll("[data-rail]").forEach(b=>b.classList.toggle("active",b===button));if(target==="tutorials"){renderSideTab("playlist");return;}if(target==="bookmarks"||target==="history"){renderRailPage(target);return;}renderRailPage(target);}));$t(".tutorial-view-details").onclick=()=>{const overview=$t(".tutorial-course-overview");overview.classList.toggle("is-expanded");$t(".tutorial-view-details").textContent=overview.classList.contains("is-expanded")?"Show Less ↑":"View Details ↗";overview.scrollIntoView({behavior:"smooth",block:"nearest"});};const startTab=readTutorialSetting("default-tab","videos");if(startTab==="videos")renderSideTab("videos");else if(startTab==="tutorials")renderSideTab("playlist");else{tutorialOverlay.querySelectorAll("[data-rail]").forEach(b=>b.classList.toggle("active",b.dataset.rail===startTab));renderRailPage(startTab);}renderPlaylist();renderDetail("about");
+    tutorialOverlay.querySelectorAll("[data-rail]").forEach(button=>button.addEventListener("click",()=>{const target=button.dataset.rail;tutorialOverlay.querySelectorAll("[data-rail]").forEach(b=>b.classList.toggle("active",b===button));if(target==="tutorials"){renderSideTab("playlist");syncMobileSectionAccordion("tutorials");return;}if(target==="bookmarks"||target==="history"){renderRailPage(target);syncMobileSectionAccordion(target);return;}renderRailPage(target);syncMobileSectionAccordion(target);}));$t(".tutorial-view-details").onclick=()=>{const overview=$t(".tutorial-course-overview");overview.classList.toggle("is-expanded");$t(".tutorial-view-details").textContent=overview.classList.contains("is-expanded")?"Show Less ↑":"View Details ↗";overview.scrollIntoView({behavior:"smooth",block:"nearest"});};const startTab=readTutorialSetting("default-tab","videos");if(startTab==="videos")renderSideTab("videos");else if(startTab==="tutorials")renderSideTab("playlist");else{tutorialOverlay.querySelectorAll("[data-rail]").forEach(b=>b.classList.toggle("active",b.dataset.rail===startTab));renderRailPage(startTab);syncMobileSectionAccordion(startTab);}renderPlaylist();renderDetail("about");
     fetchAutomaticYouTubeTitles();
     if(entries.length){let selectedLesson={};try{selectedLesson=JSON.parse(localStorage.getItem(selectedLessonKey)||"{}")||{};}catch{}const storedIndex=Number(selectedLesson.index);const startIndex=Number.isInteger(initialIndex)&&initialIndex>=0&&initialIndex<entries.length?initialIndex:(Number.isInteger(storedIndex)&&storedIndex>=0&&storedIndex<entries.length?storedIndex:(Number.isInteger(savedWatch.index)&&savedWatch.index>=0&&savedWatch.index<entries.length?savedWatch.index:0));selectVideo(startIndex,!restorePaused&&readTutorialSetting("autoplay",false)!==false);}else{updateProgress();$t(".tutorial-current-title").textContent="No tutorial videos added";[".tutorial-prev",".tutorial-next",".tutorial-complete",".tutorial-save",".tutorial-share",".tutorial-youtube",".tutorial-pip"].forEach(selector=>{$t(selector).disabled=true;});}
   }
