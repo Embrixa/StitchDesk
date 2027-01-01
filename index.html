@@ -5681,6 +5681,31 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
         if(!confirm("Course aur uski sabhi playlists delete karni hain?"))return;softwareData=softwareData.filter(s=>s!==course);if(commitManagerState(managerSnapshotBefore)){renderLibrary();buildUniversalTutorialIndex();renderTutorialLibraryManager(panel,softwareData[0]?.id,"");}
       });
 
+      /* Standalone manager navigation and quick actions. Existing editor controls remain authoritative. */
+      if(panel.dataset.managerStandalone==="true"){
+        const page=panel.querySelector(".tutorial-manager-page");
+        if(page&&!panel.querySelector(".tlm-manager-app-shell")){
+          const shell=document.createElement("div");shell.className="tlm-manager-app-shell";
+          const sidebar=document.createElement("aside");sidebar.className="tlm-manager-sidebar";
+          sidebar.innerHTML='<div class="tlm-sidebar-label">WORKSPACE</div><button type="button" class="tlm-sidebar-link is-active" data-manager-nav="overview">⌂ <span>Overview</span></button><div class="tlm-sidebar-label">CONTENT</div><button type="button" class="tlm-sidebar-link" data-manager-nav="0">▣ <span>Course Setup</span></button><button type="button" class="tlm-sidebar-link" data-manager-nav="1">☷ <span>Playlist Setup</span></button><button type="button" class="tlm-sidebar-link" data-manager-nav="2">▶ <span>Video Lessons</span></button><button type="button" class="tlm-sidebar-link" data-manager-nav="3">▤ <span>Playlist Notes</span></button><button type="button" class="tlm-sidebar-link" data-manager-nav="4">⇩ <span>Resources</span></button><div class="tlm-sidebar-tip"><b>Quick tip</b><small>Select a course and playlist first. Then manage its content from the sections.</small></div>';
+          const content=document.createElement("div");content.className="tlm-manager-main";
+          const quick=document.createElement("section");quick.className="tlm-quick-select";
+          quick.innerHTML='<div class="tlm-quick-title"><span>◉</span><b>Quick Select</b></div><label>Course<select data-quick-course></select></label><label>Playlist<select data-quick-version></select></label><div class="tlm-quick-course-card"><span class="tlm-quick-course-icon">▣</span><span><b data-quick-course-name></b><small data-quick-course-meta></small></span></div><div class="tlm-quick-actions"><button type="button" data-quick-add-course>＋ Add course</button><button type="button" data-quick-add-playlist>＋ Add playlist</button></div>';
+          const body=document.createElement("div");body.className="tlm-manager-content";
+          page.parentNode.insertBefore(shell,page);shell.append(sidebar,content);content.append(quick,body);body.append(page);
+          const originalCourse=page.querySelector("[data-manager-course]"),originalVersion=page.querySelector("[data-manager-version]");
+          const quickCourse=quick.querySelector("[data-quick-course]"),quickVersion=quick.querySelector("[data-quick-version]");
+          const fillQuick=()=>{if(!originalCourse||!originalVersion)return;quickCourse.innerHTML=originalCourse.innerHTML;quickCourse.value=originalCourse.value;quickVersion.innerHTML=originalVersion.innerHTML;quickVersion.value=originalVersion.value;const selected=softwareData.find(item=>String(item.id)===String(originalCourse.value));quick.querySelector("[data-quick-course-name]").textContent=selected?.name||"No course selected";quick.querySelector("[data-quick-course-meta]").textContent=(selected?.versions||[]).filter(item=>!String(item.version||"").toLowerCase().includes("related")).length+" playlists available";};
+          fillQuick();
+          quickCourse.addEventListener("change",()=>{originalCourse.value=quickCourse.value;originalCourse.dispatchEvent(new Event("change",{bubbles:true}));});
+          quickVersion.addEventListener("change",()=>{originalVersion.value=quickVersion.value;originalVersion.dispatchEvent(new Event("change",{bubbles:true}));});
+          const activate=value=>{if(value==="overview"){sidebar.querySelectorAll("[data-manager-nav]").forEach(btn=>btn.classList.toggle("is-active",btn.dataset.managerNav==="overview"));page.scrollIntoView({behavior:"smooth",block:"start"});return;}const index=Number(value),details=page.querySelectorAll(".tlm-accordion")[index];if(!details||page.querySelectorAll(".tlm-section-tab")[index]?.disabled)return;page.querySelectorAll(".tlm-section-tab").forEach((button,i)=>{button.classList.toggle("is-active",i===index);button.setAttribute("aria-selected",i===index?"true":"false");});page.querySelectorAll(".tlm-accordion").forEach((node,i)=>{node.hidden=i!==index;node.open=i===index;});page.dataset.managerOpenStep=String(index);sidebar.querySelectorAll("[data-manager-nav]").forEach(btn=>btn.classList.toggle("is-active",btn.dataset.managerNav===String(index)));details.scrollIntoView({behavior:"smooth",block:"start"});};
+          sidebar.querySelectorAll("[data-manager-nav]").forEach(button=>button.addEventListener("click",()=>activate(button.dataset.managerNav)));
+          quick.querySelector("[data-quick-add-course]").addEventListener("click",()=>{activate("0");const details=page.querySelector(".tlm-add-course");if(details)details.open=true;page.querySelector("[data-new-course-name]")?.focus();});
+          quick.querySelector("[data-quick-add-playlist]").addEventListener("click",()=>{activate("1");const details=page.querySelector(".tlm-add-playlist");if(details)details.open=true;page.querySelector("[data-new-playlist]")?.focus();});
+        }
+      }
+
     }
 
     function renderRailPage(target){
@@ -9953,5 +9978,25 @@ dstEl("dst2DBackground").addEventListener("click",()=>{dst2DBackgroundIndex=(dst
 @media(min-width:1000px){.tlm-manager-body .tlm-selection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tlm-manager-body .tlm-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tlm-manager-body .tlm-wide{grid-column:1/-1}}
 @media(max-width:700px){.tlm-manager-topbar{height:60px;flex-basis:60px;gap:10px;padding:0 12px}.tlm-manager-brand{min-width:0}.tlm-manager-brand-mark{width:32px;height:32px}.tlm-manager-brand b{font-size:13px}.tlm-manager-brand small{font-size:9px}.tlm-manager-window-title{display:none}.tlm-manager-close{width:36px;height:36px}.tlm-manager-body{padding:12px}.tlm-manager-body .tlm-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tlm-manager-body .tlm-overview-card{min-height:70px;padding:9px}.tlm-manager-body .tlm-section-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;gap:7px}.tlm-manager-body .tlm-section-tab{min-width:0;min-height:42px;padding:8px 6px;font-size:11px;white-space:normal}.tlm-manager-body .tlm-section-tab:last-child{grid-column:1/-1}.tlm-manager-body .tlm-selection-grid{grid-template-columns:1fr}.tlm-manager-body .tlm-form-grid{grid-template-columns:1fr}.tlm-manager-body .tlm-wide{grid-column:1}.tlm-manager-body .tlm-row-actions{gap:6px}.tlm-manager-body .tlm-row-actions button{min-height:38px}}
 @media(prefers-reduced-motion:no-preference){.tlm-manager-body .tlm-overview-card,.tlm-manager-body .tlm-section-tab,.tlm-manager-close{transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease}.tlm-manager-body .tlm-overview-card:hover{transform:translateY(-2px);box-shadow:0 0 20px rgba(161,87,255,.2)}}
+
+/* Course Manager navigation and quick selection */
+.tlm-manager-app-shell{display:grid;grid-template-columns:218px minmax(0,1fr);gap:18px;align-items:start;max-width:1680px;margin:0 auto}
+.tlm-manager-sidebar{position:sticky;top:8px;display:flex;flex-direction:column;gap:6px;padding:14px 10px;min-height:calc(100vh - 125px);border:1px solid rgba(181,126,255,.28);border-radius:16px;background:linear-gradient(180deg,rgba(34,24,49,.96),rgba(19,19,28,.98));box-shadow:0 0 22px rgba(151,74,255,.09)}
+.tlm-sidebar-label{padding:12px 10px 5px;color:#9286a6;font-size:10px;font-weight:800;letter-spacing:.13em}
+.tlm-sidebar-link{display:flex;align-items:center;gap:11px;min-height:43px;padding:9px 12px;border:1px solid transparent;border-radius:10px;background:transparent;color:#c9c1d4;text-align:left;font-size:13px;font-weight:650;cursor:pointer}
+.tlm-sidebar-link:hover{background:rgba(165,91,255,.1);border-color:rgba(181,126,255,.22);color:#fff}
+.tlm-sidebar-link.is-active{background:linear-gradient(110deg,rgba(160,72,255,.35),rgba(93,60,180,.17));border-color:#b56cff;color:#fff;box-shadow:0 0 14px rgba(166,76,255,.2)}
+.tlm-sidebar-tip{display:grid;gap:6px;margin-top:auto;padding:12px;border:1px solid rgba(81,173,255,.24);border-radius:11px;background:rgba(35,82,126,.1)}
+.tlm-sidebar-tip b{font-size:12px;color:#c9e6ff}.tlm-sidebar-tip small{font-size:11px;line-height:1.5;color:#aaa9bb}
+.tlm-manager-main{min-width:0}.tlm-quick-select{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin-bottom:14px;padding:14px;border:1px solid rgba(177,126,255,.35);border-radius:15px;background:linear-gradient(125deg,rgba(42,28,60,.92),rgba(22,24,38,.96));box-shadow:0 0 17px rgba(145,76,255,.1)}
+.tlm-quick-title{grid-column:1/-1;display:flex;align-items:center;gap:9px;font-size:15px;color:#f2e7ff}.tlm-quick-title span{color:#d28aff;font-size:19px}
+.tlm-quick-select>label{display:grid;gap:6px;color:#b9afc8;font-size:11px;font-weight:700}.tlm-quick-select select{width:100%;min-width:0;min-height:40px;padding:8px 10px;border:1px solid rgba(183,148,226,.36);border-radius:9px;background:#171521;color:#f4efff}
+.tlm-quick-course-card{grid-column:1/-1;display:flex;align-items:center;gap:11px;padding:10px;border:1px solid rgba(168,115,255,.24);border-radius:11px;background:rgba(128,67,191,.1)}
+.tlm-quick-course-icon{width:37px;height:37px;display:grid;place-items:center;flex:0 0 37px;border-radius:10px;background:linear-gradient(145deg,#b94cff,#7139d9);color:#fff;font-size:18px}
+.tlm-quick-course-card>span:last-child{display:grid;gap:3px;min-width:0}.tlm-quick-course-card b{overflow-wrap:anywhere;color:#f5eaff;font-size:13px}.tlm-quick-course-card small{color:#aaa1b8;font-size:11px}
+.tlm-quick-actions{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}.tlm-quick-actions button{min-height:36px;padding:7px 12px;border:1px solid rgba(177,125,255,.42);border-radius:9px;background:rgba(137,66,205,.16);color:#e8d5ff;font-size:12px;font-weight:700;cursor:pointer}
+.tlm-manager-content{min-width:0}.tlm-manager-content .tutorial-manager-page{max-width:none}
+@media(max-width:850px){.tlm-manager-app-shell{grid-template-columns:1fr;gap:10px}.tlm-manager-sidebar{position:sticky;top:0;z-index:4;min-height:0;display:flex;flex-direction:row;overflow-x:auto;gap:5px;padding:7px;border-radius:12px;background:rgba(22,18,32,.97);backdrop-filter:blur(12px);scrollbar-width:none}.tlm-manager-sidebar::-webkit-scrollbar{display:none}.tlm-sidebar-label,.tlm-sidebar-tip{display:none}.tlm-sidebar-link{flex:0 0 auto;min-height:38px;padding:8px 11px;font-size:11px;white-space:nowrap}.tlm-quick-select{gap:9px;padding:11px}}
+@media(max-width:430px){.tlm-quick-select{grid-template-columns:1fr}.tlm-quick-title,.tlm-quick-course-card,.tlm-quick-actions{grid-column:1}.tlm-quick-actions button{flex:1}}
 </style>
 </body></html>
