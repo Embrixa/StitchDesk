@@ -5556,7 +5556,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
         const name=panel.querySelector("[data-resource-name]").value.trim(),url=panel.querySelector("[data-resource-url]").value.trim();
         if(!name||!url){alert("Resource name aur URL required hain.");return;}
         try{const parsed=new URL(url);if(!["http:","https:"].includes(parsed.protocol))throw new Error();}catch{alert("Valid http/https URL enter karo.");return;}
-        version.resources.push({name,url,type:"Link",description:""});rerender();
+        version.resources.push({id:"resource-"+Date.now().toString(36),name,url,type:"Link",description:"",visible:true});rerender();
       });
       panel.querySelectorAll("[data-remove-video]").forEach(button=>button.addEventListener("click",()=>{
         const index=Number(button.dataset.removeVideo);if(!confirm("Is video lesson ko remove karna hai?"))return;version.tutorials.splice(index,1);rerender();
@@ -5807,7 +5807,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
  const confirmAction=({title,body,mode})=>new Promise(resolve=>{const el=document.createElement("div");el.className="sd-backup-confirm";el.innerHTML='<div class="sd-backup-confirm-card" role="dialog" aria-modal="true"><small>CONFIRM DATA CHANGE</small><h3>'+escText(title)+'</h3><p>'+escText(body)+'</p><div class="sd-backup-confirm-mode">'+escText(mode)+'</div><footer><button data-cancel>Cancel</button><button data-ok>Continue</button></footer></div>';document.body.appendChild(el);const done=v=>{el.remove();resolve(v);};el.querySelector("[data-cancel]").onclick=()=>done(false);el.querySelector("[data-ok]").onclick=()=>done(true);el.onclick=e=>{if(e.target===el)done(false);};});
  const validate=source=>{const out=normalizeLibrary(source);if(!out.length)throw new Error("Valid software/course data nahi mila.");const ids=new Set();out.forEach(s=>{if(ids.has(s.id))throw new Error("Duplicate course ID: "+s.id);ids.add(s.id);const vs=new Set();(s.versions||[]).forEach(v=>{const k=String(v.version).toLowerCase();if(vs.has(k))throw new Error("Duplicate version: "+s.name+" / "+v.version);vs.add(k);});});return out;};
  const managerData=()=>({schemaVersion:1,undo:(()=>{try{const v=JSON.parse(localStorage.getItem("stitchdesk-manager-history-v1")||"[]");return Array.isArray(v)?v.slice(-30):[];}catch{return[];}})(),redo:(()=>{try{const v=JSON.parse(localStorage.getItem("stitchdesk-manager-redo-v1")||"[]");return Array.isArray(v)?v.slice(-30):[];}catch{return[];}})()});
- const payload=()=>({schema:"stitchdesk-complete-backup",schemaVersion:4,exportedAt:new Date().toISOString(),software:stripTutorialVideoUrls(softwareData),videoLibrary:readTutorialVideoLibrary(),learningData:learning(),managerData:managerData()});
+ const payload=()=>({schema:"stitchdesk-complete-backup",schemaVersion:5,contentSchemaVersion:2,exportedAt:new Date().toISOString(),software:stripTutorialVideoUrls(softwareData),videoLibrary:readTutorialVideoLibrary(),learningData:learning(),managerData:managerData()});
  const download=(name,data)=>{const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);};
  const applyData=async(parsed,normalized,clean,source)=>{
   await snapshot(source);
