@@ -3696,6 +3696,33 @@ html body .tutorial-overlay.tutorial-soft-hidden{display:none!important;visibili
  }
 }
 </style>
+
+<style id="embrova-mobile-video-frame-status-v17">
+@media(max-width:760px){
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage{
+   box-sizing:border-box!important;
+   width:calc(100% - 28px)!important;
+   max-width:calc(100% - 28px)!important;
+   margin:10px auto 8px!important;
+   border:1px solid #ef5350!important;
+   border-radius:15px!important;
+   box-shadow:0 0 5px 1px #ef535088,0 0 16px 3px #e5393555,inset 0 0 8px #ef535022!important;
+   transition:border-color .22s ease,box-shadow .22s ease!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage.is-playing{
+   border-color:#39e879!important;
+   box-shadow:0 0 5px 1px #39e879aa,0 0 18px 4px #20c96877,inset 0 0 9px #39e87922!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage:not(.is-playing){
+   border-color:#ef5350!important;
+   box-shadow:0 0 5px 1px #ef535088,0 0 16px 3px #e5393555,inset 0 0 8px #ef535022!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-stage .tutorial-video{
+   box-sizing:border-box!important;width:100%!important;height:100%!important;
+   margin:0!important;border:0!important;border-radius:14px!important;
+ }
+}
+</style>
 </head>
 <body>
 <header id="appHeader" class="app-header">
@@ -4894,7 +4921,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
         if(currentIndex!==index||!iframe.isConnected)return;
         youtubePlayer=new YT.Player(iframe,{events:{
           onReady:event=>{if(!shouldAutoplay){const videoId=youtubeId(entries[index]?.url||"");if(videoId)event.target.cueVideoById({videoId,startSeconds:resumeAt});}else if(resumeAt>0)event.target.seekTo(resumeAt,true);const duration=event.target.getDuration()||parseDuration(entries[index]?.duration);updateWatchProgressUI(index,resumeAt,duration);},
-          onStateChange:event=>{if(event.data===YT.PlayerState.PLAYING){if(index!==currentIndex||event.target!==youtubePlayer)return;isVideoPlaying=true;hasPlayedCurrentVideo=true;recordTutorialHistory(index);if(watchProgress[index]?.ended)watchProgress[index].ended=false;}if(event.data===YT.PlayerState.PAUSED||event.data===YT.PlayerState.ENDED){if(index===currentIndex&&event.target===youtubePlayer)isVideoPlaying=false;saveWatchPosition(index,event.target);if(event.data===YT.PlayerState.ENDED){const total=event.target.getDuration()||parseDuration(entries[index]?.duration);watchProgress[index]={time:total,duration:total,updatedAt:Date.now(),ended:true};try{localStorage.setItem(watchProgressKey,JSON.stringify(watchProgress));}catch{}updateWatchProgressUI(index,total,total);}}}
+          onStateChange:event=>{if(event.data===YT.PlayerState.PLAYING){if(index!==currentIndex||event.target!==youtubePlayer)return;isVideoPlaying=true;hasPlayedCurrentVideo=true;document.querySelector(".tutorial-mobile-stage")?.classList.add("is-playing");recordTutorialHistory(index);if(watchProgress[index]?.ended)watchProgress[index].ended=false;}if(event.data===YT.PlayerState.PAUSED||event.data===YT.PlayerState.ENDED){if(index===currentIndex&&event.target===youtubePlayer)isVideoPlaying=false;document.querySelector(".tutorial-mobile-stage")?.classList.remove("is-playing");saveWatchPosition(index,event.target);if(event.data===YT.PlayerState.ENDED){const total=event.target.getDuration()||parseDuration(entries[index]?.duration);watchProgress[index]={time:total,duration:total,updatedAt:Date.now(),ended:true};try{localStorage.setItem(watchProgressKey,JSON.stringify(watchProgress));}catch{}updateWatchProgressUI(index,total,total);}}}
         }});
         if(watchSaveTimer)clearInterval(watchSaveTimer);
         watchSaveTimer=setInterval(()=>{if(isVideoPlaying)saveWatchPosition();},1000);
@@ -4912,7 +4939,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
     function selectVideo(index,shouldAutoplay=true){
       if(index<0||index>=entries.length)return;
       if(index===currentIndex){recordTutorialHistory(index);return;}
-      saveWatchPosition();isVideoPlaying=false;hasPlayedCurrentVideo=false;youtubePlayer=null;if(watchSaveTimer){clearInterval(watchSaveTimer);watchSaveTimer=null;}
+      saveWatchPosition();isVideoPlaying=false;document.querySelector(".tutorial-mobile-stage")?.classList.remove("is-playing");hasPlayedCurrentVideo=false;youtubePlayer=null;if(watchSaveTimer){clearInterval(watchSaveTimer);watchSaveTimer=null;}
       currentIndex=index;const historyStamp=Date.now();const item=entries[index],id=youtubeId(item.url||"");try{const saved=watchProgress[index]||{};localStorage.setItem(selectedLessonKey,JSON.stringify({index,updatedAt:historyStamp}));localStorage.setItem(watchKey,JSON.stringify({index,time:Math.max(0,Number(saved.time)||0),duration:Math.max(0,Number(saved.duration)||parseDuration(item.duration)),updatedAt:historyStamp}));}catch{}recordTutorialHistory(index,historyStamp);
       $t(".tutorial-number").textContent=String(index+1).padStart(2,"0");
       $t(".tutorial-save").textContent=bookmarks.includes(index)?"★ Saved":"☆ Save";$t(".tutorial-save").setAttribute("aria-pressed",String(bookmarks.includes(index)));
