@@ -3723,6 +3723,30 @@ html body .tutorial-overlay.tutorial-soft-hidden{display:none!important;visibili
  }
 }
 </style>
+
+<style id="embrova-mobile-all-accordion-center-v18">
+@media(max-width:760px){
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-lesson-accordion,
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-playlist-accordion{
+   box-sizing:border-box!important;
+   display:block!important;
+   width:calc(100% - 28px)!important;
+   max-width:calc(100% - 28px)!important;
+   min-width:0!important;
+   margin-left:auto!important;
+   margin-right:auto!important;
+   float:none!important;
+   transform:none!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-lesson-accordion>.tutorial-mobile-accordion-toggle,
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-playlist-accordion>.tutorial-mobile-accordion-toggle{
+   box-sizing:border-box!important;
+   width:100%!important;
+   margin-left:0!important;
+   margin-right:0!important;
+ }
+}
+</style>
 </head>
 <body>
 <header id="appHeader" class="app-header">
