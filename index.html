@@ -3549,6 +3549,26 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
  }
 }
 </style>
+<style id="stitchdesk-mobile-accordion-collapse-fix-v10">
+@media(max-width:760px){
+ html body .tutorial-overlay .tutorial-mobile-lesson-accordion>.tutorial-mobile-accordion-body[hidden],
+ html body .tutorial-overlay .tutorial-mobile-playlist-accordion>.tutorial-mobile-accordion-body[hidden]{
+   display:none!important;
+   height:0!important;max-height:0!important;overflow:hidden!important;
+   padding-top:0!important;padding-bottom:0!important;margin:0!important;
+ }
+ html body .tutorial-overlay .tutorial-mobile-lesson-accordion>.tutorial-mobile-accordion-body:not([hidden]),
+ html body .tutorial-overlay .tutorial-mobile-playlist-accordion>.tutorial-mobile-accordion-body:not([hidden]){
+   display:block!important;height:auto!important;max-height:none!important;
+ }
+ html body .tutorial-overlay .tutorial-mobile-accordion-toggle .tutorial-mobile-accordion-chevron{
+   transition:transform .22s ease;
+ }
+ html body .tutorial-overlay .tutorial-mobile-accordion-toggle[aria-expanded="false"] .tutorial-mobile-accordion-chevron{
+   transform:rotate(180deg);
+ }
+}
+</style>
 </head>
 <body>
 <header id="appHeader" class="app-header">
@@ -4272,8 +4292,9 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
       toggle.setAttribute("aria-label",names[key]||"Tutorials");
     }
     if(body){
-      body.hidden=false;
-      body.style.display="block";
+      const expanded=toggle?.getAttribute("aria-expanded")!=="false";
+      body.hidden=!expanded;
+      body.style.removeProperty("display");
     }
   }
   function prepareMobileTutorialLayout(){
