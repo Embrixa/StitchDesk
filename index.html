@@ -4220,9 +4220,10 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
       }
       return;
     }
-    if(tutorialOverlay.dataset.initialized!=="true"){
+
 let saved=null;try{saved=JSON.parse(localStorage.getItem("stitchdesk-user-selected-course")||"null")||JSON.parse(localStorage.getItem("stitchdesk-current-course-selection")||"null")||JSON.parse(localStorage.getItem("stitchdesk-last-tutorial-session")||"null");}catch{}const selected=softwareData.find(item=>String(item.id)===String(saved?.softwareId||localStorage.getItem("stitchdesk-last-tutorial-software")||""));const selectedVersion=selected?.versions?.find(item=>String(item.version)===String(saved?.version))||selected?.versions?.find(item=>!String(item.version||"").toLowerCase().includes("related"));const first=selected&&selectedVersion?selected:softwareData.find(software=>software.versions?.some(version=>[...(software.tutorials||[]),...(version.tutorials||[])].length));if(!first){universalPanel.hidden=false;renderUniversalTutorials();return;}const version=selected===first&&selectedVersion?selectedVersion:first.versions.find(version=>[...(first.tutorials||[]),...(version.tutorials||[])].length)||first.versions.find(version=>!String(version.version||"").toLowerCase().includes("related"));if(!version){universalPanel.hidden=false;renderUniversalTutorials();return;}openTutorials(first,version);return;}      return;
     }
+    return;
   });
   universalWrap.querySelector("#universal-tutorial-hide").addEventListener("click",()=>{universalPanel.hidden=true;});
   $("headerBackup").addEventListener("click",()=>{
