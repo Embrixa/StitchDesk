@@ -3900,7 +3900,10 @@ html body .tutorial-overlay.tutorial-soft-hidden{display:none!important;visibili
 </style>
 
 <style id="stitchdesk-backup-dropdown-v1">
-.sd-backup-dropdown{position:fixed;z-index:10050;top:76px;right:clamp(12px,4vw,56px);width:min(430px,calc(100vw - 24px));max-height:min(78vh,760px);overflow:auto;padding:12px;background:var(--md-surface,#17181c);color:var(--md-text,#f2f0f7);border:1px solid var(--md-outline,#44464f);border-radius:20px;box-shadow:0 22px 70px #0008;overscroll-behavior:contain}
+#headerBackup{transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease}
+#headerBackup.sd-backup-closed{border:1px solid #ef5350!important;box-shadow:0 0 0 1px #ef535055,0 0 12px #ef535066!important}
+#headerBackup.sd-backup-open{border:1px solid #4ade80!important;box-shadow:0 0 0 1px #4ade8055,0 0 14px #4ade8077!important}
+.sd-backup-dropdown{border:1px solid #60a5fa!important;box-shadow:0 0 0 1px #60a5fa55,0 0 20px #3b82f666,0 22px 70px #0008!important;position:fixed;z-index:10050;top:76px;right:clamp(12px,4vw,56px);width:min(430px,calc(100vw - 24px));max-height:min(78vh,760px);overflow:auto;padding:12px;background:var(--md-surface,#17181c);color:var(--md-text,#f2f0f7);border:1px solid var(--md-outline,#44464f);border-radius:20px;box-shadow:0 22px 70px #0008;overscroll-behavior:contain}
 .sd-backup-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:5px 4px 12px;border-bottom:1px solid var(--md-outline,#44464f)}
 .sd-backup-head>div{display:grid;gap:4px}.sd-backup-head b{font-size:15px}.sd-backup-head small,.sd-backup-head span{font-size:11px;color:var(--md-muted,#b9b7c2)}.sd-backup-head span{color:var(--md-good,#a8d5bd)}
 .sd-backup-head [data-close]{width:32px;height:32px;padding:0;border-radius:50%;background:var(--md-surface2,#202127);color:var(--md-text,#f2f0f7);border:1px solid var(--md-outline,#44464f);font-size:20px}
@@ -5775,7 +5778,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
  const escText=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const toast=(msg,error=false)=>{let el=$("sdBackupToast");if(!el){el=document.createElement("div");el.id="sdBackupToast";el.className="sd-backup-toast";document.body.appendChild(el);}el.textContent=msg;el.classList.toggle("is-error",error);el.classList.add("is-visible");clearTimeout(window.__sdBackupToastTimer);window.__sdBackupToastTimer=setTimeout(()=>el.classList.remove("is-visible"),3500);};
  let panel=null;
- const close=()=>{panel?.remove();panel=null;trigger.setAttribute("aria-expanded","false");document.removeEventListener("pointerdown",outside,true);document.removeEventListener("keydown",escape,true);};
+ const close=()=>{panel?.remove();panel=null;trigger.setAttribute("aria-expanded","false");trigger.classList.remove("sd-backup-open");trigger.classList.add("sd-backup-closed");document.removeEventListener("pointerdown",outside,true);document.removeEventListener("keydown",escape,true);};
  const outside=e=>{if(panel&&!panel.contains(e.target)&&!trigger.contains(e.target))close();};
  const escape=e=>{if(e.key==="Escape")close();};
  const confirmAction=({title,body,mode})=>new Promise(resolve=>{const el=document.createElement("div");el.className="sd-backup-confirm";el.innerHTML='<div class="sd-backup-confirm-card" role="dialog" aria-modal="true"><small>CONFIRM DATA CHANGE</small><h3>'+escText(title)+'</h3><p>'+escText(body)+'</p><div class="sd-backup-confirm-mode">'+escText(mode)+'</div><footer><button data-cancel>Cancel</button><button data-ok>Continue</button></footer></div>';document.body.appendChild(el);const done=v=>{el.remove();resolve(v);};el.querySelector("[data-cancel]").onclick=()=>done(false);el.querySelector("[data-ok]").onclick=()=>done(true);el.onclick=e=>{if(e.target===el)done(false);};});
@@ -5825,7 +5828,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
     while(section.firstChild)details.appendChild(section.firstChild);
     section.replaceWith(details);
   });
-  document.body.appendChild(p);trigger.setAttribute("aria-expanded","true");p.querySelector("[data-close]").onclick=close;
+  document.body.appendChild(p);trigger.setAttribute("aria-expanded","true");trigger.classList.remove("sd-backup-closed");trigger.classList.add("sd-backup-open");p.querySelector("[data-close]").onclick=close;
   p.querySelector("[data-export]").onclick=()=>{try{download("stitchdesk-complete-backup.json",payload());toast("Backup JSON downloaded.");}catch(e){toast("Export failed: "+e.message,true);}};
   const file=p.querySelector("[data-file]"),fileName=p.querySelector("[data-file-name]"),applyImport=p.querySelector("[data-apply-import]");let imported=null;
   file.onchange=async()=>{imported=null;applyImport.disabled=true;const f=file.files?.[0];if(!f)return;fileName.textContent=f.name+" · "+(f.size/1048576).toFixed(2)+" MB";if(!/\.json$/i.test(f.name)){toast("Only JSON files are supported.",true);return;}try{const parsed=JSON.parse(await f.text()),normalized=validate(Array.isArray(parsed)?parsed:parsed?.software);imported={parsed,normalized};applyImport.disabled=false;toast("JSON validated and ready.");}catch(e){toast("Invalid JSON: "+e.message,true);}};
@@ -5835,7 +5838,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
   applyTemplate.onclick=async()=>{const item=sel._items?.find(x=>x.id===sel.value);if(!item)return;const clean=p.querySelector('input[name="sd-template-mode"]:checked')?.value==="clean";if(!await confirmAction({title:"Apply selected template?",body:"Template: "+item.name+". A recovery point is saved before applying.",mode:clean?"Delete & Import":"Overwrite"}))return;try{const r=await fetch("./data/templates/"+String(item.file||"").replace(/^\.\//,""),{cache:"no-store"});if(!r.ok)throw new Error("Template HTTP "+r.status);const parsed=await r.json(),normalized=validate(Array.isArray(parsed)?parsed:parsed?.software);await applyData(parsed,normalized,clean,"Before template: "+item.name);toast(item.name+" applied.");close();}catch(e){toast("Template apply failed: "+e.message,true);}};
   loadTemplates(p);renderHistory(p);document.addEventListener("pointerdown",outside,true);document.addEventListener("keydown",escape,true);
  };
- trigger.setAttribute("aria-haspopup","dialog");trigger.setAttribute("aria-expanded","false");trigger.addEventListener("click",()=>panel?close():open());
+ trigger.setAttribute("aria-haspopup","dialog");trigger.setAttribute("aria-expanded","false");trigger.classList.add("sd-backup-closed");trigger.addEventListener("click",()=>panel?close():open());
 })();
 })();
 
