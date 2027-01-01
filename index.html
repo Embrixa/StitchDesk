@@ -4058,6 +4058,13 @@ html body .tutorial-overlay.tutorial-soft-hidden{display:none!important;visibili
 .tlm-inline-edit-form{display:grid;gap:0}.tlm-inline-edit-header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #49315d}.tlm-inline-edit-header h3{margin:0;font-size:20px}.tlm-inline-edit-close{width:40px;height:40px;border:1px solid #8054a8;border-radius:10px;background:#2a1d38;color:#fff;font-size:25px;cursor:pointer}
 .tlm-inline-edit-fields{display:grid;gap:14px;padding:20px}.tlm-inline-edit-field{display:grid;gap:7px;color:#d9cbe7;font-size:13px;font-weight:700}.tlm-inline-edit-field input,.tlm-inline-edit-field textarea,.tlm-inline-edit-field select{width:100%;min-width:0;box-sizing:border-box;padding:12px 13px;border:1px solid #78539a;border-radius:10px;background:#15131f;color:#fff;font:inherit;font-weight:500}.tlm-inline-edit-field input:focus,.tlm-inline-edit-field textarea:focus,.tlm-inline-edit-field select:focus{outline:2px solid #bb78ff;outline-offset:1px}.tlm-inline-edit-footer{display:flex;justify-content:flex-end;gap:10px;padding:16px 20px;border-top:1px solid #49315d}.tlm-inline-edit-footer button{min-height:42px;padding:9px 17px;border-radius:10px;font-weight:750;cursor:pointer}.tlm-inline-edit-cancel{border:1px solid #685174;background:#211b2a;color:#eee}.tlm-inline-edit-save{border:1px solid #c27bff;background:linear-gradient(135deg,#a33ce8,#7138c4);color:white}
 @media(max-width:520px){.tlm-inline-edit-modal{padding:10px}.tlm-inline-edit-dialog{border-radius:15px}.tlm-inline-edit-header,.tlm-inline-edit-fields,.tlm-inline-edit-footer{padding:14px}.tlm-inline-edit-footer button{flex:1}}
+</style><style id="tlm-course-catalog-style">
+.tlm-course-catalog{display:grid;gap:11px;margin:16px 0 4px;padding:14px;border:1px solid rgba(166,105,222,.3);border-radius:14px;background:rgba(23,19,32,.72)}
+.tlm-course-catalog-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.tlm-course-catalog-head>div{display:grid;gap:3px}.tlm-course-catalog-head b{font-size:15px;color:#f4eaff}.tlm-course-catalog-head small{font-size:11px;color:#aaa0b5}.tlm-course-catalog-head>span{font-size:11px;color:#d6b8ff}
+.tlm-course-catalog-list{display:grid;gap:8px}.tlm-course-catalog-card{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:11px;padding:10px;border:1px solid #3d334b;border-radius:11px;background:#1b1823}.tlm-course-catalog-card.is-selected{border-color:#a75ee5;box-shadow:0 0 12px #9b4ddd25}
+.tlm-course-catalog-logo{width:44px;height:44px;display:grid;place-items:center;overflow:hidden;border-radius:11px;background:linear-gradient(140deg,#a744e9,#5234a3);color:#fff;font-size:20px;font-weight:850}.tlm-course-catalog-logo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.tlm-course-catalog-main{display:grid;gap:3px;min-width:0}.tlm-course-catalog-main>b{overflow-wrap:anywhere;font-size:13px;color:#f6efff}.tlm-course-catalog-main>small{font-size:10px;color:#aaa0b6}.tlm-course-catalog-links{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}.tlm-course-version-link{padding:4px 8px;border:1px solid #654481;border-radius:7px;background:#251a32;color:#d9b9ff;font-size:10px;cursor:pointer}.tlm-course-version-link:hover{border-color:#c184ff;background:#44245c}.tlm-course-catalog-edit{padding:7px 11px;border:1px solid #8153a3;border-radius:8px;background:#282032;color:#f4eaff;font-size:11px;font-weight:750;cursor:pointer}
+@media(max-width:520px){.tlm-course-catalog{padding:10px}.tlm-course-catalog-card{grid-template-columns:38px minmax(0,1fr);gap:8px}.tlm-course-catalog-logo{width:38px;height:38px}.tlm-course-catalog-edit{grid-column:2;justify-self:start}.tlm-course-catalog-links{gap:4px}}
 </style></head>
 <body>
 <header id="appHeader" class="app-header">
@@ -5468,6 +5475,25 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
       const filterManagerRows=(inputSelector,listSelector)=>{const input=panel.querySelector(inputSelector),list=panel.querySelector(listSelector);if(!input||!list)return;input.addEventListener("input",()=>{const q=input.value.trim().toLowerCase();list.querySelectorAll(".tlm-content-row").forEach(row=>{row.hidden=!stitchDeskSearchMatch(q,row.textContent);});});};
       filterManagerRows("[data-manager-video-search]","[data-manager-video-list]");
       filterManagerRows("[data-manager-resource-search]","[data-manager-resource-list]");
+      const courseCatalog=document.createElement("section");courseCatalog.className="tlm-course-catalog";
+      const catalogHead=document.createElement("div");catalogHead.className="tlm-course-catalog-head";catalogHead.innerHTML="<div><b>All courses</b><small>Har course aur uske playlists yahan se open karo.</small></div><span>"+softwareData.length+" courses</span>";
+      const catalogList=document.createElement("div");catalogList.className="tlm-course-catalog-list";
+      softwareData.forEach(item=>{
+        const card=document.createElement("article");card.className="tlm-course-catalog-card"+(item.id===course?.id?" is-selected":"");
+        const logo=document.createElement("div");logo.className="tlm-course-catalog-logo";
+        const logoSource=String(item.thumbnail||item.icon||"").trim();
+        if(logoSource.startsWith("https://")||logoSource.startsWith("http://")){const img=document.createElement("img");img.src=logoSource;img.alt="";img.loading="lazy";img.onerror=()=>{img.remove();logo.textContent=(item.name||"S").trim().charAt(0).toUpperCase();};logo.append(img);}else{logo.textContent=(item.name||"S").trim().charAt(0).toUpperCase();}
+        const main=document.createElement("div");main.className="tlm-course-catalog-main";
+        const title=document.createElement("b");title.textContent=item.name||"Untitled course";
+        const meta=document.createElement("small");const versions=(item.versions||[]).filter(v=>!String(v.version||"").toLowerCase().includes("related"));const lessons=versions.reduce((sum,v)=>sum+(v.tutorials||[]).length,0);meta.textContent=versions.length+" playlists · "+lessons+" lessons";
+        const links=document.createElement("div");links.className="tlm-course-catalog-links";
+        versions.forEach(v=>{const link=document.createElement("button");link.type="button";link.className="tlm-course-version-link";link.textContent=v.version||"Playlist";link.addEventListener("click",()=>renderTutorialLibraryManager(panel,item.id,v.version||""));links.append(link);});
+        main.append(title,meta,links);
+        const edit=document.createElement("button");edit.type="button";edit.className="tlm-course-catalog-edit";edit.textContent="Edit";edit.addEventListener("click",()=>renderTutorialLibraryManager(panel,item.id,versions[0]?.version||""));
+        card.append(logo,main,edit);catalogList.append(card);
+      });
+      courseCatalog.append(catalogHead,catalogList);
+      const catalogFirstStep=panel.querySelector(".tlm-step");if(catalogFirstStep){const addCourse=catalogFirstStep.querySelector(".tlm-add-course");if(addCourse)catalogFirstStep.insertBefore(courseCatalog,addCourse);else catalogFirstStep.append(courseCatalog);}
       const courseSelect=panel.querySelector("[data-manager-course]"),versionSelect=panel.querySelector("[data-manager-version]");
       if(courseSelect)courseSelect.addEventListener("change",()=>renderTutorialLibraryManager(panel,courseSelect.value,""));
       if(versionSelect)versionSelect.addEventListener("change",()=>renderTutorialLibraryManager(panel,courseSelect.value,versionSelect.value));
