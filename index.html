@@ -5796,6 +5796,10 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
  const download=(name,data)=>{const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);};
  const applyData=async(parsed,normalized,clean,source)=>{
   await snapshot(source);
+  // JSON imports contain data, never the website UI. Close any previously open
+  // tutorial session and clear stale last-opened course pointers from old backups.
+  try{if(typeof closeTutorialOverlay==="function")closeTutorialOverlay();}catch(error){console.warn("Could not close previous tutorial session:",error);}
+  ["stitchdesk-user-selected-course","stitchdesk-current-course-selection","stitchdesk-last-tutorial-session","stitchdesk-last-tutorial-software"].forEach(k=>localStorage.removeItem(k));
   if(clean)keys().forEach(k=>localStorage.removeItem(k));
   const incomingLinks=parsed&&typeof parsed==="object"&&!Array.isArray(parsed)&&parsed.videoLibrary&&typeof parsed.videoLibrary==="object"?parsed.videoLibrary:{};
   if(clean||Object.keys(incomingLinks).length)localStorage.setItem(tutorialVideoStorageKey,JSON.stringify(incomingLinks));
