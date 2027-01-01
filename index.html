@@ -6286,9 +6286,9 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
   const mergeFiles=(a,b)=>mergeItems(a,b,x=>String(x.id||x.downloadUrl||x.name||JSON.stringify(x)).toLowerCase());
   const mergeResources=(a,b)=>mergeItems(a,b,x=>String(x.id||x.url||x.name||JSON.stringify(x)).toLowerCase());
   const mergeLessons=(a,b)=>mergeItems(a,b,x=>String(x.id||x.url||x.title||JSON.stringify(x)).toLowerCase());
-  const mergeVersions=(a,b)=>mergeItems(a,b,x=>String(x.id||x.version||"").toLowerCase()).map(v=>{
-   const old=(a||[]).find(x=>String(x.id||x.version||"").toLowerCase()===String(v.id||v.version||"").toLowerCase())||{};
-   const fresh=(b||[]).find(x=>String(x.id||x.version||"").toLowerCase()===String(v.id||v.version||"").toLowerCase())||{};
+  const mergeVersions=(a,b)=>mergeItems(a,b,x=>String(x.version||x.id||"").toLowerCase()).map(v=>{
+   const old=(a||[]).find(x=>String(x.version||x.id||"").toLowerCase()===String(v.version||v.id||"").toLowerCase())||{};
+   const fresh=(b||[]).find(x=>String(x.version||x.id||"").toLowerCase()===String(v.version||v.id||"").toLowerCase())||{};
    return {...old,...v,tutorials:mergeLessons(old.tutorials,fresh.tutorials),files:mergeFiles(old.files,fresh.files),shortcutFiles:mergeFiles(old.shortcutFiles,fresh.shortcutFiles),resources:mergeResources(old.resources,fresh.resources)};
   });
   const out=mergeItems(current,incoming,x=>String(x.id||x.name||"").toLowerCase());
