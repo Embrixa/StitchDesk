@@ -5524,7 +5524,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
       });
       panel.querySelector("[data-add-playlist]").addEventListener("click",()=>{
         const activePanel=$t(".tutorial-side-content");
-        const managerPanel=activePanel&&activePanel.isConnected?activePanel:panel;
+        const managerPanel=panel?.dataset?.managerStandalone?panel:(activePanel&&activePanel.isConnected?activePanel:panel);
         const name=managerPanel.querySelector("[data-new-playlist]")?.value.trim()||"";
         const selectedCourseId=managerPanel.querySelector("[data-manager-course]")?.value||course?.id;
         const targetCourse=softwareData.find(item=>String(item.id)===String(selectedCourseId));
