@@ -3315,6 +3315,73 @@ html:has(.tutorial-overlay:not([hidden])),body:has(.tutorial-overlay:not([hidden
  }
 }
 </style>
+
+<style id="stitchdesk-mobile-accordion-polish-v2">
+@media(max-width:760px){
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-lesson-accordion,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-playlist-accordion{
+    position:relative!important;isolation:isolate!important;display:block!important;
+    width:calc(100% - 20px)!important;margin:12px 10px 16px!important;
+    padding:1.5px!important;border:0!important;border-radius:16px!important;
+    background:linear-gradient(135deg,#b987ff,#4d2e71,#e0baff,#67439a,#b987ff)!important;
+    background-size:300% 300%!important;animation:sdAccordionBorderFlow 7s ease infinite!important;
+    box-shadow:0 0 0 1px #c89aff22,0 5px 20px #0005!important;overflow:visible!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-lesson-accordion::before,
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-playlist-accordion::before{
+    content:"";position:absolute;inset:-1px;z-index:-1;border-radius:17px;
+    background:linear-gradient(135deg,#d8b5ff,#5b3482,#a66bdb,#e4c7ff,#d8b5ff);
+    background-size:300% 300%;filter:blur(7px);opacity:.3;
+    animation:sdAccordionBorderFlow 7s ease infinite;pointer-events:none;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-accordion-toggle{
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    gap:12px!important;width:100%!important;min-height:64px!important;
+    padding:12px 15px!important;border:1px solid #3c304a!important;border-radius:14px!important;
+    background:linear-gradient(110deg,#211a2b,#17131e 58%,#211a2b)!important;
+    color:#f7edff!important;text-align:left!important;box-shadow:none!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-accordion-label{
+    display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+    justify-content:center!important;gap:3px!important;min-width:0!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-accordion-label small{
+    display:block!important;margin:0!important;font-size:9px!important;line-height:1.2!important;
+    letter-spacing:.16em!important;color:#cba5f4!important;font-weight:800!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-accordion-label b{
+    display:block!important;margin:0!important;font-size:15px!important;line-height:1.35!important;
+    letter-spacing:.01em!important;color:#fff!important;font-weight:750!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-accordion-chevron{
+    display:grid!important;place-items:center!important;flex:0 0 30px!important;
+    width:30px!important;height:30px!important;border:1px solid #76539a!important;
+    border-radius:50%!important;background:#30213f!important;color:#e6c9ff!important;
+    font-size:18px!important;transition:transform .28s ease,background .28s ease!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-accordion-toggle[aria-expanded="false"] .tutorial-mobile-accordion-chevron{
+    transform:rotate(180deg)!important;background:#422b59!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-accordion-body{
+    display:block!important;padding:12px!important;border-radius:0 0 14px 14px!important;
+    background:#121018!important;animation:sdAccordionReveal .24s ease both!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-accordion-body[hidden]{display:none!important;animation:none!important;}
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-lesson-accordion .tutorial-player-heading{margin:0 0 12px!important;}
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-lesson-accordion .tutorial-detail-tabs{margin:0 0 8px!important;}
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-playlist-accordion .tutorial-side-tabs{margin-bottom:10px!important;}
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-playlist-accordion .tutorial-items{
+    max-height:none!important;height:auto!important;overflow:visible!important;
+  }
+  html body .tutorial-overlay:not([hidden]) .tutorial-mobile-playlist-accordion .tutorial-playlist-groups{
+    max-height:none!important;overflow:visible!important;
+  }
+}
+@keyframes sdAccordionBorderFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes sdAccordionReveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){html body .tutorial-overlay:not([hidden]) .tutorial-mobile-lesson-accordion,html body .tutorial-overlay:not([hidden]) .tutorial-mobile-playlist-accordion,html body .tutorial-overlay:not([hidden]) .tutorial-mobile-lesson-accordion::before,html body .tutorial-overlay:not([hidden]) .tutorial-mobile-playlist-accordion::before{animation:none!important}}
+</style>
+
 </head>
 <body>
 <header id="appHeader" class="app-header">
