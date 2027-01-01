@@ -6,6 +6,8 @@ import android.net.Uri
 import android.os.Bundle
 import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
+import android.webkit.ValueCallback
+import android.webkit.WebChromeClient.FileChooserParams
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Toast
@@ -15,6 +17,7 @@ import java.io.ByteArrayOutputStream
 class MainActivity : Activity() {
     private lateinit var web: WebView
     private var pending: Pair<String, String>? = null
+    private var fileChooserCallback: ValueCallback<Array<Uri>>? = null
     private val site = "https://embrova.github.io/StitchDesk/"
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -49,10 +52,31 @@ class MainActivity : Activity() {
                 pending?.let { (name, data) -> sendToPage(name, data); pending = null }
             }
         }
-        web.webChromeClient = WebChromeClient()
+        web.webChromeClient = object : WebChromeClient() {
+            override fun onShowFileChooser(view: WebView?, callback: ValueCallback<Array<Uri>>?, params: FileChooserParams?): Boolean {
+                fileChooserCallback?.onReceiveValue(null)
+                fileChooserCallback = callback
+                val pick = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                    addCategory(Intent.CATEGORY_OPENABLE)
+                    type = "*/*"
+                }
+                startActivityForResult(pick, 4102)
+                return true
+            }
+        }
         setContentView(web)
         web.loadUrl(site)
         handleIncoming(intent)
+    }
+
+    @Deprecated("WebView file chooser compatibility")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 4102) {
+            val uri = if (resultCode == RESULT_OK) data?.data else null
+            fileChooserCallback?.onReceiveValue(if (uri != null) arrayOf(uri) else null)
+            fileChooserCallback = null
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
