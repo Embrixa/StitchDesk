@@ -5494,7 +5494,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
         card.append(logo,main,edit);catalogList.append(card);
       });
       courseCatalog.append(catalogHead,catalogList);
-      const catalogFirstStep=panel.querySelector(".tlm-step");if(catalogFirstStep){const addCourse=catalogFirstStep.querySelector(".tlm-add-course");if(addCourse)catalogFirstStep.insertBefore(courseCatalog,addCourse);else catalogFirstStep.append(courseCatalog);}
+      const catalogFirstStep=panel.querySelector(".tlm-step");if(catalogFirstStep){const addCourse=catalogFirstStep.querySelector(".tlm-add-course");if(addCourse&&addCourse.parentNode===catalogFirstStep)catalogFirstStep.insertBefore(courseCatalog,addCourse);else catalogFirstStep.append(courseCatalog);}
       const courseSelect=panel.querySelector("[data-manager-course]"),versionSelect=panel.querySelector("[data-manager-version]");
       if(courseSelect)courseSelect.addEventListener("change",()=>renderTutorialLibraryManager(panel,courseSelect.value,""));
       if(versionSelect)versionSelect.addEventListener("change",()=>renderTutorialLibraryManager(panel,courseSelect.value,versionSelect.value));
