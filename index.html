@@ -5467,7 +5467,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
         let sequence=0;
         try{sequence=Math.max(Number(localStorage.getItem(sequenceKey))||0,...registry.map(record=>Number(record?.bookmarkNumber)||0));}catch{}
         const item=entries[currentIndex];
-        next.push({softwareId:identity.softwareId,softwareName:software.name||software.title||"Software",version:identity.version,playlistName:String(version.playlistName||version.version||"Tutorials",index:identity.index,bookmarkNumber:sequence+1,title:titleOf(item),url:item?.url||"",thumbnail:item?.thumbnail||"",savedAt:Date.now()});
+        next.push({softwareId:identity.softwareId,softwareName:software.name||software.title||"Software",version:identity.version,playlistName:String(version.playlistName||version.version||"Tutorials"),index:identity.index,bookmarkNumber:sequence+1,title:titleOf(item),url:item?.url||"",thumbnail:item?.thumbnail||"",savedAt:Date.now()});
         try{localStorage.setItem(sequenceKey,String(sequence+1));}catch{}
       }
       try{
