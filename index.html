@@ -3628,6 +3628,23 @@ html body .tutorial-overlay.tutorial-soft-hidden{display:none!important;visibili
  }
 }
 </style>
+
+<style id="stitchdesk-mobile-accordion-equal-width-v15">
+@media(max-width:760px){
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-lesson-accordion,
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-playlist-accordion{
+   display:block!important;box-sizing:border-box!important;
+   width:calc(100% - 28px)!important;min-width:0!important;max-width:none!important;
+   margin-left:14px!important;margin-right:14px!important;
+   flex:0 0 calc(100% - 28px)!important;align-self:stretch!important;
+ }
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-lesson-accordion>.tutorial-mobile-accordion-toggle,
+ html body .tutorial-overlay:not([hidden]) .tutorial-mobile-playlist-accordion>.tutorial-mobile-accordion-toggle{
+   display:flex!important;box-sizing:border-box!important;width:100%!important;
+   min-width:0!important;margin:0!important;
+ }
+}
+</style>
 </head>
 <body>
 <header id="appHeader" class="app-header">
