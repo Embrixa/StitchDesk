@@ -4439,6 +4439,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
   function renderLibrary(){
   const q=(search.value||"").trim().toLowerCase();
   const filtered=softwareData.filter(s=>{
+    if(s.visible===false||String(s.status||"published").toLowerCase()!=="published")return false;
     const hay=[s.name,s.description,s.category,...s.versions.flatMap(v=>[
       v.version,v.platform,v.architecture,
       ...v.files.flatMap(f=>[f.name,f.type,f.format,f.size,f.notes]),
