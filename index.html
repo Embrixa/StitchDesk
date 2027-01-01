@@ -4052,7 +4052,13 @@ html body .tutorial-overlay.tutorial-soft-hidden{display:none!important;visibili
 .sd-backup-confirm-card footer{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.sd-backup-confirm-card footer button{padding:9px 14px;border-radius:10px;font-size:11px}.sd-backup-confirm-card [data-cancel]{background:var(--md-surface2,#202127);color:var(--md-text,#f2f0f7);border:1px solid var(--md-outline,#44464f)}.sd-backup-confirm-card [data-ok]{background:var(--md-primary,#d0bcff);color:var(--md-on-primary,#381e72)}
 @media(max-width:600px){.sd-backup-dropdown{position:fixed;top:calc(58px + env(safe-area-inset-top));left:10px;right:10px;width:auto;max-height:calc(100dvh - 78px - env(safe-area-inset-top));border-radius:17px;padding:10px}.sd-backup-part{padding:11px 3px}.sd-backup-head b{font-size:14px}}
 </style>
-</head>
+<style id="tlm-inline-edit-style">
+.tlm-inline-edit-modal{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:18px;background:rgba(4,3,10,.78);backdrop-filter:blur(10px)}
+.tlm-inline-edit-dialog{width:min(620px,100%);max-height:min(88dvh,850px);overflow:auto;border:1px solid #b66aff;border-radius:20px;background:linear-gradient(145deg,#21162e,#11121d);color:#f6efff;box-shadow:0 0 0 1px #7039a8,0 0 34px #a64cff55}
+.tlm-inline-edit-form{display:grid;gap:0}.tlm-inline-edit-header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #49315d}.tlm-inline-edit-header h3{margin:0;font-size:20px}.tlm-inline-edit-close{width:40px;height:40px;border:1px solid #8054a8;border-radius:10px;background:#2a1d38;color:#fff;font-size:25px;cursor:pointer}
+.tlm-inline-edit-fields{display:grid;gap:14px;padding:20px}.tlm-inline-edit-field{display:grid;gap:7px;color:#d9cbe7;font-size:13px;font-weight:700}.tlm-inline-edit-field input,.tlm-inline-edit-field textarea,.tlm-inline-edit-field select{width:100%;min-width:0;box-sizing:border-box;padding:12px 13px;border:1px solid #78539a;border-radius:10px;background:#15131f;color:#fff;font:inherit;font-weight:500}.tlm-inline-edit-field input:focus,.tlm-inline-edit-field textarea:focus,.tlm-inline-edit-field select:focus{outline:2px solid #bb78ff;outline-offset:1px}.tlm-inline-edit-footer{display:flex;justify-content:flex-end;gap:10px;padding:16px 20px;border-top:1px solid #49315d}.tlm-inline-edit-footer button{min-height:42px;padding:9px 17px;border-radius:10px;font-weight:750;cursor:pointer}.tlm-inline-edit-cancel{border:1px solid #685174;background:#211b2a;color:#eee}.tlm-inline-edit-save{border:1px solid #c27bff;background:linear-gradient(135deg,#a33ce8,#7138c4);color:white}
+@media(max-width:520px){.tlm-inline-edit-modal{padding:10px}.tlm-inline-edit-dialog{border-radius:15px}.tlm-inline-edit-header,.tlm-inline-edit-fields,.tlm-inline-edit-footer{padding:14px}.tlm-inline-edit-footer button{flex:1}}
+</style></head>
 <body>
 <header id="appHeader" class="app-header">
 <button type="button" class="menu-trigger" id="openDrawer" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -5622,22 +5628,51 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
       panel.querySelectorAll("[data-resource-down]").forEach(b=>b.addEventListener("click",()=>swap(version.resources,Number(b.dataset.resourceDown),1)));
       panel.querySelectorAll("[data-duplicate-video]").forEach(b=>b.addEventListener("click",()=>{const index=Number(b.dataset.duplicateVideo),copy=JSON.parse(JSON.stringify(version.tutorials[index]));if(!copy)return;copy.title=copy.title+" (Copy)";version.tutorials.splice(index+1,0,copy);rerender();}));
       panel.querySelectorAll("[data-duplicate-resource]").forEach(b=>b.addEventListener("click",()=>{const index=Number(b.dataset.duplicateResource),copy=JSON.parse(JSON.stringify(version.resources[index]));if(!copy)return;copy.name=copy.name+" (Copy)";version.resources.splice(index+1,0,copy);rerender();}));
+      const openManagerEditModal=(title,fields,onSave)=>{
+        panel.querySelector(".tlm-inline-edit-modal")?.remove();
+        const overlay=document.createElement("div");overlay.className="tlm-inline-edit-modal";overlay.setAttribute("role","presentation");
+        const dialog=document.createElement("section");dialog.className="tlm-inline-edit-dialog";dialog.setAttribute("role","dialog");dialog.setAttribute("aria-modal","true");dialog.setAttribute("aria-label",title);
+        const form=document.createElement("form");form.className="tlm-inline-edit-form";
+        const header=document.createElement("header");header.className="tlm-inline-edit-header";
+        const heading=document.createElement("h3");heading.textContent=title;
+        const close=document.createElement("button");close.type="button";close.className="tlm-inline-edit-close";close.textContent="×";close.setAttribute("aria-label","Close");
+        header.append(heading,close);
+        const body=document.createElement("div");body.className="tlm-inline-edit-fields";
+        fields.forEach(field=>{
+          const label=document.createElement("label");label.className="tlm-inline-edit-field";label.textContent=field.label;
+          let input;
+          if(field.type==="textarea"){input=document.createElement("textarea");input.rows=3;}
+          else if(field.type==="select"){input=document.createElement("select");field.options.forEach(option=>{const opt=document.createElement("option");opt.value=option.value;opt.textContent=option.label;input.append(opt);});}
+          else{input=document.createElement("input");input.type=field.type||"text";}
+          input.name=field.name;input.value=field.value??"";if(field.required)input.required=true;if(field.placeholder)input.placeholder=field.placeholder;
+          label.append(input);body.append(label);
+        });
+        const footer=document.createElement("footer");footer.className="tlm-inline-edit-footer";
+        const cancel=document.createElement("button");cancel.type="button";cancel.className="tlm-inline-edit-cancel";cancel.textContent="Cancel";
+        const save=document.createElement("button");save.type="submit";save.className="tlm-inline-edit-save";save.textContent="Save changes";
+        footer.append(cancel,save);form.append(header,body,footer);dialog.append(form);overlay.append(dialog);panel.append(overlay);
+        const closeModal=()=>overlay.remove();close.addEventListener("click",closeModal);cancel.addEventListener("click",closeModal);overlay.addEventListener("click",event=>{if(event.target===overlay)closeModal();});
+        form.addEventListener("submit",event=>{event.preventDefault();const values=Object.fromEntries(new FormData(form).entries());if(fields.some(field=>field.required&&!String(values[field.name]||"").trim()))return;onSave(values);closeModal();});
+        document.addEventListener("keydown",function escClose(event){if(event.key==="Escape"&&overlay.isConnected){closeModal();document.removeEventListener("keydown",escClose);}});
+        form.querySelector("input,textarea,select")?.focus();
+      };
       panel.querySelectorAll("[data-edit-resource]").forEach(b=>b.addEventListener("click",()=>{
         const index=Number(b.dataset.editResource),item=version.resources[index];if(!item)return;
-        const name=prompt("Resource name:",item.name);if(name===null)return;
-        const url=prompt("Resource URL:",item.url);if(url===null)return;
-        if(!name.trim()||!url.trim()){alert("Resource name aur URL required hain.");return;}
-        try{const parsed=new URL(url.trim());if(!["http:","https:"].includes(parsed.protocol))throw new Error();}catch{alert("Valid http/https URL enter karo.");return;}
-        item.name=name.trim();item.url=url.trim();rerender();
+        openManagerEditModal("Edit resource",[{name:"name",label:"Resource name",value:item.name,required:true},{name:"url",label:"Resource URL",value:item.url,type:"url",required:true}],values=>{
+          try{const parsed=new URL(values.url.trim());if(!["http:","https:"].includes(parsed.protocol))throw new Error();}catch{alert("Valid http/https URL enter karo.");return;}
+          item.name=values.name.trim();item.url=values.url.trim();rerender();
+        });
       }));
       const editCourse=panel.querySelector("[data-edit-course]");
       if(editCourse)editCourse.addEventListener("click",()=>{
-        const name=prompt("Course name:",course.name);if(name===null)return;if(!name.trim()){alert("Course name required hai.");return;}
-        const description=prompt("Course description:",course.description||"");if(description===null)return;
-        const thumbnail=prompt("Course cover image URL (blank to remove):",course.thumbnail||"");if(thumbnail===null)return;
-        const status=prompt("Publication status: published, draft, hidden",course.status||"published");if(status===null)return;
-        const normalizedStatus=status.trim().toLowerCase();if(!["published","draft","hidden"].includes(normalizedStatus)){alert("Status published, draft ya hidden hona chahiye.");return;}
-        course.name=name.trim();course.description=description.trim();course.thumbnail=thumbnail.trim();course.status=normalizedStatus;course.visible=normalizedStatus!=="hidden";rerender();
+        openManagerEditModal("Edit course",[
+          {name:"name",label:"Course name",value:course.name,required:true},
+          {name:"description",label:"Description",value:course.description||"",type:"textarea"},
+          {name:"thumbnail",label:"Course logo / cover image URL",value:course.thumbnail||course.icon||"",type:"url",placeholder:"https://..."},
+          {name:"status",label:"Publication status",value:course.status||"published",type:"select",options:[{value:"published",label:"Published"},{value:"draft",label:"Draft"},{value:"hidden",label:"Hidden"}]}
+        ],values=>{
+          course.name=values.name.trim();course.description=values.description.trim();course.thumbnail=values.thumbnail.trim();course.icon=values.thumbnail.trim();course.status=values.status;course.visible=values.status!=="hidden";rerender();
+        });
       });
       panel.querySelectorAll("[data-course-up]").forEach(b=>b.addEventListener("click",()=>{const index=softwareData.indexOf(course);if(index>0){[softwareData[index-1],softwareData[index]]=[softwareData[index],softwareData[index-1]];rerender();}}));
       panel.querySelectorAll("[data-course-down]").forEach(b=>b.addEventListener("click",()=>{const index=softwareData.indexOf(course);if(index>=0&&index<softwareData.length-1){[softwareData[index+1],softwareData[index]]=[softwareData[index],softwareData[index+1]];rerender();}}));
@@ -5647,12 +5682,14 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
       if(duplicatePlaylist)duplicatePlaylist.addEventListener("click",()=>{const copy=JSON.parse(JSON.stringify(version));copy.version=version.version+" (Copy)";course.versions.splice(course.versions.indexOf(version)+1,0,copy);if(commitManagerState(managerSnapshotBefore)){renderLibrary();buildUniversalTutorialIndex();renderTutorialLibraryManager(panel,course.id,copy.version);}});
       const editPlaylist=panel.querySelector("[data-edit-playlist]");
       if(editPlaylist)editPlaylist.addEventListener("click",()=>{
-        const name=prompt("Playlist name:",version.version);if(name===null)return;if(!name.trim()){alert("Playlist name required hai.");return;}
-        if(versions.some(v=>v!==version&&v.version.toLowerCase()===name.trim().toLowerCase())){alert("Ye playlist name pehle se hai.");return;}
-        const thumbnail=prompt("Playlist cover image URL (blank to remove):",version.thumbnail||"");if(thumbnail===null)return;
-        const status=prompt("Publication status: published, draft, hidden",version.status||"published");if(status===null)return;
-        const normalizedStatus=status.trim().toLowerCase();if(!["published","draft","hidden"].includes(normalizedStatus)){alert("Status published, draft ya hidden hona chahiye.");return;}
-        version.version=name.trim();version.thumbnail=thumbnail.trim();version.status=normalizedStatus;version.visible=normalizedStatus!=="hidden";rerender();
+        openManagerEditModal("Edit playlist",[
+          {name:"name",label:"Playlist name",value:version.version,required:true},
+          {name:"thumbnail",label:"Playlist cover image URL",value:version.thumbnail||"",type:"url",placeholder:"https://..."},
+          {name:"status",label:"Publication status",value:version.status||"published",type:"select",options:[{value:"published",label:"Published"},{value:"draft",label:"Draft"},{value:"hidden",label:"Hidden"}]}
+        ],values=>{
+          if(versions.some(v=>v!==version&&v.version.toLowerCase()===values.name.trim().toLowerCase())){alert("Ye playlist name pehle se hai.");return;}
+          version.version=values.name.trim();version.thumbnail=values.thumbnail.trim();version.status=values.status;version.visible=values.status!=="hidden";rerender();
+        });
       });
       const playlistUp=panel.querySelector("[data-playlist-up]"),playlistDown=panel.querySelector("[data-playlist-down]");
       if(playlistUp)playlistUp.addEventListener("click",()=>swap(course.versions,course.versions.indexOf(version),-1));
