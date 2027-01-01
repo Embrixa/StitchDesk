@@ -4581,13 +4581,6 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
       });
     });
     renderUniversalTutorials();
-    if(!universalItems.length&&!window.__universalTutorialRetry){
-      window.__universalTutorialRetry=true;
-      fetch("./data/software-library.json",{cache:"no-store"}).then(response=>{if(!response.ok)throw new Error("HTTP "+response.status);return response.json();}).then(raw=>{
-        const fresh=normalizeLibrary(raw);
-        if(fresh.some(s=>s.versions.some(v=>(v.tutorials||[]).length)))buildUniversalTutorialIndex(fresh);
-      }).catch(error=>console.warn("Universal tutorial library reload failed:",error));
-    }
   }
   function renderUniversalTutorials(){
     if(!universalResults)return;
@@ -5733,30 +5726,30 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
 }
  search.addEventListener("input",renderLibrary);
  document.querySelectorAll(".filter-chip").forEach(btn=>btn.addEventListener("click",()=>{filter=btn.dataset.filter;document.querySelectorAll(".filter-chip").forEach(x=>x.classList.toggle("active",x===btn));renderLibrary()}));
- // Public read-only library: fetch the published JSON from GitHub Pages.
- async function loadPublishedLibrary(){
+ // Start with an empty library. Published templates are loaded only after
+ // the user explicitly selects and applies one from Backup & Template System.
+ function loadPublishedLibrary(){
    try{
-     const response=await fetch("./data/software-library.json",{cache:"no-store"});
-     if(!response.ok)throw new Error("HTTP "+response.status);
-     const parsed=JSON.parse(await response.text());
-     softwareData=normalizeLibrary(parsed);
-     try{const localRaw=localStorage.getItem("stitchdesk-tutorial-library-v1");if(localRaw){const localParsed=JSON.parse(localRaw);softwareData=normalizeLibrary(Array.isArray(localParsed)?localParsed:localParsed.software);}}catch(error){console.warn("Local tutorial library could not be loaded; using published library.",error);}
-     syncTutorialVideoLibrary(softwareData);
+     const localRaw=localStorage.getItem(tutorialLibraryStorageKey);
+     if(localRaw){
+       const localParsed=JSON.parse(localRaw);
+       softwareData=normalizeLibrary(Array.isArray(localParsed)?localParsed:localParsed.software);
+       syncTutorialVideoLibrary(softwareData);
+     }else{
+       softwareData=[];
+     }
      renderLibrary();
      buildUniversalTutorialIndex();
-     if(!window.__stitchdeskRestoredTutorial){
+     if(softwareData.length&&!window.__stitchdeskRestoredTutorial){
        window.__stitchdeskRestoredTutorial=true;
        try{
          const last=JSON.parse(localStorage.getItem("stitchdesk-user-selected-course")||"null")||JSON.parse(localStorage.getItem("stitchdesk-current-course-selection")||"null")||JSON.parse(localStorage.getItem("stitchdesk-last-tutorial-session")||"null");
-         // Restore the exact last selected software and version across browser restarts.
          const rememberedId=last?.softwareId||localStorage.getItem("stitchdesk-last-tutorial-software");
          const software=softwareData.find(item=>String(item.id)===String(rememberedId));
          const version=software?.versions?.find(item=>String(item.version)===String(last?.version))
            ||software?.versions?.find(item=>!String(item.version||"").toLowerCase().includes("related")&&[...(software.tutorials||[]),...(item.tutorials||[])].length)
            ||software?.versions?.find(item=>!String(item.version||"").toLowerCase().includes("related"));
          if(software&&version){
-           // The saved user choice is authoritative. Restore it after the published
-           // library has finished loading, rather than allowing a default course to win.
            const restoreSelectedCourse=()=>{
              const current=JSON.parse(localStorage.getItem("stitchdesk-user-selected-course")||"null")||last;
              const selectedSoftware=softwareData.find(item=>String(item.id)===String(current?.softwareId||rememberedId));
@@ -5772,14 +5765,13 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
          }
        }catch(error){console.warn("Could not restore last tutorial:",error);}
      }
-   }catch(err){
-     if(!softwareData.length){
-       grid.innerHTML='<div class="library-empty"><div class="library-empty-icon">↓</div><h3>Software downloads are being prepared</h3><p>The download library is temporarily unavailable. Please try again later.</p></div>';
-       empty.classList.add("hidden");
-     }
+   }catch(error){
+     console.warn("Saved tutorial library could not be loaded:",error);
+     softwareData=[];
+     renderLibrary();
+     buildUniversalTutorialIndex();
    }
  }
-
  renderLibrary();
  loadPublishedLibrary();
  document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();if(document.body.dataset.view==="home")search.focus()}if(e.key==="Escape")close()});
