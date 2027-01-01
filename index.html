@@ -5739,31 +5739,8 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
        softwareData=[];
      }
      renderLibrary();
-     if(softwareData.length&&!window.__stitchdeskRestoredTutorial){
-       window.__stitchdeskRestoredTutorial=true;
-       try{
-         const last=JSON.parse(localStorage.getItem("stitchdesk-user-selected-course")||"null")||JSON.parse(localStorage.getItem("stitchdesk-current-course-selection")||"null")||JSON.parse(localStorage.getItem("stitchdesk-last-tutorial-session")||"null");
-         const rememberedId=last?.softwareId||localStorage.getItem("stitchdesk-last-tutorial-software");
-         const software=softwareData.find(item=>String(item.id)===String(rememberedId));
-         const version=software?.versions?.find(item=>String(item.version)===String(last?.version))
-           ||software?.versions?.find(item=>!String(item.version||"").toLowerCase().includes("related")&&[...(software.tutorials||[]),...(item.tutorials||[])].length)
-           ||software?.versions?.find(item=>!String(item.version||"").toLowerCase().includes("related"));
-         if(software&&version){
-           const restoreSelectedCourse=()=>{
-             const current=JSON.parse(localStorage.getItem("stitchdesk-user-selected-course")||"null")||last;
-             const selectedSoftware=softwareData.find(item=>String(item.id)===String(current?.softwareId||rememberedId));
-             const selectedVersion=selectedSoftware?.versions?.find(item=>String(item.version)===String(current?.version))
-               ||selectedSoftware?.versions?.find(item=>!String(item.version||"").toLowerCase().includes("related"));
-             if(!selectedSoftware||!selectedVersion)return;
-             openTutorials(selectedSoftware,selectedVersion,null,true);
-             const card=grid.querySelector('.library-software[data-software-index="'+softwareData.indexOf(selectedSoftware)+'"]');
-             if(card)card.open=true;
-           };
-           restoreSelectedCourse();
-           setTimeout(restoreSelectedCourse,700);
-         }
-       }catch(error){console.warn("Could not restore last tutorial:",error);}
-     }
+     // Keep the page on its normal Library view after refresh.
+     // A saved course selection must not auto-open the legacy tutorial overlay.
    }catch(error){
      console.warn("Saved tutorial library could not be loaded:",error);
      softwareData=[];
