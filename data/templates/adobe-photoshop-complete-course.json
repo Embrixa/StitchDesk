@@ -1,0 +1,1172 @@
+{
+  "schema": "stitchdesk-template",
+  "schemaVersion": 1,
+  "templateId": "adobe-photoshop-complete-course",
+  "name": "Adobe Photoshop · Complete Learning Course",
+  "description": "Standalone Photoshop course with 10 playlists, 46 timestamped YouTube lesson entries, chapter markers, detailed playlist notes, practice tasks and resources.",
+  "createdAt": "2027-01-02",
+  "software": [
+    {
+      "id": "adobe-photoshop",
+      "name": "Adobe Photoshop",
+      "category": "graphics",
+      "status": "published",
+      "visible": true,
+      "icon": "",
+      "thumbnail": "",
+      "logoUrl": "",
+      "description": "Structured Photoshop learning course from beginner foundations to practical image editing. Covers workspace, layers, selections, masks, color correction, compositing, Smart Objects, typography, retouching and export. Curated from public YouTube lessons with timestamped chapter links, playlist notes and practice tasks.",
+      "versions": [
+        {
+          "id": "photoshop-playlist-01",
+          "version": "01 · Getting Started & Workspace",
+          "platform": "Windows / macOS",
+          "status": "published",
+          "visible": true,
+          "courseNotes": "Understand Photoshop interface, document setup and workspace. Practice: create an RGB document, arrange Layers/Properties/Adjustments panels and save a custom workspace.",
+          "resources": [
+            {
+              "id": "adobe-learn",
+              "name": "Adobe Photoshop Learn",
+              "type": "Official learning",
+              "url": "https://www.adobe.com/learn/photoshop",
+              "description": "Official Adobe Photoshop tutorials and learning resources."
+            },
+            {
+              "id": "envato-course",
+              "name": "Photoshop for Beginners · Envato",
+              "type": "YouTube course",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs",
+              "description": "Free beginner course covering layers, color, type, masks, retouching and export."
+            },
+            {
+              "id": "nicole-course",
+              "name": "Photoshop Layers & Masks Masterclass · Nicole S. Young",
+              "type": "YouTube course",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0",
+              "description": "Chaptered long-form course with practical masking projects."
+            }
+          ],
+          "files": [],
+          "shortcutFiles": [],
+          "tutorials": [
+            {
+              "id": "ps-1-1",
+              "title": "Course introduction",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs&t=0",
+              "description": "Course roadmap and Photoshop's role in image editing.",
+              "notes": "Practice task: Course roadmap and Photoshop's role in image editing. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Course introduction",
+                  "timestamp": "0s"
+                }
+              ]
+            },
+            {
+              "id": "ps-1-2",
+              "title": "Getting started",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs&t=110",
+              "description": "Create a document and understand the start screen.",
+              "notes": "Practice task: Create a document and understand the start screen. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Getting started",
+                  "timestamp": "110s"
+                }
+              ]
+            },
+            {
+              "id": "ps-1-3",
+              "title": "Customize your workspace",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=583",
+              "description": "Arrange panels and save a custom workspace.",
+              "notes": "Practice task: Arrange panels and save a custom workspace. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Customize your workspace",
+                  "timestamp": "583s"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "photoshop-playlist-02",
+          "version": "02 · Layers & Document Structure",
+          "platform": "Windows / macOS",
+          "status": "published",
+          "visible": true,
+          "courseNotes": "Learn editable layer structure. Build a poster with separate background, subject and text layers. Rename and group layers. Avoid flattening the master PSD.",
+          "resources": [
+            {
+              "id": "adobe-learn",
+              "name": "Adobe Photoshop Learn",
+              "type": "Official learning",
+              "url": "https://www.adobe.com/learn/photoshop",
+              "description": "Official Adobe Photoshop tutorials and learning resources."
+            },
+            {
+              "id": "envato-course",
+              "name": "Photoshop for Beginners · Envato",
+              "type": "YouTube course",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs",
+              "description": "Free beginner course covering layers, color, type, masks, retouching and export."
+            },
+            {
+              "id": "nicole-course",
+              "name": "Photoshop Layers & Masks Masterclass · Nicole S. Young",
+              "type": "YouTube course",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0",
+              "description": "Chaptered long-form course with practical masking projects."
+            }
+          ],
+          "files": [],
+          "shortcutFiles": [],
+          "tutorials": [
+            {
+              "id": "ps-2-1",
+              "title": "What are Photoshop layers?",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=41",
+              "description": "Understand layers as independently editable elements.",
+              "notes": "Practice task: Understand layers as independently editable elements. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "What are Photoshop layers?",
+                  "timestamp": "41s"
+                }
+              ]
+            },
+            {
+              "id": "ps-2-2",
+              "title": "Benefits of using layers",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=190",
+              "description": "Use separate layers for flexible revisions.",
+              "notes": "Practice task: Use separate layers for flexible revisions. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Benefits of using layers",
+                  "timestamp": "190s"
+                }
+              ]
+            },
+            {
+              "id": "ps-2-3",
+              "title": "Pixel, shape and vector layers",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=1062",
+              "description": "Compare pixel, shape and text layer types.",
+              "notes": "Practice task: Compare pixel, shape and text layer types. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Pixel, shape and vector layers",
+                  "timestamp": "1062s"
+                }
+              ]
+            },
+            {
+              "id": "ps-2-4",
+              "title": "Organize and group layers",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=6785",
+              "description": "Group related layers and use meaningful names.",
+              "notes": "Practice task: Group related layers and use meaningful names. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Organize and group layers",
+                  "timestamp": "6785s"
+                }
+              ]
+            },
+            {
+              "id": "ps-2-5",
+              "title": "Rearrange, duplicate and rename layers",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=7133",
+              "description": "Manage layer order and preserve editable copies.",
+              "notes": "Practice task: Manage layer order and preserve editable copies. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Rearrange, duplicate and rename layers",
+                  "timestamp": "7133s"
+                }
+              ]
+            },
+            {
+              "id": "ps-2-6",
+              "title": "Merge layers safely",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=7966",
+              "description": "Understand merge trade-offs and preserve backups.",
+              "notes": "Practice task: Understand merge trade-offs and preserve backups. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Merge layers safely",
+                  "timestamp": "7966s"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "photoshop-playlist-03",
+          "version": "03 · Selections & Cutouts",
+          "platform": "Windows / macOS",
+          "status": "published",
+          "visible": true,
+          "courseNotes": "Practice selecting a product or portrait subject. Explore Marquee, Lasso, Quick Selection and channel refinement. Inspect edges at 100% zoom and output as a mask.",
+          "resources": [
+            {
+              "id": "adobe-learn",
+              "name": "Adobe Photoshop Learn",
+              "type": "Official learning",
+              "url": "https://www.adobe.com/learn/photoshop",
+              "description": "Official Adobe Photoshop tutorials and learning resources."
+            },
+            {
+              "id": "envato-course",
+              "name": "Photoshop for Beginners · Envato",
+              "type": "YouTube course",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs",
+              "description": "Free beginner course covering layers, color, type, masks, retouching and export."
+            },
+            {
+              "id": "nicole-course",
+              "name": "Photoshop Layers & Masks Masterclass · Nicole S. Young",
+              "type": "YouTube course",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0",
+              "description": "Chaptered long-form course with practical masking projects."
+            }
+          ],
+          "files": [],
+          "shortcutFiles": [],
+          "tutorials": [
+            {
+              "id": "ps-3-1",
+              "title": "Selections and masks overview",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=10810",
+              "description": "Choose a selection tool for the object and edge type.",
+              "notes": "Practice task: Choose a selection tool for the object and edge type. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Selections and masks overview",
+                  "timestamp": "10810s"
+                }
+              ]
+            },
+            {
+              "id": "ps-3-2",
+              "title": "Marquee and Lasso tools",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs&t=6109",
+              "description": "Create geometric and freehand selections.",
+              "notes": "Practice task: Create geometric and freehand selections. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Marquee and Lasso tools",
+                  "timestamp": "6109s"
+                }
+              ]
+            },
+            {
+              "id": "ps-3-3",
+              "title": "Selection tools and subject selection",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=12206",
+              "description": "Refine automatic selections with add/subtract modes.",
+              "notes": "Practice task: Refine automatic selections with add/subtract modes. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Selection tools and subject selection",
+                  "timestamp": "12206s"
+                }
+              ]
+            },
+            {
+              "id": "ps-3-4",
+              "title": "Color Range and automatic selections",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=7260",
+              "description": "Select similar colors and inspect the preview.",
+              "notes": "Practice task: Select similar colors and inspect the preview. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Color Range and automatic selections",
+                  "timestamp": "7260s"
+                }
+              ]
+            },
+            {
+              "id": "ps-3-5",
+              "title": "Refine hair and difficult edges",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=14419",
+              "description": "Refine fine edges and output to a layer mask.",
+              "notes": "Practice task: Refine fine edges and output to a layer mask. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Refine hair and difficult edges",
+                  "timestamp": "14419s"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "photoshop-playlist-04",
+          "version": "04 · Layer Masks & Non-Destructive Editing",
+          "platform": "Windows / macOS",
+          "status": "published",
+          "visible": true,
+          "courseNotes": "Remove a portrait background without deleting pixels. White reveals, black conceals and gray partially reveals. Apply adjustments through masks.",
+          "resources": [
+            {
+              "id": "adobe-learn",
+              "name": "Adobe Photoshop Learn",
+              "type": "Official learning",
+              "url": "https://www.adobe.com/learn/photoshop",
+              "description": "Official Adobe Photoshop tutorials and learning resources."
+            },
+            {
+              "id": "envato-course",
+              "name": "Photoshop for Beginners · Envato",
+              "type": "YouTube course",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs",
+              "description": "Free beginner course covering layers, color, type, masks, retouching and export."
+            },
+            {
+              "id": "nicole-course",
+              "name": "Photoshop Layers & Masks Masterclass · Nicole S. Young",
+              "type": "YouTube course",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0",
+              "description": "Chaptered long-form course with practical masking projects."
+            }
+          ],
+          "files": [],
+          "shortcutFiles": [],
+          "tutorials": [
+            {
+              "id": "ps-4-1",
+              "title": "How layer masks work",
+              "url": "https://www.youtube.com/watch?v=h5yW5hHjQrE&t=0",
+              "description": "Understand masks and compare them with the Eraser Tool.",
+              "notes": "Practice task: Understand masks and compare them with the Eraser Tool. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "How layer masks work",
+                  "timestamp": "0s"
+                }
+              ]
+            },
+            {
+              "id": "ps-4-2",
+              "title": "Create your first layer mask",
+              "url": "https://www.youtube.com/watch?v=h5yW5hHjQrE&t=242",
+              "description": "Add a white mask and paint black to hide.",
+              "notes": "Practice task: Add a white mask and paint black to hide. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Create your first layer mask",
+                  "timestamp": "242s"
+                }
+              ]
+            },
+            {
+              "id": "ps-4-3",
+              "title": "Edit masks with brush and gradient",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=10614",
+              "description": "Create soft transitions with brush and gradient.",
+              "notes": "Practice task: Create soft transitions with brush and gradient. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Edit masks with brush and gradient",
+                  "timestamp": "10614s"
+                }
+              ]
+            },
+            {
+              "id": "ps-4-4",
+              "title": "Mask adjustment layers",
+              "url": "https://www.youtube.com/watch?v=h5yW5hHjQrE&t=724",
+              "description": "Apply Curves or Hue/Saturation to selected areas.",
+              "notes": "Practice task: Apply Curves or Hue/Saturation to selected areas. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Mask adjustment layers",
+                  "timestamp": "724s"
+                }
+              ]
+            },
+            {
+              "id": "ps-4-5",
+              "title": "Advanced masking and group masks",
+              "url": "https://www.youtube.com/watch?v=h5yW5hHjQrE&t=348",
+              "description": "Mask groups and reuse masks across layers.",
+              "notes": "Practice task: Mask groups and reuse masks across layers. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Advanced masking and group masks",
+                  "timestamp": "348s"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "photoshop-playlist-05",
+          "version": "05 · Adjustment Layers & Color Correction",
+          "platform": "Windows / macOS",
+          "status": "published",
+          "visible": true,
+          "courseNotes": "Correct exposure, contrast and color with editable adjustments. Practice Levels, Curves, Hue/Saturation, Vibrance and Color Balance.",
+          "resources": [
+            {
+              "id": "adobe-learn",
+              "name": "Adobe Photoshop Learn",
+              "type": "Official learning",
+              "url": "https://www.adobe.com/learn/photoshop",
+              "description": "Official Adobe Photoshop tutorials and learning resources."
+            },
+            {
+              "id": "envato-course",
+              "name": "Photoshop for Beginners · Envato",
+              "type": "YouTube course",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs",
+              "description": "Free beginner course covering layers, color, type, masks, retouching and export."
+            },
+            {
+              "id": "nicole-course",
+              "name": "Photoshop Layers & Masks Masterclass · Nicole S. Young",
+              "type": "YouTube course",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0",
+              "description": "Chaptered long-form course with practical masking projects."
+            }
+          ],
+          "files": [],
+          "shortcutFiles": [],
+          "tutorials": [
+            {
+              "id": "ps-5-1",
+              "title": "Introduction to adjustment layers",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=2837",
+              "description": "Start non-destructive tonal and color correction.",
+              "notes": "Practice task: Start non-destructive tonal and color correction. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Introduction to adjustment layers",
+                  "timestamp": "2837s"
+                }
+              ]
+            },
+            {
+              "id": "ps-5-2",
+              "title": "Brightness, contrast and Levels",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs&t=1217",
+              "description": "Set black and white points while watching the histogram.",
+              "notes": "Practice task: Set black and white points while watching the histogram. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Brightness, contrast and Levels",
+                  "timestamp": "1217s"
+                }
+              ]
+            },
+            {
+              "id": "ps-5-3",
+              "title": "Curves for tonal control",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=3327",
+              "description": "Adjust shadows, midtones and highlights.",
+              "notes": "Practice task: Adjust shadows, midtones and highlights. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Curves for tonal control",
+                  "timestamp": "3327s"
+                }
+              ]
+            },
+            {
+              "id": "ps-5-4",
+              "title": "Hue, Saturation and Vibrance",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=4107",
+              "description": "Control color intensity without oversaturating skin.",
+              "notes": "Practice task: Control color intensity without oversaturating skin. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Hue, Saturation and Vibrance",
+                  "timestamp": "4107s"
+                }
+              ]
+            },
+            {
+              "id": "ps-5-5",
+              "title": "Color Balance and Black & White",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=4663",
+              "description": "Correct color casts and create monochrome edits.",
+              "notes": "Practice task: Correct color casts and create monochrome edits. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Color Balance and Black & White",
+                  "timestamp": "4663s"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "photoshop-playlist-06",
+          "version": "06 · Blend Modes & Compositing",
+          "platform": "Windows / macOS",
+          "status": "published",
+          "visible": true,
+          "courseNotes": "Build a two-image composite. Compare Multiply, Screen, Overlay and Soft Light. Match light direction and color temperature, then refine edges with masks.",
+          "resources": [
+            {
+              "id": "adobe-learn",
+              "name": "Adobe Photoshop Learn",
+              "type": "Official learning",
+              "url": "https://www.adobe.com/learn/photoshop",
+              "description": "Official Adobe Photoshop tutorials and learning resources."
+            },
+            {
+              "id": "envato-course",
+              "name": "Photoshop for Beginners · Envato",
+              "type": "YouTube course",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs",
+              "description": "Free beginner course covering layers, color, type, masks, retouching and export."
+            },
+            {
+              "id": "nicole-course",
+              "name": "Photoshop Layers & Masks Masterclass · Nicole S. Young",
+              "type": "YouTube course",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0",
+              "description": "Chaptered long-form course with practical masking projects."
+            }
+          ],
+          "files": [],
+          "shortcutFiles": [],
+          "tutorials": [
+            {
+              "id": "ps-6-1",
+              "title": "Blend modes explained",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=5531",
+              "description": "Understand common blend-mode groups.",
+              "notes": "Practice task: Understand common blend-mode groups. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Blend modes explained",
+                  "timestamp": "5531s"
+                }
+              ]
+            },
+            {
+              "id": "ps-6-2",
+              "title": "Overlay and Soft Light",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=5750",
+              "description": "Enhance contrast and texture with controlled strength.",
+              "notes": "Practice task: Enhance contrast and texture with controlled strength. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Overlay and Soft Light",
+                  "timestamp": "5750s"
+                }
+              ]
+            },
+            {
+              "id": "ps-6-3",
+              "title": "Multiply and Screen",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=6008",
+              "description": "Use darken and lighten compositing.",
+              "notes": "Practice task: Use darken and lighten compositing. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Multiply and Screen",
+                  "timestamp": "6008s"
+                }
+              ]
+            },
+            {
+              "id": "ps-6-4",
+              "title": "Color and Luminosity blend modes",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=6301",
+              "description": "Adjust color separately from brightness.",
+              "notes": "Practice task: Adjust color separately from brightness. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Color and Luminosity blend modes",
+                  "timestamp": "6301s"
+                }
+              ]
+            },
+            {
+              "id": "ps-6-5",
+              "title": "Clipping masks",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs&t=6730",
+              "description": "Limit a layer effect to the layer beneath it.",
+              "notes": "Practice task: Limit a layer effect to the layer beneath it. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Clipping masks",
+                  "timestamp": "6730s"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "photoshop-playlist-07",
+          "version": "07 · Smart Objects & Smart Filters",
+          "platform": "Windows / macOS",
+          "status": "published",
+          "visible": true,
+          "courseNotes": "Convert a layer to a Smart Object, resize it and apply editable Smart Filters. Keep original source data and avoid rasterizing unnecessarily.",
+          "resources": [
+            {
+              "id": "adobe-learn",
+              "name": "Adobe Photoshop Learn",
+              "type": "Official learning",
+              "url": "https://www.adobe.com/learn/photoshop",
+              "description": "Official Adobe Photoshop tutorials and learning resources."
+            },
+            {
+              "id": "envato-course",
+              "name": "Photoshop for Beginners · Envato",
+              "type": "YouTube course",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs",
+              "description": "Free beginner course covering layers, color, type, masks, retouching and export."
+            },
+            {
+              "id": "nicole-course",
+              "name": "Photoshop Layers & Masks Masterclass · Nicole S. Young",
+              "type": "YouTube course",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0",
+              "description": "Chaptered long-form course with practical masking projects."
+            }
+          ],
+          "files": [],
+          "shortcutFiles": [],
+          "tutorials": [
+            {
+              "id": "ps-7-1",
+              "title": "What is a Smart Object?",
+              "url": "https://www.youtube.com/watch?v=UC1fH4X51YY&t=39",
+              "description": "Understand the benefits of preserving source data.",
+              "notes": "Practice task: Understand the benefits of preserving source data. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "What is a Smart Object?",
+                  "timestamp": "39s"
+                }
+              ]
+            },
+            {
+              "id": "ps-7-2",
+              "title": "Convert layers and place Smart Objects",
+              "url": "https://www.youtube.com/watch?v=UC1fH4X51YY&t=83",
+              "description": "Convert a layer or place an image as a Smart Object.",
+              "notes": "Practice task: Convert a layer or place an image as a Smart Object. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Convert layers and place Smart Objects",
+                  "timestamp": "83s"
+                }
+              ]
+            },
+            {
+              "id": "ps-7-3",
+              "title": "Smart Objects preserve image quality",
+              "url": "https://www.youtube.com/watch?v=u99Ryu1lKwg&t=233",
+              "description": "Compare scaling on raster layers and Smart Objects.",
+              "notes": "Practice task: Compare scaling on raster layers and Smart Objects. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Smart Objects preserve image quality",
+                  "timestamp": "233s"
+                }
+              ]
+            },
+            {
+              "id": "ps-7-4",
+              "title": "Apply editable Smart Filters",
+              "url": "https://www.youtube.com/watch?v=u99Ryu1lKwg&t=407",
+              "description": "Apply a filter and reopen its settings.",
+              "notes": "Practice task: Apply a filter and reopen its settings. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Apply editable Smart Filters",
+                  "timestamp": "407s"
+                }
+              ]
+            },
+            {
+              "id": "ps-7-5",
+              "title": "Mask and stack Smart Filters",
+              "url": "https://www.youtube.com/watch?v=u99Ryu1lKwg&t=559",
+              "description": "Stack filters and control them with a filter mask.",
+              "notes": "Practice task: Stack filters and control them with a filter mask. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Mask and stack Smart Filters",
+                  "timestamp": "559s"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "photoshop-playlist-08",
+          "version": "08 · Typography, Shapes & Layer Styles",
+          "platform": "Windows / macOS",
+          "status": "published",
+          "visible": true,
+          "courseNotes": "Create a poster with clear type hierarchy. Keep text editable. Explore shape layers, type on a path, warp, stroke and drop shadow.",
+          "resources": [
+            {
+              "id": "adobe-learn",
+              "name": "Adobe Photoshop Learn",
+              "type": "Official learning",
+              "url": "https://www.adobe.com/learn/photoshop",
+              "description": "Official Adobe Photoshop tutorials and learning resources."
+            },
+            {
+              "id": "envato-course",
+              "name": "Photoshop for Beginners · Envato",
+              "type": "YouTube course",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs",
+              "description": "Free beginner course covering layers, color, type, masks, retouching and export."
+            },
+            {
+              "id": "nicole-course",
+              "name": "Photoshop Layers & Masks Masterclass · Nicole S. Young",
+              "type": "YouTube course",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0",
+              "description": "Chaptered long-form course with practical masking projects."
+            }
+          ],
+          "files": [],
+          "shortcutFiles": [],
+          "tutorials": [
+            {
+              "id": "ps-8-1",
+              "title": "Working with the Type Tool",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs&t=2262",
+              "description": "Create and format editable text layers.",
+              "notes": "Practice task: Create and format editable text layers. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Working with the Type Tool",
+                  "timestamp": "2262s"
+                }
+              ]
+            },
+            {
+              "id": "ps-8-2",
+              "title": "Warped type and text on a path",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs&t=2977",
+              "description": "Create curved text and use warp options.",
+              "notes": "Practice task: Create curved text and use warp options. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Warped type and text on a path",
+                  "timestamp": "2977s"
+                }
+              ]
+            },
+            {
+              "id": "ps-8-3",
+              "title": "Shapes and shape tools",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs&t=4271",
+              "description": "Build layouts with vector shape layers.",
+              "notes": "Practice task: Build layouts with vector shape layers. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Shapes and shape tools",
+                  "timestamp": "4271s"
+                }
+              ]
+            },
+            {
+              "id": "ps-8-4",
+              "title": "Layer styles and effects",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs&t=4037",
+              "description": "Apply editable stroke, shadow and other effects.",
+              "notes": "Practice task: Apply editable stroke, shadow and other effects. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Layer styles and effects",
+                  "timestamp": "4037s"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "photoshop-playlist-09",
+          "version": "09 · Retouching & Image Cleanup",
+          "platform": "Windows / macOS",
+          "status": "published",
+          "visible": true,
+          "courseNotes": "Clean a portrait or product photo with Healing Brush, Spot Healing, Patch and Content-Aware tools. Preserve skin texture and keep edits reversible.",
+          "resources": [
+            {
+              "id": "adobe-learn",
+              "name": "Adobe Photoshop Learn",
+              "type": "Official learning",
+              "url": "https://www.adobe.com/learn/photoshop",
+              "description": "Official Adobe Photoshop tutorials and learning resources."
+            },
+            {
+              "id": "envato-course",
+              "name": "Photoshop for Beginners · Envato",
+              "type": "YouTube course",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs",
+              "description": "Free beginner course covering layers, color, type, masks, retouching and export."
+            },
+            {
+              "id": "nicole-course",
+              "name": "Photoshop Layers & Masks Masterclass · Nicole S. Young",
+              "type": "YouTube course",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0",
+              "description": "Chaptered long-form course with practical masking projects."
+            }
+          ],
+          "files": [],
+          "shortcutFiles": [],
+          "tutorials": [
+            {
+              "id": "ps-9-1",
+              "title": "Healing Brush for photo retouching",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs&t=9478",
+              "description": "Remove blemishes while preserving texture.",
+              "notes": "Practice task: Remove blemishes while preserving texture. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Healing Brush for photo retouching",
+                  "timestamp": "9478s"
+                }
+              ]
+            },
+            {
+              "id": "ps-9-2",
+              "title": "Spot Healing and Patch Tool",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs&t=9478",
+              "description": "Compare quick cleanup methods.",
+              "notes": "Practice task: Compare quick cleanup methods. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Spot Healing and Patch Tool",
+                  "timestamp": "9478s"
+                }
+              ]
+            },
+            {
+              "id": "ps-9-3",
+              "title": "Content-Aware Scale and cleanup",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs&t=9955",
+              "description": "Resize or clean image areas while protecting the subject.",
+              "notes": "Practice task: Resize or clean image areas while protecting the subject. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Content-Aware Scale and cleanup",
+                  "timestamp": "9955s"
+                }
+              ]
+            },
+            {
+              "id": "ps-9-4",
+              "title": "Non-destructive retouching workflow",
+              "url": "https://www.youtube.com/watch?v=u99Ryu1lKwg&t=407",
+              "description": "Keep cleanup reversible with editable layers and filters.",
+              "notes": "Practice task: Keep cleanup reversible with editable layers and filters. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Non-destructive retouching workflow",
+                  "timestamp": "407s"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "photoshop-playlist-10",
+          "version": "10 · Projects, Export & Final Workflow",
+          "platform": "Windows / macOS",
+          "status": "published",
+          "visible": true,
+          "courseNotes": "Complete a poster or photo composite. Save a layered PSD master, then export JPG/PNG. Check dimensions, spelling, edges and output quality.",
+          "resources": [
+            {
+              "id": "adobe-learn",
+              "name": "Adobe Photoshop Learn",
+              "type": "Official learning",
+              "url": "https://www.adobe.com/learn/photoshop",
+              "description": "Official Adobe Photoshop tutorials and learning resources."
+            },
+            {
+              "id": "envato-course",
+              "name": "Photoshop for Beginners · Envato",
+              "type": "YouTube course",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs",
+              "description": "Free beginner course covering layers, color, type, masks, retouching and export."
+            },
+            {
+              "id": "nicole-course",
+              "name": "Photoshop Layers & Masks Masterclass · Nicole S. Young",
+              "type": "YouTube course",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0",
+              "description": "Chaptered long-form course with practical masking projects."
+            }
+          ],
+          "files": [],
+          "shortcutFiles": [],
+          "tutorials": [
+            {
+              "id": "ps-10-1",
+              "title": "Crop, canvas size and image size",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs&t=5048",
+              "description": "Understand crop and resize differences.",
+              "notes": "Practice task: Understand crop and resize differences. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Crop, canvas size and image size",
+                  "timestamp": "5048s"
+                }
+              ]
+            },
+            {
+              "id": "ps-10-2",
+              "title": "Resolution for print and web",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs&t=5528",
+              "description": "Choose suitable pixel dimensions for output.",
+              "notes": "Practice task: Choose suitable pixel dimensions for output. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Resolution for print and web",
+                  "timestamp": "5528s"
+                }
+              ]
+            },
+            {
+              "id": "ps-10-3",
+              "title": "Export images for web and sharing",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs&t=10451",
+              "description": "Save a PSD master and export JPG/PNG copies.",
+              "notes": "Practice task: Save a PSD master and export JPG/PNG copies. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Export images for web and sharing",
+                  "timestamp": "10451s"
+                }
+              ]
+            },
+            {
+              "id": "ps-10-4",
+              "title": "Hands-on composite project",
+              "url": "https://www.youtube.com/watch?v=MwFe_t5C8U0&t=15976",
+              "description": "Apply layers, masks, selections and blend modes.",
+              "notes": "Practice task: Apply layers, masks, selections and blend modes. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Hands-on composite project",
+                  "timestamp": "15976s"
+                }
+              ]
+            },
+            {
+              "id": "ps-10-5",
+              "title": "Final review and next steps",
+              "url": "https://www.youtube.com/watch?v=IyR_uYsRdPs&t=11089",
+              "description": "Review core tools and plan further practice.",
+              "notes": "Practice task: Review core tools and plan further practice. Work on a duplicate image, save the editable PSD and write down the tool/settings you used. Self-check: repeat the technique without following the video.",
+              "lessonType": "Video lesson",
+              "difficulty": "Beginner",
+              "status": "published",
+              "visible": true,
+              "chapters": [
+                {
+                  "title": "Final review and next steps",
+                  "timestamp": "11089s"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
