@@ -1,8 +1,8 @@
 # StitchDesk
-## Embroidery Software Hub & Design Inspection Workspace
+## An Embrova Product | Embroidery Software Hub & Design Inspection Workspace
 
-Website: https://embrixa.github.io/StitchDesk/
-Repository: https://github.com/Embrixa/StitchDesk
+Website: https://embrova.github.io/StitchDesk/
+Repository: https://github.com/Embrova/StitchDesk
 Platform: Browser-based web application
 Primary embroidery formats: Wilcom EMB and Tajima DST
 
@@ -10,7 +10,7 @@ Primary embroidery formats: Wilcom EMB and Tajima DST
 
 ## 1. About StitchDesk
 
-StitchDesk is a browser-based embroidery workspace for embroidery designers, digitizers and production professionals.
+StitchDesk is an Embrova product, built for embroidery designers, digitizers and production professionals. It is a browser-based embroidery workspace for embroidery designers, digitizers and production professionals.
 
 It brings embroidery file inspection, stitch analysis, machine movement visualization, thread analysis, production reporting and embroidery software resources into one interface.
 
@@ -259,8 +259,8 @@ StitchDesk/
 
 StitchDesk is hosted through GitHub Pages.
 
-Repository: https://github.com/Embrixa/StitchDesk
-Live website: https://embrixa.github.io/StitchDesk/
+Repository: https://github.com/Embrova/StitchDesk
+Live website: https://embrova.github.io/StitchDesk/
 
 The deployment workflow runs on pushes to the `main` branch and can also be started manually from the GitHub Actions tab.
 
