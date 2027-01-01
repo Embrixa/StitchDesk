@@ -6042,6 +6042,18 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
           });
           document.documentElement.classList.remove("manager-scroll-locked");
           document.body.classList.remove("manager-scroll-locked");
+          // Return scroll ownership to the page when the tutorial workspace is minimized.
+          const tutorialLayer=document.querySelector("body > .tutorial-overlay");
+          const tutorialIsHidden=!tutorialLayer||tutorialLayer.hidden||tutorialLayer.classList.contains("tutorial-soft-hidden");
+          if(tutorialIsHidden){
+            document.documentElement.classList.remove("tutorial-open");
+            document.body.classList.remove("tutorial-open");
+            document.documentElement.classList.add("tutorial-page-scroll");
+            document.documentElement.style.setProperty("overflow-y","auto","important");
+            document.body.style.setProperty("overflow-y","auto","important");
+            document.documentElement.style.setProperty("overscroll-behavior","auto","important");
+            document.body.style.setProperty("overscroll-behavior","auto","important");
+          }
           document.removeEventListener("keydown",onManagerKey);
         };
         const onManagerKey=e=>{if(e.key==="Escape")closeManager();};
