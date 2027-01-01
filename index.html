@@ -4553,19 +4553,7 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
     openTutorials(first,version);
   });
   universalWrap.querySelector("#universal-tutorial-hide").addEventListener("click",()=>{universalPanel.hidden=true;});
-  $("headerBackup").addEventListener("click",()=>{
-    let saved=null;
-    try{saved=JSON.parse(localStorage.getItem("stitchdesk-user-selected-course")||"null")||JSON.parse(localStorage.getItem("stitchdesk-current-course-selection")||"null")||JSON.parse(localStorage.getItem("stitchdesk-last-tutorial-session")||"null");}catch{}
-    const selected=softwareData.find(item=>String(item.id)===String(saved?.softwareId||localStorage.getItem("stitchdesk-last-tutorial-software")||""));
-    const course=selected||softwareData.find(item=>(item.versions||[]).some(v=>!String(v.version||"").toLowerCase().includes("related")))||softwareData[0];
-    const version=course&&(course.versions||[]).find(item=>String(item.version)===String(saved?.version))||(course&&(course.versions||[]).find(item=>!String(item.version||"").toLowerCase().includes("related"))||(course.versions||[])[0]);
-    if(!course||!version){alert("Import/export ke liye pehle tutorial course library load honi chahiye.");return;}
-    openTutorials(course,version,null,true);
-    const settingsButton=tutorialOverlay.querySelector('[data-rail="settings"]');
-    if(settingsButton)settingsButton.click();
-    const managerButton=tutorialOverlay.querySelector("[data-open-tutorial-manager]");
-    if(managerButton)managerButton.click();
-  });
+  // Backup popup has its own standalone click handler in initStitchDeskBackupRestore.
 
   let universalTab="videos";
   function buildUniversalTutorialIndex(source=softwareData){
