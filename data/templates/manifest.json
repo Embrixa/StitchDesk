@@ -15,6 +15,24 @@
       "version": "1.0.0",
       "file": "../software-library.json",
       "updatedAt": "2027-01-01"
+    },
+    {
+      "id": "wilcom-demo-course",
+      "name": "Wilcom EmbroideryStudio · Full Demo Course",
+      "purpose": "Demonstrate a complete course with 10 playlists and structured learning content.",
+      "description": "Standalone demo JSON with 10 playlists, 4 playlists containing 20 lessons each, 6 shorter playlists, chapter markers, lesson descriptions, notes, resources, downloads and shortcut files. Demo resource URLs are placeholders and should be replaced before publishing.",
+      "contents": [
+        "1 Wilcom EmbroideryStudio demo course",
+        "10 playlists",
+        "104 lesson records",
+        "4 playlists with 20 video entries each",
+        "Lesson descriptions, difficulty and chapter markers",
+        "Playlist notes and resources",
+        "Download and shortcut-file examples"
+      ],
+      "version": "1.0.0",
+      "file": "wilcom-embroiderystudio-demo.json",
+      "updatedAt": "2027-01-02"
     }
   ]
 }
