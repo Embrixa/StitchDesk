@@ -93,8 +93,8 @@ class MainActivity : Activity() {
             else -> null
         } ?: return
         val name = displayName(uri) ?: "design.emb"
-        if (!name.endsWith(".emb", true)) {
-            Toast.makeText(this, "Please select a Wilcom .EMB file", Toast.LENGTH_LONG).show()
+        if (!name.endsWith(".emb", true) && !name.endsWith(".dst", true)) {
+            Toast.makeText(this, "Please select an .EMB or .DST file", Toast.LENGTH_LONG).show()
             return
         }
         Thread {
