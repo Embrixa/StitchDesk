@@ -1,0 +1,22 @@
+{
+  "schema": "stitchdesk-template-manifest",
+  "schemaVersion": 1,
+  "templates": [
+    {
+      "id": "template-1",
+      "name": "StitchDesk Default Library",
+      "purpose": "Load the original StitchDesk embroidery software and tutorial library.",
+      "description": "This template contains the existing published StitchDesk library. Use it to restore the original courses, playlists, tutorials and software resources.",
+      "contents": [
+        "3 software courses",
+        "Wilcom EmbroideryStudio with 76 e4.2 tutorials",
+        "WingsXP versions and resources",
+        "EMCAD versions and resources",
+        "Version-specific downloads and related resources"
+      ],
+      "version": "1.0.0",
+      "file": "./template-1.json",
+      "updatedAt": "2027-01-01"
+    }
+  ]
+}
