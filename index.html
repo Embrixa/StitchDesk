@@ -4072,6 +4072,9 @@ html.manager-scroll-locked,body.manager-scroll-locked{overflow:hidden!important;
 .tutorial-inline-actions button{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 11px;border:1px solid #4b3a68;border-radius:10px;background:#21182e;color:#f5efff;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
 .tutorial-inline-actions button>span{font-size:14px;line-height:1;color:#d9b5ff}
 .tutorial-inline-actions button:active{transform:scale(.97);border-color:#bd8cff}
+@keyframes sdTutorialToolbarTap{0%{transform:scale(1);box-shadow:0 0 0 0 #c58aff00}45%{transform:scale(.94);box-shadow:0 0 0 4px #c58aff35}100%{transform:scale(1);box-shadow:0 0 0 0 #c58aff00}}
+.tutorial-inline-actions button.is-tapped{animation:sdTutorialToolbarTap .24s ease-out}
+.tutorial-inline-actions button:disabled{opacity:.42;filter:saturate(.45);cursor:not-allowed;transform:none!important;animation:none!important}
 @media(max-width:760px){
  .tutorial-inline-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 14px;padding:8px;border-color:#49345f;box-shadow:0 0 0 1px #a76bdf18,0 5px 18px #0005}
  .tutorial-inline-actions button{min-width:0;min-height:54px;flex-direction:column;gap:4px;padding:7px 3px;border-radius:10px;font-size:10px;line-height:1.15;white-space:normal;background:linear-gradient(145deg,#241a31,#17131f)}
@@ -4627,13 +4630,44 @@ function parseDuration(value){const parts=String(value||"").split(":").map(Numbe
   tutorialOverlay.className="tutorial-overlay";
   tutorialOverlay.hidden=true;
   tutorialOverlay.innerHTML='<div class="tutorial-shell" role="dialog" aria-modal="true" aria-label="Software tutorials"><header class="tutorial-top"><div class="tutorial-brand"><span class="tutorial-brand-icon">W</span><div><h2 class="tutorial-heading"></h2><p class="tutorial-subheading"></p></div></div><div class="tutorial-progress"><div><b>Course Progress</b><span class="tutorial-progress-label">0 / 0 (0%)</span></div><div class="tutorial-progress-track"><i></i></div></div><div class="tutorial-actions"><button type="button" class="tutorial-action tutorial-save">☆ Save</button><button type="button" class="tutorial-action tutorial-share">↗ Share</button><button type="button" class="tutorial-action tutorial-youtube">▶ View in YouTube</button><button type="button" class="tutorial-action tutorial-downloader">⇩ Download Video</button><button type="button" class="tutorial-action tutorial-pip">▣ Pop-out PiP</button><button type="button" class="tutorial-close">Close ✕</button></div></header><div class="tutorial-layout"><nav class="tutorial-app-rail" aria-label="StitchDesk navigation"><div class="tutorial-rail-brand">W</div><button type="button" class="tutorial-rail-item" data-rail="home" title="Home"><span data-icon="home"></span><small>Home</small></button><button type="button" class="tutorial-rail-item active" data-rail="tutorials" title="Tutorials"><span data-icon="book-open"></span><small>Tutorials</small></button><button type="button" class="tutorial-rail-item" data-rail="courses" title="Courses"><span data-icon="layers"></span><small>Courses</small></button><button type="button" class="tutorial-rail-item" data-rail="downloads" title="Downloads"><span data-icon="download"></span><small>Downloads</small></button><button type="button" class="tutorial-rail-item" data-rail="bookmarks" title="Bookmarks"><span data-icon="bookmark"></span><small>Bookmarks</small></button><button type="button" class="tutorial-rail-item" data-rail="history" title="History"><span data-icon="clock"></span><small>History</small></button><button type="button" class="tutorial-rail-item" data-rail="progress" title="Progress"><span data-icon="chart"></span><small>Progress</small></button><button type="button" class="tutorial-rail-item" data-rail="settings" title="Settings"><span data-icon="settings"></span><small>Settings</small></button><span class="tutorial-rail-spacer"></span><button type="button" class="tutorial-rail-avatar" data-rail="profile" title="Software profile">S</button></nav><aside class="tutorial-playlist"><nav class="tutorial-side-tabs"><button class="active" data-side-tab="playlist">☷ Playlist</button><button data-side-tab="videos">▤ Videos</button><button data-side-tab="notes" title="Notes for this software course">▧ Course Notes</button><button data-side-tab="resources">♧ Resources</button></nav><div class="tutorial-playlist-groups" aria-label="Available playlists"></div><div class="tutorial-search-row"><input class="tutorial-search" type="search" placeholder="Search tutorials..." aria-label="Search tutorials"><button type="button" class="tutorial-filter" title="Filter lessons">☷</button><button type="button" class="tutorial-sort" title="Sort lessons">↕</button></div><div class="tutorial-course-summary"><b class="tutorial-course-name"></b><span class="tutorial-course-meta"></span></div><div class="tutorial-filter-panel" hidden><button type="button" class="active" data-filter="all">All</button><button type="button" data-filter="pending">Pending</button><button type="button" data-filter="completed">Completed</button></div><div class="tutorial-items"></div><section class="tutorial-course-overview"><div class="tutorial-overview-heading"><span>▥ &nbsp;Course Overview</span><button type="button" class="tutorial-view-details">View Details ↗</button></div><div class="tutorial-overview-grid"><div class="tutorial-stat"><span class="tutorial-stat-icon">▶</span><b class="tutorial-stat-total">0</b><small>Total Lessons</small></div><div class="tutorial-stat is-good"><span class="tutorial-stat-icon">✓</span><b class="tutorial-stat-completed">0</b><small>Completed</small></div><div class="tutorial-stat is-info"><span class="tutorial-stat-icon">◷</span><b class="tutorial-stat-duration">0:00</b><small>Total Duration</small></div><div class="tutorial-stat is-primary"><span class="tutorial-stat-icon">◉</span><b class="tutorial-stat-progress">0%</b><small>Progress</small></div></div></section><div class="tutorial-side-content" hidden></div></aside><section class="tutorial-player"><div class="tutorial-player-heading"><span class="tutorial-number">01</span><h3 class="tutorial-current-title">Select a video</h3><div class="tutorial-next-prev"><button type="button" class="tutorial-prev" aria-label="Previous video">‹</button><button type="button" class="tutorial-next" aria-label="Next video">›</button></div></div><div class="tutorial-video"><div class="tutorial-placeholder"><div><strong>Video player</strong>Select a lesson from the playlist.</div></div></div><nav class="tutorial-inline-actions" aria-label="Lesson actions"><button type="button" data-mobile-action="tutorial-save"><span aria-hidden="true">☆</span><b>Save</b></button><button type="button" data-mobile-action="tutorial-share"><span aria-hidden="true">↗</span><b>Share</b></button><button type="button" data-mobile-action="tutorial-youtube"><span aria-hidden="true">▶</span><b>YouTube</b></button><button type="button" data-mobile-action="tutorial-downloader"><span aria-hidden="true">⇩</span><b>Download</b></button><button type="button" data-mobile-action="tutorial-pip"><span aria-hidden="true">▣</span><b>Pop-out PiP</b></button><button type="button" data-mobile-action="tutorial-close"><span aria-hidden="true">✕</span><b>Close</b></button></nav><nav class="tutorial-detail-tabs"><button class="active" data-detail-tab="about">ⓘ About</button><button data-detail-tab="chapters">☷ Chapters <span class="tutorial-tab-count tutorial-chapter-count">(0)</span></button><button data-detail-tab="notes" title="Personal notes for the selected video">▤ Video Notes <span class="tutorial-tab-count tutorial-notes-count">(0)</span></button><button data-detail-tab="downloads">⇩ Downloads <span class="tutorial-tab-count tutorial-download-count">(0)</span></button><button data-detail-tab="qa">▢ Q&amp;A <span class="tutorial-tab-count tutorial-qa-count">(0)</span></button><button data-detail-tab="bookmarks">♧ Bookmarks <span class="tutorial-tab-count tutorial-bookmark-count">(0)</span></button></nav><div class="tutorial-detail-panel"></div><div class="tutorial-meta-row"><span>▶ <b class="tutorial-duration">Duration: --</b></span><span>▥ <b>Software: <i class="tutorial-version-label"></i></b></span><span>✓ <b class="tutorial-level">Video lesson</b></span><span class="tutorial-difficulty-chip">▥ <b class="tutorial-difficulty">Beginner</b></span><button type="button" class="tutorial-complete">✓ Mark as Completed</button></div></section></div></div>';
+  const syncTutorialMobileActions=()=>{
+    const map={
+      "tutorial-save":".tutorial-save",
+      "tutorial-share":".tutorial-share",
+      "tutorial-youtube":".tutorial-youtube",
+      "tutorial-downloader":".tutorial-downloader",
+      "tutorial-pip":".tutorial-pip",
+      "tutorial-close":".tutorial-close"
+    };
+    tutorialOverlay.querySelectorAll("[data-mobile-action]").forEach(button=>{
+      const original=tutorialOverlay.querySelector(".tutorial-actions "+map[button.dataset.mobileAction]);
+      if(!original)return;
+      button.disabled=!!original.disabled;
+      button.setAttribute("aria-disabled",String(!!original.disabled));
+      if(button.dataset.mobileAction==="tutorial-save"){
+        const saved=original.getAttribute("aria-pressed")==="true"||/saved/i.test(original.textContent);
+        button.querySelector("b").textContent=saved?"Saved":"Save";
+        button.querySelector("span").textContent=saved?"★":"☆";
+        button.setAttribute("aria-pressed",String(saved));
+      }else if(button.dataset.mobileAction==="tutorial-share"&&/copied/i.test(original.textContent)){
+        button.querySelector("b").textContent="Copied";
+      }
+    });
+  };
   tutorialOverlay.querySelectorAll("[data-mobile-action]").forEach(button=>{
     button.addEventListener("click",()=>{
-      const action=button.dataset.mobileAction;
-      const original=tutorialOverlay.querySelector(".tutorial-actions ."+action);
-      if(original)original.click();
+      const original=tutorialOverlay.querySelector(".tutorial-actions ."+button.dataset.mobileAction);
+      if(!original||original.disabled)return;
+      button.classList.remove("is-tapped");
+      void button.offsetWidth;
+      button.classList.add("is-tapped");
+      window.setTimeout(()=>button.classList.remove("is-tapped"),240);
+      original.click();
+      syncTutorialMobileActions();
+      window.setTimeout(syncTutorialMobileActions,80);
     });
   });
+  syncTutorialMobileActions();
   document.body.appendChild(tutorialOverlay);
 
   // Universal tutorial launcher: keep exactly one dock even if the initializer runs again.
