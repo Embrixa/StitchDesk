@@ -10426,7 +10426,7 @@ dialog.tlm-manager-overlay>.tlm-manager-window{width:100%!important;height:100%!
 .sd-share-file{display:flex;align-items:center;gap:11px;min-width:0;padding:11px 12px;border:1px solid #382c49;border-radius:12px;background:#17131f}
 .sd-share-file-meta{display:grid;gap:3px;min-width:0;flex:1}.sd-share-file-meta b{font-size:12px;overflow-wrap:anywhere}.sd-share-file-meta small{font-size:11px;color:#a79db6}
 .sd-share-file button{padding:7px 10px!important;background:#292033!important;color:#e6d9f8!important;border:1px solid #514064!important;font-size:11px!important}
-.sd-share-options{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.sd-share-options{display:grid;grid-template-columns:1fr 1fr;gap:11px}.sd-share-options[hidden],.sd-share-hint[hidden]{display:none!important}
 .sd-share-field{display:grid;gap:6px;min-width:0;color:#c9bfd5;font-size:11px;font-weight:700}
 .sd-share-field input,.sd-share-field select,.sd-share-link{width:100%;min-width:0;display:block;padding:11px 12px;border:1px solid #443451;border-radius:10px;background:#0e0c14;color:#f7f1ff;font:inherit;font-size:13px}
 .sd-share-field input::placeholder{color:#766c81}
@@ -10453,11 +10453,11 @@ dialog.tlm-manager-overlay>.tlm-manager-window{width:100%!important;height:100%!
 <div class="sd-pasted-link-actions"><button type="button" id="sdPreviewPastedLink">Preview link</button><button type="button" id="sdDownloadPastedLink">Open download page</button></div><p class="sd-shared-links-note">On another device, paste the storage.to link here. Preview opens the shared page inside StitchDesk. Open download page takes you to storage.to, where you can download the file.</p><div class="sd-shared-links-list" id="sdSharedLinksList"><p class="sd-shared-links-empty">No saved links yet.</p></div><p class="sd-shared-links-note">Saved links stay in this browser. They are not synced to other devices.</p></div>
    <div class="sd-share-drop" id="sdShareDrop"><span class="sd-share-file-icon">EMB</span><strong>Choose a design file</strong><small>EMB, DST or any other file. Up to 25 GB per file.</small><button type="button" class="sd-share-primary" id="sdChooseFile" style="width:auto">Browse files</button><input type="file" id="sdShareFileInput" hidden></div>
    <div class="sd-share-file" id="sdSelectedFile" hidden><span class="sd-share-file-icon">FILE</span><span class="sd-share-file-meta"><b id="sdSelectedName">No file selected</b><small id="sdSelectedSize"></small></span><button type="button" id="sdChangeFile">Change</button></div>
-   <div class="sd-share-options">
+   <div class="sd-share-options" id="sdShareOptions">
     <label class="sd-share-field">Link expiry<select id="sdShareExpiry"><option value="3">3 days · Default</option><option value="7">7 days</option></select></label>
     <label class="sd-share-field">Password protection<input id="sdSharePassword" type="password" minlength="4" maxlength="100" placeholder="Optional, 4–100 characters" autocomplete="new-password"></label>
    </div>
-   <p class="sd-share-hint">Anonymous uploads expire after 3 days by default. Files of 5 GB or more are limited to 3 days. Password protection is applied after upload.</p>
+   <p class="sd-share-hint" id="sdShareHint">Anonymous uploads expire after 3 days by default. Files of 5 GB or more are limited to 3 days. Password protection is applied after upload.</p>
    <div class="sd-share-progress" id="sdShareProgress"><div class="sd-share-progress-top"><span id="sdShareProgressLabel">Preparing upload…</span><b id="sdShareProgressPct">0%</b></div><div class="sd-share-progress-track"><div class="sd-share-progress-fill" id="sdShareProgressFill"></div></div></div>
    <div class="sd-share-status" id="sdShareStatus" role="status" aria-live="polite"></div>
    <button type="button" class="sd-share-primary" id="sdStartUpload" disabled>Upload to storage.to</button>
@@ -10501,7 +10501,7 @@ dialog.tlm-manager-overlay>.tlm-manager-window{width:100%!important;height:100%!
   const shared=tab==="shared";
   $id("sdUploadTab").classList.toggle("active",!shared);$id("sdMyUploadsTab").classList.toggle("active",shared);
   $id("sdUploadTab").setAttribute("aria-selected",String(!shared));$id("sdMyUploadsTab").setAttribute("aria-selected",String(shared));
-  ["sdShareOptions","sdShareProgress","sdShareStatus","sdStartUpload","sdShareResult"].forEach(id=>{const el=$id(id);if(el)el.hidden=shared});
+  ["sdShareOptions","sdShareHint","sdShareProgress","sdShareStatus","sdStartUpload","sdShareResult"].forEach(id=>{const el=$id(id);if(el)el.hidden=shared});
   $id("sdShareDrop").hidden=shared||!!selectedFile;
   $id("sdSelectedFile").hidden=shared||!selectedFile;
   $id("sdSharedLinksPanel").hidden=!shared;
