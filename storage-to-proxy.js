@@ -7,12 +7,12 @@
 const ALLOWED_ORIGIN = "https://embrova.github.io";
 const UPSTREAM = "https://storage.to";
 const ALLOWED_PATHS = new Set([
-  "/api/upload/init",
-  "/api/upload/parts",
-  "/api/upload/complete-multipart",
-  "/api/upload/confirm"
+  "/upload/init",
+  "/upload/parts",
+  "/upload/complete-multipart",
+  "/upload/confirm"
 ]);
-const FILE_ACTION = /^\/api\/file\/[A-Za-z0-9_-]+\/(expiry|password)$/;
+const FILE_ACTION = /^\/file\/[A-Za-z0-9_-]+\/(expiry|password)$/;
 
 function cors(origin) {
   return {
