@@ -63,7 +63,8 @@ export default {
     }
 
     try {
-      const upstream = await fetch(UPSTREAM + path + url.search, {
+      const upstreamPath = path.startsWith("/upload/") || path.startsWith("/file/") ? "/api" + path : path;
+      const upstream = await fetch(UPSTREAM + upstreamPath + url.search, {
         method: "POST",
         headers,
         body: await request.arrayBuffer(),
