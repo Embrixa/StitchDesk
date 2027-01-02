@@ -4236,6 +4236,7 @@ html.manager-scroll-locked,body.manager-scroll-locked{overflow:hidden!important;
 <button type="button" class="tool" id="zoomIn" aria-label="Zoom in">+</button>
 <button type="button" class="tool" id="rotate" aria-label="Rotate preview">↻ Rotate</button>
 <button type="button" class="tool secondary" id="fitPreview">Fit</button>
+<button type="button" class="tool sd-share-launch" id="sdShareOpen" aria-haspopup="dialog" aria-controls="sdShareModal">↗ Upload &amp; Share</button>
 </div>
 <div class="note" id="previewNote" aria-hidden="true"></div>
 </section>
@@ -10375,4 +10376,132 @@ dialog.tlm-manager-overlay>.tlm-manager-window{width:100%!important;height:100%!
 
 </style>
 
+
+<style id="stitchdesk-storage-share-styles">
+.sd-share-launch{background:linear-gradient(135deg,#8b5cf6,#6d45d7)!important;color:#fff!important;border:1px solid #b99aff!important;box-shadow:0 5px 18px #7545d733}
+.sd-share-backdrop{position:fixed;inset:0;z-index:2147482000;display:none;align-items:center;justify-content:center;padding:18px;background:#05030bd9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.sd-share-backdrop.is-open{display:flex}
+.sd-share-dialog{width:min(620px,100%);max-height:min(90dvh,820px);overflow:auto;background:linear-gradient(155deg,#191525,#100f18 60%);border:1px solid #60458b;border-radius:20px;box-shadow:0 24px 90px #000b,0 0 35px #8b5cf633;color:#f5efff}
+.sd-share-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:20px 22px 15px;border-bottom:1px solid #30263e}
+.sd-share-eyebrow{font-size:10px;font-weight:850;letter-spacing:.16em;color:#b994ff}.sd-share-head h2{margin:5px 0 3px;font-size:21px;letter-spacing:0;color:#fff}.sd-share-head p{margin:0;color:#a9a0b8;font-size:12px}
+.sd-share-close{width:36px;height:36px;flex:0 0 36px;border:1px solid #49365f;border-radius:10px;background:#241c30;color:#eee;font-size:22px;cursor:pointer}
+.sd-share-body{padding:18px 22px 22px;display:grid;gap:14px}
+.sd-share-tabs{display:flex;gap:7px;padding:4px;background:#0e0c14;border:1px solid #30263e;border-radius:12px}
+.sd-share-tab{flex:1;padding:10px;border:1px solid transparent;border-radius:9px;background:transparent;color:#aaa0b8;font-weight:750;cursor:pointer}
+.sd-share-tab.active{background:#342348;border-color:#7953a5;color:#fff}
+.sd-share-drop{display:grid;justify-items:center;gap:8px;padding:24px 15px;border:1.5px dashed #70549a;border-radius:15px;background:#171221;text-align:center}
+.sd-share-drop strong{font-size:14px}.sd-share-drop small{color:#a79db6;font-size:11px}
+.sd-share-file-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#342348;color:#d8c0ff;font-size:19px;font-weight:900}
+.sd-share-file{display:flex;align-items:center;gap:11px;min-width:0;padding:11px 12px;border:1px solid #382c49;border-radius:12px;background:#17131f}
+.sd-share-file-meta{display:grid;gap:3px;min-width:0;flex:1}.sd-share-file-meta b{font-size:12px;overflow-wrap:anywhere}.sd-share-file-meta small{font-size:11px;color:#a79db6}
+.sd-share-file button{padding:7px 10px!important;background:#292033!important;color:#e6d9f8!important;border:1px solid #514064!important;font-size:11px!important}
+.sd-share-options{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.sd-share-field{display:grid;gap:6px;min-width:0;color:#c9bfd5;font-size:11px;font-weight:700}
+.sd-share-field input,.sd-share-field select,.sd-share-link{width:100%;min-width:0;display:block;padding:11px 12px;border:1px solid #443451;border-radius:10px;background:#0e0c14;color:#f7f1ff;font:inherit;font-size:13px}
+.sd-share-field input::placeholder{color:#766c81}
+.sd-share-hint{margin:0;color:#94899f;font-size:10px;line-height:1.5}
+.sd-share-primary{width:100%;padding:13px 16px!important;border:1px solid #c6a5ff!important;border-radius:11px!important;background:linear-gradient(135deg,#985ef0,#7146d4)!important;color:white!important;font-weight:850!important;box-shadow:0 7px 20px #7442c544}
+.sd-share-primary:disabled{opacity:.55;cursor:not-allowed}
+.sd-share-progress{display:none;gap:8px}.sd-share-progress.visible{display:grid}
+.sd-share-progress-top{display:flex;justify-content:space-between;gap:10px;color:#cfc4dc;font-size:11px}
+.sd-share-progress-track{height:8px;overflow:hidden;border-radius:20px;background:#292232}.sd-share-progress-fill{width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#9c6af4,#d2b5ff);transition:width .15s}
+.sd-share-status{min-height:16px;color:#b9acc9;font-size:11px;line-height:1.45}.sd-share-status.error{color:#ff9cae}.sd-share-status.success{color:#9ce8c5}
+.sd-share-result{display:none;gap:10px;padding:14px;border:1px solid #426c58;border-radius:13px;background:#102019}.sd-share-result.visible{display:grid}.sd-share-result strong{color:#aaf0c9;font-size:14px}.sd-share-result p{margin:0;color:#a8bcae;font-size:11px}
+.sd-share-link-row{display:flex;gap:7px}.sd-share-link-row input{flex:1;min-width:0;padding:10px;border:1px solid #365542;border-radius:9px;background:#09150f;color:#e6fff0;font-size:12px}
+.sd-share-link-row button,.sd-share-actions a{padding:9px 12px!important;border:1px solid #4b765d!important;border-radius:9px!important;background:#1a3526!important;color:#d8ffe5!important;font-size:11px!important;text-decoration:none}
+.sd-share-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:520px){.sd-share-backdrop{padding:8px;align-items:flex-end}.sd-share-dialog{max-height:94dvh;border-radius:18px 18px 12px 12px}.sd-share-head{padding:17px 16px 13px}.sd-share-body{padding:14px 16px 18px}.sd-share-options{grid-template-columns:1fr}.sd-share-drop{padding:19px 12px}.sd-share-link-row{flex-wrap:wrap}.sd-share-link-row input{flex-basis:100%}.sd-share-link-row button{flex:1}}
+</style>
+<div class="sd-share-backdrop" id="sdShareModal" aria-hidden="true">
+ <section class="sd-share-dialog" role="dialog" aria-modal="true" aria-labelledby="sdShareTitle">
+  <header class="sd-share-head"><div><div class="sd-share-eyebrow">STITCHDESK · SECURE FILE SHARING</div><h2 id="sdShareTitle">Upload &amp; Share</h2><p>Send your embroidery file through storage.to.</p></div><button type="button" class="sd-share-close" id="sdShareClose" aria-label="Close">×</button></header>
+  <div class="sd-share-body">
+   <div class="sd-share-tabs"><button type="button" class="sd-share-tab active" id="sdUploadTab">Upload File</button><button type="button" class="sd-share-tab" id="sdMyUploadsTab" disabled title="Upload history is not available in anonymous mode">My Uploads</button></div>
+   <div class="sd-share-drop" id="sdShareDrop"><span class="sd-share-file-icon">EMB</span><strong>Choose a design file</strong><small>EMB, DST or any other file. Up to 25 GB per file.</small><button type="button" class="sd-share-primary" id="sdChooseFile" style="width:auto">Browse files</button><input type="file" id="sdShareFileInput" hidden></div>
+   <div class="sd-share-file" id="sdSelectedFile" hidden><span class="sd-share-file-icon">FILE</span><span class="sd-share-file-meta"><b id="sdSelectedName">No file selected</b><small id="sdSelectedSize"></small></span><button type="button" id="sdChangeFile">Change</button></div>
+   <div class="sd-share-options">
+    <label class="sd-share-field">Link expiry<select id="sdShareExpiry"><option value="3">3 days · Default</option><option value="7">7 days</option></select></label>
+    <label class="sd-share-field">Password protection<input id="sdSharePassword" type="password" minlength="4" maxlength="100" placeholder="Optional, 4–100 characters" autocomplete="new-password"></label>
+   </div>
+   <p class="sd-share-hint">Anonymous uploads expire after 3 days by default. Files of 5 GB or more are limited to 3 days. Password protection is applied after upload.</p>
+   <div class="sd-share-progress" id="sdShareProgress"><div class="sd-share-progress-top"><span id="sdShareProgressLabel">Preparing upload…</span><b id="sdShareProgressPct">0%</b></div><div class="sd-share-progress-track"><div class="sd-share-progress-fill" id="sdShareProgressFill"></div></div></div>
+   <div class="sd-share-status" id="sdShareStatus" role="status" aria-live="polite"></div>
+   <button type="button" class="sd-share-primary" id="sdStartUpload" disabled>Upload to storage.to</button>
+   <div class="sd-share-result" id="sdShareResult"><strong>✓ Upload complete</strong><p>Your share link is ready.</p><div class="sd-share-link-row"><input id="sdShareLink" readonly aria-label="Share link"><button type="button" id="sdCopyShareLink">Copy link</button></div><div class="sd-share-actions"><a id="sdOpenShareLink" href="#" target="_blank" rel="noopener">Open link ↗</a></div></div>
+  </div>
+ </section>
+</div>
+<script id="stitchdesk-storage-share-script">
+(()=>{
+ const $id=id=>document.getElementById(id);
+ const modal=$id("sdShareModal"),choose=$id("sdChooseFile"),picker=$id("sdShareFileInput"),start=$id("sdStartUpload");
+ if(!modal||!start)return;
+ let selectedFile=null,busy=false;
+ const API="https://storage.to/api";
+ const fmt=n=>{if(!Number.isFinite(n))return "";const u=["B","KB","MB","GB","TB"];let i=0;while(n>=1024&&i<u.length-1){n/=1024;i++}return n.toFixed(i?2:0)+" "+u[i]};
+ const setStatus=(message,type="")=>{const el=$id("sdShareStatus");el.textContent=message;el.className="sd-share-status"+(type?" "+type:"")};
+ const visitor=()=>{let t=localStorage.getItem("stitchdesk-storage-to-visitor-v1");if(!t){t=(crypto.randomUUID?crypto.randomUUID():("sd-"+Date.now()+"-"+Math.random().toString(36).slice(2)));localStorage.setItem("stitchdesk-storage-to-visitor-v1",t)}return t};
+ const headers=()=>({"Content-Type":"application/json","X-Visitor-Token":visitor()});
+ const api=async(path,body,owner)=>{const h=headers();if(owner)h["X-Owner-Token"]=owner;const r=await fetch(API+path,{method:"POST",headers:h,body:JSON.stringify(body)});let data={};try{data=await r.json()}catch{}if(!r.ok||data.success===false)throw new Error(data.error||("storage.to request failed ("+r.status+")"));return data};
+ const xhrPut=(url,blob,onProgress,extraHeaders={})=>new Promise((resolve,reject)=>{const x=new XMLHttpRequest();x.open("PUT",url,true);Object.entries(extraHeaders||{}).forEach(([k,v])=>{if(k.toLowerCase()!=="host"&&Array.isArray(v)===false){try{x.setRequestHeader(k,v)}catch{}}});x.upload.onprogress=e=>{if(e.lengthComputable)onProgress(e.loaded,e.total)};x.onload=()=>{if(x.status>=200&&x.status<300){const etag=x.getResponseHeader("ETag")||x.getResponseHeader("etag");resolve({etag,status:x.status})}else reject(new Error("Storage upload failed ("+x.status+")."))};x.onerror=()=>reject(new Error("Network error while uploading. Check your connection and retry."));x.onabort=()=>reject(new Error("Upload cancelled."));x.send(blob)});
+ const progress=(pct,label)=>{$id("sdShareProgress").classList.add("visible");$id("sdShareProgressFill").style.width=Math.max(0,Math.min(100,pct))+"%";$id("sdShareProgressPct").textContent=Math.round(pct)+"%";$id("sdShareProgressLabel").textContent=label||"Uploading…"};
+ const chooseFile=file=>{if(!file)return;selectedFile=file;$id("sdSelectedName").textContent=file.name;$id("sdSelectedSize").textContent=fmt(file.size);$id("sdSelectedFile").hidden=false;$id("sdShareDrop").style.display="none";start.disabled=busy;setStatus("")};
+ const resetFile=()=>{selectedFile=null;picker.value="";$id("sdSelectedFile").hidden=true;$id("sdShareDrop").style.display="grid";start.disabled=true};
+ const open=()=>{modal.classList.add("is-open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";const current=window.__stitchDeskEmbFile;if(current)chooseFile(current);else if(!selectedFile)resetFile()};
+ const close=()=>{if(busy)return;modal.classList.remove("is-open");modal.setAttribute("aria-hidden","true");document.body.style.overflow=""};
+ $id("sdShareOpen").addEventListener("click",open);$id("sdShareClose").addEventListener("click",close);
+ modal.addEventListener("click",e=>{if(e.target===modal)close()});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&modal.classList.contains("is-open"))close()});
+ choose.addEventListener("click",()=>picker.click());$id("sdChangeFile").addEventListener("click",()=>picker.click());picker.addEventListener("change",()=>chooseFile(picker.files&&picker.files[0]));
+ const drop=$id("sdShareDrop");drop.addEventListener("dragover",e=>{e.preventDefault();drop.style.borderColor="#c5a3ff"});drop.addEventListener("dragleave",()=>drop.style.borderColor="");drop.addEventListener("drop",e=>{e.preventDefault();drop.style.borderColor="";chooseFile(e.dataTransfer.files&&e.dataTransfer.files[0])});
+ document.addEventListener("change",e=>{if(e.target&&e.target.id==="file"&&e.target.files&&e.target.files[0])window.__stitchDeskEmbFile=e.target.files[0]},true);
+ const mainDrop=document.getElementById("drop");if(mainDrop)mainDrop.addEventListener("drop",e=>{const f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)window.__stitchDeskEmbFile=f},true);
+ const setBusy=value=>{busy=value;start.disabled=value||!selectedFile;choose.disabled=value;$id("sdChangeFile").disabled=value;$id("sdShareExpiry").disabled=value;$id("sdSharePassword").disabled=value};
+ const upload=async()=>{
+  if(!selectedFile||busy)return;
+  if(selectedFile.size<1){setStatus("This file is empty. Select another file.","error");return}
+  if(selectedFile.size>25*1024**3){setStatus("This file exceeds the 25 GB anonymous upload limit.","error");return}
+  const password=$id("sdSharePassword").value;
+  if(password&&(password.length<4||password.length>100)){setStatus("Password must contain 4–100 characters.","error");return}
+  setBusy(true);$id("sdShareResult").classList.remove("visible");$id("sdShareProgress").classList.add("visible");progress(0,"Preparing upload…");
+  try{
+   const file=selectedFile,type=file.type||"application/octet-stream";
+   const init=await api("/upload/init",{filename:file.name,content_type:type,size:file.size});
+   let r2key=init.r2_key,initOwner=init.owner_token||null;
+   if(init.type==="single"){
+    progress(1,"Uploading file…");
+    await xhrPut(init.upload_url,file,(loaded,total)=>progress(loaded/total*96,"Uploading file…"),init.headers||{});
+   }else if(init.type==="multipart"){
+    const partSize=Number(init.part_size),total=Number(init.total_parts);
+    if(!partSize||!total||!init.upload_id||!r2key)throw new Error("Invalid multipart upload response.");
+    const numbers=Array.from({length:total},(_,i)=>i+1);
+    let urls=Object.entries(init.initial_urls||{}).map(([partNumber,url])=>({partNumber:Number(partNumber),url}));
+    const have=new Set(urls.map(p=>p.partNumber)),missing=numbers.filter(n=>!have.has(n));
+    if(missing.length){const extra=await api("/upload/parts",{upload_id:init.upload_id,part_numbers:missing},initOwner);urls=urls.concat(extra.part_urls||[])}
+    const partsDone=[];let uploaded=0;
+    for(const part of numbers){const entry=urls.find(x=>Number(x.partNumber)===part);if(!entry||!entry.url)throw new Error("Missing upload URL for part "+part);
+      const blob=file.slice((part-1)*partSize,Math.min(file.size,part*partSize));
+      const result=await xhrPut(entry.url,blob,(loaded,totalBytes)=>progress((uploaded+loaded)/file.size*96,"Uploading part "+part+" of "+total+"…"));
+      if(!result.etag)throw new Error("Storage did not return an ETag for part "+part+". The browser may be blocking the upload response.");
+      partsDone.push({partNumber:part,etag:result.etag});uploaded+=blob.size;
+    }
+    await api("/upload/complete-multipart",{upload_id:init.upload_id,parts:partsDone},initOwner);
+   }else throw new Error("Unsupported upload type returned by storage.to.");
+   progress(97,"Creating share link…");
+   const confirmed=await api("/upload/confirm",{filename:file.name,size:file.size,content_type:type,r2_key:r2key},initOwner);
+   const record=confirmed.file;if(!record||!record.url)throw new Error("Upload finished, but storage.to did not return a share link.");
+   const owner=confirmed.owner_token||initOwner;
+   const days=Number($id("sdShareExpiry").value);
+   if(owner&&days!==3){try{await api("/file/"+encodeURIComponent(record.id)+"/expiry",{days},owner)}catch(e){console.warn("Could not change expiry:",e)}}
+   if(password){if(!owner)throw new Error("Upload completed, but storage.to did not return an owner token. Password protection was not applied.");await api("/file/"+encodeURIComponent(record.id)+"/password",{password},owner)}
+   progress(100,"Upload complete");
+   $id("sdShareLink").value=record.url;$id("sdOpenShareLink").href=record.url;$id("sdShareResult").classList.add("visible");
+   setStatus("File uploaded successfully · "+fmt(file.size),"success");
+  }catch(error){console.error("storage.to upload failed:",error);setStatus(error.message||"Upload failed. Please retry.","error")}
+  finally{setBusy(false)}
+ };
+ start.addEventListener("click",upload);
+ $id("sdCopyShareLink").addEventListener("click",async()=>{const value=$id("sdShareLink").value;if(!value)return;try{await navigator.clipboard.writeText(value);$id("sdCopyShareLink").textContent="Copied ✓";setTimeout(()=>$id("sdCopyShareLink").textContent="Copy link",1800)}catch{$id("sdShareLink").select();document.execCommand("copy");$id("sdCopyShareLink").textContent="Copied ✓"}});
+})();
+</script>
 </body></html>
