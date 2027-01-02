@@ -10411,6 +10411,7 @@ dialog.tlm-manager-overlay>.tlm-manager-window{width:100%!important;height:100%!
 .sd-share-link-row button,.sd-share-actions a{padding:9px 12px!important;border:1px solid #4b765d!important;border-radius:9px!important;background:#1a3526!important;color:#d8ffe5!important;font-size:11px!important;text-decoration:none}
 .sd-share-actions{display:flex;gap:8px;flex-wrap:wrap}
 @media(max-width:520px){.sd-share-backdrop{padding:8px;align-items:flex-end}.sd-share-dialog{max-height:94dvh;border-radius:18px 18px 12px 12px}.sd-share-head{padding:17px 16px 13px}.sd-share-body{padding:14px 16px 18px}.sd-share-options{grid-template-columns:1fr}.sd-share-drop{padding:19px 12px}.sd-share-link-row{flex-wrap:wrap}.sd-share-link-row input{flex-basis:100%}.sd-share-link-row button{flex:1}}
+.sd-share-debug-tools{display:flex;gap:7px;flex-wrap:wrap}.sd-share-debug-tools button{padding:7px 10px!important;border:1px solid #49365f!important;border-radius:8px!important;background:#211a2b!important;color:#d9c9ee!important;font-size:10px!important}.sd-share-debug-log{max-height:190px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:10px;border:1px solid #49365f;border-radius:9px;background:#08070d;color:#d9c9ee;font:10px/1.5 ui-monospace,monospace}.sd-share-debug-log[hidden]{display:none!important}
 </style>
 <div class="sd-share-backdrop" id="sdShareModal" aria-hidden="true">
  <section class="sd-share-dialog" role="dialog" aria-modal="true" aria-labelledby="sdShareTitle">
@@ -10425,6 +10426,8 @@ dialog.tlm-manager-overlay>.tlm-manager-window{width:100%!important;height:100%!
    </div>
    <p class="sd-share-hint">Anonymous uploads expire after 3 days by default. Files of 5 GB or more are limited to 3 days. Password protection is applied after upload.</p>
    <div class="sd-share-progress" id="sdShareProgress"><div class="sd-share-progress-top"><span id="sdShareProgressLabel">Preparing upload…</span><b id="sdShareProgressPct">0%</b></div><div class="sd-share-progress-track"><div class="sd-share-progress-fill" id="sdShareProgressFill"></div></div></div>
+   <div class="sd-share-debug-tools"><button type="button" id="sdDebugToggle" aria-expanded="false">Show debug log</button><button type="button" id="sdDebugCopy">Copy log</button><button type="button" id="sdDebugClear">Clear</button></div>
+   <pre class="sd-share-debug-log" id="sdDebugLog" hidden aria-live="polite">Debug log ready. Start an upload to capture details.</pre>
    <div class="sd-share-status" id="sdShareStatus" role="status" aria-live="polite"></div>
    <button type="button" class="sd-share-primary" id="sdStartUpload" disabled>Upload to storage.to</button>
    <div class="sd-share-result" id="sdShareResult"><strong>✓ Upload complete</strong><p>Your share link is ready.</p><div class="sd-share-link-row"><input id="sdShareLink" readonly aria-label="Share link"><button type="button" id="sdCopyShareLink">Copy link</button></div><div class="sd-share-actions"><a id="sdOpenShareLink" href="#" target="_blank" rel="noopener">Open link ↗</a></div></div>
@@ -10437,13 +10440,20 @@ dialog.tlm-manager-overlay>.tlm-manager-window{width:100%!important;height:100%!
  const modal=$id("sdShareModal"),choose=$id("sdChooseFile"),picker=$id("sdShareFileInput"),start=$id("sdStartUpload");
  if(!modal||!start)return;
  let selectedFile=null,busy=false;
+ const debugLines=[];
+ const debug=(message,detail)=>{const stamp=new Date().toLocaleTimeString();const line="["+stamp+"] "+message+(detail?"\n"+(typeof detail==="string"?detail:JSON.stringify(detail,null,2)):"");debugLines.push(line);if(debugLines.length>120)debugLines.shift();const box=$id("sdDebugLog");if(box)box.textContent=debugLines.join("\n\n");};
+ const debugToggle=$id("sdDebugToggle");
+ debugToggle.addEventListener("click",()=>{const box=$id("sdDebugLog");box.hidden=!box.hidden;debugToggle.textContent=box.hidden?"Show debug log":"Hide debug log";debugToggle.setAttribute("aria-expanded",String(!box.hidden));});
+ $id("sdDebugClear").addEventListener("click",()=>{debugLines.length=0;$id("sdDebugLog").textContent="Log cleared.";});
+ $id("sdDebugCopy").addEventListener("click",async()=>{const value=debugLines.join("\n\n")||"No debug entries.";try{await navigator.clipboard.writeText(value);$id("sdDebugCopy").textContent="Copied";setTimeout(()=>$id("sdDebugCopy").textContent="Copy log",1500)}catch{$id("sdDebugLog").hidden=false;$id("sdDebugLog").textContent=value;}});
+ debug("Debug console initialized",{page:location.href,online:navigator.onLine,userAgent:navigator.userAgent});
  const API="https://storage.to/api";
  const fmt=n=>{if(!Number.isFinite(n))return "";const u=["B","KB","MB","GB","TB"];let i=0;while(n>=1024&&i<u.length-1){n/=1024;i++}return n.toFixed(i?2:0)+" "+u[i]};
  const setStatus=(message,type="")=>{const el=$id("sdShareStatus");el.textContent=message;el.className="sd-share-status"+(type?" "+type:"")};
  const visitor=()=>{let t=localStorage.getItem("stitchdesk-storage-to-visitor-v1");if(!t){t=(crypto.randomUUID?crypto.randomUUID():("sd-"+Date.now()+"-"+Math.random().toString(36).slice(2)));localStorage.setItem("stitchdesk-storage-to-visitor-v1",t)}return t};
  const headers=()=>({"Content-Type":"application/json","X-Visitor-Token":visitor()});
- const api=async(path,body,owner)=>{const h=headers();if(owner)h["X-Owner-Token"]=owner;const r=await fetch(API+path,{method:"POST",headers:h,body:JSON.stringify(body)});let data={};try{data=await r.json()}catch{}if(!r.ok||data.success===false)throw new Error(data.error||("storage.to request failed ("+r.status+")"));return data};
- const xhrPut=(url,blob,onProgress,extraHeaders={})=>new Promise((resolve,reject)=>{const x=new XMLHttpRequest();x.open("PUT",url,true);Object.entries(extraHeaders||{}).forEach(([k,v])=>{if(k.toLowerCase()!=="host"&&Array.isArray(v)===false){try{x.setRequestHeader(k,v)}catch{}}});x.upload.onprogress=e=>{if(e.lengthComputable)onProgress(e.loaded,e.total)};x.onload=()=>{if(x.status>=200&&x.status<300){const etag=x.getResponseHeader("ETag")||x.getResponseHeader("etag");resolve({etag,status:x.status})}else reject(new Error("Storage upload failed ("+x.status+")."))};x.onerror=()=>reject(new Error("Network error while uploading. Check your connection and retry."));x.onabort=()=>reject(new Error("Upload cancelled."));x.send(blob)});
+ const api=async(path,body,owner)=>{const h=headers();if(owner)h["X-Owner-Token"]=owner;debug("API request started",{url:API+path,method:"POST",payloadKeys:Object.keys(body||{})});let r;try{r=await fetch(API+path,{method:"POST",headers:h,body:JSON.stringify(body)});}catch(e){debug("API fetch rejected",{name:e&&e.name,message:e&&e.message,url:API+path,online:navigator.onLine});throw e}debug("API response received",{url:API+path,status:r.status,ok:r.ok,type:r.type});let data={};try{data=await r.json()}catch(e){debug("API response was not valid JSON",{message:e.message})}if(!r.ok||data.success===false){debug("API returned an error",{status:r.status,error:data.error||null});throw new Error(data.error||("storage.to request failed ("+r.status+")"))}return data};
+ const xhrPut=(url,blob,onProgress,extraHeaders={})=>new Promise((resolve,reject)=>{const x=new XMLHttpRequest();x.open("PUT",url,true);Object.entries(extraHeaders||{}).forEach(([k,v])=>{if(k.toLowerCase()!=="host"&&Array.isArray(v)===false){try{x.setRequestHeader(k,v)}catch{}}});x.upload.onprogress=e=>{if(e.lengthComputable)onProgress(e.loaded,e.total)};x.onload=()=>{if(x.status>=200&&x.status<300){const etag=x.getResponseHeader("ETag")||x.getResponseHeader("etag");resolve({etag,status:x.status})}else reject(new Error("Storage upload failed ("+x.status+")."))};x.onerror=()=>{debug("Direct storage upload network error",{url:x.responseURL||url,status:x.status});reject(new Error("Network error while uploading. Check your connection and retry."))};x.onabort=()=>reject(new Error("Upload cancelled."));x.send(blob)});
  const progress=(pct,label)=>{$id("sdShareProgress").classList.add("visible");$id("sdShareProgressFill").style.width=Math.max(0,Math.min(100,pct))+"%";$id("sdShareProgressPct").textContent=Math.round(pct)+"%";$id("sdShareProgressLabel").textContent=label||"Uploading…"};
  const chooseFile=file=>{if(!file)return;selectedFile=file;$id("sdSelectedName").textContent=file.name;$id("sdSelectedSize").textContent=fmt(file.size);$id("sdSelectedFile").hidden=false;$id("sdShareDrop").style.display="none";start.disabled=busy;setStatus("")};
  const resetFile=()=>{selectedFile=null;picker.value="";$id("sdSelectedFile").hidden=true;$id("sdShareDrop").style.display="grid";start.disabled=true};
@@ -10463,7 +10473,7 @@ dialog.tlm-manager-overlay>.tlm-manager-window{width:100%!important;height:100%!
   if(selectedFile.size>25*1024**3){setStatus("This file exceeds the 25 GB anonymous upload limit.","error");return}
   const password=$id("sdSharePassword").value;
   if(password&&(password.length<4||password.length>100)){setStatus("Password must contain 4–100 characters.","error");return}
-  setBusy(true);$id("sdShareResult").classList.remove("visible");$id("sdShareProgress").classList.add("visible");progress(0,"Preparing upload…");
+  setBusy(true);debug("Upload started",{filename:selectedFile.name,size:selectedFile.size,type:selectedFile.type||"application/octet-stream"});$id("sdShareResult").classList.remove("visible");$id("sdShareProgress").classList.add("visible");progress(0,"Preparing upload…");
   try{
    const file=selectedFile,type=file.type||"application/octet-stream";
    const init=await api("/upload/init",{filename:file.name,content_type:type,size:file.size});
@@ -10497,7 +10507,7 @@ dialog.tlm-manager-overlay>.tlm-manager-window{width:100%!important;height:100%!
    progress(100,"Upload complete");
    $id("sdShareLink").value=record.url;$id("sdOpenShareLink").href=record.url;$id("sdShareResult").classList.add("visible");
    setStatus("File uploaded successfully · "+fmt(file.size),"success");
-  }catch(error){console.error("storage.to upload failed:",error);setStatus(error.message||"Upload failed. Please retry.","error")}
+  }catch(error){console.error("storage.to upload failed:",error);debug("Upload failed",{name:error&&error.name,message:error&&error.message,stack:error&&error.stack});setStatus((error&&error.message)||"Upload failed. Please retry.","error")}
   finally{setBusy(false)}
  };
  start.addEventListener("click",upload);
