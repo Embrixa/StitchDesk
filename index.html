@@ -10407,7 +10407,7 @@ dialog.tlm-manager-overlay>.tlm-manager-window{width:100%!important;height:100%!
 .sd-shared-preview-foot{padding:9px 13px;color:#a79db6;font-size:10px;border-top:1px solid #382c49}
 .sd-shared-link-actions .sd-shared-preview-btn{border-color:#7953a5!important;background:#342348!important;color:#fff!important}
 @media(max-width:520px){.sd-shared-preview{padding:6px}.sd-shared-preview-dialog{height:94dvh;border-radius:13px}.sd-shared-preview-head{padding:10px}}
-.sd-shared-links-list{display:grid;gap:9px}
+.sd-shared-links-list{display:grid;gap:9px}.sd-shared-expiry{color:#c9b2f4!important;font-weight:650}.sd-shared-expiry.is-expired{color:#ff9eae!important}
 .sd-shared-links-empty{margin:0;padding:18px 12px;text-align:center;border:1px dashed #49365f;border-radius:11px;color:#a79db6;font-size:12px}
 .sd-shared-link-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center;padding:12px;border:1px solid #382c49;border-radius:12px;background:#17131f}
 .sd-shared-link-info{display:grid;gap:4px;min-width:0}
@@ -10485,16 +10485,27 @@ dialog.tlm-manager-overlay>.tlm-manager-window{width:100%!important;height:100%!
  const writeSharedLinks=items=>{try{localStorage.setItem(sharedLinksKey,JSON.stringify(items.slice(0,200)));return true}catch{return false}};
  const validShareUrl=value=>{try{const u=new URL(String(value||"").trim());return u.protocol==="https:"&&(u.hostname==="storage.to"||u.hostname.endsWith(".storage.to"))?u.href:""}catch{return ""}};
  const escapeShareText=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ const formatExpiry=value=>{
+  if(!value)return "";
+  const date=new Date(value);
+  return Number.isNaN(date.getTime())?"":date.toLocaleString(undefined,{year:"numeric",month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});
+ };
  const renderSharedLinks=()=>{
   const root=$id("sdSharedLinksList");if(!root)return;
   const items=readSharedLinks();
   if(!items.length){root.innerHTML='<p class="sd-shared-links-empty">No saved links yet. Paste a storage.to link above.</p>';return}
-  root.innerHTML=items.map((item,index)=>'<article class="sd-shared-link-card"><div class="sd-shared-link-info"><strong>'+escapeShareText(item.name||"Shared file")+'</strong><small>'+escapeShareText(item.url)+'</small><small>'+escapeShareText(item.savedAt?new Date(item.savedAt).toLocaleString():"Saved link")+'</small></div><div class="sd-shared-link-actions"><button type="button" class="sd-shared-preview-btn" data-preview-shared="'+index+'">Preview</button><a href="'+escapeShareText(item.url)+'" target="_blank" rel="noopener">Open</a><button type="button" data-copy-shared="'+index+'">Copy</button><button type="button" class="sd-shared-remove" data-remove-shared="'+index+'">Remove</button></div></article>').join("");
+  root.innerHTML=items.map((item,index)=>{
+   const expiry=formatExpiry(item.expiresAt);
+   const expired=expiry&&new Date(item.expiresAt).getTime()<=Date.now();
+   const expiryText=expiry?(expired?"Expired: "+expiry:"Expires: "+expiry):"Expiry unavailable";
+   return '<article class="sd-shared-link-card"><div class="sd-shared-link-info"><strong>'+escapeShareText(item.name||"Shared file")+'</strong><small>'+escapeShareText(item.url)+'</small><small>'+escapeShareText(item.savedAt?new Date(item.savedAt).toLocaleString():"Saved link")+'</small><small class="sd-shared-expiry '+(expired?"is-expired":"") +'">'+escapeShareText(expiryText)+'</small></div><div class="sd-shared-link-actions"><button type="button" class="sd-shared-preview-btn" data-preview-shared="'+index+'">Preview</button><a href="'+escapeShareText(item.url)+'" target="_blank" rel="noopener">Open</a><button type="button" data-copy-shared="'+index+'">Copy</button><button type="button" class="sd-shared-remove" data-remove-shared="'+index+'">Remove</button></div></article>';
+  }).join("");
  };
- const saveSharedLink=(url,name)=>{
+ const saveSharedLink=(url,name,expiresAt=null)=>{
   const clean=validShareUrl(url);if(!clean)return false;
-  const items=readSharedLinks();if(items.some(item=>item.url===clean))return true;
-  items.unshift({url:clean,name:String(name||"Shared file").slice(0,180),savedAt:Date.now()});
+  const items=readSharedLinks(),existing=items.find(item=>item.url===clean);
+  if(existing){if(expiresAt)existing.expiresAt=expiresAt;return writeSharedLinks(items)}
+  items.unshift({url:clean,name:String(name||"Shared file").slice(0,180),savedAt:Date.now(),expiresAt:expiresAt||null});
   return writeSharedLinks(items);
  };
  const showShareTab=tab=>{
@@ -10584,11 +10595,10 @@ dialog.tlm-manager-overlay>.tlm-manager-window{width:100%!important;height:100%!
    const record=confirmed.file;if(!record||!record.url)throw new Error("Upload finished, but storage.to did not return a share link.");
    const owner=confirmed.owner_token||initOwner;
    const days=Number($id("sdShareExpiry").value);
-   if(owner&&days!==3){try{await api("/file/"+encodeURIComponent(record.id)+"/expiry",{days},owner)}catch(e){console.warn("Could not change expiry:",e)}}
-   if(password){if(!owner)throw new Error("Upload completed, but storage.to did not return an owner token. Password protection was not applied.");await api("/file/"+encodeURIComponent(record.id)+"/password",{password},owner)}
+   let expiryData=record.expires_at||record.expiresAt||confirmed.expires_at||confirmed.expiresAt||null;,   if(owner&&days!==3){try{const changed=await api("/file/"+encodeURIComponent(record.id)+"/expiry",{days},owner);const changedFile=changed.file||{};expiryData=changedFile.expires_at||changedFile.expiresAt||changed.expires_at||changed.expiresAt||expiryData}catch(e){console.warn("Could not change expiry:",e)}}   if(password){if(!owner)throw new Error("Upload completed, but storage.to did not return an owner token. Password protection was not applied.");await api("/file/"+encodeURIComponent(record.id)+"/password",{password},owner)}
    progress(100,"Upload complete");
    $id("sdShareLink").value=record.url;$id("sdOpenShareLink").href=record.url;$id("sdShareResult").classList.add("visible");
-   if(!saveSharedLink(record.url,file.name)){console.warn("Share link could not be saved locally.");}
+   if(!saveSharedLink(record.url,file.name,expiryData)){console.warn("Share link could not be saved locally.");}
    setStatus("File uploaded successfully · "+fmt(file.size),"success");
   }catch(error){console.error("storage.to upload failed:",error);debug("Upload failed",{name:error&&error.name,message:error&&error.message,stack:error&&error.stack});setStatus((error&&error.message)||"Upload failed. Please retry.","error")}
   finally{setBusy(false)}
