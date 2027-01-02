@@ -10447,7 +10447,7 @@ dialog.tlm-manager-overlay>.tlm-manager-window{width:100%!important;height:100%!
  $id("sdDebugClear").addEventListener("click",()=>{debugLines.length=0;$id("sdDebugLog").textContent="Log cleared.";});
  $id("sdDebugCopy").addEventListener("click",async()=>{const value=debugLines.join("\n\n")||"No debug entries.";try{await navigator.clipboard.writeText(value);$id("sdDebugCopy").textContent="Copied";setTimeout(()=>$id("sdDebugCopy").textContent="Copy log",1500)}catch{$id("sdDebugLog").hidden=false;$id("sdDebugLog").textContent=value;}});
  debug("Debug console initialized",{page:location.href,online:navigator.onLine,userAgent:navigator.userAgent});
- const API="https://storage.to/api";
+ const API="https://old-mode-f285.embrova.workers.dev";
  const fmt=n=>{if(!Number.isFinite(n))return "";const u=["B","KB","MB","GB","TB"];let i=0;while(n>=1024&&i<u.length-1){n/=1024;i++}return n.toFixed(i?2:0)+" "+u[i]};
  const setStatus=(message,type="")=>{const el=$id("sdShareStatus");el.textContent=message;el.className="sd-share-status"+(type?" "+type:"")};
  const visitor=()=>{let t=localStorage.getItem("stitchdesk-storage-to-visitor-v1");if(!t){t=(crypto.randomUUID?crypto.randomUUID():("sd-"+Date.now()+"-"+Math.random().toString(36).slice(2)));localStorage.setItem("stitchdesk-storage-to-visitor-v1",t)}return t};
