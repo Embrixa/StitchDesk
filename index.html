@@ -10426,8 +10426,6 @@ dialog.tlm-manager-overlay>.tlm-manager-window{width:100%!important;height:100%!
    </div>
    <p class="sd-share-hint">Anonymous uploads expire after 3 days by default. Files of 5 GB or more are limited to 3 days. Password protection is applied after upload.</p>
    <div class="sd-share-progress" id="sdShareProgress"><div class="sd-share-progress-top"><span id="sdShareProgressLabel">Preparing upload…</span><b id="sdShareProgressPct">0%</b></div><div class="sd-share-progress-track"><div class="sd-share-progress-fill" id="sdShareProgressFill"></div></div></div>
-   <div class="sd-share-debug-tools"><button type="button" id="sdDebugToggle" aria-expanded="false">Show debug log</button><button type="button" id="sdDebugCopy">Copy log</button><button type="button" id="sdDebugClear">Clear</button></div>
-   <pre class="sd-share-debug-log" id="sdDebugLog" hidden aria-live="polite">Debug log ready. Start an upload to capture details.</pre>
    <div class="sd-share-status" id="sdShareStatus" role="status" aria-live="polite"></div>
    <button type="button" class="sd-share-primary" id="sdStartUpload" disabled>Upload to storage.to</button>
    <div class="sd-share-result" id="sdShareResult"><strong>✓ Upload complete</strong><p>Your share link is ready.</p><div class="sd-share-link-row"><input id="sdShareLink" readonly aria-label="Share link"><button type="button" id="sdCopyShareLink">Copy link</button></div><div class="sd-share-actions"><a id="sdOpenShareLink" href="#" target="_blank" rel="noopener">Open link ↗</a></div></div>
@@ -10440,13 +10438,7 @@ dialog.tlm-manager-overlay>.tlm-manager-window{width:100%!important;height:100%!
  const modal=$id("sdShareModal"),choose=$id("sdChooseFile"),picker=$id("sdShareFileInput"),start=$id("sdStartUpload");
  if(!modal||!start)return;
  let selectedFile=null,busy=false;
- const debugLines=[];
- const debug=(message,detail)=>{const stamp=new Date().toLocaleTimeString();const line="["+stamp+"] "+message+(detail?"\n"+(typeof detail==="string"?detail:JSON.stringify(detail,null,2)):"");debugLines.push(line);if(debugLines.length>120)debugLines.shift();const box=$id("sdDebugLog");if(box)box.textContent=debugLines.join("\n\n");};
- const debugToggle=$id("sdDebugToggle");
- debugToggle.addEventListener("click",()=>{const box=$id("sdDebugLog");box.hidden=!box.hidden;debugToggle.textContent=box.hidden?"Show debug log":"Hide debug log";debugToggle.setAttribute("aria-expanded",String(!box.hidden));});
- $id("sdDebugClear").addEventListener("click",()=>{debugLines.length=0;$id("sdDebugLog").textContent="Log cleared.";});
- $id("sdDebugCopy").addEventListener("click",async()=>{const value=debugLines.join("\n\n")||"No debug entries.";try{await navigator.clipboard.writeText(value);$id("sdDebugCopy").textContent="Copied";setTimeout(()=>$id("sdDebugCopy").textContent="Copy log",1500)}catch{$id("sdDebugLog").hidden=false;$id("sdDebugLog").textContent=value;}});
- debug("Debug console initialized",{page:location.href,online:navigator.onLine,userAgent:navigator.userAgent});
+ const debug=()=>{};
  const API="https://old-mode-f285.embrova.workers.dev";
  const fmt=n=>{if(!Number.isFinite(n))return "";const u=["B","KB","MB","GB","TB"];let i=0;while(n>=1024&&i<u.length-1){n/=1024;i++}return n.toFixed(i?2:0)+" "+u[i]};
  const setStatus=(message,type="")=>{const el=$id("sdShareStatus");el.textContent=message;el.className="sd-share-status"+(type?" "+type:"")};
