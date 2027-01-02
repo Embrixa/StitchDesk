@@ -10479,7 +10479,9 @@ dialog.tlm-manager-overlay>.tlm-manager-window{width:100%!important;height:100%!
   const shared=tab==="shared";
   $id("sdUploadTab").classList.toggle("active",!shared);$id("sdMyUploadsTab").classList.toggle("active",shared);
   $id("sdUploadTab").setAttribute("aria-selected",String(!shared));$id("sdMyUploadsTab").setAttribute("aria-selected",String(shared));
-  ["sdShareDrop","sdSelectedFile","sdShareOptions","sdShareProgress","sdShareStatus","sdStartUpload","sdShareResult"].forEach(id=>{const el=$id(id);if(el)el.hidden=shared});
+  ["sdShareOptions","sdShareProgress","sdShareStatus","sdStartUpload","sdShareResult"].forEach(id=>{const el=$id(id);if(el)el.hidden=shared});
+  $id("sdShareDrop").hidden=shared||!!selectedFile;
+  $id("sdSelectedFile").hidden=shared||!selectedFile;
   $id("sdSharedLinksPanel").hidden=!shared;
   if(shared)renderSharedLinks();
  };
