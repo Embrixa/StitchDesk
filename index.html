@@ -10595,7 +10595,8 @@ dialog.tlm-manager-overlay>.tlm-manager-window{width:100%!important;height:100%!
    const record=confirmed.file;if(!record||!record.url)throw new Error("Upload finished, but storage.to did not return a share link.");
    const owner=confirmed.owner_token||initOwner;
    const days=Number($id("sdShareExpiry").value);
-   let expiryData=record.expires_at||record.expiresAt||confirmed.expires_at||confirmed.expiresAt||null;,   if(owner&&days!==3){try{const changed=await api("/file/"+encodeURIComponent(record.id)+"/expiry",{days},owner);const changedFile=changed.file||{};expiryData=changedFile.expires_at||changedFile.expiresAt||changed.expires_at||changed.expiresAt||expiryData}catch(e){console.warn("Could not change expiry:",e)}}   if(password){if(!owner)throw new Error("Upload completed, but storage.to did not return an owner token. Password protection was not applied.");await api("/file/"+encodeURIComponent(record.id)+"/password",{password},owner)}
+   let expiryData=record.expires_at||record.expiresAt||confirmed.expires_at||confirmed.expiresAt||null;
+   if(owner&&days!==3){try{const changed=await api("/file/"+encodeURIComponent(record.id)+"/expiry",{days},owner);const changedFile=changed.file||{};expiryData=changedFile.expires_at||changedFile.expiresAt||changed.expires_at||changed.expiresAt||expiryData}catch(e){console.warn("Could not change expiry:",e)}}   if(password){if(!owner)throw new Error("Upload completed, but storage.to did not return an owner token. Password protection was not applied.");await api("/file/"+encodeURIComponent(record.id)+"/password",{password},owner)}
    progress(100,"Upload complete");
    $id("sdShareLink").value=record.url;$id("sdOpenShareLink").href=record.url;$id("sdShareResult").classList.add("visible");
    if(!saveSharedLink(record.url,file.name,expiryData)){console.warn("Share link could not be saved locally.");}
