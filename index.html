@@ -10381,6 +10381,8 @@ dialog.tlm-manager-overlay>.tlm-manager-window{width:100%!important;height:100%!
 .sd-share-launch{background:linear-gradient(135deg,#8b5cf6,#6d45d7)!important;color:#fff!important;border:1px solid #b99aff!important;box-shadow:0 5px 18px #7545d733}
 .sd-share-backdrop{position:fixed;inset:0;z-index:2147482000;display:none;align-items:center;justify-content:center;padding:18px;background:#05030bd9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .sd-share-backdrop.is-open{display:flex}
+/* Keep inactive tab content hidden even when component display rules are declared. */
+.sd-share-backdrop [hidden]{display:none!important}
 .sd-share-dialog{width:min(620px,100%);max-height:min(90dvh,820px);overflow:auto;background:linear-gradient(155deg,#191525,#100f18 60%);border:1px solid #60458b;border-radius:20px;box-shadow:0 24px 90px #000b,0 0 35px #8b5cf633;color:#f5efff}
 .sd-share-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:20px 22px 15px;border-bottom:1px solid #30263e}
 .sd-share-eyebrow{font-size:10px;font-weight:850;letter-spacing:.16em;color:#b994ff}.sd-share-head h2{margin:5px 0 3px;font-size:21px;letter-spacing:0;color:#fff}.sd-share-head p{margin:0;color:#a9a0b8;font-size:12px}
@@ -10395,7 +10397,7 @@ dialog.tlm-manager-overlay>.tlm-manager-window{width:100%!important;height:100%!
 .sd-shared-link-add button{padding:10px 13px!important;border:1px solid #7953a5!important;border-radius:10px!important;background:#342348!important;color:#fff!important;font-size:11px!important;font-weight:800!important}
 .sd-pasted-link-actions{display:flex;gap:8px;flex-wrap:wrap}.sd-pasted-link-actions button{flex:1;min-width:140px;padding:10px 13px!important;border:1px solid #7953a5!important;border-radius:10px!important;background:#342348!important;color:#fff!important;font-size:11px!important;font-weight:800!important}.sd-pasted-link-actions button+button{background:#1c2937!important;border-color:#46566b!important}@media(max-width:520px){.sd-pasted-link-actions{display:grid;grid-template-columns:1fr 1fr}.sd-pasted-link-actions button{min-width:0;padding:10px 8px!important}}
 
-.sd-shared-preview{position:fixed;inset:0;z-index:1000000;display:none;align-items:center;justify-content:center;padding:14px;background:#05040bd9}
+.sd-shared-preview{position:fixed;inset:0;z-index:2147483001;display:none;align-items:center;justify-content:center;padding:14px;background:#05040bd9}
 .sd-shared-preview.open{display:flex}
 .sd-shared-preview-dialog{width:min(920px,100%);height:min(88dvh,760px);display:flex;flex-direction:column;overflow:hidden;border:1px solid #60458b;border-radius:16px;background:#15111e;box-shadow:0 24px 90px #000b;color:#f5efff}
 .sd-shared-preview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;border-bottom:1px solid #382c49}
